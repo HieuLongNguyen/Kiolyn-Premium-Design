@@ -64,6 +64,15 @@ function MicroBullet({ text, delay }: { text: string; delay: number }) {
 }
 
 function AIShowcaseVideo({ isVisible }: { isVisible: boolean }) {
+  const [videoError, setVideoError] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current && isVisible) {
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isVisible]);
+
   return (
     <div
       className={`relative transition-all duration-[1500ms] ease-out ${
@@ -77,16 +86,31 @@ function AIShowcaseVideo({ isVisible }: { isVisible: boolean }) {
       <div className="relative aspect-[4/5] lg:aspect-[3/4] rounded-2xl overflow-hidden bg-[#111114] shadow-2xl shadow-black/40">
         <div className="absolute inset-0 rounded-2xl border border-white/[0.08] z-30 pointer-events-none" />
 
-        {/* Replace src with your Kiolyn AI product video (5-10s loop, muted, autoplay) */}
+        {/* Replace /videos/kiolyn-ai.mp4 with your own AI product video */}
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
           className="absolute inset-0 w-full h-full object-cover z-0"
+          onError={() => setVideoError(true)}
         >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-network-of-lines-and-dots-3158-large.mp4" type="video/mp4" />
+          <source
+            src={`${import.meta.env.BASE_URL}videos/kiolyn-ai.mp4`}
+            type="video/mp4"
+            onError={() => setVideoError(true)}
+          />
         </video>
+
+        {videoError && (
+          <div className="absolute inset-0 z-[5] flex items-center justify-center">
+            <p className="text-white/30 text-xs font-mono tracking-wide">
+              Video file missing: /videos/kiolyn-ai.mp4
+            </p>
+          </div>
+        )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/30 to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#111114]/50 via-transparent to-transparent z-10" />
