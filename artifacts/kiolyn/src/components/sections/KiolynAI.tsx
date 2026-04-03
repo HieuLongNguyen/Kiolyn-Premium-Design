@@ -63,6 +63,71 @@ function MicroBullet({ text, delay }: { text: string; delay: number }) {
   );
 }
 
+function AIShowcaseVideo({ isVisible }: { isVisible: boolean }) {
+  return (
+    <div
+      className={`relative transition-all duration-[1500ms] ease-out ${
+        isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-[0.97]"
+      }`}
+      style={{ transitionDelay: "600ms" }}
+    >
+      <div className="absolute -inset-8 rounded-[40px] bg-primary/[0.07] blur-3xl pointer-events-none" />
+      <div className="absolute -inset-16 rounded-full bg-primary/[0.04] blur-[80px] pointer-events-none" />
+
+      <div className="relative aspect-[4/5] lg:aspect-[3/4] rounded-2xl overflow-hidden bg-[#111114] shadow-2xl shadow-black/40">
+        <div className="absolute inset-0 rounded-2xl border border-white/[0.08] z-30 pointer-events-none" />
+
+        {/* Replace src with your Kiolyn AI product video (5-10s loop, muted, autoplay) */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        >
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-network-of-lines-and-dots-3158-large.mp4" type="video/mp4" />
+        </video>
+
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/30 to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#111114]/50 via-transparent to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#111114]/20 to-transparent z-10" />
+
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,rgba(0,128,128,0.12),transparent_60%)] z-10 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(0,128,128,0.06),transparent_50%)] z-10 pointer-events-none" />
+
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 z-20">
+          <div
+            className={`bg-white/[0.06] backdrop-blur-xl border border-white/[0.08] rounded-xl p-5 transition-all duration-1000 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{ transitionDelay: "1200ms" }}
+          >
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">Analysis Complete</span>
+            </div>
+            <p className="text-sm text-white/70 font-light font-serif leading-relaxed">
+              Revenue projected to increase 14% next quarter based on current transaction velocity.
+            </p>
+          </div>
+        </div>
+
+        <div
+          className={`absolute top-6 right-6 z-20 transition-all duration-700 ${
+            isVisible ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ transitionDelay: "1500ms" }}
+        >
+          <div className="flex items-center gap-2 bg-white/[0.06] backdrop-blur-md border border-white/[0.08] rounded-full px-3 py-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-primary/80" />
+            <span className="text-[9px] font-medium uppercase tracking-[0.15em] text-white/40">Live</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function KiolynAI() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -91,26 +156,9 @@ export function KiolynAI() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(0,128,128,0.08),transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_80%,rgba(0,128,128,0.05),transparent_60%)]" />
 
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a1f] via-[#1a1a1f]/60 to-transparent z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1f] via-transparent to-[#1a1a1f]/80 z-10" />
-        {/* Replace with your Kiolyn AI product video (5-10s loop, muted, autoplay) */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className={`w-full h-full object-cover transition-opacity duration-[2000ms] ${
-            isVisible ? "opacity-40" : "opacity-0"
-          }`}
-        >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-network-of-lines-and-dots-3158-large.mp4" type="video/mp4" />
-        </video>
-      </div>
-
-      <div className="container relative z-20 mx-auto px-6 md:px-12 lg:px-20 py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
-          <div className="lg:col-span-6 xl:col-span-5">
+      <div className="container relative z-20 mx-auto px-6 md:px-12 lg:px-20 py-24 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div>
             <div
               className={`inline-flex items-center gap-2.5 px-4 py-1.5 border border-white/10 rounded-full mb-10 transition-all duration-700 ${
                 isVisible ? "opacity-100" : "opacity-0"
@@ -167,73 +215,7 @@ export function KiolynAI() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 xl:col-span-7 relative">
-            <div
-              className={`relative transition-all duration-[1500ms] ease-out ${
-                isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-[0.97]"
-              }`}
-              style={{ transitionDelay: "600ms" }}
-            >
-              <div className="aspect-[16/10] rounded-sm border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] to-transparent" />
-
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 md:p-12">
-                  <div className="w-full max-w-sm space-y-6">
-                    <div
-                      className={`transition-all duration-1000 ${isVisible ? "opacity-100" : "opacity-0"}`}
-                      style={{ transitionDelay: "1200ms" }}
-                    >
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-white/30 font-medium">Revenue Forecast</span>
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-primary/70 font-medium">Live</span>
-                      </div>
-                      <div className="h-px bg-white/[0.06] mb-4" />
-                    </div>
-
-                    <div
-                      className={`transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}
-                      style={{ transitionDelay: "1500ms" }}
-                    >
-                      <div className="text-3xl md:text-4xl font-light text-white tracking-tight mb-1">+14.2%</div>
-                      <div className="text-xs text-white/30 font-light">Projected growth next quarter</div>
-                    </div>
-
-                    <div className="flex gap-1.5 items-end h-16 mt-6">
-                      {[35, 42, 38, 55, 48, 62, 58, 72, 68, 78, 82, 90].map((h, i) => (
-                        <div
-                          key={i}
-                          className={`flex-1 rounded-[1px] transition-all duration-700 ${
-                            i >= 8 ? "bg-primary/60" : "bg-white/[0.08]"
-                          } ${isVisible ? "" : "!h-0"}`}
-                          style={{
-                            height: `${h}%`,
-                            transitionDelay: `${1700 + i * 80}ms`,
-                          }}
-                        />
-                      ))}
-                    </div>
-
-                    <div
-                      className={`mt-6 pt-4 border-t border-white/[0.06] transition-all duration-700 ${
-                        isVisible ? "opacity-100" : "opacity-0"
-                      }`}
-                      style={{ transitionDelay: "2600ms" }}
-                    >
-                      <div className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                        <span className="text-[11px] text-white/40 font-light">
-                          AI confidence: 94% based on 12,847 transactions
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/5 rounded-full blur-3xl" />
-              <div className="absolute -top-8 -left-8 w-40 h-40 bg-primary/[0.03] rounded-full blur-3xl" />
-            </div>
-          </div>
+          <AIShowcaseVideo isVisible={isVisible} />
         </div>
       </div>
     </section>
