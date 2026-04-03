@@ -1,0 +1,79 @@
+Create a short, cinematic product video section for “Kiolyn AI” designed for a modern SaaS landing page.
+
+Goal:
+- The video should communicate value instantly (within 5–10 seconds)
+- Minimal, premium, similar to Square / Apple product storytelling
+- Focus on clarity, speed, and impact (no long explanations)
+
+Video requirements:
+- Duration: 5–10 seconds loop
+- Autoplay, muted, seamless loop
+- Clean UI-style animation or abstract product visualization
+- Show AI in action (data → insight → decision)
+- Use subtle motion, not flashy effects
+- Background should match a dark premium UI (charcoal tones)
+
+Scene idea:
+1. Start with blurred dashboard or data stream
+2. Animate data transforming into insights
+3. Show a key result (e.g. revenue growth, prediction, automation)
+4. End with a calm, confident state (resolved, optimized system)
+
+Overlay text (must be minimal and impactful):
+- Use very short lines, no paragraphs
+- Keep total text under 20 words per screen
+
+Suggested text structure:
+
+Eyebrow label:
+KIOLYN AI
+
+Main headline:
+Make smarter decisions, instantly
+
+Supporting line (optional, very short):
+From data to action — in seconds
+
+OR alternative version:
+Predict. Automate. Optimize.
+
+Micro highlights (optional quick fades):
+- Forecast demand
+- Automate operations
+- Unlock insights
+
+Do NOT:
+- Do not include long paragraphs
+- Do not overload the screen
+- Do not use marketing buzzword blocks
+- Avoid complex transitions
+
+Design style:
+- Premium, minimal SaaS
+- Elegant typography (serif for headline, sans-serif for body)
+- Teal accent highlights
+- White text on dark background
+- Clean spacing and balance
+
+Output:
+- A video-ready component (React + Tailwind)
+- Include placeholder video file
+- Include overlay text styling
+- Smooth fade-in text animation
+- Looping behavior
+
+Also rewrite the content copy to be shorter and more premium:
+
+Original meaning:
+Kiolyn AI anticipates needs, automates workflows, and reveals insights.
+
+Rewrite into:
+- 1 strong headline (max 8 words)
+- 1 short supporting line (max 12 words)
+- 3 micro feature bullets (max 4 words each)
+
+Keep tone:
+- Confident
+- Intelligent
+- Minimal
+- Premium SaaS
