@@ -26,27 +26,43 @@ const testimonials = [
 
 export function Customer() {
   const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState<"left" | "right">("right");
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [animClass, setAnimClass] = useState("testimonial-visible");
+  const [pending, setPending] = useState<number | null>(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const goTo = useCallback(
-    (index: number, dir: "left" | "right") => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setDirection(dir);
-      setCurrent(index);
-      setTimeout(() => setIsAnimating(false), 500);
+  const transition = useCallback(
+    (index: number) => {
+      if (isTransitioning) return;
+      setIsTransitioning(true);
+      setAnimClass("testimonial-exit");
+      setPending(index);
     },
-    [isAnimating]
+    [isTransitioning]
   );
 
+  useEffect(() => {
+    if (pending === null) return;
+    const timer = setTimeout(() => {
+      setCurrent(pending);
+      setPending(null);
+      setAnimClass("testimonial-enter");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setAnimClass("testimonial-visible");
+          setTimeout(() => setIsTransitioning(false), 400);
+        });
+      });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [pending]);
+
   const next = useCallback(() => {
-    goTo((current + 1) % testimonials.length, "right");
-  }, [current, goTo]);
+    transition((current + 1) % testimonials.length);
+  }, [current, transition]);
 
   const prev = useCallback(() => {
-    goTo((current - 1 + testimonials.length) % testimonials.length, "left");
-  }, [current, goTo]);
+    transition((current - 1 + testimonials.length) % testimonials.length);
+  }, [current, transition]);
 
   useEffect(() => {
     const timer = setInterval(next, 6000);
@@ -71,7 +87,7 @@ export function Customer() {
           <button
             onClick={prev}
             aria-label="Previous testimonial"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-14 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 transition-all duration-200"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-14 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:-translate-y-[calc(50%+2px)] hover:shadow-lg transition-all duration-250 ease-out"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M11 4L6 9L11 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -81,7 +97,7 @@ export function Customer() {
           <button
             onClick={next}
             aria-label="Next testimonial"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-14 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 transition-all duration-200"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-14 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:translate-y-[calc(-50%-2px)] hover:shadow-lg transition-all duration-250 ease-out"
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M7 4L12 9L7 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -90,11 +106,7 @@ export function Customer() {
 
           <div className="overflow-hidden">
             <div
-              key={current}
-              className={`bg-white border border-border p-10 md:p-14 text-center animate-slide-in`}
-              style={{
-                animationDirection: direction === "right" ? "normal" : "reverse",
-              }}
+              className={`bg-white border border-border p-10 md:p-14 text-center ${animClass}`}
             >
               <div className="text-primary mb-6 flex justify-center">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
@@ -115,7 +127,7 @@ export function Customer() {
             {testimonials.map((_, i) => (
               <button
                 key={i}
-                onClick={() => goTo(i, i > current ? "right" : "left")}
+                onClick={() => transition(i)}
                 aria-label={`Go to testimonial ${i + 1}`}
                 className={`rounded-full transition-all duration-300 ${
                   i === current
