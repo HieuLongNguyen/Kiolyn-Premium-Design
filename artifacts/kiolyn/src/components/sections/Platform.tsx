@@ -1,39 +1,32 @@
 import { FadeIn } from "@/components/ui/FadeIn";
+import { Smartphone, CalendarCheck, Monitor, Users, BarChart3 } from "lucide-react";
 
 const features = [
   {
-    title: "Omnichannel Payments",
-    desc: "Accept payments anywhere—in-store, online, or on the go. One unified ledger.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="5" width="20" height="14" rx="2" />
-        <line x1="2" y1="10" x2="22" y2="10" />
-      </svg>
-    )
+    title: "Mobile Apps (iOS & Android)",
+    desc: "Manage your business anytime, anywhere with powerful mobile apps built for speed, flexibility, and real-time control.",
+    icon: <Smartphone size={28} strokeWidth={1.5} />,
   },
   {
-    title: "Intelligent Inventory",
-    desc: "Real-time tracking, automated reordering, and multi-location sync out of the box.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-        <line x1="12" y1="22.08" x2="12" y2="12" />
-      </svg>
-    )
+    title: "Online Booking System",
+    desc: "Allow customers to book seamlessly 24/7 with an intuitive scheduling system that reduces no-shows and saves time.",
+    icon: <CalendarCheck size={28} strokeWidth={1.5} />,
   },
   {
-    title: "Workforce Management",
-    desc: "Scheduling, payroll, and performance analytics seamlessly integrated.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </svg>
-    )
-  }
+    title: "Smart POS System",
+    desc: "Handle payments effortlessly with a modern POS system designed for both in-store and online transactions.",
+    icon: <Monitor size={28} strokeWidth={1.5} />,
+  },
+  {
+    title: "Customer Management (CRM)",
+    desc: "Track customer data, preferences, and history to deliver personalized experiences and build long-term relationships.",
+    icon: <Users size={28} strokeWidth={1.5} />,
+  },
+  {
+    title: "Analytics & Reporting",
+    desc: "Gain real-time insights into your business performance with powerful analytics and data-driven reporting tools.",
+    icon: <BarChart3 size={28} strokeWidth={1.5} />,
+  },
 ];
 
 export function Platform() {
@@ -53,9 +46,9 @@ export function Platform() {
           </FadeIn>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
           {features.map((feature, i) => (
-            <FadeIn key={i} delay={200 + (i * 100)} className="group cursor-pointer">
+            <FadeIn key={i} delay={200 + i * 100} className="group cursor-pointer">
               <div className="mb-6 text-primary group-hover:scale-110 transition-transform duration-500 origin-left">
                 {feature.icon}
               </div>
