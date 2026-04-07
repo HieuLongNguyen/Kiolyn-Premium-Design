@@ -68,11 +68,12 @@ export function Navbar() {
         }`}
       >
         <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 shrink-0" data-testid="link-home">
-            <div className="w-6 h-6 bg-primary rounded-sm" />
-            <span className="font-serif text-xl font-bold tracking-tight text-white">
-              Kiolyn
-            </span>
+          <Link href="/" className="flex items-center shrink-0" data-testid="link-home">
+            <img
+              src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
+              alt="Kiolyn"
+              className="h-7 w-auto"
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">
