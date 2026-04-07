@@ -22,7 +22,7 @@ export function Hero() {
       <div className="container relative z-20 mx-auto px-6 md:px-12 pt-32 pb-20 flex flex-col items-center text-center">
         <FadeIn delay={100} className="max-w-4xl">
           <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl text-white leading-[1.1] tracking-tight mb-8 whitespace-nowrap">
-            Build faster. Scale smarter.<br />Grow without limits.
+            Build faster. Scale smarter.<br /><em className="italic">Grow without limits.</em>
           </h1>
         </FadeIn>
 
