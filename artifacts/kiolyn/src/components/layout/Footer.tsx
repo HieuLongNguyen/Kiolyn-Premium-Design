@@ -4,11 +4,12 @@ export function Footer() {
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-5 h-5 bg-primary rounded-sm" />
-              <span className="font-serif text-xl font-bold tracking-tight text-white">
-                Kiolyn
-              </span>
+            <div className="flex items-center mb-6">
+              <img
+                src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
+                alt="Kiolyn"
+                className="h-7 w-auto"
+              />
             </div>
             <p className="text-sm font-light leading-relaxed max-w-xs">
               The next generation of business management. Built for those who care about craft.
