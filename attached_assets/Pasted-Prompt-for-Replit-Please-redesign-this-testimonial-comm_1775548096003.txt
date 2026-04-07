@@ -1,0 +1,53 @@
+Prompt for Replit:
+
+Please redesign this testimonial/comment section into a carousel slider with left and right navigation arrows.
+
+Requirements
+1. Convert the current testimonial list into a slider
+Show only 1 comment at a time.
+The active comment must appear centered in the section.
+Add:
+left arrow button to show the previous comment
+right arrow button to show the next comment
+The comments should behave like a carousel / rotating testimonial slider.
+When clicking arrows, switch to the next/previous testimonial with a smooth sliding or fading transition.
+Loop infinitely:
+if user clicks next on the last comment, go back to the first
+if user clicks previous on the first comment, go to the last
+2. Keep the visual style clean
+Preserve the existing minimalist testimonial style.
+Keep the quote text as the main focus.
+Show the name and role below each quote.
+Keep spacing balanced and readable.
+Make the arrows elegant and not too large.
+3. Add these testimonials into the slider
+
+Use all of the following comments as testimonial items:
+
+Sarah L., VP of Data
+"Kiolyn cut our reporting time by 80%. We finally see the full picture."
+Marcus R., CTO
+"The AI insights caught a revenue drop before our team even noticed."
+Sayoko
+"The best part is that whenever we have a question, we get an immediate response and the problem is solved. Same goes with customization—our requests unique to our restaurant are usually created and updated within a week!"
+Dori
+"Kiolyn POS software helps us automate our order-taking and printing directly to the kitchen and bar. We can check our sales online and modify our menu right from the online platform. Adding and deleting employees is also quite easy to do."
+4. Layout behavior
+Desktop:
+one testimonial visible in the center
+left/right arrows positioned on the sides
+Mobile:
+still show one testimonial at a time
+keep arrows accessible and properly aligned
+The component should be fully responsive.
+5. Implementation details
+Build this as a reusable testimonial carousel component.
+Use clean, maintainable code.
+If using React, create testimonial data as an array and render dynamically.
+Add proper active state management for the current slide.
+Optional but preferred:
+add dot indicators below the testimonial
+support autoplay every few seconds, while still allowing manual arrow navigation
+Goal
+
+Create a polished single-comment testimonial slider with left/right controls, centered content, smooth transitions, and the added testimonial content above.
