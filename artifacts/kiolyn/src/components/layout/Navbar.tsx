@@ -13,7 +13,6 @@ const navItems = [
   { label: "Products", id: "kiolyn-ai", hasDropdown: false },
   { label: "Hardware", id: "customer", hasDropdown: false },
   { label: "Pricing", id: "pricing", hasDropdown: false },
-  { label: "What's new", id: "resource", hasDropdown: false },
 ];
 
 export function Navbar() {

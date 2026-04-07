@@ -68,15 +68,6 @@ export function Platform() {
             </FadeIn>
           ))}
         </div>
-
-        <FadeIn delay={500} className="mt-24">
-          <div className="w-full aspect-[21/9] bg-muted relative overflow-hidden">
-            {/* UI Mockup image placeholder */}
-            <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-mono text-sm border border-border">
-              [ Product UI Dashboard Placeholder ]
-            </div>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );

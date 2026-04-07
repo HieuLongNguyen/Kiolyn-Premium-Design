@@ -5,7 +5,6 @@ import { KiolynAI } from "@/components/sections/KiolynAI";
 import { Platform } from "@/components/sections/Platform";
 import { Customer } from "@/components/sections/Customer";
 import { Pricing } from "@/components/sections/Pricing";
-import { Resource } from "@/components/sections/Resource";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export default function LandingPage() {
@@ -18,7 +17,6 @@ export default function LandingPage() {
         <Platform />
         <Customer />
         <Pricing />
-        <Resource />
         <FinalCTA />
       </main>
       <Footer />
