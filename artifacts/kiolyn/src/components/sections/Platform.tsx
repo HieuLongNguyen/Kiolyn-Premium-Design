@@ -43,13 +43,12 @@ export function Platform() {
         <div className="max-w-3xl mb-20">
           <FadeIn>
             <h2 className="font-serif text-4xl md:text-5xl leading-[1.2] mb-6">
-              A foundation built for scale. <br/>
-              <span className="text-muted-foreground italic">Designed for elegance.</span>
+              Everything you need to run your business
             </h2>
           </FadeIn>
           <FadeIn delay={100}>
             <p className="text-lg text-muted-foreground font-light leading-relaxed">
-              We abstracted away the complexity of enterprise operations. What remains is a quiet, powerful interface that gets out of your way and lets you run your business.
+              One platform. Full control.
             </p>
           </FadeIn>
         </div>
