@@ -3,20 +3,14 @@ import { FadeIn } from "@/components/ui/FadeIn";
 export function Hero() {
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-primary">
-      {/* Background Video Placeholder */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-primary/40 mix-blend-multiply z-10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-primary/90 z-10" />
-        {/* Replace src with your high-quality looping video URL */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-60"
-        >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-waves-of-colored-light-3174-large.mp4" type="video/mp4" />
-        </video>
+        <div className="absolute inset-0 bg-primary/50 mix-blend-multiply z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-primary/80 z-10" />
+        <img
+          src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
+          alt=""
+          className="w-full h-full object-cover"
+        />
       </div>
 
       <div className="container relative z-20 mx-auto px-6 md:px-12 pt-32 pb-20 flex flex-col items-center text-center">
