@@ -13,11 +13,10 @@ export function Customer() {
           </p>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {[
-            { quote: "Kiolyn feels less like software and more like an extension of our hospitality. It's invisible when we don't need it, and immensely powerful when we do.", author: "Elena R.", role: "Founder, Omakase Group" },
-            { quote: "We replaced four different systems with Kiolyn. The elegance of having our inventory, staff, and payments speaking the same language is profound.", author: "Marcus T.", role: "Director of Ops, Atelier" },
-            { quote: "It's rare to find enterprise software that actually cares about typography, whitespace, and user experience. Kiolyn is a masterpiece.", author: "Sarah V.", role: "CEO, The Modernist" }
+            { quote: "The best part is that whenever we have a question, we get an immediate response and the problem is solved. Same goes with customization—our requests unique to our restaurant are usually created and updated within a week!", author: "Sayoko" },
+            { quote: "Kiolyn POS software helps us automate our order-taking and printing directly to the kitchen and bar. We can check our sales online and modify our menu right from the online platform. Adding and deleting employees is also quite easy to do.", author: "Dori" },
           ].map((testimonial, i) => (
             <FadeIn key={i} delay={200 * i} className="bg-white p-10 border border-border flex flex-col h-full">
               <div className="text-primary mb-6">
@@ -28,10 +27,7 @@ export function Customer() {
               <p className="font-serif text-lg leading-relaxed mb-10 flex-grow">
                 "{testimonial.quote}"
               </p>
-              <div>
-                <p className="font-medium">{testimonial.author}</p>
-                <p className="text-sm text-muted-foreground font-light">{testimonial.role}</p>
-              </div>
+              <p className="font-medium">{testimonial.author}</p>
             </FadeIn>
           ))}
         </div>
