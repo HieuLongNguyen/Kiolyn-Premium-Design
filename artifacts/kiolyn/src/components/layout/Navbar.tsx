@@ -2,15 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 
 const businessTypes = [
-  { label: "Food & Beverage", id: "platform" },
-  { label: "Retail", id: "platform" },
-  { label: "Beauty", id: "platform" },
-  { label: "Services", id: "platform" },
+  { label: "Food & Beverage", id: "business-types" },
+  { label: "Retail", id: "business-types" },
+  { label: "Beauty & Wellness", id: "business-types" },
+  { label: "Services", id: "business-types" },
 ];
 
 const navItems = [
-  { label: "Business types", id: "platform", hasDropdown: true },
-  { label: "Products", id: "kiolyn-ai", hasDropdown: false },
+  { label: "Business types", id: "business-types", hasDropdown: true },
+  { label: "Products", id: "platform", hasDropdown: false },
   { label: "Hardware", id: "customer", hasDropdown: false },
   { label: "Pricing", id: "pricing", hasDropdown: false },
 ];

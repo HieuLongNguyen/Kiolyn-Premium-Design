@@ -6,3 +6,27 @@ id = "hbZ8NxD5f83OJpAmDIuol"
 uri = "file://artifacts/kiolyn/public/images/hero-bg.png"
 type = "image"
 title = "POS system hero background"
+
+[[generated]]
+id = "ugGHswwJxDOVxkMv2v1T4"
+uri = "file://artifacts/kiolyn/public/images/biz-food.png"
+type = "image"
+title = "food beverage business"
+
+[[generated]]
+id = "kyi80hwZlwZjIN_eRtmQg"
+uri = "file://artifacts/kiolyn/public/images/biz-retail.png"
+type = "image"
+title = "retail store business"
+
+[[generated]]
+id = "YF96sy5MbBjZDOJTwClD1"
+uri = "file://artifacts/kiolyn/public/images/biz-beauty.png"
+type = "image"
+title = "beauty wellness business"
+
+[[generated]]
+id = "2tUvIyYcbAas3lDGme4y1"
+uri = "file://artifacts/kiolyn/public/images/biz-services.png"
+type = "image"
+title = "services business"

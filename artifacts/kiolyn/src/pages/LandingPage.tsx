@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { KiolynAI } from "@/components/sections/KiolynAI";
+import { BusinessTypes } from "@/components/sections/BusinessTypes";
 import { Platform } from "@/components/sections/Platform";
 import { Customer } from "@/components/sections/Customer";
 import { Pricing } from "@/components/sections/Pricing";
@@ -13,7 +13,7 @@ export default function LandingPage() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <KiolynAI />
+        <BusinessTypes />
         <Platform />
         <Customer />
         <Pricing />
