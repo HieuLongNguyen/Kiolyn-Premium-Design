@@ -75,12 +75,9 @@ export function Customer() {
     <section id="customer" className="py-32 bg-muted text-foreground">
       <div className="container mx-auto px-6 md:px-12">
         <FadeIn className="text-center mb-20 max-w-3xl mx-auto">
-          <h2 className="font-serif text-4xl md:text-5xl leading-[1.2] mb-6">
+          <h2 className="font-serif text-4xl md:text-5xl leading-[1.2]">
             Trusted by those who <br className="hidden md:block" /> dictate culture.
           </h2>
-          <p className="text-lg text-muted-foreground font-light leading-relaxed">
-            From Michelin-starred restaurants to flagship retail stores, the world's most considered brands run on Kiolyn.
-          </p>
         </FadeIn>
 
         <div className="relative max-w-3xl mx-auto">
