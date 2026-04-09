@@ -23,7 +23,7 @@ export function DashboardHero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] xl:grid-cols-[400px_1fr] gap-10 lg:gap-12 items-center">
           <div className="pt-4 lg:pt-8">
             <h2 className="font-serif text-4xl md:text-5xl leading-[1.15] text-foreground mb-5">
               Your business,<br />
@@ -53,10 +53,10 @@ export function DashboardHero() {
             </div>
           </div>
 
-          <div className="min-w-0 flex items-stretch">
-            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black">
+          <div className="min-w-0">
+            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video">
               <video
-                className="w-full h-full block object-cover min-h-[400px] lg:min-h-[500px]"
+                className="w-full h-full block object-cover"
                 autoPlay
                 muted
                 loop
