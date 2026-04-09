@@ -225,37 +225,21 @@ export function DashboardHero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr] gap-12 lg:gap-16 items-start">
-          <div className="pt-4 lg:pt-8 flex flex-col gap-8">
-            <div>
-              <h2 className="font-serif text-4xl md:text-5xl leading-[1.15] text-foreground mb-5">
-                Your business,<br />
-                <em className="italic text-primary">at a glance.</em>
-              </h2>
-              <p className="text-lg text-muted-foreground font-light leading-relaxed max-w-sm">
-                Manage and sell across multiple channels with a smart POS system optimized for any business model.
-              </p>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-12 lg:gap-16 items-start">
+          <div className="pt-4 lg:pt-8">
+            <h2 className="font-serif text-4xl md:text-5xl leading-[1.15] text-foreground mb-5">
+              Your business,<br />
+              <em className="italic text-primary">at a glance.</em>
+            </h2>
+            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-10 max-w-sm">Manage and sell across multiple channels with a smart POS system optimized for any business model.
+</p>
 
-            <div className="rounded-2xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black">
-              <video
-                className="w-full h-auto block object-cover aspect-video"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-              >
-                <source src={`${import.meta.env.BASE_URL}videos/pos-demo.mp4`} type="video/mp4" />
-              </video>
-            </div>
-
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
                   onClick={() => setActive(tab.key)}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all duration-300 ${
+                  className={`flex items-center gap-3 px-5 py-3.5 rounded-xl text-left text-sm font-medium transition-all duration-300 ${
                     active === tab.key
                       ? "bg-white text-foreground shadow-md shadow-black/[0.06] border border-black/[0.04]"
                       : "text-muted-foreground hover:text-foreground hover:bg-white/60"
