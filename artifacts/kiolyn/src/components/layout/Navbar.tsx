@@ -62,8 +62,8 @@ export function Navbar() {
         ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? "bg-black/70 backdrop-blur-xl border-b border-white/[0.06] py-3"
-            : "bg-gradient-to-b from-black/60 via-black/30 to-transparent backdrop-blur-sm py-5"
+            ? "bg-white/80 backdrop-blur-xl border-b border-black/[0.06] py-3 shadow-sm"
+            : "bg-transparent py-5"
         }`}
       >
         <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -92,8 +92,8 @@ export function Navbar() {
                     }}
                     className={`px-4 py-2 text-[13px] font-medium tracking-wide rounded-full transition-all duration-200 inline-flex items-center gap-1.5 ${
                       dropdownOpen
-                        ? "text-white bg-white/[0.08]"
-                        : "text-white/80 hover:text-white hover:bg-white/[0.06]"
+                        ? "text-foreground bg-black/[0.05]"
+                        : "text-foreground/70 hover:text-foreground hover:bg-black/[0.04]"
                     }`}
                     data-testid={`link-${item.id}`}
                   >
@@ -114,7 +114,7 @@ export function Navbar() {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => scrollToSection(e, item.id)}
-                  className="px-4 py-2 text-[13px] font-medium tracking-wide text-white/80 hover:text-white rounded-full hover:bg-white/[0.06] transition-all duration-200"
+                  className="px-4 py-2 text-[13px] font-medium tracking-wide text-foreground/70 hover:text-foreground rounded-full hover:bg-black/[0.04] transition-all duration-200"
                   data-testid={`link-${item.id}`}
                 >
                   {item.label}
@@ -126,14 +126,14 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="hidden lg:block text-[13px] font-medium tracking-wide text-white/80 hover:text-white transition-colors px-4 py-2"
+              className="hidden lg:block text-[13px] font-medium tracking-wide text-foreground/70 hover:text-foreground transition-colors px-4 py-2"
               data-testid="link-signin"
             >
               Sign In
             </a>
             <a
               href="#contact"
-              className="hidden sm:block px-5 py-2 text-[13px] font-medium bg-white text-black rounded-full hover:bg-white/90 transition-colors"
+              className="hidden sm:block px-5 py-2 text-[13px] font-medium bg-primary text-white rounded-full hover:bg-primary/90 transition-colors"
               data-testid="btn-get-started"
             >
               Get Started
@@ -147,12 +147,12 @@ export function Navbar() {
             >
               <div className="flex flex-col gap-[5px]">
                 <span
-                  className={`block w-5 h-[1.5px] bg-white rounded-full transition-all duration-300 origin-center ${
+                  className={`block w-5 h-[1.5px] bg-foreground rounded-full transition-all duration-300 origin-center ${
                     mobileOpen ? "rotate-45 translate-y-[3.25px]" : ""
                   }`}
                 />
                 <span
-                  className={`block w-5 h-[1.5px] bg-white rounded-full transition-all duration-300 origin-center ${
+                  className={`block w-5 h-[1.5px] bg-foreground rounded-full transition-all duration-300 origin-center ${
                     mobileOpen ? "-rotate-45 -translate-y-[3.25px]" : ""
                   }`}
                 />
