@@ -17,23 +17,16 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)` }}
-      />
+    <section className="relative min-h-[100dvh] flex items-center overflow-hidden bg-[#0a1e1f]">
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[linear-gradient(155deg,#071a1b_0%,#0a2627_20%,#0d3132_40%,#0e3536_55%,#0b2c2d_75%,#081f20_100%)]" />
+        <div className="absolute top-[-15%] right-[-5%] w-[70%] h-[70%] bg-[radial-gradient(ellipse,rgba(1,139,143,0.15),transparent_60%)] blur-3xl" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-[60%] h-[60%] bg-[radial-gradient(ellipse,rgba(1,139,143,0.1),transparent_60%)] blur-3xl" />
+      </div>
 
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#0a1e1f]/90 via-[#0a1e1f]/70 to-[#0a1e1f]/40" />
-
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#0a1e1f]/50 via-transparent to-[#0a1e1f]/60" />
-
-      <div className="absolute inset-0 z-[1]" style={{
-        background: "radial-gradient(ellipse at center, transparent 40%, rgba(10,30,31,0.5) 100%)"
-      }} />
-
-      <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
+      <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
         <motion.div
-          className="max-w-xl"
+          className="flex-1 max-w-xl text-center lg:text-left"
           variants={stagger}
           initial="hidden"
           animate="visible"
@@ -47,7 +40,7 @@ export function Hero() {
           </motion.div>
 
           <motion.div variants={fadeUp}>
-            <p className="text-base md:text-lg text-white/55 font-light leading-relaxed mb-10 max-w-md">
+            <p className="text-base md:text-lg text-white/50 font-light leading-relaxed mb-10 max-w-md mx-auto lg:mx-0">
               A powerful digital platform that helps startups launch quickly,
               iterate efficiently, and scale with confidence.
             </p>
@@ -73,6 +66,27 @@ export function Hero() {
               </motion.span>
             </motion.a>
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          className="flex-1 w-full max-w-2xl"
+          initial={{ opacity: 0, y: 20, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border border-white/[0.08] bg-black/20">
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#018B8F]/10 via-transparent to-[#5ce0d6]/5 pointer-events-none z-10" />
+            <video
+              className="w-full h-auto block"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            >
+              <source src={`${import.meta.env.BASE_URL}videos/hero-pos.mp4`} type="video/mp4" />
+            </video>
+          </div>
         </motion.div>
       </div>
 
