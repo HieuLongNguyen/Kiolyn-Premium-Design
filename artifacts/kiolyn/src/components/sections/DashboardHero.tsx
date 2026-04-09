@@ -224,7 +224,6 @@ export function DashboardHero() {
     <section className="relative py-20 lg:py-28 bg-[#f7f8fa] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
-
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-12 lg:gap-16 items-start">
           <div className="pt-4 lg:pt-8">
@@ -232,9 +231,8 @@ export function DashboardHero() {
               Your business,<br />
               <em className="italic text-primary">at a glance.</em>
             </h2>
-            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-10 max-w-sm">
-              Real-time insights tailored to your industry. One dashboard, every metric that matters.
-            </p>
+            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-10 max-w-sm">Manage and sell across multiple channels with a smart POS system optimized for any business model.
+</p>
 
             <div className="flex flex-col gap-2">
               {tabs.map((tab) => (
