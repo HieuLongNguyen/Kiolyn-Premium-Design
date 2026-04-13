@@ -1,0 +1,249 @@
+Create a new dedicated Pricing page that visually matches the layout and interaction style of the reference design I shared.
+
+Important:
+
+* Follow the same visual structure as the reference:
+
+  1. Large centered pricing hero
+  2. Two prominent pricing cards underneath
+  3. Expandable feature comparison sections below
+* Keep the same premium, minimal, modern SaaS aesthetic
+* Use the same general layout feel, spacing, hierarchy, and section flow as the reference
+* However, generate new content that fits my POS product and is aligned with the pricing direction shown in the third image
+
+Route:
+
+* /pricing
+
+Navbar behavior:
+
+* Clicking "Pricing" in the navbar should open this new page
+* Highlight the Pricing nav item as active on this page
+* Keep the existing header and footer consistent with the rest of the site
+
+Design direction:
+
+* Clean, premium, minimal
+* Similar to Square / Stripe pricing pages
+* Light background
+* Strong typography
+* Large vertical spacing
+* Responsive on desktop, tablet, and mobile
+
+Page structure:
+
+1. Hero Section
+   Create a centered hero section with:
+
+* Title: "Simple. Transparent. Uncompromising."
+* Subtitle: "No hidden fees. No complicated tiers. Just powerful tools to run and grow your business."
+
+Keep the hero visually similar to the reference:
+
+* Large multi-line heading
+* Center aligned
+* Generous whitespace
+
+2. Pricing Cards Section
+   Create 2 pricing cards below the hero, similar in proportion and style to the reference image.
+
+Card 1:
+Plan name: "Essential"
+Description: "For ambitious independent businesses."
+Price: "$49/mo"
+
+Features:
+
+* Core POS functionality
+* Mobile Apps on iOS & Android
+* Online booking tools
+* Basic inventory management
+* Standard reporting
+* 2.6% + 10¢ per swipe
+
+CTA:
+
+* "Start Free Trial"
+
+Style:
+
+* Light card
+* Clean border
+* Minimal visual treatment
+
+Card 2:
+Plan name: "Premium"
+Description: "For multi-location scaling brands."
+Price: "$129/mo"
+
+Features:
+
+* Everything in Essential
+* Advanced omnichannel routing
+* Kiolyn AI Intelligence
+* Workforce & payroll suite
+* Advanced analytics and forecasting
+* Dedicated success manager
+* 2.4% + 10¢ per swipe
+
+CTA:
+
+* "Upgrade to Premium"
+
+Style:
+
+* Visually emphasized card
+* Use brand accent color background
+* Add a small badge above it: "RECOMMENDED"
+
+Requirements:
+
+* Make the Premium card feel like the primary offer
+* Keep both cards visually balanced and premium
+* Include check icons for features
+* Maintain the same visual rhythm as the reference
+
+3. Expandable Feature Comparison Section
+   Below the pricing cards, build a comparison section that matches the style of the reference:
+
+* Large horizontal expandable rows
+* Each category row has a title on the left and a plus icon on the right
+* Clicking a row expands a full comparison table underneath
+* Smooth animation on expand/collapse
+
+Comparison columns:
+
+* Feature name
+* Essential
+* Premium
+
+Use checkmarks, labels, or short values where appropriate.
+
+Create these expandable categories:
+
+A. Payments & checkout
+Include rows such as:
+
+* Tap, dip, or swipe payments
+* Tap to Pay on iPhone and Android
+* Manual card entry
+* Split payments
+* Discounts and refunds
+* Custom checkout notes
+* Digital receipts
+* QR code payments
+
+B. Restaurant operations
+Include rows such as:
+
+* Table management
+* Order modifiers
+* Kitchen ticket printing
+* Course pacing
+* Staff permissions
+* Multi-device order management
+* Shift tracking
+* Tip management
+
+C. Bookings
+Include rows such as:
+
+* Online reservations
+* Appointment scheduling
+* Automated reminders
+* No-show reduction tools
+* Waitlist support
+* Booking calendar sync
+* Customer booking history
+
+D. Inventory & catalog management
+Include rows such as:
+
+* Item library
+* Variant and modifier setup
+* Stock tracking
+* Low-stock alerts
+* Supplier notes
+* Multi-location inventory visibility
+* Catalog import/export
+
+E. Reporting & analytics
+Include rows such as:
+
+* Daily sales reports
+* Product performance insights
+* Staff performance tracking
+* Customer behavior insights
+* Advanced forecasting
+* Multi-location reporting
+* Custom report exports
+
+Comparison logic:
+
+* Essential includes core features
+* Premium includes all Essential features plus advanced functionality
+* Make the comparison feel realistic and commercially sensible
+* Use "Included", "Advanced", or checkmarks where appropriate
+* Do not leave the table feeling empty
+
+4. Pricing page content tone
+   Write all content in polished English
+   Tone should feel:
+
+* premium
+* confident
+* clear
+* enterprise-ready but still accessible for small businesses
+
+5. UX / interaction requirements
+
+* Expand/collapse sections smoothly
+* Keep the comparison rows easy to scan
+* Sticky comparison column headers on larger screens if possible
+* Responsive layout for mobile:
+
+  * pricing cards stack vertically
+  * comparison table becomes scrollable or simplified
+* Preserve clean spacing and readability
+
+6. Visual styling requirements
+
+* Match the reference layout closely in structure
+* Do not copy text from the reference except where specifically instructed
+* Use the same type of visual hierarchy:
+
+  * large hero
+  * large cards
+  * expandable comparison rows
+* Keep lines, borders, and spacing subtle and refined
+* Use the brand accent color for the highlighted pricing card and interactive accents
+
+7. Final CTA section
+   Add a closing CTA section after the comparison area:
+
+Title: "Choose the plan that fits your next stage of growth"
+Subtitle: "Start with the essentials or unlock advanced tools for scale."
+Buttons:
+
+* "Get Started"
+* "Talk to Sales"
+
+Technical requirements:
+
+* Use the existing routing system in the project
+* Create a proper /pricing page
+* Link navbar Pricing to this route
+* Keep code modular and easy to edit later
+* Use reusable components for:
+
+  * pricing cards
+  * expandable comparison groups
+  * feature rows
+  * CTA section
+* Do not break existing pages or navigation
+
+Optional enhancements:
+
+* Add subtle fade/slide animation on scroll
+* Add hover states on pricing cards and buttons
+* Add sticky section navigation for comparison categories on desktop
