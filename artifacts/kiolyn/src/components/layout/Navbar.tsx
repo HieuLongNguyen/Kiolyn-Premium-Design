@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 const businessTypes = [
   { label: "Food & Beverage", id: "business-types" },
@@ -9,18 +9,20 @@ const businessTypes = [
 ];
 
 const navItems = [
-  { label: "Business types", id: "business-types", hasDropdown: true },
-  { label: "Products", id: "platform", hasDropdown: false },
-  { label: "Hardware", id: "customer", hasDropdown: false },
-  { label: "Pricing", id: "pricing", hasDropdown: false },
+  { label: "Business types", id: "business-types", hasDropdown: true, href: "" },
+  { label: "Products", id: "products", hasDropdown: false, href: "/products" },
+  { label: "Hardware", id: "customer", hasDropdown: false, href: "" },
+  { label: "Pricing", id: "pricing", hasDropdown: false, href: "" },
 ];
 
 export function Navbar() {
+  const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const isHome = location === "/" || location === "";
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -61,7 +63,7 @@ export function Navbar() {
       <header
         ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
+          isScrolled || !isHome
             ? "bg-white/90 backdrop-blur-xl border-b border-black/[0.06] py-3 shadow-sm navbar-scrolled"
             : "bg-gradient-to-b from-black/20 to-transparent py-5 navbar-top"
         }`}
@@ -109,6 +111,17 @@ export function Navbar() {
                     </svg>
                   </a>
                 </div>
+              ) : item.href ? (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`px-4 py-2 text-[13px] font-medium tracking-wide rounded-full transition-all duration-200 nav-link ${
+                    location === item.href ? "nav-link-active" : ""
+                  }`}
+                  data-testid={`link-${item.id}`}
+                >
+                  {item.label}
+                </Link>
               ) : (
                 <a
                   key={item.id}
@@ -211,20 +224,35 @@ export function Navbar() {
         }`}
       >
         <nav className="flex flex-col items-start justify-center h-full px-8 py-24 gap-1">
-          {navItems.map((item, i) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => scrollToSection(e, item.id)}
-              className={`text-3xl font-serif font-medium text-white/80 hover:text-white py-3 transition-all duration-500 ${
-                mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
-              }`}
-              style={{ transitionDelay: mobileOpen ? `${150 + i * 60}ms` : "0ms" }}
-              data-testid={`mobile-link-${item.id}`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item, i) =>
+            item.href ? (
+              <Link
+                key={item.id}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`text-3xl font-serif font-medium py-3 transition-all duration-500 ${
+                  location === item.href ? "text-white" : "text-white/80 hover:text-white"
+                } ${mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"}`}
+                style={{ transitionDelay: mobileOpen ? `${150 + i * 60}ms` : "0ms" }}
+                data-testid={`mobile-link-${item.id}`}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => scrollToSection(e, item.id)}
+                className={`text-3xl font-serif font-medium text-white/80 hover:text-white py-3 transition-all duration-500 ${
+                  mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
+                }`}
+                style={{ transitionDelay: mobileOpen ? `${150 + i * 60}ms` : "0ms" }}
+                data-testid={`mobile-link-${item.id}`}
+              >
+                {item.label}
+              </a>
+            )
+          )}
 
           <div className="mt-10 flex flex-col gap-4 w-full max-w-xs">
             <a
