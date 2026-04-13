@@ -1,0 +1,124 @@
+Create a complete Products page for a modern SaaS POS platform.
+
+Route:
+
+* /products
+
+Goal:
+Build a clean, high-conversion SaaS-style page that presents all core product features and encourages users to get started.
+
+Design style:
+
+* Modern, minimal, premium (Stripe / Square style)
+* Clean spacing, strong typography
+* Fully responsive
+
+---
+
+Page structure:
+
+1. Hero Section
+
+* Title: "Everything you need to run your business"
+* Subtitle: "A powerful all-in-one platform designed to help you manage operations, serve customers, and scale with confidence."
+* CTA buttons:
+
+  * "Get Started"
+  * "Book a Demo"
+
+---
+
+2. Core Products Section (grid layout)
+   Display 5 product features in a clean responsive grid (2 rows: 3 + 2 or 2 columns on tablet)
+
+Features:
+
+1. Mobile Apps (iOS & Android)
+   Description: Run your business from anywhere with fast, intuitive mobile apps built for real-time control and flexibility.
+
+2. Online Booking System
+   Description: Let customers schedule appointments 24/7 with a seamless booking experience that reduces no-shows and saves time.
+
+3. Smart POS System
+   Description: Accept payments effortlessly with a modern POS system designed for both in-store and online transactions.
+
+4. Customer Management (CRM)
+   Description: Understand your customers better with detailed profiles, history tracking, and personalized engagement tools.
+
+5. Analytics & Reporting
+   Description: Make smarter decisions with real-time insights into sales, performance, and business operations.
+
+Include icons for each feature with consistent style.
+
+---
+
+3. Solutions Overview Section
+
+* Title: "Built for every stage of your business"
+* Content: "Whether you're just starting out or scaling fast, our platform adapts to your needs with flexible tools and seamless integrations."
+
+Include 3 small cards:
+
+* Startups → Launch quickly with essential tools
+* Growing businesses → Scale operations without complexity
+* Enterprises → Advanced control and analytics
+
+---
+
+4. Integrations Section
+
+* Title: "Connect everything you already use"
+* Content: "Integrate with your favorite tools and services to streamline workflows and keep your business running smoothly."
+
+Display integration logos or placeholder icons in a grid.
+
+---
+
+5. Why Choose Us Section
+
+* Title: "A better way to run your business"
+
+Bullet points:
+
+* All-in-one platform
+* Easy to use, powerful under the hood
+* Built for speed and scalability
+* Designed for modern businesses
+
+---
+
+6. Comparison Section (optional but recommended)
+
+* Title: "Why not just use multiple tools?"
+
+Create a simple comparison layout:
+
+Traditional tools vs Our platform:
+
+* Multiple systems vs One unified platform
+* Manual syncing vs Real-time data
+* Complex workflows vs Simple automation
+
+---
+
+7. Final CTA Section
+
+* Title: "Start running your business smarter today"
+* Subtitle: "Join modern businesses that are scaling faster with our all-in-one platform."
+
+Buttons:
+
+* "Get Started"
+* "Contact Sales"
+
+---
+
+Technical requirements:
+
+* Use existing layout components (header/footer)
+* Keep consistent spacing, typography, and color system
+* Make all sections responsive
+* Add subtle animations on scroll (fade/slide)
+* Ensure fast load and clean structure for future edits
+
+Do not break existing pages.
