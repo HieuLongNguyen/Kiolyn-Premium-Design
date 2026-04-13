@@ -12,7 +12,7 @@ const navItems = [
   { label: "Business types", id: "business-types", hasDropdown: true, href: "" },
   { label: "Products", id: "products", hasDropdown: false, href: "/products" },
   { label: "Hardware", id: "customer", hasDropdown: false, href: "" },
-  { label: "Pricing", id: "pricing", hasDropdown: false, href: "" },
+  { label: "Pricing", id: "pricing", hasDropdown: false, href: "/pricing" },
 ];
 
 export function Navbar() {
