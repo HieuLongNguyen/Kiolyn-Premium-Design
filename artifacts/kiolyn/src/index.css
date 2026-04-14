@@ -294,22 +294,22 @@ html {
 }
 
 .navbar-top .nav-link {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(26, 26, 46, 0.7);
 }
 .navbar-top .nav-link:hover,
 .navbar-top .nav-link-active {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  color: #1a1a2e;
+  background: rgba(0, 0, 0, 0.04);
 }
 .navbar-top .nav-cta {
-  background: #fff;
-  color: #1a1a2e;
+  background: hsl(var(--primary));
+  color: #fff;
 }
 .navbar-top .nav-cta:hover {
-  background: rgba(255, 255, 255, 0.9);
+  background: hsl(var(--primary) / 0.9);
 }
 .navbar-top .nav-burger {
-  background: #fff;
+  background: #1a1a2e;
 }
 
 .navbar-scrolled .nav-link {

@@ -23,12 +23,8 @@ export function Hero() {
         style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)` }}
       />
 
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#0a1e1f]/90 via-[#0a1e1f]/70 to-[#0a1e1f]/40" />
-
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#0a1e1f]/50 via-transparent to-[#0a1e1f]/60" />
-
       <div className="absolute inset-0 z-[1]" style={{
-        background: "radial-gradient(ellipse at center, transparent 40%, rgba(10,30,31,0.5) 100%)"
+        background: "linear-gradient(to right, rgba(255,255,255,0.85), rgba(255,255,255,0.4), rgba(255,255,255,0))"
       }} />
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
@@ -39,15 +35,15 @@ export function Hero() {
           animate="visible"
         >
           <motion.div variants={fadeUp}>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-[3.4rem] xl:text-6xl text-white leading-[1.1] tracking-tight mb-5">
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-[3.4rem] xl:text-6xl text-[#0a1e1f] leading-[1.1] tracking-tight mb-5">
               Build faster. Scale smarter.
               <br />
-              <em className="italic text-[#5ce0d6]">Grow without limits.</em>
+              <em className="italic text-primary">Grow without limits.</em>
             </h1>
           </motion.div>
 
           <motion.div variants={fadeUp}>
-            <p className="text-base md:text-lg text-white/55 font-light leading-relaxed mb-10 max-w-md">
+            <p className="text-base md:text-lg text-[#0a1e1f]/60 font-light leading-relaxed mb-10 max-w-md">
               A powerful digital platform that helps startups launch quickly,
               iterate efficiently, and scale with confidence.
             </p>
@@ -56,13 +52,12 @@ export function Hero() {
           <motion.div variants={fadeUp}>
             <motion.a
               href="#contact"
-              className="group relative inline-flex items-center gap-2.5 px-8 py-4 bg-white text-[#0a1e1f] font-semibold tracking-wide rounded-lg overflow-hidden shadow-lg shadow-white/10"
+              className="group relative inline-flex items-center gap-2.5 px-8 py-4 bg-primary text-white font-semibold tracking-wide rounded-lg overflow-hidden shadow-lg shadow-primary/20"
               data-testid="btn-hero-start"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
               <span className="relative z-10">Request Demo</span>
               <motion.span
                 className="relative z-10 text-lg"

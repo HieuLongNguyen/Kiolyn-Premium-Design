@@ -65,7 +65,7 @@ export function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled || !isHome
             ? "bg-white/90 backdrop-blur-xl border-b border-black/[0.06] py-3 shadow-sm navbar-scrolled"
-            : "bg-gradient-to-b from-black/20 to-transparent py-5 navbar-top"
+            : "bg-white/70 backdrop-blur-xl py-5 navbar-top"
         }`}
       >
         <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
