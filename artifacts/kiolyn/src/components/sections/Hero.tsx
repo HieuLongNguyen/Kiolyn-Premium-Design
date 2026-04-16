@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 export function Hero() {
   const stagger = {
     hidden: {},
-    visible: { transition: { staggerChildren: 0.18, delayChildren: 0.2 } },
+    visible: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
   };
 
   const fadeUp = {
@@ -29,24 +29,24 @@ export function Hero() {
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
         <motion.div
-          className="max-w-xl"
+          className="max-w-lg lg:max-w-xl"
           variants={stagger}
           initial="hidden"
           animate="visible"
         >
           <motion.div variants={fadeUp}>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-[3.4rem] xl:text-6xl text-[#0a1e1f] leading-[1.1] tracking-tight mb-5">
-              Build faster. Scale smarter.
+            <h1
+              className="text-[2.8rem] leading-[1.05] md:text-[3.8rem] lg:text-[4.5rem] xl:text-[5.2rem] text-[#0a1e1f] uppercase tracking-[0.01em] mb-10 md:mb-12"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
+              More than a POS
               <br />
-              <em className="italic text-primary">Grow without limits.</em>
+              designed to be
+              <br />
+              your partner in
+              <br />
+              daily operations
             </h1>
-          </motion.div>
-
-          <motion.div variants={fadeUp}>
-            <p className="text-base md:text-lg text-[#0a1e1f]/60 font-light leading-relaxed mb-10 max-w-md">
-              A powerful digital platform that helps startups launch quickly,
-              iterate efficiently, and scale with confidence.
-            </p>
           </motion.div>
 
           <motion.div variants={fadeUp}>

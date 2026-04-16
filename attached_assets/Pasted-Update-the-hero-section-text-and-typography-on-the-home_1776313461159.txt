@@ -1,0 +1,48 @@
+Update the hero section text and typography on the homepage.
+
+Goal:
+- Replace the current hero headline and subheadline with a cleaner brand-focused message for Kiolyn.
+- Keep the layout modern, premium, and balanced.
+- Make sure the text fits naturally within the existing left content block without breaking the composition.
+- The headline should feel strong and confident, but still readable.
+
+Text changes:
+- Main headline:
+  "More than a POS designed to be your partner in daily operations"
+
+- Remove the current old headline and subheadline completely.
+- Keep the CTA button, but make sure the new text works visually with it.
+
+Typography:
+- Use the font "Agressive" for the main headline.
+- If "Agressive" is not available, load it properly or use the closest bold modern display alternative while preserving the same strong visual feel.
+- Keep the body/secondary text in a clean sans-serif font for contrast.
+
+Layout and fitting requirements:
+- Break the headline into multiple lines so it fits the hero naturally and looks intentional.
+- Prioritize visual balance over forcing the sentence into one or two long lines.
+- Target a layout like:
+  More than a POS
+  designed to be
+  your partner in
+  daily operations
+
+- Adjust font size, line height, max width, and letter spacing so the headline feels premium and does not crowd the left side.
+- Ensure the headline aligns well with the CTA and does not overlap or feel too close to the tablet image.
+- Maintain strong whitespace around the text block.
+- The text should remain readable on desktop, tablet, and mobile.
+
+Styling direction:
+- Make the headline dark and crisp against the lighter hero overlay.
+- Keep the visual hierarchy clear:
+  1. Headline
+  2. CTA button
+- Reduce any unnecessary paragraph text if it hurts the composition.
+- The final result should feel cleaner, more brand-specific, and more elegant than the current version.
+
+Responsive behavior:
+- Desktop: strong multi-line hero headline with balanced spacing.
+- Tablet: slightly reduced font size and tighter line breaks.
+- Mobile: stack neatly into 4–5 short lines with comfortable spacing and no overflow.
+
+Please implement this directly in the hero component and refine the spacing until the composition feels polished.
