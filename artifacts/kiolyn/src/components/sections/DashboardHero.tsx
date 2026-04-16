@@ -1,53 +1,89 @@
 import { useState } from "react";
-import {
-  Utensils,
-  ShoppingBag,
-  Sparkles,
-  Briefcase,
-} from "lucide-react";
+import { Plus, Minus, Users, TrendingUp, Wallet, Plug } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-type IndustryKey = "food" | "retail" | "beauty" | "services";
-
-const tabs: { key: IndustryKey; label: string; icon: React.ReactNode }[] = [
-  { key: "food", label: "Food & Beverage", icon: <Utensils size={16} /> },
-  { key: "retail", label: "Retail", icon: <ShoppingBag size={16} /> },
-  { key: "beauty", label: "Beauty & Wellness", icon: <Sparkles size={16} /> },
-  { key: "services", label: "Services", icon: <Briefcase size={16} /> },
+const features = [
+  {
+    key: "team",
+    label: "Manage your team",
+    icon: <Users size={18} />,
+    content: "Assign roles, track shifts, and monitor staff performance from a single dashboard. Keep your team aligned and productive.",
+  },
+  {
+    key: "customers",
+    label: "Grow your customer base",
+    icon: <TrendingUp size={18} />,
+    content: "Build loyalty programs, capture customer data, and send targeted promotions to keep customers coming back.",
+  },
+  {
+    key: "cashflow",
+    label: "Control your cash flow",
+    icon: <Wallet size={18} />,
+    content: "Track revenue, monitor expenses, and generate real-time financial reports so you always know where your business stands.",
+  },
+  {
+    key: "apps",
+    label: "Connect your favorite apps",
+    icon: <Plug size={18} />,
+    content: "Integrate with accounting, delivery, marketing, and more. Kiolyn works seamlessly with the tools you already use.",
+  },
 ];
 
 export function DashboardHero() {
-  const [active, setActive] = useState<IndustryKey>("food");
+  const [expanded, setExpanded] = useState<string | null>(null);
+
+  const toggle = (key: string) => {
+    setExpanded(expanded === key ? null : key);
+  };
 
   return (
     <section className="relative py-20 lg:py-28 bg-[#f7f8fa] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr] gap-12 lg:gap-16 items-center">
           <div className="pt-4 lg:pt-8">
-            <h2 className="text-[2rem] md:text-[2.2rem] lg:text-[2.5rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-4 whitespace-nowrap" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
-              One system for every business
+            <h2 className="text-[1.75rem] md:text-[2rem] lg:text-[2.2rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-4" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+              Simple management with an optimized interface
             </h2>
-            <p className="text-base md:text-[17px] leading-[1.55] font-normal text-black/70 mb-10 max-w-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Manage everything in one place, no matter your industry.
+            <p className="text-base md:text-[17px] leading-[1.55] font-normal text-black/70 mb-8 max-w-[420px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+              Streamline your daily operations with a clean, intuitive POS interface designed to help you work faster and stay in control.
             </p>
 
-            <div className="flex flex-col gap-2">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.key}
-                  onClick={() => setActive(tab.key)}
-                  className={`flex items-center gap-3 px-5 py-3.5 rounded-xl text-left text-sm font-medium transition-all duration-300 ${
-                    active === tab.key
-                      ? "bg-white text-foreground shadow-md shadow-black/[0.06] border border-black/[0.04]"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/60"
-                  }`}
-                >
-                  <span className={active === tab.key ? "text-primary" : "text-muted-foreground/60"}>
-                    {tab.icon}
-                  </span>
-                  {tab.label}
-                </button>
+            <div className="border-t border-black/[0.06]">
+              {features.map((item) => (
+                <div key={item.key} className="border-b border-black/[0.06]">
+                  <button
+                    onClick={() => toggle(item.key)}
+                    className="w-full flex items-center justify-between py-4 group text-left cursor-pointer hover:bg-white/60 transition-colors duration-200 px-1 rounded-lg"
+                  >
+                    <span className="text-[15px] font-medium text-foreground group-hover:text-primary transition-colors">
+                      {item.label}
+                    </span>
+                    <div className="w-6 h-6 flex items-center justify-center shrink-0">
+                      {expanded === item.key ? (
+                        <Minus size={16} className="text-primary" />
+                      ) : (
+                        <Plus size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
+                      )}
+                    </div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expanded === item.key && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-sm text-black/60 leading-relaxed pb-4 px-1 max-w-[380px]">
+                          {item.content}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               ))}
             </div>
           </div>

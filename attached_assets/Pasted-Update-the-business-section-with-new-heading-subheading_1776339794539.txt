@@ -1,0 +1,57 @@
+Update the business section with new heading, subheading, and feature list layout.
+
+1. Replace current heading and subheading with:
+
+Heading:
+Simple management with an optimized interface
+
+Subheading:
+Streamline your daily operations with a clean, intuitive POS interface designed to help you work faster and stay in control.
+
+2. Remove the current business category list (Food & Beverage, Retail, etc.) below the subheading.
+
+3. Replace it with a vertical feature list styled like an accordion (similar to the reference design):
+
+Items:
+- Manage your team
+- Grow your customer base
+- Control your cash flow
+- Connect your favorite apps
+
+Layout:
+- Place the feature list directly below the subheading.
+- Each item should be displayed as a horizontal row with:
+  • Text aligned left
+  • A "+" icon aligned right
+- Add subtle dividers between each item.
+- Keep spacing clean and consistent.
+
+Styling:
+- Use a minimal, clean design.
+- Text should be medium weight (500–600).
+- Add hover effect:
+  • Slight background highlight (light gray)
+  • Cursor pointer
+- "+" icon should be simple and modern.
+
+Optional interaction:
+- Allow items to expand/collapse (accordion behavior) if needed.
+- If expanded, content should appear smoothly below the item.
+
+Typography:
+- Heading: bold display font (consistent with design system)
+- Subheading: clean sans-serif (Inter), 16–18px, line-height 1.5–1.6
+- List items: slightly smaller than heading but clearly readable
+
+Layout balance:
+- Keep text and feature list on the left side.
+- Keep the video on the right side.
+- Ensure enough spacing between text block and video.
+- Maintain a balanced two-column layout.
+
+Responsive:
+- Desktop: text + feature list on left, video on right
+- Mobile: stack vertically (text → list → video)
+
+Goal:
+Transform this section into a more functional and engaging feature overview that highlights key capabilities instead of business categories, while keeping the design clean and modern.
