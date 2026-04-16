@@ -34,15 +34,18 @@ export function Hero() {
           initial="hidden"
           animate="visible"
         >
-          <motion.div variants={fadeUp}>
-            <h1
-              className="text-[2.6rem] leading-[1.02] md:text-[3.4rem] lg:text-[4.2rem] xl:text-[4.8rem] text-[#0a1e1f] uppercase tracking-[0.01em] mb-10 md:mb-14"
+          <motion.div variants={fadeUp} className="mb-10 md:mb-14">
+            <p
+              className="text-[1.8rem] leading-[1.05] md:text-[2.4rem] lg:text-[2.8rem] xl:text-[3.2rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-3"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               More than a POS
-              <br />
-              designed to be your{" "}
-              <span className="text-primary">partner</span> in daily operations
+            </p>
+            <h1
+              className="text-[2.6rem] leading-[1.02] md:text-[3.4rem] lg:text-[4.2rem] xl:text-[4.8rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
+              your <span className="text-primary">partner</span> in daily operations
             </h1>
           </motion.div>
 
