@@ -34,7 +34,7 @@ export function Hero() {
           initial="hidden"
           animate="visible"
         >
-          <motion.div variants={fadeUp} className="mb-10 md:mb-14">
+          <motion.div variants={fadeUp} className="mb-6 md:mb-8">
             <p
               className="text-[1.8rem] leading-[1.05] md:text-[2.4rem] lg:text-[2.8rem] xl:text-[3.2rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-3"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -47,6 +47,12 @@ export function Hero() {
             >
               your <span className="text-primary">partner</span> in daily operations
             </h1>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="mb-10 md:mb-14">
+            <p className="text-base md:text-[17px] leading-[1.55] text-[#4A4A4A] font-light max-w-[500px]">
+              Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by reliable support.
+            </p>
           </motion.div>
 
           <motion.div variants={fadeUp}>
