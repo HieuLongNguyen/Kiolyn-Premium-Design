@@ -25,7 +25,7 @@ export function DashboardHero() {
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] xl:grid-cols-[400px_1fr] gap-10 lg:gap-12 items-center">
           <div className="pt-4 lg:pt-8">
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-[2.6rem] leading-[1.15] text-foreground mb-4">
+            <h2 className="font-sans text-3xl md:text-4xl lg:text-[2.6rem] leading-[1.15] font-semibold text-foreground mb-4">
               One system for every business
             </h2>
             <p className="text-base text-muted-foreground font-light leading-relaxed mb-10 max-w-sm">
