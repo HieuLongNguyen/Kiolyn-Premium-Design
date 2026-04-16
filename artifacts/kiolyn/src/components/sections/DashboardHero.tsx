@@ -25,10 +25,11 @@ export function DashboardHero() {
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] xl:grid-cols-[400px_1fr] gap-10 lg:gap-12 items-center">
           <div className="pt-4 lg:pt-8">
-            <h2 className="font-sans text-3xl md:text-4xl lg:text-[2.6rem] leading-[1.15] font-semibold text-foreground mb-4">
-              One system for every business
+            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.8rem] leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground mb-4" style={{ fontFamily: "'Inter', sans-serif" }}>
+              One system<br />
+              for every business
             </h2>
-            <p className="text-base text-muted-foreground font-light leading-relaxed mb-10 max-w-sm">
+            <p className="text-base md:text-[17px] leading-[1.55] font-normal text-black/70 mb-10 max-w-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
               Manage everything in one place, no matter your industry.
             </p>
 
