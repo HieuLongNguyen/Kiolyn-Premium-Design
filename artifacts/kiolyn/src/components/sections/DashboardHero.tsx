@@ -23,7 +23,7 @@ export function DashboardHero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] xl:grid-cols-[400px_1fr] gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-12 lg:gap-16 items-center">
           <div className="pt-4 lg:pt-8">
             <h2 className="text-[2rem] md:text-[2.2rem] lg:text-[2.5rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-4 whitespace-nowrap" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
               One system for every business
@@ -52,7 +52,7 @@ export function DashboardHero() {
             </div>
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 lg:max-w-[88%] lg:ml-auto">
             <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video">
               <video
                 className="w-full h-full block object-cover"
