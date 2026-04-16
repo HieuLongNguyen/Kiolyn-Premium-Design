@@ -1,0 +1,40 @@
+Refine the homepage hero section to improve hierarchy, readability, and brand presence.
+
+Update the hero headline to exactly:
+
+MORE THAN A POS
+DESIGNED TO BE YOUR PARTNER IN DAILY OPERATIONS
+
+Design direction:
+- Keep the headline bold, modern, and premium.
+- Preserve the aggressive display style, but make the composition feel cleaner and more intentional.
+- The headline should fit naturally on the left side of the hero and not feel overcrowded.
+
+Text styling:
+- Highlight the word “PARTNER” using the brand green color.
+- Keep the rest of the headline in a very dark charcoal / near-black tone for strong contrast.
+- Make sure the highlight feels elegant and not overly saturated.
+
+Line and layout handling:
+- Keep the headline in a balanced multi-line format.
+- Prioritize spacing and composition so the text block feels visually strong without overpowering the hero image.
+- Adjust font size, line height, and max width so the headline reads smoothly and fits the layout beautifully on desktop, tablet, and mobile.
+
+Background and image treatment:
+- Add a soft white gradient fade on the left side of the hero background to improve text readability.
+- The gradient should blend naturally into the hero image and feel subtle, not harsh.
+- Reduce the opacity / visual intensity of the background UI image by around 10–15% so the text becomes the main focal point.
+- Keep the hero image visible and premium, but slightly more muted behind the headline.
+
+Composition goals:
+- Make the left content area feel more spacious and polished.
+- Ensure the CTA button still sits comfortably below the headline.
+- Avoid visual tension between the text block and the tablet image on the right.
+
+Implementation notes:
+- Use a soft left-to-right white gradient overlay behind the text.
+- Apply brand green only to the word “PARTNER”.
+- Slightly tone down the hero image visibility by 10–15% using opacity, overlay, or filter treatment.
+- Keep the final result modern, clean, brand-forward, and conversion-friendly.
+
+Please refine the spacing until the hero feels balanced and intentional rather than simply auto-wrapped.

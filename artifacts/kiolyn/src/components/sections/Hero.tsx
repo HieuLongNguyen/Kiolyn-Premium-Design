@@ -19,33 +19,30 @@ export function Hero() {
   return (
     <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
       <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-[0.87]"
         style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)` }}
       />
 
       <div className="absolute inset-0 z-[1]" style={{
-        background: "linear-gradient(to right, rgba(255,255,255,0.85), rgba(255,255,255,0.4), rgba(255,255,255,0))"
+        background: "linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.75) 35%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0) 80%)"
       }} />
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
         <motion.div
-          className="max-w-lg lg:max-w-xl"
+          className="max-w-[520px] lg:max-w-[580px] xl:max-w-[640px]"
           variants={stagger}
           initial="hidden"
           animate="visible"
         >
           <motion.div variants={fadeUp}>
             <h1
-              className="text-[2.8rem] leading-[1.05] md:text-[3.8rem] lg:text-[4.5rem] xl:text-[5.2rem] text-[#0a1e1f] uppercase tracking-[0.01em] mb-10 md:mb-12"
+              className="text-[2.6rem] leading-[1.02] md:text-[3.4rem] lg:text-[4.2rem] xl:text-[4.8rem] text-[#0a1e1f] uppercase tracking-[0.01em] mb-10 md:mb-14"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               More than a POS
               <br />
-              designed to be
-              <br />
-              your partner in
-              <br />
-              daily operations
+              designed to be your{" "}
+              <span className="text-primary">partner</span> in daily operations
             </h1>
           </motion.div>
 
