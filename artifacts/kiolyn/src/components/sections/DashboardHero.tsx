@@ -1,31 +1,37 @@
 import { useState } from "react";
-import { Plus, Minus, Users, TrendingUp, Wallet, Plug } from "lucide-react";
+import { Plus, Minus, Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const features = [
   {
-    key: "team",
-    label: "Manage your team",
-    icon: <Users size={18} />,
-    content: "Assign roles, track shifts, and monitor staff performance from a single dashboard. Keep your team aligned and productive.",
+    key: "food",
+    label: "Food & Beverage",
+    icon: <Utensils size={18} />,
+    content: "Restaurants, cafes, bars, and quick-service venues. Manage tables, orders, kitchen flow, and menus with ease.",
   },
   {
-    key: "customers",
-    label: "Grow your customer base",
-    icon: <TrendingUp size={18} />,
-    content: "Build loyalty programs, capture customer data, and send targeted promotions to keep customers coming back.",
+    key: "retail",
+    label: "Retail",
+    icon: <ShoppingBag size={18} />,
+    content: "Boutiques, shops, and convenience stores. Track inventory, run promotions, and process sales in seconds.",
   },
   {
-    key: "cashflow",
-    label: "Control your cash flow",
-    icon: <Wallet size={18} />,
-    content: "Track revenue, monitor expenses, and generate real-time financial reports so you always know where your business stands.",
+    key: "beauty",
+    label: "Beauty & Wellness",
+    icon: <Sparkles size={18} />,
+    content: "Salons, spas, and wellness studios. Handle bookings, staff schedules, and client profiles in one place.",
   },
   {
-    key: "apps",
-    label: "Connect your favorite apps",
-    icon: <Plug size={18} />,
-    content: "Integrate with accounting, delivery, marketing, and more. Kiolyn works seamlessly with the tools you already use.",
+    key: "services",
+    label: "Services",
+    icon: <Briefcase size={18} />,
+    content: "Professional and on-demand services. Manage appointments, invoices, and customer relationships effortlessly.",
+  },
+  {
+    key: "others",
+    label: "Others",
+    icon: <LayoutGrid size={18} />,
+    content: "From pop-ups to specialty businesses, Kiolyn adapts to fit any industry with flexible tools and integrations.",
   },
 ];
 
@@ -44,10 +50,10 @@ export function DashboardHero() {
         <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr] gap-12 lg:gap-16 items-center">
           <div className="pt-4 lg:pt-8">
             <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-5" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
-              Simple management with an optimized interface
+              One system for every business
             </h2>
             <p className="text-[17px] md:text-[18px] leading-[1.55] font-medium text-black/70 mb-10 max-w-[440px]" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Streamline your daily operations with a clean, intuitive POS interface designed to help you work faster and stay in control.
+              Manage everything in one place, no matter your industry.
             </p>
 
             <div className="border-t border-black/[0.06]">
