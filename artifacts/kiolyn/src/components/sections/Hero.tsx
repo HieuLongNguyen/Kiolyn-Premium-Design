@@ -50,7 +50,7 @@ export function Hero() {
           </motion.div>
 
           <motion.div variants={fadeUp} className="mb-10 md:mb-14">
-            <p className="text-[17px] md:text-[19px] leading-[1.55] text-black/70 font-normal max-w-[540px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-[17px] md:text-[19px] leading-[1.55] text-black/70 font-medium max-w-[540px]" style={{ fontFamily: "'Inter', sans-serif" }}>
               Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by reliable support.
             </p>
           </motion.div>
