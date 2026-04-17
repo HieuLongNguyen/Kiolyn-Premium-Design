@@ -43,10 +43,10 @@ export function DashboardHero() {
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr] gap-12 lg:gap-16 items-center">
           <div className="pt-4 lg:pt-8">
-            <h2 className="text-[1.75rem] md:text-[2rem] lg:text-[2.2rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-4" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-5" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
               Simple management with an optimized interface
             </h2>
-            <p className="text-base md:text-[17px] leading-[1.55] font-normal text-black/70 mb-8 max-w-[420px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-[17px] md:text-[18px] leading-[1.55] font-medium text-black/70 mb-10 max-w-[440px]" style={{ fontFamily: "'Inter', sans-serif" }}>
               Streamline your daily operations with a clean, intuitive POS interface designed to help you work faster and stay in control.
             </p>
 
