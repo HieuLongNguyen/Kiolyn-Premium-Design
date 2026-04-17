@@ -36,13 +36,13 @@ export function Hero() {
         >
           <motion.div variants={fadeUp} className="mb-6 md:mb-8">
             <p
-              className="text-[1.8rem] leading-[1.05] md:text-[2.4rem] lg:text-[2.8rem] xl:text-[3.2rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-3"
+              className="text-[2rem] leading-[1.05] md:text-[2.8rem] lg:text-[3.2rem] xl:text-[3.6rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-4"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               More than a POS
             </p>
             <h1
-              className="text-[2.6rem] leading-[1.02] md:text-[3.4rem] lg:text-[4.2rem] xl:text-[4.8rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
+              className="text-[3rem] leading-[1.02] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               your <span className="text-primary">partner</span> in daily operations
@@ -50,7 +50,7 @@ export function Hero() {
           </motion.div>
 
           <motion.div variants={fadeUp} className="mb-10 md:mb-14">
-            <p className="text-base md:text-[17px] leading-[1.55] text-black/70 font-normal max-w-[500px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-[17px] md:text-[19px] leading-[1.55] text-black/70 font-normal max-w-[540px]" style={{ fontFamily: "'Inter', sans-serif" }}>
               Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by reliable support.
             </p>
           </motion.div>
