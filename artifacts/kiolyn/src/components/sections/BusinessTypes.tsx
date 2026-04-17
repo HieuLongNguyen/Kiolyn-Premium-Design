@@ -17,6 +17,11 @@ const categories = [
     title: "Services",
     image: `${import.meta.env.BASE_URL}images/biz-services.png`,
   },
+  {
+    title: "Others",
+    image: null,
+    gradient: "bg-gradient-to-br from-[#018B8F] via-[#026B6F] to-[#0a1e1f]",
+  },
 ];
 
 export function BusinessTypes() {
@@ -36,18 +41,22 @@ export function BusinessTypes() {
           </FadeIn>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {categories.map((cat, i) => (
             <FadeIn key={i} delay={150 + i * 100}>
               <a
                 href="#platform"
                 className="group relative block aspect-[3/4] rounded-xl overflow-hidden cursor-pointer"
               >
-                <img
-                  src={cat.image}
-                  alt={cat.title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
+                {cat.image ? (
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className={`absolute inset-0 ${cat.gradient} transition-transform duration-700 ease-out group-hover:scale-105`} />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-500 group-hover:from-black/50 group-hover:via-black/10" />
                 <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">
                   <h3 className="font-serif text-2xl md:text-3xl font-medium text-white leading-tight mb-3">
