@@ -1,0 +1,62 @@
+Refine the hero section to improve clarity, hierarchy, and visual balance while maintaining a modern SaaS design.
+
+Content:
+Keep the current structure and update the text as follows:
+
+Headline:
+MORE THAN A POS  
+YOUR PARTNER IN DAILY OPERATIONS  
+
+- Highlight the word “PARTNER” using the brand green color.
+- Keep the rest of the text in a dark neutral tone.
+
+Subheading:
+Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by reliable support.
+
+CTA:
+- Keep the primary button: "Request Demo"
+- Add a secondary button next to it: "Contact Sales"
+
+Typography:
+- Headline:
+  - Use a bold display font (Agressive or similar)
+  - Strong weight, slightly tight line-height (~1.05–1.1)
+  - Add slight letter-spacing if needed for readability
+- Subheading:
+  - Use a clean sans-serif font (Inter or system font)
+  - Font size: 16–18px
+  - Line height: 1.5–1.6
+  - Color: rgba(0,0,0,0.7)
+
+Layout:
+- Keep text aligned to the left.
+- Maintain a clear hierarchy: Headline → Subheading → CTA buttons.
+- Ensure enough spacing between each element.
+- Keep the CTA buttons on one row (desktop), stacked on mobile.
+
+Buttons:
+- Primary button (Request Demo):
+  - Brand color background
+- Secondary button (Contact Sales):
+  - Light gray background (#F3F4F6 or similar)
+  - Dark text
+  - Same height and padding as primary button
+  - Subtle border or shadow
+
+Background & Image:
+- Apply a soft white gradient overlay on the left side for readability.
+- Reduce the background image intensity by ~10–15% (via opacity or overlay).
+- Keep the product image sharp but slightly muted behind the text.
+
+Spacing & Balance:
+- Ensure the headline does not feel cramped or too close to the image.
+- Maintain generous whitespace around the text block.
+- Keep a balanced proportion between left text and right image.
+
+Responsive:
+- Desktop: strong left text block + right product image
+- Tablet/mobile: stack content vertically (text → buttons → image)
+- Ensure text wraps naturally and remains readable
+
+Goal:
+Create a clean, modern, and premium hero section that clearly communicates Kiolyn as a reliable POS solution and business partner, while maintaining strong visual hierarchy and balance.
