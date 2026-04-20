@@ -73,7 +73,7 @@ export function Navbar() {
             <img
               src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
               alt="Kiolyn"
-              className="h-8 md:h-9 w-auto"
+              className="h-10 md:h-11 w-auto"
             />
           </Link>
 
