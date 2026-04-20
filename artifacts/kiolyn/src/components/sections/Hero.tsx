@@ -19,12 +19,19 @@ export function Hero() {
   return (
     <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
       <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-[0.87]"
-        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)` }}
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)`,
+          filter: "saturate(1.15) contrast(1.08) brightness(1.03)",
+        }}
       />
 
       <div className="absolute inset-0 z-[1]" style={{
-        background: "linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.75) 35%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0) 80%)"
+        background: "linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 30%, rgba(255,255,255,0.25) 58%, rgba(255,255,255,0) 78%)"
+      }} />
+
+      <div className="absolute inset-0 z-[1] pointer-events-none" style={{
+        background: "radial-gradient(ellipse at 78% 55%, rgba(1,139,143,0.06) 0%, transparent 55%)"
       }} />
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
