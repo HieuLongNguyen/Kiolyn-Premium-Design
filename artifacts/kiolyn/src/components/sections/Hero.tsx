@@ -22,12 +22,12 @@ export function Hero() {
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)`,
-          filter: "brightness(1.05) contrast(1.08) saturate(1.1)",
+          filter: "brightness(1.06) contrast(1.15) saturate(1.18)",
         }}
       />
 
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
-        background: "linear-gradient(to right, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.65) 25%, rgba(255,255,255,0.3) 45%, rgba(255,255,255,0.05) 65%, rgba(255,255,255,0) 80%)"
+        background: "linear-gradient(to right, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 22%, rgba(255,255,255,0.18) 40%, rgba(255,255,255,0) 55%)"
       }} />
 
       <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
