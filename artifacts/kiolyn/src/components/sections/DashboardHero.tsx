@@ -109,7 +109,7 @@ export function DashboardHero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12 max-w-[1200px]">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.75fr_1.25fr] gap-12 lg:gap-16 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-start">
           <div className="lg:pr-4 xl:pr-8">
             <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.4rem] xl:text-[2.6rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-8" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
               Discover how our POS powers your business
@@ -174,8 +174,8 @@ export function DashboardHero() {
             </div>
           </div>
 
-          <div className="min-w-0 w-full flex justify-center items-center">
-            <div className="w-full rounded-3xl overflow-hidden shadow-2xl shadow-black/[0.10] border border-black/[0.04] bg-[#f0f1f3]">
+          <div className="min-w-0 w-full flex justify-center items-start lg:sticky lg:top-24 lg:self-start">
+            <div className="w-full max-w-[680px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
               <AnimatePresence mode="wait">
                 {activeMedia.type === "image" ? (
                   <motion.img
