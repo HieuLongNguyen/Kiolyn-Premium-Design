@@ -76,8 +76,8 @@ export function Customer() {
       <div className="container mx-auto px-6 md:px-12">
         <FadeIn className="text-right mb-20 max-w-3xl ml-auto">
           <h2
-            className="text-4xl md:text-5xl lg:text-6xl leading-[1.1] font-extrabold tracking-[-0.02em] uppercase"
-            style={{ fontFamily: "'Inter', sans-serif" }}
+            className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             Trusted by those who <br className="hidden md:block" /> dictate culture.
           </h2>
