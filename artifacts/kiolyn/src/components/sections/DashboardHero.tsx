@@ -107,9 +107,9 @@ export function DashboardHero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[420px_1fr] gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[1.3fr_1fr] gap-10 lg:gap-12 items-start">
           <div>
-            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-7 max-w-[460px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+            <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.5rem] xl:text-[2.7rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-7 max-w-[600px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
               Discover how our POS powers your business
             </h2>
 
