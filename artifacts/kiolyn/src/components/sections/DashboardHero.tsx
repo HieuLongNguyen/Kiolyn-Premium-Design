@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Minus, Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
+import { Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 
@@ -96,10 +96,12 @@ const features: Feature[] = [
 ];
 
 export function DashboardHero() {
-  const [expanded, setExpanded] = useState<string | null>(null);
-
-  const toggle = (key: string) => {
-    setExpanded(expanded === key ? null : key);
+  const [activeKey, setActiveKey] = useState<string>("food");
+  const active = features.find((f) => f.key === activeKey) ?? features[0];
+  const activeMedia = active.media ?? {
+    type: "image" as const,
+    src: foodPosImage,
+    alt: "Kiolyn POS",
   };
 
   return (
@@ -107,71 +109,99 @@ export function DashboardHero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[1.3fr_1fr] gap-10 lg:gap-12 items-start">
-          <div>
-            <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.5rem] xl:text-[2.7rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-7 max-w-[600px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
-              Discover how our POS powers your business
-            </h2>
+        <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.5rem] xl:text-[2.7rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-8 max-w-[760px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+          Discover how our POS powers your business
+        </h2>
 
-            <div className="border-t border-black/[0.06]">
-              {features.map((item) => (
-                <div key={item.key} className="border-b border-black/[0.06]">
-                  <button
-                    onClick={() => toggle(item.key)}
-                    className="w-full flex items-center justify-between py-4 group text-left cursor-pointer hover:bg-white/60 transition-colors duration-200 px-1 rounded-lg"
-                  >
-                    <span className="text-[15px] font-medium text-foreground group-hover:text-primary transition-colors">
-                      {item.label}
-                    </span>
-                    <div className="w-6 h-6 flex items-center justify-center shrink-0">
-                      {expanded === item.key ? (
-                        <Minus size={16} className="text-primary" />
-                      ) : (
-                        <Plus size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
-                      )}
-                    </div>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {expanded === item.key && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-6 pt-1 px-2 max-w-[440px] space-y-4">
-                          <p className="text-[14.5px] text-black/65 leading-[1.7] text-justify hyphens-auto">
-                            {item.content}
-                          </p>
-                          {item.closing && (
-                            <p className="text-[14.5px] text-black/70 leading-[1.7] font-medium">
-                              {item.closing}
-                            </p>
-                          )}
-                          {item.bullets && (
-                            <ul className="text-[14px] text-black/60 leading-[1.65] space-y-2 pl-5 list-disc marker:text-primary/70">
-                              {item.bullets.map((b) => (
-                                <li key={b} className="pl-1">{b}</li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ))}
-            </div>
+        <div
+          role="tablist"
+          aria-label="Business types"
+          className="flex flex-wrap gap-2.5 md:gap-3 mb-10 md:mb-12 overflow-x-auto md:overflow-visible -mx-6 md:mx-0 px-6 md:px-0 scrollbar-hide"
+        >
+          {features.map((item) => {
+            const isActive = item.key === activeKey;
+            return (
+              <button
+                key={item.key}
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveKey(item.key)}
+                className={`shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[14px] transition-all duration-200 ${
+                  isActive
+                    ? "bg-primary text-white border border-primary font-semibold shadow-sm shadow-primary/20"
+                    : "bg-white text-foreground border border-black/[0.08] font-medium hover:border-primary/40 hover:text-primary"
+                }`}
+              >
+                <span className={isActive ? "text-white" : "text-primary"}>{item.icon}</span>
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-start">
+          <div className="min-h-[260px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.key}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="space-y-5 max-w-[560px]"
+              >
+                <h3 className="text-[1.4rem] md:text-[1.55rem] font-semibold text-foreground tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+                  {active.label}
+                </h3>
+                <p className="text-[15px] text-black/65 leading-[1.7]">
+                  {active.content}
+                </p>
+                {active.closing && (
+                  <p className="text-[15px] text-black/75 leading-[1.7] font-medium">
+                    {active.closing}
+                  </p>
+                )}
+                {active.bullets && (
+                  <ul className="text-[14.5px] text-black/65 leading-[1.7] space-y-2 pl-5 list-disc marker:text-primary/70">
+                    {active.bullets.map((b) => (
+                      <li key={b} className="pl-1">{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="min-w-0 w-full lg:sticky lg:top-24 lg:self-start">
             <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
-              <img
-                src={foodPosImage}
-                alt="Kiolyn restaurant POS dine-in floor view"
-                className="w-full h-auto object-contain block"
-              />
+              <AnimatePresence mode="wait">
+                {activeMedia.type === "image" ? (
+                  <motion.img
+                    key={active.key}
+                    src={activeMedia.src}
+                    alt={activeMedia.alt}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-auto object-contain block"
+                  />
+                ) : (
+                  <motion.video
+                    key={active.key}
+                    src={activeMedia.src}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-auto object-contain block"
+                  />
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>

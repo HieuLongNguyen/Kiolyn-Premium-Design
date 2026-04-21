@@ -1,0 +1,106 @@
+Redesign the category navigation under the heading so it becomes a horizontal card/tab layout instead of the current vertical accordion list.
+
+Goal:
+Turn the business type items into rounded rectangular cards arranged in a horizontal row. When a user clicks one of the cards, the related content should appear below the row.
+
+New layout requirements:
+
+1. Replace the current vertical list
+
+* Remove the stacked accordion rows:
+
+  * Food & Beverage
+  * Retail
+  * Beauty & Wellness
+  * Services
+  * Others
+
+2. Create horizontal category cards
+
+* Display these items as clickable rectangular cards/buttons in a horizontal row below the heading
+* Each card should have:
+
+  * light border
+  * slightly rounded corners
+  * balanced padding
+  * centered label text
+* Cards should feel clean, modern, and premium
+* Suggested categories:
+
+  * Food & Beverage
+  * Retail
+  * Beauty & Wellness
+  * Services
+  * Others
+
+3. Interaction behavior
+
+* When a user clicks a card:
+
+  * set it as the active category
+  * show the corresponding content panel below the row
+  * update the right-side image as already configured
+* Only one category should be active at a time
+* Default active item:
+
+  * Food & Beverage
+
+4. Active / inactive styles
+
+* Active card:
+
+  * filled or highlighted background
+  * stronger border or brand accent color
+  * slightly bolder text
+* Inactive card:
+
+  * neutral background
+  * subtle border
+  * hover state on mouse over
+
+5. Content display below
+
+* Show the selected category’s content directly below the horizontal cards
+* Content area should include:
+
+  * title
+  * paragraph
+  * intro line
+  * bullet points
+* Use smooth expand/fade transition when switching content
+
+6. Layout
+
+* Desktop:
+
+  * category cards in one horizontal row
+  * content below on the left
+  * image remains on the right
+* Tablet:
+
+  * cards can wrap into 2 rows if needed
+* Mobile:
+
+  * cards should wrap or become scrollable horizontally
+
+7. Styling direction
+
+* Modern SaaS look
+* Similar to Stripe / Square tabbed content sections
+* Gentle border radius, not too round
+* Clean spacing and consistent alignment
+* Keep the overall section elegant and minimal
+
+8. Technical requirements
+
+* Replace the accordion interaction with tab/card interaction
+* Use a clean data-driven structure for categories
+* Preserve the existing content and image switching logic
+* Keep code modular and easy to maintain
+* Do not break responsiveness or the right-side media behavior
+
+Important:
+
+* The category cards should sit directly under the heading
+* The content should appear underneath the cards, not inside each card
+* Keep the right-side image panel visually stable
