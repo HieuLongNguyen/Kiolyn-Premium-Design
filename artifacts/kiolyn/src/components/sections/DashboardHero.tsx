@@ -206,11 +206,11 @@ export function DashboardHero() {
                     key={active.key}
                     src={activeMedia.src}
                     alt={activeMedia.alt}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="w-full h-auto object-contain block"
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.99 }}
+                    transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
+                    className="w-full h-auto object-contain block will-change-transform"
                   />
                 ) : (
                   <motion.video
@@ -220,11 +220,11 @@ export function DashboardHero() {
                     muted
                     loop
                     playsInline
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15, ease: "easeOut" }}
-                    className="w-full h-auto object-contain block"
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.99 }}
+                    transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
+                    className="w-full h-auto object-contain block will-change-transform"
                   />
                 )}
               </AnimatePresence>
