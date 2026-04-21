@@ -5,6 +5,7 @@ import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import beautyBookingImage from "@assets/image_1776762510622.png";
 import retailDashboardImage from "@assets/image_1776762624302.png";
 import servicesDashboardImage from "@assets/image_1776762786811.png";
+import othersDashboardImage from "@assets/image_1776763039832.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
@@ -110,6 +111,11 @@ const features: Feature[] = [
       "Managing inventory",
       "Generating sales reports",
     ],
+    media: {
+      type: "image",
+      src: othersDashboardImage,
+      alt: "Kiolyn Others dashboard with POS, inventory, and sales overview",
+    },
   },
 ];
 
