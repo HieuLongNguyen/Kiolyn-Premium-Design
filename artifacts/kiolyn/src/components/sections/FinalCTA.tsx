@@ -36,7 +36,10 @@ export function FinalCTA() {
           </FadeIn>
 
           <FadeIn delay={100}>
-            <h2 className="font-serif text-5xl md:text-7xl leading-[1.05] tracking-[-0.02em] mb-8">
+            <h2
+              className="text-6xl md:text-8xl leading-[1.02] tracking-[0.01em] mb-8"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
               Elevate your standard.
             </h2>
           </FadeIn>
