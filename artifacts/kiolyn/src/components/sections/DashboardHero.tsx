@@ -127,19 +127,19 @@ export function DashboardHero() {
                         transition={{ duration: 0.25, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="pb-4 px-1 max-w-[420px] space-y-3">
-                          <p className="text-sm text-black/60 leading-relaxed">
+                        <div className="pb-6 pt-1 px-2 max-w-[440px] space-y-4">
+                          <p className="text-[14.5px] text-black/65 leading-[1.7] text-justify hyphens-auto">
                             {item.content}
                           </p>
                           {item.closing && (
-                            <p className="text-sm text-black/60 leading-relaxed">
+                            <p className="text-[14.5px] text-black/70 leading-[1.7] font-medium">
                               {item.closing}
                             </p>
                           )}
                           {item.bullets && (
-                            <ul className="text-sm text-black/60 leading-relaxed space-y-1.5 pl-4 list-disc marker:text-primary/60">
+                            <ul className="text-[14px] text-black/60 leading-[1.65] space-y-2 pl-5 list-disc marker:text-primary/70">
                               {item.bullets.map((b) => (
-                                <li key={b}>{b}</li>
+                                <li key={b} className="pl-1">{b}</li>
                               ))}
                             </ul>
                           )}
