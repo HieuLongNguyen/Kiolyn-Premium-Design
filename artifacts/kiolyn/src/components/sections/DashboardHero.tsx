@@ -200,7 +200,7 @@ export function DashboardHero() {
 
           <div className="min-w-0 w-full flex justify-center items-center lg:h-full">
             <div className="w-full max-w-[680px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 {activeMedia.type === "image" ? (
                   <motion.img
                     key={active.key}
@@ -209,7 +209,7 @@ export function DashboardHero() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
                     className="w-full h-auto object-contain block"
                   />
                 ) : (
@@ -223,7 +223,7 @@ export function DashboardHero() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
                     className="w-full h-auto object-contain block"
                   />
                 )}
