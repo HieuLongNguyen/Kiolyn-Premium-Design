@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import beautyBookingImage from "@assets/image_1776762510622.png";
 import retailDashboardImage from "@assets/image_1776762624302.png";
+import servicesDashboardImage from "@assets/image_1776762786811.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
@@ -91,6 +92,11 @@ const features: Feature[] = [
       "Managing contracts",
       "Tracking payments in real time",
     ],
+    media: {
+      type: "image",
+      src: servicesDashboardImage,
+      alt: "Kiolyn Service Dashboard with appointments and staff performance",
+    },
   },
   {
     key: "others",
