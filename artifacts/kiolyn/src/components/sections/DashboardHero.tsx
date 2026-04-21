@@ -166,26 +166,12 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 lg:max-w-[88%] lg:ml-auto">
-            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video">
-              {expanded === "food" ? (
-                <img
-                  src={foodPosImage}
-                  alt="Kiolyn restaurant POS dine-in floor view"
-                  className="w-full h-full object-cover block"
-                  onError={() => console.error("[DashboardHero] food image failed:", foodPosImage)}
-                />
-              ) : (
-                <video
-                  className="w-full h-full block object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                >
-                  <source src={`${import.meta.env.BASE_URL}videos/pos-demo-right.mp4`} type="video/mp4" />
-                </video>
-              )}
+            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3] aspect-video">
+              <img
+                src={foodPosImage}
+                alt="Kiolyn restaurant POS dine-in floor view"
+                className="w-full h-full object-cover block"
+              />
             </div>
           </div>
         </div>
