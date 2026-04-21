@@ -93,12 +93,9 @@ export function DashboardHero() {
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr] gap-12 lg:gap-16 items-center">
           <div className="pt-4 lg:pt-8">
-            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-5" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
-              One system for every business
+            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-10 max-w-[460px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+              Discover how our POS powers your business
             </h2>
-            <p className="text-[17px] md:text-[18px] leading-[1.55] font-medium text-black/70 mb-10 max-w-[440px]" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Manage everything in one place, no matter your industry.
-            </p>
 
             <div className="border-t border-black/[0.06]">
               {features.map((item) => (
