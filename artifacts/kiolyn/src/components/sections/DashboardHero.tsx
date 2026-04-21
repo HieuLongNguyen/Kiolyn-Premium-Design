@@ -55,13 +55,27 @@ const features: Feature[] = [
     key: "services",
     label: "Services",
     icon: <Briefcase size={18} />,
-    content: "Professional and on-demand services. Manage appointments, invoices, and customer relationships effortlessly.",
+    content:
+      "Manage your business from anywhere with versatile invoicing tools designed to help you get paid faster. Stay on top of your work and present a polished, professional image—even for complex projects.",
+    closing: "Easily handle key features such as:",
+    bullets: [
+      "Creating invoices and estimates",
+      "Managing contracts",
+      "Tracking payments in real time",
+    ],
   },
   {
     key: "others",
     label: "Others",
     icon: <LayoutGrid size={18} />,
-    content: "From pop-ups to specialty businesses, Kiolyn adapts to fit any industry with flexible tools and integrations.",
+    content:
+      "Use a complete set of essential POS tools to process payments quickly and efficiently. Set up items for any product or service, or enter custom amounts on the spot to complete transactions with ease.",
+    closing: "Quickly access features such as:",
+    bullets: [
+      "Accepting payments in-store and remotely",
+      "Managing inventory",
+      "Generating sales reports",
+    ],
   },
 ];
 
