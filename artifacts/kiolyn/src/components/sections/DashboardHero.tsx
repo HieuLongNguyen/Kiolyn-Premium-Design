@@ -103,13 +103,13 @@ export function DashboardHero() {
   };
 
   return (
-    <section className="relative py-20 lg:py-28 bg-[#f7f8fa] overflow-hidden">
+    <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="container relative z-10 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[480px_1fr] gap-12 lg:gap-16 items-center">
-          <div className="pt-4 lg:pt-8">
-            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-10 max-w-[460px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+          <div>
+            <h2 className="text-[2rem] md:text-[2.4rem] lg:text-[2.7rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-7 max-w-[460px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
               Discover how our POS powers your business
             </h2>
 
