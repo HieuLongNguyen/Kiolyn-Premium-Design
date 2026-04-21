@@ -1,0 +1,78 @@
+Redesign the testimonial/comment section from a single horizontal slider into a vertical testimonial list/slider that shows 3 comments at a time.
+
+Goal:
+
+* Replace the current single-card carousel behavior
+* Show 3 testimonial cards stacked vertically
+* Enable vertical scrolling or vertical sliding between testimonial groups
+* Make the section feel clean, modern, and easy to read
+
+Requirements:
+
+1. Layout
+
+* Convert the testimonial area into a vertical layout
+* Show exactly 3 testimonial cards visible at the same time
+* Stack them one below another with consistent spacing
+* Keep the section aligned nicely with the heading on the right
+
+2. Scrolling / sliding behavior
+
+* Change the current horizontal carousel into vertical navigation
+* Users should scroll vertically through testimonials
+* If using slider controls, move one testimonial at a time vertically
+* If using pagination, paginate in groups of 3
+
+3. Card design
+
+* Each testimonial should have:
+
+  * quote icon
+  * quote text
+  * author name
+  * role/title (if available)
+* Keep the cards clean and premium
+* Use subtle border, shadow, or light background for separation
+* Maintain consistent spacing and typography
+
+4. Behavior options
+   Choose one of these implementations:
+
+* Preferred: vertical slider/carousel with 3 visible items
+* Or: fixed-height vertical scroll container with 3 visible cards
+* If using a scroll container, add smooth scroll behavior
+
+5. Controls
+
+* Remove the current left/right horizontal arrows
+* Replace with:
+
+  * up/down arrows
+  * or vertical pagination dots
+  * or allow mouse/touch scroll inside the comment area
+
+6. Responsive behavior
+
+* Desktop: show 3 testimonials vertically
+* Tablet: show 2 if needed
+* Mobile: show 1 at a time for readability
+
+7. Styling
+
+* Keep the section visually balanced with the heading
+* Ensure testimonials are readable and not cramped
+* Use consistent Inter font if already applied
+* Keep a modern SaaS aesthetic
+
+8. Technical guidance
+
+* Remove old horizontal carousel logic
+* Update layout to vertical flex/column or vertical slider
+* If using a library, configure it for vertical mode with 3 visible slides
+* If custom, use a fixed-height wrapper with overflow handling
+
+Important:
+
+* Show 3 comments at once
+* Make the interaction vertical, not horizontal
+* Keep the design elegant and easy to scan

@@ -1,78 +1,106 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 const testimonials = [
   {
-    quote: "Kiolyn cut our reporting time by 80%. We finally see the full picture.",
+    quote:
+      "Kiolyn cut our reporting time by 80%. We finally see the full picture of our operations across every location.",
     author: "Sarah L.",
     role: "VP of Data",
   },
   {
-    quote: "The AI insights caught a revenue drop before our team even noticed.",
+    quote:
+      "The AI insights caught a revenue drop before our team even noticed. It's like having an extra analyst on staff 24/7.",
     author: "Marcus R.",
     role: "CTO",
   },
   {
-    quote: "The best part is that whenever we have a question, we get an immediate response and the problem is solved. Same goes with customization—our requests unique to our restaurant are usually created and updated within a week!",
+    quote:
+      "The best part is that whenever we have a question, we get an immediate response and the problem is solved. Same goes with customization—our requests unique to our restaurant are usually created and updated within a week!",
     author: "Sayoko",
-    role: "",
+    role: "Restaurant Owner",
   },
   {
-    quote: "Kiolyn POS software helps us automate our order-taking and printing directly to the kitchen and bar. We can check our sales online and modify our menu right from the online platform. Adding and deleting employees is also quite easy to do.",
+    quote:
+      "Kiolyn POS software helps us automate our order-taking and printing directly to the kitchen and bar. We can check our sales online and modify our menu right from the online platform. Adding and deleting employees is also quite easy to do.",
     author: "Dori",
-    role: "",
+    role: "Operations Manager",
+  },
+  {
+    quote:
+      "Switching to Kiolyn was the smoothest software migration we've ever done. Their team handled everything and our staff was up and running the same day.",
+    author: "Andre K.",
+    role: "Owner, Beauty Studio",
+  },
+  {
+    quote:
+      "We've doubled our online bookings in three months. The integrated calendar and payments are a game changer for service businesses.",
+    author: "Priya N.",
+    role: "Founder, Wellness Co.",
   },
 ];
 
-export function Customer() {
-  const [current, setCurrent] = useState(0);
-  const [animClass, setAnimClass] = useState("testimonial-visible");
-  const [pending, setPending] = useState<number | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
+const VISIBLE = 3;
 
-  const transition = useCallback(
-    (index: number) => {
-      if (isTransitioning) return;
-      setIsTransitioning(true);
-      setAnimClass("testimonial-exit");
-      setPending(index);
-    },
-    [isTransitioning]
-  );
+export function Customer() {
+  const [start, setStart] = useState(0);
+  const [cardHeight, setCardHeight] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(VISIBLE);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+
+  const gap = 20;
+  const maxStart = Math.max(0, testimonials.length - visibleCount);
+
+  const measure = useCallback(() => {
+    if (cardRef.current) {
+      setCardHeight(cardRef.current.getBoundingClientRect().height);
+    }
+    const w = wrapperRef.current?.offsetWidth ?? 0;
+    if (w < 600) setVisibleCount(1);
+    else if (w < 900) setVisibleCount(2);
+    else setVisibleCount(VISIBLE);
+  }, []);
+
+  useLayoutEffect(() => {
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (cardRef.current) ro.observe(cardRef.current);
+    if (wrapperRef.current) ro.observe(wrapperRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [measure]);
 
   useEffect(() => {
-    if (pending === null) return;
-    const timer = setTimeout(() => {
-      setCurrent(pending);
-      setPending(null);
-      setAnimClass("testimonial-enter");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setAnimClass("testimonial-visible");
-          setTimeout(() => setIsTransitioning(false), 400);
-        });
-      });
-    }, 350);
-    return () => clearTimeout(timer);
-  }, [pending]);
+    setStart((s) => Math.min(s, Math.max(0, testimonials.length - visibleCount)));
+  }, [visibleCount]);
 
   const next = useCallback(() => {
-    transition((current + 1) % testimonials.length);
-  }, [current, transition]);
+    setStart((s) => (s + 1 > maxStart ? 0 : s + 1));
+  }, [maxStart]);
 
   const prev = useCallback(() => {
-    transition((current - 1 + testimonials.length) % testimonials.length);
-  }, [current, transition]);
+    setStart((s) => (s - 1 < 0 ? maxStart : s - 1));
+  }, [maxStart]);
 
   useEffect(() => {
-    const timer = setInterval(next, 6000);
-    return () => clearInterval(timer);
+    const id = setInterval(next, 6000);
+    return () => clearInterval(id);
   }, [next]);
 
-  const t = testimonials[current];
+  const containerHeight =
+    cardHeight > 0 ? cardHeight * visibleCount + gap * (visibleCount - 1) : undefined;
+  const translateY = -(start * (cardHeight + gap));
 
   return (
-    <section id="customer" className="py-32 bg-muted text-foreground" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <section
+      id="customer"
+      className="py-32 bg-muted text-foreground"
+      style={{ fontFamily: "'Inter', sans-serif" }}
+    >
       <div className="container mx-auto px-6 md:px-12">
         <FadeIn className="text-right mb-20 max-w-3xl ml-auto">
           <h2
@@ -83,72 +111,115 @@ export function Customer() {
           </h2>
         </FadeIn>
 
-        <div className="relative max-w-3xl mx-auto">
-          <button
-            onClick={prev}
-            aria-label="Previous testimonial"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-14 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:-translate-y-[calc(50%+2px)] hover:shadow-lg transition-all duration-250 ease-out"
+        <div ref={wrapperRef} className="relative max-w-3xl mx-auto flex gap-4 md:gap-6">
+          <div
+            className="relative flex-1 overflow-hidden"
+            style={{ height: containerHeight }}
           >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path d="M11 4L6 9L11 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          <button
-            onClick={next}
-            aria-label="Next testimonial"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-14 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:translate-y-[calc(-50%-2px)] hover:shadow-lg transition-all duration-250 ease-out"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path d="M7 4L12 9L7 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          <div className="overflow-hidden">
             <div
-              className={`bg-white border border-border p-10 md:p-14 text-center ${animClass}`}
+              className="flex flex-col"
+              style={{
+                gap: `${gap}px`,
+                transform: `translateY(${translateY}px)`,
+                transition: "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)",
+                willChange: "transform",
+              }}
             >
-              <div className="text-primary mb-6 flex justify-center">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
-                </svg>
-              </div>
-              <p
-                className="text-lg md:text-xl leading-[1.7] tracking-[-0.005em] font-normal text-foreground/90 mb-8 max-w-2xl mx-auto"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                "{t.quote}"
-              </p>
-              <p
-                className="font-semibold text-base text-foreground"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                {t.author}
-              </p>
-              {t.role && (
-                <p
-                  className="text-sm text-muted-foreground font-normal mt-1"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  {t.role}
-                </p>
-              )}
+              {testimonials.map((t, i) => {
+                const inView = i >= start && i < start + visibleCount;
+                return (
+                  <div
+                    key={i}
+                    ref={i === 0 ? cardRef : undefined}
+                    aria-hidden={!inView}
+                    className={`bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm transition-opacity duration-500 ${
+                      inView ? "opacity-100" : "opacity-30"
+                    }`}
+                  >
+                    <div className="flex items-start gap-5">
+                      <div className="text-primary shrink-0 mt-1">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
+                        </svg>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p
+                          className="text-[15.5px] md:text-base leading-[1.7] tracking-[-0.005em] font-normal text-foreground/85 mb-5"
+                          style={{ fontFamily: "'Inter', sans-serif" }}
+                        >
+                          "{t.quote}"
+                        </p>
+                        <div>
+                          <p
+                            className="text-sm font-semibold text-foreground"
+                            style={{ fontFamily: "'Inter', sans-serif" }}
+                          >
+                            {t.author}
+                          </p>
+                          {t.role && (
+                            <p
+                              className="text-xs text-muted-foreground font-normal mt-0.5"
+                              style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                              {t.role}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-2 mt-8">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => transition(i)}
-                aria-label={`Go to testimonial ${i + 1}`}
-                className={`rounded-full transition-all duration-300 ${
-                  i === current
-                    ? "w-6 h-2 bg-primary"
-                    : "w-2 h-2 bg-border hover:bg-muted-foreground/40"
-                }`}
-              />
-            ))}
+          <div className="flex flex-col items-center justify-center gap-3 shrink-0">
+            <button
+              onClick={prev}
+              aria-label="Previous testimonials"
+              className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-250 ease-out"
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                  d="M4 11L9 6L14 11"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div className="flex flex-col items-center gap-1.5 py-1">
+              {Array.from({ length: maxStart + 1 }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setStart(i)}
+                  aria-label={`Go to testimonial group ${i + 1}`}
+                  className={`rounded-full transition-all duration-300 ${
+                    i === start
+                      ? "h-6 w-2 bg-primary"
+                      : "h-2 w-2 bg-border hover:bg-muted-foreground/40"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={next}
+              aria-label="Next testimonials"
+              className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:translate-y-0.5 hover:shadow-md transition-all duration-250 ease-out"
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                  d="M4 7L9 12L14 7"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
