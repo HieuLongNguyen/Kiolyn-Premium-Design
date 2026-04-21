@@ -45,7 +45,10 @@ export function FinalCTA() {
           </FadeIn>
 
           <FadeIn delay={200}>
-            <p className="text-lg md:text-xl text-white/85 font-light leading-relaxed mb-14 max-w-2xl">
+            <p
+              className="text-lg md:text-xl text-white/85 font-light leading-relaxed mb-14 max-w-2xl"
+              style={{ fontFamily: "'Inter', sans-serif" }}
+            >
               Join the vanguard of businesses that demand more from their software.
               Experience Kiolyn today.
             </p>
