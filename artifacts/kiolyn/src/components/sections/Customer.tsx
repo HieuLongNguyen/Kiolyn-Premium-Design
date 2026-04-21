@@ -72,12 +72,12 @@ export function Customer() {
   const t = testimonials[current];
 
   return (
-    <section id="customer" className="py-32 bg-muted text-foreground">
+    <section id="customer" className="py-32 bg-muted text-foreground" style={{ fontFamily: "'Inter', sans-serif" }}>
       <div className="container mx-auto px-6 md:px-12">
         <FadeIn className="text-right mb-20 max-w-3xl ml-auto">
           <h2
-            className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            className="text-4xl md:text-5xl lg:text-6xl leading-[1.1] font-extrabold tracking-[-0.02em] uppercase"
+            style={{ fontFamily: "'Inter', sans-serif" }}
           >
             Trusted by those who <br className="hidden md:block" /> dictate culture.
           </h2>
@@ -113,12 +113,25 @@ export function Customer() {
                   <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
                 </svg>
               </div>
-              <p className="font-serif text-lg md:text-xl leading-relaxed mb-8 max-w-2xl mx-auto">
+              <p
+                className="text-lg md:text-xl leading-[1.7] tracking-[-0.005em] font-normal text-foreground/90 mb-8 max-w-2xl mx-auto"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
                 "{t.quote}"
               </p>
-              <p className="font-medium text-base">{t.author}</p>
+              <p
+                className="font-semibold text-base text-foreground"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
+                {t.author}
+              </p>
               {t.role && (
-                <p className="text-sm text-muted-foreground font-light mt-1">{t.role}</p>
+                <p
+                  className="text-sm text-muted-foreground font-normal mt-1"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  {t.role}
+                </p>
               )}
             </div>
           </div>
