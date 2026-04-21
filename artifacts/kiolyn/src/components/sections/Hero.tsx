@@ -65,23 +65,6 @@ export function Hero() {
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
             <motion.a
               href="#contact"
-              className="group relative inline-flex items-center gap-2.5 px-8 py-4 bg-primary text-white font-semibold tracking-wide rounded-lg overflow-hidden shadow-lg shadow-primary/20"
-              data-testid="btn-hero-start"
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
-            >
-              <span className="relative z-10">Request Demo</span>
-              <motion.span
-                className="relative z-10 text-lg"
-                animate={{ x: [0, 4, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-              >
-                →
-              </motion.span>
-            </motion.a>
-            <motion.a
-              href="#contact"
               className="inline-flex items-center px-8 py-4 bg-[#F3F4F6] text-[#111827] font-semibold tracking-wide rounded-lg border border-[#D1D5DB] hover:bg-[#E5E7EB] transition-colors duration-200"
               data-testid="btn-hero-contact"
               whileHover={{ scale: 1.04, y: -2 }}
