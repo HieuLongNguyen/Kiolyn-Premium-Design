@@ -74,7 +74,7 @@ export function Customer() {
   return (
     <section id="customer" className="py-32 bg-muted text-foreground">
       <div className="container mx-auto px-6 md:px-12">
-        <FadeIn className="text-left mb-20 max-w-3xl">
+        <FadeIn className="text-right mb-20 max-w-3xl ml-auto">
           <h2
             className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
