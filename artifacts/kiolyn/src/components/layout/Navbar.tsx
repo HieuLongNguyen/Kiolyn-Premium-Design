@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 
 const navItems = [
-  { label: "Hardware", id: "customer", hasDropdown: false, href: "" },
   { label: "Pricing", id: "pricing", hasDropdown: false, href: "/pricing" },
 ];
 
