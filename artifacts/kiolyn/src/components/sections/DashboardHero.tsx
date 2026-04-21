@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Plus, Minus, Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import foodPosImage from "@assets/8_(1)_1776743132694.png";
+const foodPosImage = `${import.meta.env.BASE_URL}images/biz-food-pos.png`;
 
 type Feature = {
   key: string;
