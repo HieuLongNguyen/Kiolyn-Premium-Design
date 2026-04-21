@@ -98,20 +98,12 @@ export function Customer() {
   return (
     <section
       id="customer"
-      className="py-32 bg-muted text-foreground"
+      className="py-24 md:py-32 min-h-[80vh] flex items-center bg-muted text-foreground"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      <div className="container mx-auto px-6 md:px-12">
-        <FadeIn className="text-right mb-12 md:mb-16 max-w-3xl ml-auto">
-          <h2
-            className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
-            Trusted by those who <br className="hidden md:block" /> dictate culture.
-          </h2>
-        </FadeIn>
-
-        <div ref={wrapperRef} className="relative max-w-3xl flex gap-4 md:gap-6">
+      <div className="container mx-auto px-6 md:px-12 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div ref={wrapperRef} className="relative w-full max-w-2xl flex gap-4 md:gap-6 order-2 lg:order-1">
           <div
             className="relative flex-1 overflow-hidden"
             style={{ height: containerHeight }}
@@ -221,6 +213,16 @@ export function Customer() {
               </svg>
             </button>
           </div>
+          </div>
+
+          <FadeIn className="order-1 lg:order-2 text-left lg:text-right">
+            <h2
+              className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
+              Trusted by those who <br className="hidden md:block" /> dictate culture.
+            </h2>
+          </FadeIn>
         </div>
       </div>
     </section>
