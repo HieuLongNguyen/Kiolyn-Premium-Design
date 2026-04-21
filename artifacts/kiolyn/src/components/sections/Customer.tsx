@@ -74,8 +74,11 @@ export function Customer() {
   return (
     <section id="customer" className="py-32 bg-muted text-foreground">
       <div className="container mx-auto px-6 md:px-12">
-        <FadeIn className="text-center mb-20 max-w-3xl mx-auto">
-          <h2 className="font-serif text-4xl md:text-5xl leading-[1.2]">
+        <FadeIn className="text-left mb-20 max-w-3xl">
+          <h2
+            className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
             Trusted by those who <br className="hidden md:block" /> dictate culture.
           </h2>
         </FadeIn>
