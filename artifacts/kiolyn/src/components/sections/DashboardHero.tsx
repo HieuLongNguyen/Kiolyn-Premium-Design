@@ -166,11 +166,11 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 w-full lg:sticky lg:top-24 lg:self-start">
-            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3] aspect-video">
+            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
               <img
                 src={foodPosImage}
                 alt="Kiolyn restaurant POS dine-in floor view"
-                className="w-full h-full object-cover block"
+                className="w-full h-auto object-contain block"
               />
             </div>
           </div>
