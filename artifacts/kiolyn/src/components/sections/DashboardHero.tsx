@@ -136,8 +136,8 @@ export function DashboardHero() {
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-stretch">
           <div className="lg:pr-4 xl:pr-8">
             <h2
-              className="text-[2rem] md:text-[2.3rem] lg:text-[2.4rem] xl:text-[2.6rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-8"
-              style={{ fontFamily: "'Inter', sans-serif" }}
+              className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
               Discover how our POS powers your business
             </h2>
