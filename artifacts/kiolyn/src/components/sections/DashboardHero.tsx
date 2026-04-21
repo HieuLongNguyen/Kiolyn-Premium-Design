@@ -132,10 +132,10 @@ export function DashboardHero() {
     <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
-      <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16" style={{ fontFamily: "'Inter', sans-serif" }}>
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-stretch">
           <div className="lg:pr-4 xl:pr-8">
-            <h2 className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
+            <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.4rem] xl:text-[2.6rem] leading-[1.2] font-bold tracking-[-0.02em] text-foreground mb-8">
               Discover how our POS powers your business
             </h2>
 
@@ -175,19 +175,19 @@ export function DashboardHero() {
                   transition={{ duration: 0.25, ease: "easeOut" }}
                   className="space-y-5"
                 >
-                  <h3 className="text-[1.4rem] md:text-[1.55rem] font-semibold text-foreground tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+                  <h3 className="text-[1.4rem] md:text-[1.55rem] font-semibold text-foreground tracking-[-0.01em]">
                     {active.label}
                   </h3>
-                  <p className="text-[15px] text-black/65 leading-[1.7]">
+                  <p className="text-[15px] text-black/65 leading-[1.6] font-normal">
                     {active.content}
                   </p>
                   {active.closing && (
-                    <p className="text-[15px] text-black/75 leading-[1.7] font-medium">
+                    <p className="text-[15px] text-black/75 leading-[1.6] font-medium">
                       {active.closing}
                     </p>
                   )}
                   {active.bullets && (
-                    <ul className="text-[14.5px] text-black/65 leading-[1.7] space-y-2 pl-5 list-disc marker:text-primary/70">
+                    <ul className="text-[14.5px] text-black/65 leading-[1.6] font-normal space-y-2 pl-5 list-disc marker:text-primary/70">
                       {active.bullets.map((b) => (
                         <li key={b} className="pl-1">{b}</li>
                       ))}
