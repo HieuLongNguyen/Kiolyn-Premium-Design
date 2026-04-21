@@ -102,7 +102,7 @@ export function Customer() {
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       <div className="container mx-auto px-6 md:px-12">
-        <FadeIn className="text-right mb-20 max-w-3xl ml-auto">
+        <FadeIn className="text-left mb-12 md:mb-16 max-w-3xl">
           <h2
             className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -111,7 +111,7 @@ export function Customer() {
           </h2>
         </FadeIn>
 
-        <div ref={wrapperRef} className="relative max-w-3xl mx-auto flex gap-4 md:gap-6">
+        <div ref={wrapperRef} className="relative max-w-3xl flex gap-4 md:gap-6">
           <div
             className="relative flex-1 overflow-hidden"
             style={{ height: containerHeight }}
