@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Plus, Minus, Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import foodPosImage from "@assets/image_1776742773324.png";
+import foodPosImage from "@assets/8_(1)_1776743132694.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
@@ -102,9 +102,6 @@ export function DashboardHero() {
     setExpanded(expanded === key ? null : key);
   };
 
-  const expandedFeature = features.find((f) => f.key === expanded);
-  const activeMedia: FeatureMedia = expandedFeature?.media ?? defaultMedia;
-
   return (
     <section className="relative py-20 lg:py-28 bg-[#f7f8fa] overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
@@ -169,31 +166,25 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 lg:max-w-[88%] lg:ml-auto">
-            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video relative">
-              <video
-                key="default-video"
-                className={`absolute inset-0 w-full h-full block object-cover transition-opacity duration-300 ${
-                  activeMedia.type === "video" ? "opacity-100" : "opacity-0"
-                }`}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-              >
-                <source src={defaultMedia.type === "video" ? defaultMedia.src : ""} type="video/mp4" />
-              </video>
-              {activeMedia.type === "image" && (
+            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video">
+              {expanded === "food" ? (
                 <img
-                  key={activeMedia.src}
-                  src={activeMedia.src}
-                  alt={activeMedia.alt}
-                  className="absolute inset-0 w-full h-full block object-cover"
-                  onError={(e) => {
-                    console.error("[DashboardHero] image failed to load:", activeMedia.src);
-                    (e.currentTarget as HTMLImageElement).style.display = "none";
-                  }}
+                  src={foodPosImage}
+                  alt="Kiolyn restaurant POS dine-in floor view"
+                  className="w-full h-full object-cover block"
+                  onError={() => console.error("[DashboardHero] food image failed:", foodPosImage)}
                 />
+              ) : (
+                <video
+                  className="w-full h-full block object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                >
+                  <source src={`${import.meta.env.BASE_URL}videos/pos-demo-right.mp4`} type="video/mp4" />
+                </video>
               )}
             </div>
           </div>
