@@ -27,7 +27,7 @@ export function Hero() {
       />
 
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
-        background: "linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.65) 22%, rgba(255,255,255,0.2) 40%, rgba(255,255,255,0) 52%)"
+        background: "linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.88) 25%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 85%)"
       }} />
 
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
