@@ -108,72 +108,74 @@ export function DashboardHero() {
     <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
-      <div className="container relative z-10 mx-auto px-6 md:px-12">
-        <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.5rem] xl:text-[2.7rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-8 max-w-[760px]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
-          Discover how our POS powers your business
-        </h2>
+      <div className="container relative z-10 mx-auto px-6 md:px-12 max-w-[1200px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 xl:gap-20 items-start">
+          <div className="lg:pr-4 xl:pr-8">
+            <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.4rem] xl:text-[2.6rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-8" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+              Discover how our POS powers your business
+            </h2>
 
-        <div
-          role="tablist"
-          aria-label="Business types"
-          className="flex flex-wrap gap-2.5 md:gap-3 mb-10 md:mb-12 overflow-x-auto md:overflow-visible -mx-6 md:mx-0 px-6 md:px-0 scrollbar-hide"
-        >
-          {features.map((item) => {
-            const isActive = item.key === activeKey;
-            return (
-              <button
-                key={item.key}
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveKey(item.key)}
-                className={`shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-[14px] transition-all duration-200 ${
-                  isActive
-                    ? "bg-primary text-white border border-primary font-semibold shadow-sm shadow-primary/20"
-                    : "bg-white text-foreground border border-black/[0.08] font-medium hover:border-primary/40 hover:text-primary"
-                }`}
-              >
-                <span className={isActive ? "text-white" : "text-primary"}>{item.icon}</span>
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
+            <div
+              role="tablist"
+              aria-label="Business types"
+              className="flex flex-wrap gap-2.5 mb-8 md:mb-10"
+            >
+              {features.map((item) => {
+                const isActive = item.key === activeKey;
+                return (
+                  <button
+                    key={item.key}
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveKey(item.key)}
+                    className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13.5px] transition-all duration-200 ${
+                      isActive
+                        ? "bg-primary text-white border border-primary font-semibold shadow-sm shadow-primary/20"
+                        : "bg-white text-foreground border border-black/[0.08] font-medium hover:border-primary/40 hover:text-primary"
+                    }`}
+                  >
+                    <span className={isActive ? "text-white" : "text-primary"}>{item.icon}</span>
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-12 items-start">
-          <div className="min-h-[260px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.key}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="space-y-5 max-w-[560px]"
-              >
-                <h3 className="text-[1.4rem] md:text-[1.55rem] font-semibold text-foreground tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
-                  {active.label}
-                </h3>
-                <p className="text-[15px] text-black/65 leading-[1.7]">
-                  {active.content}
-                </p>
-                {active.closing && (
-                  <p className="text-[15px] text-black/75 leading-[1.7] font-medium">
-                    {active.closing}
+            <div className="min-h-[260px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.key}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  className="space-y-5"
+                >
+                  <h3 className="text-[1.4rem] md:text-[1.55rem] font-semibold text-foreground tracking-[-0.01em]" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
+                    {active.label}
+                  </h3>
+                  <p className="text-[15px] text-black/65 leading-[1.7]">
+                    {active.content}
                   </p>
-                )}
-                {active.bullets && (
-                  <ul className="text-[14.5px] text-black/65 leading-[1.7] space-y-2 pl-5 list-disc marker:text-primary/70">
-                    {active.bullets.map((b) => (
-                      <li key={b} className="pl-1">{b}</li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
-            </AnimatePresence>
+                  {active.closing && (
+                    <p className="text-[15px] text-black/75 leading-[1.7] font-medium">
+                      {active.closing}
+                    </p>
+                  )}
+                  {active.bullets && (
+                    <ul className="text-[14.5px] text-black/65 leading-[1.7] space-y-2 pl-5 list-disc marker:text-primary/70">
+                      {active.bullets.map((b) => (
+                        <li key={b} className="pl-1">{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
 
-          <div className="min-w-0 w-full lg:sticky lg:top-24 lg:self-start">
-            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
+          <div className="min-w-0 w-full flex justify-center items-start lg:sticky lg:top-24 lg:self-start">
+            <div className="w-full max-w-[560px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
               <AnimatePresence mode="wait">
                 {activeMedia.type === "image" ? (
                   <motion.img
