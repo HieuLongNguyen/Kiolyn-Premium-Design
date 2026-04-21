@@ -68,7 +68,7 @@ export function FinalCTA() {
                 href="#contact"
                 className="group relative inline-flex items-center gap-2.5 px-9 py-4 rounded-xl bg-white text-[#014e50] font-medium text-base tracking-wide shadow-[0_10px_40px_-10px_rgba(0,0,0,0.4)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-12px_rgba(0,0,0,0.5)] hover:bg-white/95"
               >
-                Request an Invitation
+                Request a Demo
                 <svg
                   width="16"
                   height="16"
