@@ -2,12 +2,28 @@ import { useState } from "react";
 import { Plus, Minus, Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const features = [
+type Feature = {
+  key: string;
+  label: string;
+  icon: React.ReactNode;
+  content: string;
+  bullets?: string[];
+  closing?: string;
+};
+
+const features: Feature[] = [
   {
     key: "food",
     label: "Food & Beverage",
     icon: <Utensils size={18} />,
-    content: "Restaurants, cafes, bars, and quick-service venues. Manage tables, orders, kitchen flow, and menus with ease.",
+    content:
+      "Operate your restaurant more efficiently with a feature set built for quick-service, full-service, and bar environments. Connect your front-of-house and kitchen workflows seamlessly to speed up service and improve the overall customer experience.",
+    closing: "Easily manage key functions like:",
+    bullets: [
+      "Rapid order input",
+      "Table assignments and course sequencing",
+      "Pre-authorized tabs for bar service",
+    ],
   },
   {
     key: "retail",
@@ -83,9 +99,23 @@ export function DashboardHero() {
                         transition={{ duration: 0.25, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <p className="text-sm text-black/60 leading-relaxed pb-4 px-1 max-w-[380px]">
-                          {item.content}
-                        </p>
+                        <div className="pb-4 px-1 max-w-[420px] space-y-3">
+                          <p className="text-sm text-black/60 leading-relaxed">
+                            {item.content}
+                          </p>
+                          {item.closing && (
+                            <p className="text-sm text-black/60 leading-relaxed">
+                              {item.closing}
+                            </p>
+                          )}
+                          {item.bullets && (
+                            <ul className="text-sm text-black/60 leading-relaxed space-y-1.5 pl-4 list-disc marker:text-primary/60">
+                              {item.bullets.map((b) => (
+                                <li key={b}>{b}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
