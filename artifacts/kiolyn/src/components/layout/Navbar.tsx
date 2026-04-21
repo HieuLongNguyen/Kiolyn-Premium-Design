@@ -1,15 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 
-const businessTypes = [
-  { label: "Food & Beverage", id: "business-types" },
-  { label: "Retail", id: "business-types" },
-  { label: "Beauty & Wellness", id: "business-types" },
-  { label: "Services", id: "business-types" },
-];
-
 const navItems = [
-  { label: "Business types", id: "business-types", hasDropdown: true, href: "" },
   { label: "Products", id: "products", hasDropdown: false, href: "/products" },
   { label: "Hardware", id: "customer", hasDropdown: false, href: "" },
   { label: "Pricing", id: "pricing", hasDropdown: false, href: "/pricing" },
@@ -174,49 +166,6 @@ export function Navbar() {
           </div>
         </div>
       </header>
-
-      <div
-        className={`fixed left-0 right-0 z-40 hidden lg:block transition-all duration-400 ease-out ${
-          dropdownOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-3 pointer-events-none"
-        }`}
-        style={{ top: headerRef.current ? `${headerRef.current.offsetHeight}px` : "64px" }}
-        onMouseEnter={openDropdown}
-        onMouseLeave={closeDropdown}
-      >
-        <div className="bg-[#f3f3f3] border-b border-black/[0.06] shadow-xl shadow-black/10">
-          <div className="container mx-auto px-6 md:px-12">
-            <div className="py-14 pl-4 max-w-lg">
-              <nav className="flex flex-col gap-2">
-                {businessTypes.map((type, i) => (
-                  <a
-                    key={i}
-                    href={`#${type.id}`}
-                    onClick={(e) => scrollToSection(e, type.id)}
-                    className="text-[2.25rem] font-bold text-black leading-tight py-2 hover:text-primary transition-colors duration-200"
-                  >
-                    {type.label}
-                  </a>
-                ))}
-              </nav>
-
-              <div className="mt-10 pt-6 border-t border-black/[0.08]">
-                <a
-                  href={`#platform`}
-                  onClick={(e) => scrollToSection(e, "platform")}
-                  className="text-sm font-bold text-black hover:text-primary transition-colors duration-200 inline-flex items-center gap-2"
-                >
-                  All business types
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <div
         className={`fixed inset-0 z-40 bg-black/95 backdrop-blur-2xl transition-all duration-500 lg:hidden ${
