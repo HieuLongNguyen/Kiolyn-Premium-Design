@@ -108,7 +108,7 @@ export function DashboardHero() {
     <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
-      <div className="container relative z-10 mx-auto px-6 md:px-12 max-w-[1200px]">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-stretch">
           <div className="lg:pr-4 xl:pr-8">
             <h2 className="text-[2rem] md:text-[2.3rem] lg:text-[2.4rem] xl:text-[2.6rem] leading-[1.15] font-bold tracking-[-0.02em] text-foreground mb-8" style={{ fontFamily: "'Inter Tight', 'Inter', sans-serif" }}>
