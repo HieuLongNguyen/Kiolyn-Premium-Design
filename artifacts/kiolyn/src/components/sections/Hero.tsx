@@ -34,7 +34,7 @@ export function Hero() {
         background: "radial-gradient(ellipse at 78% 55%, rgba(1,139,143,0.05) 0%, transparent 55%)"
       }} />
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12 pt-28 pb-16">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 pt-28 pb-16">
         <motion.div
           className="max-w-[520px] lg:max-w-[580px] xl:max-w-[640px]"
           variants={stagger}
