@@ -8,7 +8,7 @@ export function Footer() {
               <img
                 src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
                 alt="Kiolyn"
-                className="h-7 w-auto"
+                className="h-12 w-auto"
               />
             </div>
             <p className="text-sm font-light leading-relaxed max-w-xs">
