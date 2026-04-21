@@ -199,18 +199,33 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 w-full flex justify-center items-center lg:h-full">
-            <div className="w-full max-w-[680px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
+            <div className="relative w-full max-w-[680px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
+              {activeMedia.type === "image" ? (
+                <img
+                  src={activeMedia.src}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-auto object-contain block invisible"
+                />
+              ) : (
+                <video
+                  src={activeMedia.src}
+                  muted
+                  playsInline
+                  className="w-full h-auto object-contain block invisible"
+                />
+              )}
               <AnimatePresence initial={false}>
                 {activeMedia.type === "image" ? (
                   <motion.img
                     key={active.key}
                     src={activeMedia.src}
                     alt={activeMedia.alt}
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 12, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.99 }}
-                    transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
-                    className="w-full h-auto object-contain block will-change-transform"
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full object-contain block will-change-transform"
                   />
                 ) : (
                   <motion.video
@@ -220,11 +235,11 @@ export function DashboardHero() {
                     muted
                     loop
                     playsInline
-                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 12, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.99 }}
-                    transition={{ duration: 0.3, ease: [0.25, 0.8, 0.25, 1] }}
-                    className="w-full h-auto object-contain block will-change-transform"
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full object-contain block will-change-transform"
                   />
                 )}
               </AnimatePresence>
