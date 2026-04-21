@@ -1,0 +1,150 @@
+Create an interactive “Business Types” section similar to the reference design I shared.
+
+Goal:
+Build a section where users can click on industry/category buttons under the subheading, and when a category is selected:
+
+1. The content on the left updates dynamically
+2. The image/mockup on the right changes accordingly
+3. The selected category button becomes visually active
+
+Design style:
+
+* Clean, modern, premium SaaS style
+* Similar interaction and layout to the reference
+* Left side = text content
+* Right side = image or product mockup
+* Fully responsive
+
+Section structure:
+
+* Subheading at the top:
+  "See how our POS software works for your business"
+* Below it, create interactive category buttons/tabs:
+
+  * Food & Beverage
+  * Retail
+  * Beauty
+  * Services
+  * All businesses
+
+Interaction behavior:
+
+* When the user clicks a category button/tab:
+
+  * Update the title, description, bullet points, CTA link, and right-side image
+  * Apply an active state to the selected button
+  * Smoothly animate the content/image transition
+* Default selected tab:
+
+  * Food & Beverage
+
+Content structure for each tab:
+Each category should display:
+
+* Title
+* Short paragraph description
+* Intro line like: "Get quick access to features like:"
+* 3 feature bullet points
+* CTA link/button: "Learn more"
+* Matching image on the right
+
+Content to generate:
+
+1. Food & Beverage
+   Title: "Food and beverage modes"
+   Description: "Run your restaurant with the right features for quick service, full service, and bar service. Keep the front and back of house connected to serve customers faster."
+   Bullet points:
+
+* Quick order entry
+* Table and course management
+* Preauthorized bar tabs
+
+2. Retail
+   Title: "Retail operations made simple"
+   Description: "Manage in-store selling, product catalogs, and customer transactions with a system built for modern retail workflows."
+   Bullet points:
+
+* Fast checkout experience
+* Product and variant management
+* Inventory visibility across locations
+
+3. Beauty
+   Title: "Built for beauty and wellness teams"
+   Description: "Deliver a smoother client experience with booking, staff scheduling, and service-based checkout built into one platform."
+   Bullet points:
+
+* Appointment and service booking
+* Staff calendar coordination
+* Client history and preferences
+
+4. Services
+   Title: "Tools for service-based businesses"
+   Description: "Simplify appointments, payments, and customer management so your team can focus more on delivering great service."
+   Bullet points:
+
+* Flexible scheduling
+* Deposits and payment collection
+* Customer records and follow-ups
+
+5. All businesses
+   Title: "One platform for every business type"
+   Description: "From appointments to payments and reporting, manage the core parts of your business with one flexible system."
+   Bullet points:
+
+* Mobile POS and payments
+* Real-time reporting
+* Customer and staff management
+
+Right-side image behavior:
+
+* Each category must support a different image/mockup
+* Structure the code so I can easily replace or add images later
+* Use a clean data-driven setup (array/object/config) for each category:
+
+  * id
+  * label
+  * title
+  * description
+  * bulletPoints
+  * cta
+  * image
+* If no final image is provided yet, use placeholders for now
+
+Important:
+
+* Make it easy for me to add/change images later without rewriting the section logic
+* Use reusable components and a clear data structure
+* The right-side image should update immediately when the selected tab changes
+
+Visual requirements:
+
+* Category buttons should look like rounded pills
+* Active button should have filled background and contrasting text
+* Inactive buttons should have outline or light style
+* Add subtle hover states
+* Add smooth fade/slide transition for content/image change
+* Maintain generous spacing and premium visual hierarchy
+
+Layout requirements:
+
+* Desktop: two-column layout (left content, right image)
+* Tablet: stacked or balanced layout
+* Mobile: buttons wrap nicely and content/image stack vertically
+
+Technical requirements:
+
+* Build as a reusable interactive component
+* Use the project’s current framework and styling approach
+* Keep code modular and easy to edit
+* Do not hardcode everything inline if a cleaner data-based structure is possible
+* Make sure the section is accessible:
+
+  * buttons are keyboard focusable
+  * active state is clear
+  * semantic structure is clean
+
+Optional enhancements:
+
+* Add small transition animation when switching images
+* Preload images for smoother switching
+* Allow easy future expansion to more business types
