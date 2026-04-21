@@ -3,6 +3,7 @@ import { Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-r
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import beautyBookingImage from "@assets/image_1776762510622.png";
+import retailDashboardImage from "@assets/image_1776762624302.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
@@ -54,6 +55,11 @@ const features: Feature[] = [
       "Seamless integration between in-store and online sales",
       "Detailed vendor performance reports",
     ],
+    media: {
+      type: "image",
+      src: retailDashboardImage,
+      alt: "Kiolyn Retail Dashboard with sales overview and top selling products",
+    },
   },
   {
     key: "beauty",
