@@ -29,13 +29,27 @@ const features: Feature[] = [
     key: "retail",
     label: "Retail",
     icon: <ShoppingBag size={18} />,
-    content: "Boutiques, shops, and convenience stores. Track inventory, run promotions, and process sales in seconds.",
+    content:
+      "Enhance your POS with advanced inventory tools to efficiently run your retail business across multiple locations and sales channels. Access in-depth reports at any time to identify opportunities for growth.",
+    closing: "Quickly take advantage of features such as:",
+    bullets: [
+      "Automatic low-stock notifications",
+      "Seamless integration between in-store and online sales",
+      "Detailed vendor performance reports",
+    ],
   },
   {
     key: "beauty",
     label: "Beauty & Wellness",
     icon: <Sparkles size={18} />,
-    content: "Salons, spas, and wellness studios. Handle bookings, staff schedules, and client profiles in one place.",
+    content:
+      "Provide a premium client experience with easy booking and rebooking options. Keep your team's schedules well-organized while minimizing gaps between appointments.",
+    closing: "Access essential features such as:",
+    bullets: [
+      "Scheduling for classes and appointments",
+      "Dedicated online booking platform",
+      "Waitlist management and no-show safeguards",
+    ],
   },
   {
     key: "services",
