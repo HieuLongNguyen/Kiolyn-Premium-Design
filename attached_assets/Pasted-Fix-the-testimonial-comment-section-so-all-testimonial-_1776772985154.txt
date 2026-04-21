@@ -1,0 +1,70 @@
+Fix the testimonial/comment section so all testimonial cards are fully visible, sharp, and clean.
+
+Current issues:
+
+* The testimonial cards look faded / washed out
+* Some cards are partially cut off
+* Not all visible cards are fully shown
+* The section looks visually broken and low quality
+
+Tasks:
+
+1. Remove faded appearance
+
+* Remove any low opacity, blur, overlay, or disabled styling applied to the testimonial cards
+* All visible cards should have full opacity
+* Text and card UI must be crisp and readable
+
+2. Show full cards
+
+* Ensure each visible testimonial card is fully displayed within the container
+* No cropping at the top or bottom
+* No partial card visibility
+* If showing multiple cards, every visible card must appear complete
+
+3. Fix container height
+
+* Increase or recalculate the testimonial container height so it fits the intended number of cards properly
+* If showing 3 cards, the container height must be tall enough for 3 complete cards plus spacing
+* Do not clip cards with overflow issues
+
+4. Improve visual clarity
+
+* Keep cards with:
+
+  * solid white or light background
+  * clean border or soft shadow
+  * clear contrast between text and background
+* Ensure text is fully readable and not greyed out too much
+
+5. Fix vertical slider/scroll behavior
+
+* Make the active visible cards render correctly
+* Remove any transition state that leaves cards semi-hidden or half-visible
+* Keep the scrolling/slider behavior smooth, but cards must always settle into full visible positions
+
+6. Card layout
+
+* Each testimonial card should clearly show:
+
+  * quote icon
+  * quote text
+  * author name
+  * role/title
+* Maintain consistent spacing and padding inside each card
+
+7. Important
+
+* Do not leave cards in a faded inactive state if they are visible
+* Visible cards must look complete, sharp, and intentional
+* Prioritize clarity and clean layout over fancy effects
+
+Technical suggestions:
+
+* Remove opacity styles on non-active visible cards
+* Check `overflow`, `height`, `max-height`, and transform values on the testimonial wrapper
+* Ensure slide positions align to full card heights
+* Avoid clipping caused by fixed container height or translateY offsets
+
+Goal:
+The testimonial section should display clean, fully visible, premium-looking cards with no fading, no clipping, and no broken layout.

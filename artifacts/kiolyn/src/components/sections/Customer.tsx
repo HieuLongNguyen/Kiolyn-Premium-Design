@@ -46,15 +46,18 @@ export function Customer() {
   const [start, setStart] = useState(0);
   const [cardHeight, setCardHeight] = useState(0);
   const [visibleCount, setVisibleCount] = useState(VISIBLE);
-  const cardRef = useRef<HTMLDivElement | null>(null);
+  const measureRefs = useRef<(HTMLDivElement | null)[]>([]);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
   const gap = 20;
   const maxStart = Math.max(0, testimonials.length - visibleCount);
 
   const measure = useCallback(() => {
-    if (cardRef.current) {
-      setCardHeight(cardRef.current.getBoundingClientRect().height);
+    const heights = measureRefs.current
+      .filter((el): el is HTMLDivElement => !!el)
+      .map((el) => el.getBoundingClientRect().height);
+    if (heights.length) {
+      setCardHeight(Math.ceil(Math.max(...heights)));
     }
     const w = wrapperRef.current?.offsetWidth ?? 0;
     if (w < 600) setVisibleCount(1);
@@ -65,7 +68,7 @@ export function Customer() {
   useLayoutEffect(() => {
     measure();
     const ro = new ResizeObserver(measure);
-    if (cardRef.current) ro.observe(cardRef.current);
+    measureRefs.current.forEach((el) => el && ro.observe(el));
     if (wrapperRef.current) ro.observe(wrapperRef.current);
     window.addEventListener("resize", measure);
     return () => {
@@ -122,13 +125,14 @@ export function Customer() {
                 return (
                   <div
                     key={i}
-                    ref={i === 0 ? cardRef : undefined}
+                    ref={(el) => {
+                      measureRefs.current[i] = el;
+                    }}
                     aria-hidden={!inView}
-                    className={`bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm transition-opacity duration-500 ${
-                      inView ? "opacity-100" : "opacity-30"
-                    }`}
+                    style={cardHeight ? { height: cardHeight } : undefined}
+                    className="bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm"
                   >
-                    <div className="flex items-start gap-5">
+                    <div className="flex items-start gap-5 h-full">
                       <div className="text-primary shrink-0 mt-1">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
                           <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
