@@ -5,7 +5,6 @@ import { DashboardHero } from "@/components/sections/DashboardHero";
 import { BusinessTypes } from "@/components/sections/BusinessTypes";
 import { Platform } from "@/components/sections/Platform";
 import { Customer } from "@/components/sections/Customer";
-import { Pricing } from "@/components/sections/Pricing";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 export default function LandingPage() {
@@ -18,7 +17,6 @@ export default function LandingPage() {
         <BusinessTypes />
         <Platform />
         <Customer />
-        <Pricing />
         <FinalCTA />
       </main>
       <Footer />
