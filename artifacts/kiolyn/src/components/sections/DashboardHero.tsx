@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
+import beautyBookingImage from "@assets/image_1776762510622.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
@@ -66,6 +67,11 @@ const features: Feature[] = [
       "Dedicated online booking platform",
       "Waitlist management and no-show safeguards",
     ],
+    media: {
+      type: "image",
+      src: beautyBookingImage,
+      alt: "Kiolyn Beauty & Wellness booking management dashboard",
+    },
   },
   {
     key: "services",
