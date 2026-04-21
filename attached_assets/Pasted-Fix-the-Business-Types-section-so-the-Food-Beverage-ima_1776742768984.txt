@@ -1,0 +1,60 @@
+Fix the Business Types section so the Food & Beverage image actually renders on the right side when clicked.
+
+Current issue:
+
+* When clicking “Food & Beverage”, the right-side media area becomes blank instead of showing the uploaded image.
+
+Tasks:
+
+1. Debug the media binding/render logic
+
+* Check that the Food & Beverage item is correctly mapped to an image source
+* Make sure the selected category state updates properly
+* Ensure the right-side media component renders an `<img>` when Food & Beverage is active
+
+2. Verify the image source
+
+* Confirm the uploaded image path/import is valid
+* If the project uses imported assets, make sure the image is imported correctly
+* If the project uses a public/assets folder, make sure the path is correct and accessible
+
+3. Render fallback-safe image
+
+* For the Food & Beverage state, explicitly render the uploaded image instead of the video
+* Add a temporary fallback placeholder if the image fails to load
+* Make sure the image is visible inside the existing media container
+
+4. Preserve layout
+
+* Keep the same right-side frame/container size
+* Maintain border radius, spacing, and alignment
+* Use `object-fit: cover` and full width/height so the image fills the container properly
+
+5. Interaction behavior
+
+* Clicking Food & Beverage should:
+
+  * expand/show its content on the left
+  * set it as the active category
+  * render the image on the right immediately
+* Remove/hide the video for that state
+
+6. Add debugging safeguards
+
+* Add a console check or temporary fallback text if the image source is missing
+* Make sure the media area never renders blank silently
+
+Technical guidance:
+
+* Use a clean conditional render pattern such as:
+
+  * if selected category is Food & Beverage → render image
+  * otherwise → render corresponding media
+* Ensure the category data structure includes a valid `image` field for Food & Beverage
+* Do not leave the right panel empty if media is missing
+
+Important:
+
+* Fix the actual rendering issue, not just styling
+* Do not break the accordion or category switching logic
+* Keep the component easy to extend for other category images later
