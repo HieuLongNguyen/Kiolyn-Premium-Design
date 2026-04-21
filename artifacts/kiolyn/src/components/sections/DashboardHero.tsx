@@ -2,6 +2,10 @@ import { useState } from "react";
 import { Plus, Minus, Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+type FeatureMedia =
+  | { type: "image"; src: string; alt: string }
+  | { type: "video"; src: string };
+
 type Feature = {
   key: string;
   label: string;
@@ -9,6 +13,12 @@ type Feature = {
   content: string;
   bullets?: string[];
   closing?: string;
+  media?: FeatureMedia;
+};
+
+const defaultMedia: FeatureMedia = {
+  type: "video",
+  src: `${import.meta.env.BASE_URL}videos/pos-demo-right.mp4`,
 };
 
 const features: Feature[] = [
@@ -24,6 +34,11 @@ const features: Feature[] = [
       "Table assignments and course sequencing",
       "Pre-authorized tabs for bar service",
     ],
+    media: {
+      type: "image",
+      src: `${import.meta.env.BASE_URL}images/biz-food-pos.png`,
+      alt: "Kiolyn restaurant POS dine-in floor view",
+    },
   },
   {
     key: "retail",
@@ -85,6 +100,9 @@ export function DashboardHero() {
   const toggle = (key: string) => {
     setExpanded(expanded === key ? null : key);
   };
+
+  const expandedFeature = features.find((f) => f.key === expanded);
+  const activeMedia: FeatureMedia = expandedFeature?.media ?? defaultMedia;
 
   return (
     <section className="relative py-20 lg:py-28 bg-[#f7f8fa] overflow-hidden">
@@ -150,17 +168,36 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 lg:max-w-[88%] lg:ml-auto">
-            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video">
-              <video
-                className="w-full h-full block object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-              >
-                <source src={`${import.meta.env.BASE_URL}videos/pos-demo-right.mp4`} type="video/mp4" />
-              </video>
+            <div className="w-full rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-black aspect-video relative">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeMedia.type === "image" ? activeMedia.src : "default-video"}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeInOut" }}
+                  className="absolute inset-0"
+                >
+                  {activeMedia.type === "image" ? (
+                    <img
+                      src={activeMedia.src}
+                      alt={activeMedia.alt}
+                      className="w-full h-full block object-cover"
+                    />
+                  ) : (
+                    <video
+                      className="w-full h-full block object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                    >
+                      <source src={activeMedia.src} type="video/mp4" />
+                    </video>
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
