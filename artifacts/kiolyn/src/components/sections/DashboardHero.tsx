@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
+import foodKitchenImage from "@assets/image_1776929185888.png";
 import beautyBookingImage from "@assets/image_1776762510622.png";
 import retailDashboardImage from "@assets/image_1776762624302.png";
 import servicesDashboardImage from "@assets/image_1776762786811.png";
@@ -9,6 +10,7 @@ import othersDashboardImage from "@assets/image_1776763039832.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
+  | { type: "imageSlider"; images: { src: string; alt: string }[] }
   | { type: "video"; src: string };
 
 type Feature = {
@@ -40,9 +42,11 @@ const features: Feature[] = [
       "Pre-authorized tabs for bar service",
     ],
     media: {
-      type: "image",
-      src: foodPosImage,
-      alt: "Kiolyn restaurant POS dine-in floor view",
+      type: "imageSlider",
+      images: [
+        { src: foodPosImage, alt: "Kiolyn restaurant POS dine-in floor view" },
+        { src: foodKitchenImage, alt: "Kiolyn Kitchen Display System with active orders" },
+      ],
     },
   },
   {
@@ -121,12 +125,39 @@ const features: Feature[] = [
 
 export function DashboardHero() {
   const [activeKey, setActiveKey] = useState<string>("food");
+  const [slideIndex, setSlideIndex] = useState(0);
   const active = features.find((f) => f.key === activeKey) ?? features[0];
   const activeMedia = active.media ?? {
     type: "image" as const,
     src: foodPosImage,
     alt: "Kiolyn POS",
   };
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [activeKey]);
+
+  useEffect(() => {
+    if (activeMedia.type !== "imageSlider") return;
+    const total = activeMedia.images.length;
+    if (total <= 1) return;
+    const id = setInterval(() => {
+      setSlideIndex((i) => (i + 1) % total);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [activeMedia]);
+
+  const sliderImages =
+    activeMedia.type === "imageSlider" ? activeMedia.images : null;
+  const sizerSrc =
+    activeMedia.type === "image"
+      ? activeMedia.src
+      : activeMedia.type === "imageSlider"
+      ? activeMedia.images[0].src
+      : null;
+  const currentSlide = sliderImages
+    ? sliderImages[Math.min(slideIndex, sliderImages.length - 1)]
+    : null;
 
   return (
     <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa]">
@@ -201,24 +232,24 @@ export function DashboardHero() {
             </div>
           </div>
 
-          <div className="min-w-0 w-full flex justify-center items-center lg:h-full">
+          <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full">
             <div className="relative w-full max-w-[680px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
-              {activeMedia.type === "image" ? (
+              {sizerSrc ? (
                 <img
-                  src={activeMedia.src}
+                  src={sizerSrc}
                   alt=""
                   aria-hidden="true"
                   className="w-full h-auto object-contain block invisible"
                 />
               ) : (
                 <video
-                  src={activeMedia.src}
+                  src={(activeMedia as { type: "video"; src: string }).src}
                   muted
                   playsInline
                   className="w-full h-auto object-contain block invisible"
                 />
               )}
-              <AnimatePresence initial={false}>
+              <AnimatePresence initial={false} mode="wait">
                 {activeMedia.type === "image" ? (
                   <motion.img
                     key={active.key}
@@ -230,10 +261,21 @@ export function DashboardHero() {
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0 w-full h-full object-contain block will-change-transform"
                   />
+                ) : activeMedia.type === "imageSlider" && currentSlide ? (
+                  <motion.img
+                    key={`${active.key}-${slideIndex}`}
+                    src={currentSlide.src}
+                    alt={currentSlide.alt}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full object-contain block will-change-transform"
+                  />
                 ) : (
                   <motion.video
                     key={active.key}
-                    src={activeMedia.src}
+                    src={(activeMedia as { type: "video"; src: string }).src}
                     autoPlay
                     muted
                     loop
@@ -247,6 +289,23 @@ export function DashboardHero() {
                 )}
               </AnimatePresence>
             </div>
+
+            {sliderImages && sliderImages.length > 1 && (
+              <div className="flex items-center justify-center gap-2 mt-5">
+                {sliderImages.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setSlideIndex(i)}
+                    aria-label={`Go to slide ${i + 1}`}
+                    className={`rounded-full transition-all duration-300 ${
+                      i === slideIndex
+                        ? "h-2 w-6 bg-primary"
+                        : "h-2 w-2 bg-black/15 hover:bg-black/30"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
