@@ -153,7 +153,7 @@ export function DashboardHero() {
     activeMedia.type === "image"
       ? activeMedia.src
       : activeMedia.type === "imageSlider"
-      ? activeMedia.images[0].src
+      ? activeMedia.images[Math.min(slideIndex, activeMedia.images.length - 1)].src
       : null;
   const currentSlide = sliderImages
     ? sliderImages[Math.min(slideIndex, sliderImages.length - 1)]
