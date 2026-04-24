@@ -84,19 +84,18 @@ export function SelfServiceKiosk() {
                 <img
                   src={kioskImage}
                   alt="Kiolyn self-service kiosk"
-                  className="relative w-auto max-w-none h-[520px] max-h-none object-contain block transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:scale-[1.03]"
+                  className="relative w-auto max-w-none h-[540px] max-h-none object-contain block rounded-[1.25rem] transition-all duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.02]"
                   style={{
-                    mixBlendMode: "multiply",
-                    filter:
-                      "drop-shadow(0 30px 60px rgba(0,0,0,0.15)) drop-shadow(0 10px 30px rgba(0,0,0,0.08))",
+                    boxShadow:
+                      "0 40px 80px rgba(0,0,0,0.18), 0 20px 40px rgba(0,0,0,0.10)",
                   }}
                 />
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 -bottom-3 w-3/5 h-10 pointer-events-none"
+                  className="absolute left-1/2 -translate-x-1/2 -bottom-5 w-[55%] h-10 pointer-events-none"
                   style={{
                     background:
                       "radial-gradient(ellipse at center, rgba(0,0,0,0.18), transparent 70%)",
-                    filter: "blur(20px)",
+                    filter: "blur(18px)",
                     zIndex: -1,
                   }}
                 />
