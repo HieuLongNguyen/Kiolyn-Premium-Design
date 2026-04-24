@@ -3,7 +3,6 @@ import {
   Settings2,
   CreditCard,
   RefreshCw,
-  TrendingUp,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import kioskImage from "@assets/image_1777024708032.png";
@@ -32,12 +31,6 @@ const features = [
     title: "Real-time menu sync",
     description:
       "Update items, pricing, and availability instantly across your POS and kiosk.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Higher average order value",
-    description:
-      "Promote upgrades, combos, and add-ons at the right moment during checkout.",
   },
 ];
 
