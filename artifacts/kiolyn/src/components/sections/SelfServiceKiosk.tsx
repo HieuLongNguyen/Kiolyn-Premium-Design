@@ -3,6 +3,8 @@ import {
   Settings2,
   CreditCard,
   RefreshCw,
+  TrendingUp,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -38,6 +40,18 @@ const rightFeatures: Feature[] = [
     title: "Real-time menu sync",
     description:
       "Update items, pricing, and availability instantly across your POS and kiosk.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Higher average order value",
+    description:
+      "Promote upgrades, combos, and add-ons at the right moment during checkout.",
+  },
+  {
+    icon: Workflow,
+    title: "Smoother operations",
+    description:
+      "Send orders directly to the kitchen or service team to reduce manual steps.",
   },
 ];
 
