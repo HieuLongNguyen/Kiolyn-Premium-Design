@@ -5,11 +5,18 @@ import {
   RefreshCw,
   TrendingUp,
   ChefHat,
+  type LucideIcon,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import kioskImage from "@assets/image_1777006861992.png";
 
-const features = [
+type Feature = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+};
+
+const rightFeatures: Feature[] = [
   {
     icon: Zap,
     title: "Faster ordering",
@@ -34,6 +41,9 @@ const features = [
     description:
       "Update items, pricing, and availability instantly across your POS and kiosk.",
   },
+];
+
+const leftBottomFeatures: Feature[] = [
   {
     icon: TrendingUp,
     title: "Higher average order value",
@@ -48,6 +58,23 @@ const features = [
   },
 ];
 
+function FeatureCard({ feature }: { feature: Feature }) {
+  const Icon = feature.icon;
+  return (
+    <div className="group h-full bg-white border border-black/[0.06] rounded-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-12px_rgba(1,139,143,0.18)] hover:border-primary/30">
+      <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+        <Icon size={20} strokeWidth={2} />
+      </div>
+      <h3 className="text-[15.5px] font-semibold text-foreground mb-1.5 tracking-[-0.005em]">
+        {feature.title}
+      </h3>
+      <p className="text-[13.5px] leading-[1.55] text-black/60">
+        {feature.description}
+      </p>
+    </div>
+  );
+}
+
 export function SelfServiceKiosk() {
   return (
     <section
@@ -59,8 +86,8 @@ export function SelfServiceKiosk() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_75%,rgba(1,139,143,0.04),transparent_55%)]" />
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 xl:gap-20 items-center">
-          <FadeIn direction="left" className="order-2 lg:order-1">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-12 xl:gap-16 items-start">
+          <FadeIn direction="left" className="lg:row-start-1 lg:col-start-1">
             <div className="relative flex items-center justify-center">
               <div
                 className="absolute inset-0 -m-8 rounded-[3rem] pointer-events-none"
@@ -70,17 +97,17 @@ export function SelfServiceKiosk() {
                   filter: "blur(30px)",
                 }}
               />
-              <div className="relative w-full max-w-[560px] rounded-3xl overflow-hidden bg-white border border-black/[0.05] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] p-3">
+              <div className="relative w-full max-w-[520px] rounded-3xl overflow-hidden bg-white border border-black/[0.05] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] p-3 flex items-center justify-center">
                 <img
                   src={kioskImage}
-                  alt="Kiolyn self-service kiosk welcome screen"
-                  className="w-full h-auto object-contain rounded-2xl block"
+                  alt="Kiolyn self-service kiosk"
+                  className="w-full h-auto max-h-[520px] object-contain rounded-2xl block"
                 />
               </div>
             </div>
           </FadeIn>
 
-          <div className="order-1 lg:order-2">
+          <div className="lg:row-start-1 lg:col-start-2">
             <FadeIn>
               <span className="inline-block text-[11px] font-semibold tracking-[0.18em] uppercase text-primary mb-5">
                 Kiosk Operations
@@ -91,32 +118,27 @@ export function SelfServiceKiosk() {
               >
                 Trusted by those who dictate culture
               </h2>
-              <p className="text-[16px] md:text-[17px] leading-[1.6] text-black/65 max-w-xl mb-10 md:mb-12">
+              <p className="text-[16px] md:text-[17px] leading-[1.6] text-black/65 max-w-xl mb-8">
                 Let customers order, customize, and pay on their own while your
                 team focuses on service quality and fulfillment.
               </p>
             </FadeIn>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-              {features.map((feature, i) => {
-                const Icon = feature.icon;
-                return (
-                  <FadeIn key={feature.title} delay={i * 80}>
-                    <div className="group h-full bg-white border border-black/[0.06] rounded-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-12px_rgba(1,139,143,0.18)] hover:border-primary/30">
-                      <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                        <Icon size={20} strokeWidth={2} />
-                      </div>
-                      <h3 className="text-[15.5px] font-semibold text-foreground mb-1.5 tracking-[-0.005em]">
-                        {feature.title}
-                      </h3>
-                      <p className="text-[13.5px] leading-[1.55] text-black/60">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </FadeIn>
-                );
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 mt-6">
+              {rightFeatures.map((feature, i) => (
+                <FadeIn key={feature.title} delay={i * 80}>
+                  <FeatureCard feature={feature} />
+                </FadeIn>
+              ))}
             </div>
+          </div>
+
+          <div className="lg:row-start-2 lg:col-start-1 grid grid-cols-1 gap-5 mt-2 lg:mt-6">
+            {leftBottomFeatures.map((feature, i) => (
+              <FadeIn key={feature.title} delay={i * 80}>
+                <FeatureCard feature={feature} />
+              </FadeIn>
+            ))}
           </div>
         </div>
       </div>
