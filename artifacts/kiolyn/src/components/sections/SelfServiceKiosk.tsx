@@ -95,7 +95,6 @@ export function SelfServiceKiosk() {
                   style={{
                     background: "transparent",
                     mixBlendMode: "multiply",
-                    filter: "drop-shadow(0 30px 45px rgba(0,0,0,0.12))",
                   }}
                 />
               </div>
