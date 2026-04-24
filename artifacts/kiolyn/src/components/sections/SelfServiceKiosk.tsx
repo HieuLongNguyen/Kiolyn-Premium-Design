@@ -61,7 +61,7 @@ const leftBottomFeatures: Feature[] = [
 function FeatureCard({ feature }: { feature: Feature }) {
   const Icon = feature.icon;
   return (
-    <div className="group h-full bg-white border border-black/[0.06] rounded-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-12px_rgba(1,139,143,0.18)] hover:border-primary/30">
+    <div className="group h-full min-h-[180px] bg-white border border-black/[0.06] rounded-2xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-12px_rgba(1,139,143,0.18)] hover:border-primary/30">
       <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
         <Icon size={20} strokeWidth={2} />
       </div>
@@ -101,7 +101,7 @@ export function SelfServiceKiosk() {
                 <img
                   src={kioskImage}
                   alt="Kiolyn self-service kiosk"
-                  className="relative w-full h-auto max-h-[520px] object-contain block transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:scale-[1.02]"
+                  className="relative w-full max-w-[420px] h-auto max-h-[520px] object-contain block scale-[1.15] transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:scale-[1.18]"
                   style={{
                     mixBlendMode: "multiply",
                     filter:
