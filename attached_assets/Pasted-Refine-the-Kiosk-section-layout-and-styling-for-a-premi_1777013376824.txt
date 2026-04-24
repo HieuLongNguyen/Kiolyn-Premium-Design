@@ -1,0 +1,151 @@
+Refine the Kiosk section layout and styling for a premium look.
+
+PART 1 — ALIGN LEFT CARDS WITH RIGHT GRID
+
+Problem:
+
+* The 2 cards under the kiosk image are not aligned with the 4 cards on the right
+* They feel disconnected
+
+Fix:
+
+* Make ALL cards (left + right) follow the same grid system
+
+Implementation:
+
+* Wrap BOTH columns in a shared grid system
+* Use consistent row alignment
+
+CSS:
+
+.section-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 32px;
+align-items: start;
+}
+
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 24px;
+}
+
+.left-bottom-cards {
+margin-top: 24px;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 24px;
+}
+
+Important:
+
+* The 2 cards under image must align horizontally with the bottom row of right cards
+* Same height, same spacing, same padding
+
+---
+
+PART 2 — REMOVE WHITE BACKGROUND FROM KIOSK IMAGE
+
+Problem:
+
+* Image has a white box background → looks fake
+
+Fix:
+
+* Make image feel embedded into UI
+
+Options:
+
+1. If PNG supports transparency → use directly
+2. If not → fake it with styling:
+
+.kiosk-image-container {
+background: transparent;
+padding: 0;
+}
+
+.kiosk-image {
+background: transparent;
+mix-blend-mode: multiply;
+}
+
+---
+
+PART 3 — ADD PREMIUM FLOATING EFFECT (APPLE STYLE)
+
+Goal:
+
+* Make kiosk feel like a real product floating
+
+CSS:
+
+.kiosk-wrapper {
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.kiosk-image {
+max-height: 520px;
+object-fit: contain;
+transform: translateY(0);
+transition: transform 0.6s ease, box-shadow 0.6s ease;
+
+/* soft floating shadow */
+box-shadow:
+0 30px 60px rgba(0, 0, 0, 0.15),
+0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.kiosk-wrapper:hover .kiosk-image {
+transform: translateY(-10px) scale(1.02);
+}
+
+---
+
+PART 4 — ADD FAKE DEPTH GLOW (VERY IMPORTANT)
+
+.kiosk-wrapper::after {
+content: "";
+position: absolute;
+bottom: -20px;
+width: 60%;
+height: 40px;
+background: radial-gradient(
+ellipse at center,
+rgba(0,0,0,0.15),
+transparent
+);
+filter: blur(20px);
+z-index: -1;
+}
+
+---
+
+PART 5 — OPTIONAL (HIGH-END EFFECT)
+
+Add subtle background glow:
+
+.kiosk-wrapper::before {
+content: "";
+position: absolute;
+width: 120%;
+height: 120%;
+background: radial-gradient(
+circle,
+rgba(0, 150, 136, 0.08),
+transparent 70%
+);
+z-index: -2;
+}
+
+---
+
+FINAL RESULT:
+
+* Cards align perfectly → clean SaaS layout
+* Image blends into UI (no ugly white box)
+* Kiosk looks like a floating premium product
+* Overall section feels like Stripe / Square level quality

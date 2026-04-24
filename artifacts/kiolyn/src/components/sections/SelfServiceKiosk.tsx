@@ -86,29 +86,41 @@ export function SelfServiceKiosk() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_75%,rgba(1,139,143,0.04),transparent_55%)]" />
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-12 xl:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
           <div className="flex flex-col gap-6">
             <FadeIn direction="left">
-              <div className="relative flex items-center justify-center">
+              <div className="kiosk-wrapper group relative flex items-center justify-center isolate py-6">
                 <div
-                  className="absolute inset-0 -m-8 rounded-[3rem] pointer-events-none"
+                  className="absolute inset-0 -m-10 pointer-events-none"
                   style={{
                     background:
-                      "radial-gradient(ellipse at center, rgba(1,139,143,0.12) 0%, rgba(1,139,143,0) 65%)",
-                    filter: "blur(30px)",
+                      "radial-gradient(circle at center, rgba(1,139,143,0.10), transparent 70%)",
+                    zIndex: -2,
                   }}
                 />
-                <div className="relative w-full max-w-[520px] rounded-3xl overflow-hidden bg-white border border-black/[0.05] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] p-3 flex items-center justify-center">
-                  <img
-                    src={kioskImage}
-                    alt="Kiolyn self-service kiosk"
-                    className="w-full h-auto max-h-[520px] object-contain rounded-2xl block"
-                  />
-                </div>
+                <img
+                  src={kioskImage}
+                  alt="Kiolyn self-service kiosk"
+                  className="relative w-full h-auto max-h-[520px] object-contain block transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:scale-[1.02]"
+                  style={{
+                    mixBlendMode: "multiply",
+                    filter:
+                      "drop-shadow(0 30px 60px rgba(0,0,0,0.15)) drop-shadow(0 10px 30px rgba(0,0,0,0.08))",
+                  }}
+                />
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 -bottom-3 w-3/5 h-10 pointer-events-none"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(0,0,0,0.18), transparent 70%)",
+                    filter: "blur(20px)",
+                    zIndex: -1,
+                  }}
+                />
               </div>
             </FadeIn>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
               {leftBottomFeatures.map((feature, i) => (
                 <FadeIn key={feature.title} delay={i * 80}>
                   <FeatureCard feature={feature} />
