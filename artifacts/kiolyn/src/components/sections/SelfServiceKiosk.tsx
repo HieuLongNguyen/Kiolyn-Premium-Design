@@ -89,7 +89,7 @@ export function SelfServiceKiosk() {
                 className="text-[2.4rem] md:text-[2.9rem] lg:text-[3.2rem] xl:text-[3.4rem] leading-[1.05] tracking-[0.005em] text-foreground mb-5"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                Self-service kiosks built for faster operations
+                Trusted by those who dictate culture
               </h2>
               <p className="text-[16px] md:text-[17px] leading-[1.6] text-black/65 max-w-xl mb-10 md:mb-12">
                 Let customers order, customize, and pay on their own while your
