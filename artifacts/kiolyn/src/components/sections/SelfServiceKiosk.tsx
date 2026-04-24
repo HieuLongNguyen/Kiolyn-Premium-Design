@@ -4,7 +4,6 @@ import {
   CreditCard,
   RefreshCw,
   TrendingUp,
-  ChefHat,
   type LucideIcon,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -49,12 +48,6 @@ const leftBottomFeatures: Feature[] = [
     title: "Higher average order value",
     description:
       "Promote upgrades, combos, and add-ons at the right moment during checkout.",
-  },
-  {
-    icon: ChefHat,
-    title: "Smoother operations",
-    description:
-      "Send orders directly to the kitchen or service team to reduce manual steps.",
   },
 ];
 
