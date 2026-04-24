@@ -1,0 +1,121 @@
+Redesign the current Kiosk Operations section to match the premium product showcase style from the reference mockup, while using my real uploaded kiosk image.
+
+Goal:
+
+* Kiosk product image on the left
+* Heading, description, and feature cards on the right
+* Remove the flat white image box look
+* Make the section feel more cinematic, premium, and modern
+
+Important:
+
+* Use the real uploaded kiosk image, not an AI-generated replacement
+* Do not alter, recreate, or distort the Kiolyn logo on the kiosk screen
+
+Layout:
+
+* Use a 2-column layout:
+
+  * Left column: kiosk image
+  * Right column: content and cards
+* Left column should feel like a product showcase area
+* Right column should contain:
+
+  * small label: “KIOSK OPERATIONS”
+  * heading
+  * description
+  * 4 feature cards in a 2x2 grid
+
+Image treatment:
+
+* Remove the white rectangular background/card behind the kiosk image
+* Make the kiosk image appear floating directly on the section background
+* Set the image wrapper background to transparent
+* Use object-fit: contain
+* Keep the kiosk large and sharp
+* Add a soft shadow/glow under and behind the kiosk
+
+Suggested styling:
+
+```css
+.kiosk-image-wrapper {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.kiosk-image {
+  width: auto;
+  height: 560px;
+  object-fit: contain;
+  filter: drop-shadow(0 40px 55px rgba(0,0,0,0.18));
+}
+```
+
+Background:
+
+* Use a subtle premium gradient across the whole section
+* Avoid the hard vertical split currently visible between left and right
+* Add a soft radial glow behind the kiosk image
+* Keep the background light, elegant, and consistent with the site
+
+Suggested background:
+
+```css
+.kiosk-section {
+  background:
+    radial-gradient(circle at 25% 45%, rgba(0,150,136,0.12), transparent 35%),
+    linear-gradient(135deg, #f7fbfb 0%, #eef6f6 45%, #f9fbfb 100%);
+}
+```
+
+Feature cards:
+
+* Keep 4 cards on the right in a 2x2 grid
+* White cards with soft shadow, rounded corners, and subtle border
+* Add gentle hover lift
+* Keep icons consistent teal
+
+Content:
+Label:
+KIOSK OPERATIONS
+
+Heading:
+Self-service kiosks built for faster operations
+
+Description:
+Let customers order, customize, and pay on their own while your team focuses on service quality and fulfillment.
+
+Cards:
+
+1. Faster ordering
+   Reduce waiting time by letting customers place orders directly from the kiosk.
+
+2. Easy customization
+   Guests can choose add-ons, modifiers, and preferences without slowing down staff.
+
+3. Seamless payments
+   Accept card, tap, and digital payments directly through the kiosk experience.
+
+4. Real-time menu sync
+   Update items, pricing, and availability instantly across your POS and kiosk.
+
+Animation:
+
+* Add subtle fade-up animation when section enters viewport
+* Add gentle hover lift on cards
+* Add subtle floating hover effect to kiosk image
+
+Responsive:
+
+* Desktop: 2 columns
+* Tablet/mobile: stack image first, then content and cards
+* Do not break spacing or layout
+
+Final result:
+The section should look like a premium SaaS product showcase: kiosk floating on the left, content/cards on the right, no white box behind the image, smooth background, strong visual balance.

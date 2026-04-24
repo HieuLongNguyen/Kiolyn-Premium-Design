@@ -62,35 +62,37 @@ export function SelfServiceKiosk() {
   return (
     <section
       id="kiosk"
-      className="relative py-24 md:py-32 bg-[#f7f8fa] overflow-hidden"
-      style={{ fontFamily: "'Inter', sans-serif" }}
+      className="relative py-24 md:py-32 overflow-hidden"
+      style={{
+        fontFamily: "'Inter', sans-serif",
+        background:
+          "radial-gradient(circle at 25% 45%, rgba(1,139,143,0.12), transparent 38%), linear-gradient(135deg, #f7fbfb 0%, #eef6f6 45%, #f9fbfb 100%)",
+      }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(1,139,143,0.05),transparent_55%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_75%,rgba(1,139,143,0.04),transparent_55%)]" />
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <FadeIn direction="left">
-            <div className="kiosk-wrapper group relative flex items-center justify-center py-6 min-h-[560px] overflow-visible">
+            <div className="kiosk-wrapper group relative flex items-center justify-center py-6 min-h-[600px] overflow-visible">
               <div
-                className="absolute inset-0 -m-10 pointer-events-none z-0"
+                className="absolute inset-0 -m-12 pointer-events-none z-0"
                 style={{
                   background:
-                    "radial-gradient(circle at center, rgba(1,139,143,0.12), transparent 70%)",
+                    "radial-gradient(circle at center, rgba(1,139,143,0.18), transparent 65%)",
                 }}
               />
               <div
-                className="absolute left-1/2 -translate-x-1/2 bottom-4 w-[55%] h-10 pointer-events-none z-0"
+                className="absolute left-1/2 -translate-x-1/2 bottom-4 w-[60%] h-12 pointer-events-none z-0"
                 style={{
                   background:
-                    "radial-gradient(ellipse at center, rgba(0,0,0,0.20), transparent 70%)",
-                  filter: "blur(20px)",
+                    "radial-gradient(ellipse at center, rgba(0,0,0,0.22), transparent 70%)",
+                  filter: "blur(24px)",
                 }}
               />
               <img
                 src={kioskImage}
                 alt="Kiolyn self-service kiosk"
-                className="relative z-10 w-auto max-w-none h-[520px] max-h-none object-contain block transition-transform duration-500 ease-out group-hover:-translate-y-2"
+                className="relative z-10 w-auto max-w-none h-[560px] max-h-none object-contain block transition-transform duration-500 ease-out group-hover:-translate-y-2"
                 style={{
                   background: "transparent",
                   mixBlendMode: "multiply",
@@ -108,7 +110,7 @@ export function SelfServiceKiosk() {
                 className="text-[2.4rem] md:text-[2.9rem] lg:text-[3.2rem] xl:text-[3.4rem] leading-[1.05] tracking-[0.005em] text-foreground mb-5"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                Trusted by those who dictate culture
+                Self-service kiosks built for faster operations
               </h2>
               <p className="text-[16px] md:text-[17px] leading-[1.6] text-black/65 max-w-xl mb-8">
                 Let customers order, customize, and pay on their own while your
