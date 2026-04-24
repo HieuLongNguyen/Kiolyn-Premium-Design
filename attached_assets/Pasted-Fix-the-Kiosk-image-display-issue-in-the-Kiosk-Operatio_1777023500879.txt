@@ -1,0 +1,105 @@
+Fix the Kiosk image display issue in the Kiosk Operations section.
+
+Current problem:
+
+* The kiosk image still has a visible white background
+* This is NOT from CSS — the white background is baked into the image itself
+* The result looks like a white box instead of a floating product
+
+Goal:
+
+* Make the kiosk appear as a clean floating product (Apple-style)
+* Remove the white background from the image
+* Blend it naturally into the section background
+
+Step 1 — Remove white background from image:
+
+* Detect and remove white or near-white background from the kiosk image
+* Convert the image to transparent background (PNG with alpha channel)
+* Use edge smoothing to avoid jagged cutouts
+* Preserve shadows and product edges
+
+If needed:
+
+* Use background removal technique (AI segmentation or mask)
+* Ensure logo and screen content remain unchanged
+
+Step 2 — Replace image source:
+
+* Use the new transparent PNG instead of the original image
+* Do NOT use the old image anymore
+
+Step 3 — Update layout styling:
+
+```css
+.kiosk-image-wrapper {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.kiosk-image {
+  height: 600px;
+  width: auto;
+  object-fit: contain;
+
+  /* floating effect */
+  filter: drop-shadow(0 50px 80px rgba(0,0,0,0.18));
+
+  /* subtle lift */
+  transform: translateY(0);
+  transition: all 0.5s ease;
+}
+
+.kiosk-image:hover {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 70px 100px rgba(0,0,0,0.22));
+}
+```
+
+Step 4 — Add background glow behind kiosk:
+
+```css
+.kiosk-left {
+  position: relative;
+}
+
+.kiosk-left::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0,150,136,0.15), transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.kiosk-image {
+  position: relative;
+  z-index: 1;
+}
+```
+
+Step 5 — Ensure section background is smooth:
+
+* Remove any vertical split background
+* Use a single gradient across the whole section
+
+```css
+.kiosk-section {
+  background: linear-gradient(135deg, #f7fbfb, #eef6f6);
+}
+```
+
+Final expectation:
+
+* No white box around the kiosk
+* Kiosk looks like it is floating in space
+* Smooth shadow + glow
+* Clean premium SaaS look like Stripe / Apple / Square
+
+Important:
+If the image still shows white background → it means the background was NOT removed correctly.
+In that case, redo Step 1 properly (this is the root cause).

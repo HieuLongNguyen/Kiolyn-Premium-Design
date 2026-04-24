@@ -6,7 +6,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import kioskImage from "@assets/image_1777022287468.png";
+import kioskImage from "@/assets/kiosk-transparent.png";
 
 type Feature = {
   icon: LucideIcon;
@@ -73,30 +73,18 @@ export function SelfServiceKiosk() {
       <div className="relative z-10 container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <FadeIn direction="left">
-            <div className="kiosk-wrapper group relative flex items-center justify-center py-6 min-h-[600px] overflow-visible">
+            <div className="kiosk-wrapper group relative flex items-center justify-center py-6 min-h-[640px] overflow-visible">
               <div
-                className="absolute inset-0 -m-12 pointer-events-none z-0"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none z-0"
                 style={{
                   background:
-                    "radial-gradient(circle at center, rgba(1,139,143,0.18), transparent 65%)",
-                }}
-              />
-              <div
-                className="absolute left-1/2 -translate-x-1/2 bottom-4 w-[60%] h-12 pointer-events-none z-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(0,0,0,0.22), transparent 70%)",
-                  filter: "blur(24px)",
+                    "radial-gradient(circle, rgba(1,139,143,0.18), transparent 70%)",
                 }}
               />
               <img
                 src={kioskImage}
                 alt="Kiolyn self-service kiosk"
-                className="relative z-10 w-auto max-w-none h-[560px] max-h-none object-contain block transition-transform duration-500 ease-out group-hover:-translate-y-2"
-                style={{
-                  background: "transparent",
-                  mixBlendMode: "multiply",
-                }}
+                className="kiosk-image relative z-10 w-auto max-w-none h-[600px] max-h-none object-contain block"
               />
             </div>
           </FadeIn>
