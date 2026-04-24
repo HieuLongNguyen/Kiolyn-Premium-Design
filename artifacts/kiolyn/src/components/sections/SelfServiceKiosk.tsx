@@ -3,7 +3,6 @@ import {
   Settings2,
   CreditCard,
   RefreshCw,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
@@ -42,15 +41,6 @@ const rightFeatures: Feature[] = [
   },
 ];
 
-const leftBottomFeatures: Feature[] = [
-  {
-    icon: TrendingUp,
-    title: "Higher average order value",
-    description:
-      "Promote upgrades, combos, and add-ons at the right moment during checkout.",
-  },
-];
-
 function FeatureCard({ feature }: { feature: Feature }) {
   const Icon = feature.icon;
   return (
@@ -80,7 +70,7 @@ export function SelfServiceKiosk() {
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col">
             <FadeIn direction="left">
               <div className="kiosk-wrapper group relative flex items-center justify-center isolate py-6 min-h-[560px] overflow-visible">
                 <div
@@ -112,14 +102,6 @@ export function SelfServiceKiosk() {
                 />
               </div>
             </FadeIn>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
-              {leftBottomFeatures.map((feature, i) => (
-                <FadeIn key={feature.title} delay={i * 80}>
-                  <FeatureCard feature={feature} />
-                </FadeIn>
-              ))}
-            </div>
           </div>
 
           <div>
