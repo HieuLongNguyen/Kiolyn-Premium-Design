@@ -5,7 +5,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import kioskImage from "@assets/image_1777024708032.png";
+import kioskImage from "@assets/image_1777025057839.png";
 
 const features = [
   {
