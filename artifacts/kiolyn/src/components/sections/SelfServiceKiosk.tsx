@@ -6,7 +6,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import kioskImage from "@assets/image_1777006861992.png";
+import kioskImage from "@assets/image_1777013912667.png";
 
 type Feature = {
   icon: LucideIcon;
