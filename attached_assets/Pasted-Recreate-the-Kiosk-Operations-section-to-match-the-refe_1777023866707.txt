@@ -1,0 +1,156 @@
+Recreate the Kiosk Operations section to match the reference layout and visual style I provided.
+
+Goal:
+Build a premium SaaS-style product showcase section with:
+
+* A kiosk product image on the left
+* Heading, subtitle, and feature cards on the right
+* Dark cinematic gradient background
+* Floating product effect
+* Clean modern layout
+
+Layout:
+
+* Use a 2-column layout on desktop
+* Left column: large kiosk image
+* Right column: content block + 4 feature cards
+* Keep generous spacing between columns
+* Align the kiosk vertically with the right-side content
+
+Left side image:
+
+* Use my uploaded kiosk image
+* Remove the white image background if possible
+* If the image has a baked-in white background, create/use a transparent PNG version
+* The kiosk should appear floating, not inside a white box
+* Add soft drop shadow and subtle glow behind the kiosk
+* Keep the kiosk large, sharp, and centered
+
+Image styling:
+
+```css
+.kiosk-image-wrapper {
+  background: transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kiosk-image {
+  height: 600px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 50px 80px rgba(0,0,0,0.22));
+  position: relative;
+  z-index: 2;
+}
+
+.kiosk-image-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+  filter: blur(20px);
+  z-index: 1;
+}
+```
+
+Background:
+
+* Use a dark premium gradient similar to the reference
+* Background should feel cinematic, not flat
+* Add subtle vertical light streaks / soft radial glow if possible
+* Keep the whole section unified, no hard split between left and right
+
+Suggested background:
+
+```css
+.kiosk-section {
+  background:
+    radial-gradient(circle at 22% 48%, rgba(255,255,255,0.18), transparent 35%),
+    radial-gradient(circle at 78% 18%, rgba(0,150,160,0.18), transparent 30%),
+    linear-gradient(135deg, #111819 0%, #243033 45%, #0f1516 100%);
+}
+```
+
+Right side content:
+Label:
+“KIOSK OPERATIONS”
+
+Heading:
+“Self-service kiosks built for faster operations”
+
+Subtitle:
+“Let customers order, customize, and pay on their own while your team focuses on service quality and fulfillment.”
+
+Feature cards:
+Create 4 cards in a 2x2 grid.
+
+1. Faster ordering
+   Reduce waiting time by letting customers place orders directly from the kiosk.
+
+2. Easy customization
+   Guests can choose add-ons, modifiers, and preferences without slowing down staff.
+
+3. Seamless payments
+   Accept card, tap, and digital payments directly through the kiosk experience.
+
+4. Real-time menu sync
+   Update items, pricing, and availability instantly across your POS and kiosk.
+
+Card styling:
+
+* White / frosted white cards
+* Rounded corners
+* Soft shadow
+* Subtle border
+* Teal icons
+* Clean spacing
+* Hover lift effect
+
+Suggested card CSS:
+
+```css
+.feature-card {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.16);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.22);
+}
+```
+
+Typography:
+
+* Use Inter for body text
+* Use the current bold condensed heading font if already used on the site
+* Heading should be strong, bold, and high contrast
+* Keep text readable on dark background
+
+Animations:
+
+* Add subtle fade-up animation when section enters viewport
+* Add soft hover lift to cards
+* Add very subtle floating hover effect to kiosk image
+
+Responsive:
+
+* Desktop: 2 columns
+* Tablet/mobile: stack image first, then content/cards
+* On mobile, feature cards should become 1 column
+
+Important:
+
+* Match the reference layout and feeling as closely as possible
+* Do not use AI-generated kiosk image
+* Use the real uploaded kiosk image with correct Kiolyn logo
+* Remove the white box/background around the kiosk if possible
+* Keep the final section premium, cinematic, and product-focused

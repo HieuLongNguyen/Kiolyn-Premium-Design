@@ -349,14 +349,14 @@ html {
   transition: none;
 }
 
-.kiosk-image {
-  filter: drop-shadow(0 50px 80px rgba(0, 0, 0, 0.18));
+.kiosk-image-dark {
+  filter: drop-shadow(0 50px 80px rgba(0, 0, 0, 0.55));
   transform: translateY(0);
   transition: transform 0.5s ease, filter 0.5s ease;
   will-change: transform, filter;
 }
 
-.kiosk-wrapper:hover .kiosk-image {
+.kiosk-wrapper:hover .kiosk-image-dark {
   transform: translateY(-10px);
-  filter: drop-shadow(0 70px 100px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 70px 100px rgba(0, 0, 0, 0.65));
 }
