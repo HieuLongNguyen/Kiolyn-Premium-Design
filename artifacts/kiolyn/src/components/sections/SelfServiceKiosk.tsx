@@ -87,27 +87,37 @@ export function SelfServiceKiosk() {
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-12 xl:gap-16 items-start">
-          <FadeIn direction="left" className="lg:row-start-1 lg:col-start-1">
-            <div className="relative flex items-center justify-center">
-              <div
-                className="absolute inset-0 -m-8 rounded-[3rem] pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(1,139,143,0.12) 0%, rgba(1,139,143,0) 65%)",
-                  filter: "blur(30px)",
-                }}
-              />
-              <div className="relative w-full max-w-[520px] rounded-3xl overflow-hidden bg-white border border-black/[0.05] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] p-3 flex items-center justify-center">
-                <img
-                  src={kioskImage}
-                  alt="Kiolyn self-service kiosk"
-                  className="w-full h-auto max-h-[520px] object-contain rounded-2xl block"
+          <div className="flex flex-col gap-6">
+            <FadeIn direction="left">
+              <div className="relative flex items-center justify-center">
+                <div
+                  className="absolute inset-0 -m-8 rounded-[3rem] pointer-events-none"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(1,139,143,0.12) 0%, rgba(1,139,143,0) 65%)",
+                    filter: "blur(30px)",
+                  }}
                 />
+                <div className="relative w-full max-w-[520px] rounded-3xl overflow-hidden bg-white border border-black/[0.05] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] p-3 flex items-center justify-center">
+                  <img
+                    src={kioskImage}
+                    alt="Kiolyn self-service kiosk"
+                    className="w-full h-auto max-h-[520px] object-contain rounded-2xl block"
+                  />
+                </div>
               </div>
-            </div>
-          </FadeIn>
+            </FadeIn>
 
-          <div className="lg:row-start-1 lg:col-start-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {leftBottomFeatures.map((feature, i) => (
+                <FadeIn key={feature.title} delay={i * 80}>
+                  <FeatureCard feature={feature} />
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+
+          <div>
             <FadeIn>
               <span className="inline-block text-[11px] font-semibold tracking-[0.18em] uppercase text-primary mb-5">
                 Kiosk Operations
@@ -131,14 +141,6 @@ export function SelfServiceKiosk() {
                 </FadeIn>
               ))}
             </div>
-          </div>
-
-          <div className="lg:row-start-2 lg:col-start-1 grid grid-cols-1 gap-5 mt-2 lg:mt-6">
-            {leftBottomFeatures.map((feature, i) => (
-              <FadeIn key={feature.title} delay={i * 80}>
-                <FeatureCard feature={feature} />
-              </FadeIn>
-            ))}
           </div>
         </div>
       </div>
