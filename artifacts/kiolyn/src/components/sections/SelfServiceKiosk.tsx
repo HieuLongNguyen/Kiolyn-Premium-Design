@@ -84,10 +84,10 @@ export function SelfServiceKiosk() {
                 <img
                   src={kioskImage}
                   alt="Kiolyn self-service kiosk"
-                  className="relative w-auto max-w-none h-[540px] max-h-none object-contain block rounded-[1.25rem] transition-all duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.02]"
+                  className="relative w-auto max-w-none h-[520px] max-h-none object-contain block transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.02]"
                   style={{
-                    boxShadow:
-                      "0 40px 80px rgba(0,0,0,0.18), 0 20px 40px rgba(0,0,0,0.10)",
+                    background: "transparent",
+                    mixBlendMode: "multiply",
                   }}
                 />
                 <div
