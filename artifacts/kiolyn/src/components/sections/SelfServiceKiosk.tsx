@@ -89,7 +89,7 @@ export function SelfServiceKiosk() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
           <div className="flex flex-col gap-6">
             <FadeIn direction="left">
-              <div className="kiosk-wrapper group relative flex items-center justify-center isolate py-6">
+              <div className="kiosk-wrapper group relative flex items-center justify-center isolate py-6 min-h-[560px] overflow-visible">
                 <div
                   className="absolute inset-0 -m-10 pointer-events-none"
                   style={{
@@ -101,7 +101,7 @@ export function SelfServiceKiosk() {
                 <img
                   src={kioskImage}
                   alt="Kiolyn self-service kiosk"
-                  className="relative w-full max-w-[420px] h-auto max-h-[520px] object-contain block scale-[1.15] transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:scale-[1.18]"
+                  className="relative w-auto max-w-none h-[520px] max-h-none object-contain block transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:scale-[1.03]"
                   style={{
                     mixBlendMode: "multiply",
                     filter:
