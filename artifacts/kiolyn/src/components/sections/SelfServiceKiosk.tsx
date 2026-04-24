@@ -45,7 +45,7 @@ export function SelfServiceKiosk() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_75%,rgba(1,139,143,0.04),transparent_55%)]" />
 
       <div className="relative z-10 container mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 xl:gap-20 items-center">
           <FadeIn direction="left" className="order-2 lg:order-1">
             <div className="relative flex items-center justify-center">
               <div
@@ -59,7 +59,7 @@ export function SelfServiceKiosk() {
               <img
                 src={kioskImage}
                 alt="Kiolyn self-service kiosk welcome screen"
-                className="relative w-full max-w-[560px] h-auto object-contain block"
+                className="relative w-full max-w-[720px] lg:max-w-none h-auto object-contain block"
                 style={{
                   filter: "drop-shadow(0 30px 50px rgba(0,0,0,0.18))",
                 }}
