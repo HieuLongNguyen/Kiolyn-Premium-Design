@@ -70,13 +70,14 @@ export function SelfServiceKiosk() {
                   filter: "blur(30px)",
                 }}
               />
-              <div className="relative w-full max-w-[560px] rounded-3xl overflow-hidden bg-white border border-black/[0.05] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] p-3">
-                <img
-                  src={kioskImage}
-                  alt="Kiolyn self-service kiosk welcome screen"
-                  className="w-full h-auto object-contain rounded-2xl block"
-                />
-              </div>
+              <img
+                src={kioskImage}
+                alt="Kiolyn self-service kiosk welcome screen"
+                className="relative w-full max-w-[560px] h-auto object-contain block"
+                style={{
+                  filter: "drop-shadow(0 30px 50px rgba(0,0,0,0.18))",
+                }}
+              />
             </div>
           </FadeIn>
 
