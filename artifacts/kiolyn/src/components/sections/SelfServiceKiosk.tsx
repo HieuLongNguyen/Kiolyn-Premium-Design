@@ -7,7 +7,7 @@ import {
   ChefHat,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import kioskImage from "@assets/image_1777024514594.png";
+import kioskImage from "@assets/image_1777024708032.png";
 
 const features = [
   {
