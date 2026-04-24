@@ -38,10 +38,13 @@ export function SelfServiceKiosk() {
   return (
     <section
       id="kiosk"
-      className="relative py-24 md:py-32 overflow-hidden"
+      className="relative py-24 md:py-32 bg-[#f7f8fa] overflow-hidden"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_30%,rgba(1,139,143,0.05),transparent_55%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_75%,rgba(1,139,143,0.04),transparent_55%)]" />
+
+      <div className="relative z-10 container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 xl:gap-20 items-center">
           <FadeIn direction="left" className="order-2 lg:order-1">
             <div className="flex items-center justify-center">
