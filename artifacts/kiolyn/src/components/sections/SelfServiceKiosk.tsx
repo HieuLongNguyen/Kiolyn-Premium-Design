@@ -72,31 +72,30 @@ export function SelfServiceKiosk() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
           <div className="flex flex-col">
             <FadeIn direction="left">
-              <div className="kiosk-wrapper group relative flex items-center justify-center isolate py-6 min-h-[560px] overflow-visible">
+              <div className="kiosk-wrapper group relative flex items-center justify-center py-6 min-h-[560px] overflow-visible">
                 <div
-                  className="absolute inset-0 -m-10 pointer-events-none"
+                  className="absolute inset-0 -m-10 pointer-events-none z-0"
                   style={{
                     background:
                       "radial-gradient(circle at center, rgba(1,139,143,0.10), transparent 70%)",
-                    zIndex: -2,
+                  }}
+                />
+                <div
+                  className="absolute left-1/2 -translate-x-1/2 bottom-2 w-[55%] h-10 pointer-events-none z-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse at center, rgba(0,0,0,0.18), transparent 70%)",
+                    filter: "blur(18px)",
                   }}
                 />
                 <img
                   src={kioskImage}
                   alt="Kiolyn self-service kiosk"
-                  className="relative w-auto max-w-none h-[520px] max-h-none object-contain block transition-transform duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.02]"
+                  className="relative z-10 w-auto max-w-none h-[520px] max-h-none object-contain block transition-transform duration-400 ease-out group-hover:-translate-y-2"
                   style={{
                     background: "transparent",
                     mixBlendMode: "multiply",
-                  }}
-                />
-                <div
-                  className="absolute left-1/2 -translate-x-1/2 -bottom-5 w-[55%] h-10 pointer-events-none"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse at center, rgba(0,0,0,0.18), transparent 70%)",
-                    filter: "blur(18px)",
-                    zIndex: -1,
+                    filter: "drop-shadow(0 30px 45px rgba(0,0,0,0.12))",
                   }}
                 />
               </div>
