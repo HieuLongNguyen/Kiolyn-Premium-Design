@@ -130,7 +130,7 @@ export function Navbar() {
               className="hidden sm:block px-5 py-2 text-[13px] font-medium bg-white text-[#1a1a2e] rounded-full hover:bg-white/90 transition-colors nav-cta"
               data-testid="btn-get-started"
             >
-              Get Started
+              Request a Demo
             </a>
 
             <button
@@ -201,7 +201,7 @@ export function Navbar() {
               }`}
               style={{ transitionDelay: mobileOpen ? `${150 + navItems.length * 60}ms` : "0ms" }}
             >
-              Get Started
+              Request a Demo
             </a>
           </div>
         </nav>
