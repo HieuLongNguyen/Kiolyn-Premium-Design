@@ -127,13 +127,6 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="hidden lg:block text-[13px] font-medium tracking-wide transition-colors px-4 py-2 nav-link"
-              data-testid="link-signin"
-            >
-              Sign In
-            </a>
-            <a
-              href="#contact"
               className="hidden sm:block px-5 py-2 text-[13px] font-medium bg-white text-[#1a1a2e] rounded-full hover:bg-white/90 transition-colors nav-cta"
               data-testid="btn-get-started"
             >
@@ -203,20 +196,10 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className={`text-sm font-medium text-white/60 hover:text-white transition-all duration-500 ${
-                mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
-              }`}
-              style={{ transitionDelay: mobileOpen ? `${150 + navItems.length * 60}ms` : "0ms" }}
-            >
-              Sign In
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
               className={`inline-block text-center px-6 py-3 text-sm font-medium bg-white text-black rounded-full hover:bg-white/90 transition-all duration-500 ${
                 mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
               }`}
-              style={{ transitionDelay: mobileOpen ? `${150 + (navItems.length + 1) * 60}ms` : "0ms" }}
+              style={{ transitionDelay: mobileOpen ? `${150 + navItems.length * 60}ms` : "0ms" }}
             >
               Get Started
             </a>
