@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { Utensils, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
+import { Utensils, Sparkles, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import foodKitchenImage from "@assets/image_1776929185888.png";
 import beautyBookingImage from "@assets/image_1776762510622.png";
-import servicesDashboardImage from "@assets/image_1776762786811.png";
 import othersDashboardImage from "@assets/image_1776763039832.png";
 
 type FeatureMedia =
@@ -64,24 +63,6 @@ const features: Feature[] = [
       type: "image",
       src: beautyBookingImage,
       alt: "Kiolyn Beauty & Wellness booking management dashboard",
-    },
-  },
-  {
-    key: "services",
-    label: "Services",
-    icon: <Briefcase size={18} />,
-    content:
-      "Manage your business from anywhere with versatile invoicing tools designed to help you get paid faster. Stay on top of your work and present a polished, professional image—even for complex projects.",
-    closing: "Easily handle key features such as:",
-    bullets: [
-      "Creating invoices and estimates",
-      "Managing contracts",
-      "Tracking payments in real time",
-    ],
-    media: {
-      type: "image",
-      src: servicesDashboardImage,
-      alt: "Kiolyn Service Dashboard with appointments and staff performance",
     },
   },
   {
