@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { Utensils, ShoppingBag, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
+import { Utensils, Sparkles, Briefcase, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import foodKitchenImage from "@assets/image_1776929185888.png";
 import beautyBookingImage from "@assets/image_1776762510622.png";
-import retailDashboardImage from "@assets/image_1776762624302.png";
 import servicesDashboardImage from "@assets/image_1776762786811.png";
 import othersDashboardImage from "@assets/image_1776763039832.png";
 
@@ -47,24 +46,6 @@ const features: Feature[] = [
         { src: foodPosImage, alt: "Kiolyn restaurant POS dine-in floor view" },
         { src: foodKitchenImage, alt: "Kiolyn Kitchen Display System with active orders" },
       ],
-    },
-  },
-  {
-    key: "retail",
-    label: "Retail",
-    icon: <ShoppingBag size={18} />,
-    content:
-      "Enhance your POS with advanced inventory tools to efficiently run your retail business across multiple locations and sales channels. Access in-depth reports at any time to identify opportunities for growth.",
-    closing: "Quickly take advantage of features such as:",
-    bullets: [
-      "Automatic low-stock notifications",
-      "Seamless integration between in-store and online sales",
-      "Detailed vendor performance reports",
-    ],
-    media: {
-      type: "image",
-      src: retailDashboardImage,
-      alt: "Kiolyn Retail Dashboard with sales overview and top selling products",
     },
   },
   {
