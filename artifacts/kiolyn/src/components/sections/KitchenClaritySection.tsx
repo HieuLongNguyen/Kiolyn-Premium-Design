@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import kioskImage from "@assets/image_1777025057839_transparent.png";
+import posDashboardImage from "@assets/image_1777371450311.png";
 
 /* ----------------------------- Shared data ----------------------------- */
 
@@ -397,8 +398,18 @@ function SlideOrderSources() {
 
       {/* POS Dashboard centered */}
       <FadeIn className="flex justify-center">
-        <div className="w-full max-w-3xl">
-          <PosDashboardMockup />
+        <div className="w-full max-w-[760px]">
+          <img
+            src={posDashboardImage}
+            alt="Kiolyn POS pickup dashboard showing live order list"
+            data-testid="pos-dashboard-image"
+            className="block w-full h-auto"
+            style={{
+              objectFit: "contain",
+              borderRadius: "18px",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.12)",
+            }}
+          />
 
           {/* All orders sync label */}
           <div className="mt-7 flex flex-col items-center text-center">
