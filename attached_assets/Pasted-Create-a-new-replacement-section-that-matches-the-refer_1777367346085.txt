@@ -1,0 +1,90 @@
+Create a new replacement section that matches the reference image layout as closely as possible.
+
+Goal:
+Design a clean POS/Kiosk workflow section with:
+
+* Big bold headline on the left/top
+* Feature benefits stacked on the left
+* Large kiosk product image on the right
+* Small label under the kiosk
+* Light background, teal accent, and premium SaaS styling
+
+Section headline:
+ALL ORDERS.
+ONE PLACE.
+TOTAL KITCHEN CLARITY.
+
+Style:
+
+* Use bold condensed uppercase font for the headline
+* Make “TOTAL KITCHEN CLARITY.” teal
+* Keep “ALL ORDERS. ONE PLACE.” black/dark
+
+Subtitle:
+From kiosk, online ordering, dine-in, and delivery — every order flows into one kitchen display. Cook smarter. Serve faster.
+
+Left feature list:
+
+1. REAL-TIME VISIBILITY
+   Orders appear instantly as they’re placed.
+
+2. SMART ORGANIZATION
+   Orders are grouped by status and priority.
+
+3. EASY TRACKING
+   Track preparation time and order progress.
+
+4. FEWER MISTAKES
+   Clear display reduces missed or duplicate orders.
+
+Feature styling:
+
+* Stack feature items vertically
+* Each item has a teal icon inside a soft light-teal rounded square
+* Text sits to the right of the icon
+* Title uppercase, small, bold
+* Description smaller and muted
+
+Right visual:
+
+* Add the uploaded kiosk image
+* Place it large on the right side
+* Remove any background around the kiosk if possible
+* Use transparent PNG if available
+* Add soft shadow under the kiosk
+* Keep kiosk sharp and centered
+
+Kiosk label:
+SELF-SERVICE KIOSK
+
+* Place centered under the kiosk image
+* Teal uppercase
+* Bold condensed style
+
+Layout:
+
+* Desktop:
+
+  * left column: headline, subtitle, feature list
+  * right column: kiosk image
+* Keep the composition very close to the reference image
+* Light background: #f6fbfb or similar
+* Add generous whitespace
+* Keep content vertically balanced
+
+Responsive:
+
+* Tablet/mobile:
+
+  * Stack headline first
+  * Then kiosk image
+  * Then feature list
+* Ensure text remains readable
+
+Important:
+
+* This section should be reusable so I can replace an existing section with it
+* Do not affect other sections
+* Match the reference image style closely
+* Use my uploaded kiosk image asset, not an AI-generated one
+* Keep the Kiolyn logo on the kiosk unchanged
