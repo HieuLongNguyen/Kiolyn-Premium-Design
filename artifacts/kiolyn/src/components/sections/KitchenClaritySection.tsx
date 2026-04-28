@@ -17,6 +17,7 @@ import {
 import { FadeIn } from "@/components/ui/FadeIn";
 import kioskImage from "@assets/image_1777025057839_transparent.png";
 import posDashboardImage from "@assets/image_1777371450311.png";
+import kdsDisplayImage from "@assets/image_1777371675247.png";
 
 /* ----------------------------- Shared data ----------------------------- */
 
@@ -615,8 +616,18 @@ function SlideKitchenDisplay() {
 
       {/* KDS Monitor */}
       <FadeIn className="flex justify-center">
-        <div className="w-full max-w-4xl">
-          <KdsMonitorMockup />
+        <div className="w-full max-w-[820px]">
+          <img
+            src={kdsDisplayImage}
+            alt="Kiolyn Kitchen Display showing in-progress orders"
+            data-testid="kds-display-image"
+            className="block w-full h-auto"
+            style={{
+              objectFit: "contain",
+              borderRadius: "18px",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.12)",
+            }}
+          />
         </div>
       </FadeIn>
 
