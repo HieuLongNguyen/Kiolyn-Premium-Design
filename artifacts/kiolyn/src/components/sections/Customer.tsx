@@ -2,6 +2,12 @@ import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react
 import { FadeIn } from "@/components/ui/FadeIn";
 import customerLogo from "@assets/image_1777357040587.png";
 import sarahLogo from "@assets/image_1777357229574.png";
+import marcusLogo from "@assets/image_1777357898232.png";
+
+const inlineAuthorLogos: Record<string, string> = {
+  "Sarah L.": sarahLogo,
+  "Marcus R.": marcusLogo,
+};
 
 const testimonials = [
   {
@@ -124,7 +130,8 @@ export function Customer() {
             >
               {testimonials.map((t, i) => {
                 const inView = i >= start && i < start + visibleCount;
-                const isSarah = t.author === "Sarah L.";
+                const inlineLogo = inlineAuthorLogos[t.author];
+                const hasInlineLogo = Boolean(inlineLogo);
                 return (
                   <div
                     key={i}
@@ -136,7 +143,7 @@ export function Customer() {
                     className="bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm"
                   >
                     <div className="flex items-start gap-5 h-full">
-                      {!isSarah && (
+                      {!hasInlineLogo && (
                         <div
                           className="shrink-0 mt-1 flex items-center justify-center bg-primary/10 rounded-[10px] p-2 w-12 h-12 overflow-hidden transition-transform duration-300 ease-out hover:scale-[1.03]"
                           data-testid={`testimonial-logo-${i}`}
@@ -174,23 +181,23 @@ export function Customer() {
                         >
                           "{t.quote}"
                         </p>
-                        {isSarah ? (
+                        {hasInlineLogo ? (
                           <div className="flex items-center gap-4">
                             <span
-                              data-testid="sarah-inline-logo-badge"
+                              data-testid={`author-inline-logo-badge-${i}`}
                               className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden"
                               style={{ width: "64px", height: "64px", padding: "6px" }}
                             >
                               <img
-                                src={sarahLogo}
-                                alt="Rice Barn"
+                                src={inlineLogo}
+                                alt={`${t.author} brand logo`}
                                 loading="lazy"
                                 onError={(e) => {
                                   const img = e.currentTarget;
                                   const badge = img.parentElement;
                                   if (badge) badge.style.display = "none";
                                 }}
-                                data-testid="sarah-inline-logo"
+                                data-testid={`author-inline-logo-${i}`}
                                 className="block w-full h-full object-contain opacity-95"
                               />
                             </span>
