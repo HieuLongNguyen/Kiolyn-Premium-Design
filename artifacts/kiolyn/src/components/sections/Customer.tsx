@@ -3,10 +3,12 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import customerLogo from "@assets/image_1777357040587.png";
 import sarahLogo from "@assets/image_1777357229574.png";
 import marcusLogo from "@assets/image_1777357898232.png";
+import sayokoLogo from "@assets/image_1777358096599.png";
 
 const inlineAuthorLogos: Record<string, string> = {
   "Sarah L.": sarahLogo,
   "Marcus R.": marcusLogo,
+  "Sayoko": sayokoLogo,
 };
 
 const testimonials = [
