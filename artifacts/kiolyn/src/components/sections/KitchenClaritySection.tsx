@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, type PanInfo, type Variants } from "framer-motion";
 import {
   Activity,
@@ -7,7 +7,6 @@ import {
   BarChart3,
   Bike,
   ChefHat,
-  ChevronRight,
   Globe,
   LayoutGrid,
   ListChecks,
@@ -267,8 +266,11 @@ export function KitchenClaritySection({ withTopPadding = false }: KitchenClarity
             <ArrowRight size={16} strokeWidth={2.25} />
           </button>
         </div>
+      </div>
 
-        {/* Static "How it works" summary strip — persistent across slides */}
+      {/* Static "How it works" summary strip — persistent across slides.
+          Wider than the carousel container per design spec. */}
+      <div className="container relative z-10 mx-auto px-6 md:px-10 mt-12 md:mt-16 max-w-[1360px]">
         <HowItWorksSummary />
       </div>
     </section>
@@ -332,111 +334,108 @@ function HowItWorksSummary() {
   return (
     <div
       data-testid="how-it-works-summary"
-      className="mt-12 md:mt-16 bg-white rounded-2xl border border-black/[0.06] shadow-[0_18px_44px_-22px_rgba(0,0,0,0.18)] p-6 md:p-8 lg:p-10"
+      className="bg-white rounded-[18px] border border-black/[0.06] shadow-[0_18px_44px_-22px_rgba(0,0,0,0.18)] px-5 py-5 md:px-7 md:py-[22px]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_1px_1fr] gap-8 lg:gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-[2.1fr_1px_1fr] gap-6 lg:gap-7 items-center">
         {/* Left: process flow */}
-        <div data-testid="how-it-works-flow">
+        <div data-testid="how-it-works-flow" className="min-w-0">
           <h3
-            className="text-[1.4rem] md:text-[1.55rem] tracking-[0.02em] text-foreground"
+            className="text-[1.25rem] md:text-[1.4rem] tracking-[0.02em] text-foreground leading-none"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             HOW IT WORKS
           </h3>
 
-          <ol className="mt-6 flex flex-col lg:flex-row lg:items-start lg:gap-2 gap-4">
+          {/* Horizontal steps row with arrows between */}
+          <div className="mt-4 flex items-center gap-3 lg:gap-3.5 overflow-x-auto lg:overflow-visible -mx-1 px-1" data-no-drag="true">
             {howItWorksSteps.map((step, i) => {
               const Icon = step.icon;
               return (
-                <li
-                  key={step.title}
-                  data-testid={`how-it-works-step-${i}`}
-                  className="flex lg:flex-col items-start lg:items-center gap-3 lg:gap-2 lg:flex-1 lg:text-center"
-                >
-                  <span
-                    aria-hidden
-                    className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15"
+                <Fragment key={step.title}>
+                  <div
+                    data-testid={`how-it-works-step-${i}`}
+                    className="flex items-start gap-2.5 lg:flex-1 lg:min-w-0 shrink-0 lg:shrink w-[210px] lg:w-auto"
                   >
-                    <Icon size={18} strokeWidth={2} />
-                  </span>
-                  <div className="min-w-0">
-                    <p
-                      className="text-[11px] font-semibold tracking-[0.08em] text-primary uppercase leading-tight"
-                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    <span
+                      aria-hidden
+                      className="shrink-0 inline-flex items-center justify-center w-[42px] h-[42px] rounded-[10px] bg-primary/10 text-primary ring-1 ring-primary/15"
                     >
-                      {step.title}
-                    </p>
-                    <p
-                      className="mt-1 text-[12.5px] leading-snug text-black/55"
-                      style={{ fontFamily: "'Inter', sans-serif" }}
-                    >
-                      {step.desc}
-                    </p>
+                      <Icon size={17} strokeWidth={2} />
+                    </span>
+                    <div className="min-w-0">
+                      <p
+                        className="text-[11px] font-semibold tracking-[0.06em] text-primary uppercase leading-[1.1]"
+                        style={{ fontFamily: "'Inter', sans-serif" }}
+                      >
+                        {step.title}
+                      </p>
+                      <p
+                        className="mt-1 text-[12px] leading-[1.35] text-black/55"
+                        style={{ fontFamily: "'Inter', sans-serif" }}
+                      >
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
 
                   {i < howItWorksSteps.length - 1 && (
-                    <ChevronRight
+                    <ArrowRight
                       aria-hidden
                       size={16}
                       strokeWidth={2.25}
-                      className="hidden lg:block self-center text-black/20 mt-2 shrink-0"
+                      className="shrink-0 text-primary/75 self-center"
+                      data-testid={`how-it-works-arrow-${i}`}
                     />
                   )}
-                </li>
+                </Fragment>
               );
             })}
-          </ol>
+          </div>
         </div>
 
         {/* Vertical divider (desktop) / horizontal (mobile) */}
-        <div
-          aria-hidden
-          className="hidden lg:block w-px bg-black/[0.07]"
-        />
-        <div
-          aria-hidden
-          className="lg:hidden h-px w-full bg-black/[0.07]"
-        />
+        <div aria-hidden className="hidden lg:block w-px self-stretch bg-black/[0.07]" />
+        <div aria-hidden className="lg:hidden h-px w-full bg-black/[0.07]" />
 
         {/* Right: value summary */}
-        <div data-testid="how-it-works-values">
+        <div data-testid="how-it-works-values" className="min-w-0">
           <h3
-            className="text-[1.4rem] md:text-[1.55rem] tracking-[0.02em] text-foreground"
+            className="text-[1.1rem] md:text-[1.2rem] tracking-[0.02em] text-foreground leading-[1.1]"
             style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             ONE SYSTEM. EVERY ORDER. <span className="text-primary">TOTAL CONTROL.</span>
           </h3>
           <p
-            className="mt-2 text-[13.5px] text-black/60"
+            className="mt-1.5 text-[12.5px] text-black/60 leading-snug"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             Kiolyn connects your front-of-house and kitchen seamlessly.
           </p>
 
-          <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <ul className="mt-3 grid grid-cols-2 gap-y-3.5 gap-x-[18px]">
             {valueItems.map((v, i) => {
               const Icon = v.icon;
               return (
                 <li
                   key={v.title}
                   data-testid={`how-it-works-value-${i}`}
-                  className="flex items-start gap-3"
+                  className="flex items-start gap-2.5 min-w-0"
                 >
                   <span
                     aria-hidden
-                    className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15"
+                    className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15"
                   >
-                    <Icon size={15} strokeWidth={2} />
+                    <Icon size={13} strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
                     <p
-                      className="text-[13px] font-semibold text-foreground leading-tight"
+                      className="text-[12.5px] font-semibold text-foreground leading-tight"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       {v.title}
                     </p>
                     <p
-                      className="mt-0.5 text-[12.5px] text-black/55 leading-snug"
+                      className="mt-0.5 text-[11.5px] text-black/55 leading-snug"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       {v.desc}

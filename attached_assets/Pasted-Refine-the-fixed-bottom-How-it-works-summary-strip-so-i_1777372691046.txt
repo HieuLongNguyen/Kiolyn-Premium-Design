@@ -1,0 +1,163 @@
+Refine the fixed bottom “How it works” summary strip so it looks much closer to the reference image.
+
+Current issue:
+
+* Items are too vertical and tall
+* The layout feels stacked instead of horizontal
+* Arrows are not placed clearly between steps
+* Content should fit better in one single row
+
+Goal:
+
+* Make the whole strip more horizontal and compact
+* Keep all main content on one row on desktop
+* Add clear arrow icons between steps
+* Match the reference image more closely
+
+Layout requirements:
+
+1. Main container
+
+* Keep the white rounded card container
+* Make it wider and shorter
+* Reduce vertical padding
+* Use horizontal layout
+
+Suggested:
+
+```css
+.workflow-strip {
+  max-width: 1360px;
+  padding: 22px 28px;
+  border-radius: 18px;
+}
+```
+
+2. Overall structure
+
+* Use a 2-column horizontal layout:
+
+  * Left section: HOW IT WORKS flow
+  * Right section: ONE SYSTEM summary
+* Both sections should sit on the same horizontal row
+
+Suggested:
+
+```css
+.workflow-strip-inner {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+```
+
+3. Left “How it works” section
+
+* Title “HOW IT WORKS” stays top-left
+* Under the title, all 5 steps must be in one horizontal row
+* Each step should be compact:
+
+  * icon box
+  * title
+  * short description
+* Add arrow icons BETWEEN the steps, not below them
+
+Suggested structure:
+
+```html
+<div class="workflow-steps">
+  <div class="workflow-step">...</div>
+  <ArrowRight class="step-arrow" />
+  <div class="workflow-step">...</div>
+  <ArrowRight class="step-arrow" />
+  ...
+</div>
+```
+
+Suggested CSS:
+
+```css
+.workflow-steps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.workflow-step {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.step-arrow {
+  flex: 0 0 auto;
+  color: #0b8f8f;
+  opacity: 0.75;
+}
+```
+
+4. Step content
+
+* Keep all step content compact
+* Reduce icon size slightly
+* Reduce text size so it fits horizontally
+* Description should be max 2 lines where possible
+
+Suggested:
+
+```css
+.step-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+
+.step-title {
+  font-size: 11px;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+}
+
+.step-description {
+  font-size: 12px;
+  line-height: 1.35;
+}
+```
+
+5. Right “One system” section
+
+* Keep it on the right side of the same row
+* Use compact 2x2 grid for the 4 value items
+* Keep title and subtitle compact
+* Do not push it into a second row
+
+Suggested:
+
+```css
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+}
+```
+
+6. Divider
+
+* Keep the vertical divider between left and right sections
+* Align divider vertically through the card
+* Make it subtle
+
+7. Responsive
+
+* Desktop: everything on one row
+* Tablet: allow sections to stack only if needed
+* Mobile: steps can become horizontal scroll, but desktop must be one row
+
+Important:
+
+* The 5 “How it works” steps must be on one horizontal row on desktop
+* Arrows must appear between steps
+* Do not place arrows underneath the steps
+* Make the strip shorter and wider like the reference
+* Keep this strip static and unchanged across carousel slides
