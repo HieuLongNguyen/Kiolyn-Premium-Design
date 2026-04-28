@@ -4,13 +4,18 @@ import {
   Activity,
   ArrowLeft,
   ArrowRight,
+  BarChart3,
   Bike,
+  ChefHat,
+  ChevronRight,
   Globe,
   LayoutGrid,
   ListChecks,
   Monitor,
   Phone,
+  RefreshCw,
   ShieldCheck,
+  Smile,
   Store,
   Zap,
 } from "lucide-react";
@@ -262,8 +267,188 @@ export function KitchenClaritySection({ withTopPadding = false }: KitchenClarity
             <ArrowRight size={16} strokeWidth={2.25} />
           </button>
         </div>
+
+        {/* Static "How it works" summary strip — persistent across slides */}
+        <HowItWorksSummary />
       </div>
     </section>
+  );
+}
+
+/* ---------------------- How it works summary strip ---------------------- */
+
+const howItWorksSteps = [
+  {
+    icon: Store,
+    title: "ORDER ANYWHERE",
+    desc: "Customers order via kiosk, online, dine-in, or delivery.",
+  },
+  {
+    icon: Zap,
+    title: "ORDERS SYNC INSTANTLY",
+    desc: "All orders are sent to the system in real-time.",
+  },
+  {
+    icon: Monitor,
+    title: "DISPLAY IN KITCHEN",
+    desc: "Kitchen Display organizes and shows orders clearly.",
+  },
+  {
+    icon: ChefHat,
+    title: "COOK & SERVE",
+    desc: "Your team prepares with confidence.",
+  },
+  {
+    icon: Smile,
+    title: "HAPPY CUSTOMERS",
+    desc: "Better service, less wait, more satisfaction.",
+  },
+] as const;
+
+const valueItems = [
+  {
+    icon: LayoutGrid,
+    title: "Unified Platform",
+    desc: "All channels in one system",
+  },
+  {
+    icon: RefreshCw,
+    title: "Real-time Sync",
+    desc: "No delays, no manual input",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Fewer Errors",
+    desc: "Reduce missed or duplicate orders",
+  },
+  {
+    icon: BarChart3,
+    title: "Data Insights",
+    desc: "Smarter decisions for your business",
+  },
+] as const;
+
+function HowItWorksSummary() {
+  return (
+    <div
+      data-testid="how-it-works-summary"
+      className="mt-12 md:mt-16 bg-white rounded-2xl border border-black/[0.06] shadow-[0_18px_44px_-22px_rgba(0,0,0,0.18)] p-6 md:p-8 lg:p-10"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_1px_1fr] gap-8 lg:gap-10">
+        {/* Left: process flow */}
+        <div data-testid="how-it-works-flow">
+          <h3
+            className="text-[1.4rem] md:text-[1.55rem] tracking-[0.02em] text-foreground"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            HOW IT WORKS
+          </h3>
+
+          <ol className="mt-6 flex flex-col lg:flex-row lg:items-start lg:gap-2 gap-4">
+            {howItWorksSteps.map((step, i) => {
+              const Icon = step.icon;
+              return (
+                <li
+                  key={step.title}
+                  data-testid={`how-it-works-step-${i}`}
+                  className="flex lg:flex-col items-start lg:items-center gap-3 lg:gap-2 lg:flex-1 lg:text-center"
+                >
+                  <span
+                    aria-hidden
+                    className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15"
+                  >
+                    <Icon size={18} strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0">
+                    <p
+                      className="text-[11px] font-semibold tracking-[0.08em] text-primary uppercase leading-tight"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {step.title}
+                    </p>
+                    <p
+                      className="mt-1 text-[12.5px] leading-snug text-black/55"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {step.desc}
+                    </p>
+                  </div>
+
+                  {i < howItWorksSteps.length - 1 && (
+                    <ChevronRight
+                      aria-hidden
+                      size={16}
+                      strokeWidth={2.25}
+                      className="hidden lg:block self-center text-black/20 mt-2 shrink-0"
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* Vertical divider (desktop) / horizontal (mobile) */}
+        <div
+          aria-hidden
+          className="hidden lg:block w-px bg-black/[0.07]"
+        />
+        <div
+          aria-hidden
+          className="lg:hidden h-px w-full bg-black/[0.07]"
+        />
+
+        {/* Right: value summary */}
+        <div data-testid="how-it-works-values">
+          <h3
+            className="text-[1.4rem] md:text-[1.55rem] tracking-[0.02em] text-foreground"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
+            ONE SYSTEM. EVERY ORDER. <span className="text-primary">TOTAL CONTROL.</span>
+          </h3>
+          <p
+            className="mt-2 text-[13.5px] text-black/60"
+            style={{ fontFamily: "'Inter', sans-serif" }}
+          >
+            Kiolyn connects your front-of-house and kitchen seamlessly.
+          </p>
+
+          <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {valueItems.map((v, i) => {
+              const Icon = v.icon;
+              return (
+                <li
+                  key={v.title}
+                  data-testid={`how-it-works-value-${i}`}
+                  className="flex items-start gap-3"
+                >
+                  <span
+                    aria-hidden
+                    className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15"
+                  >
+                    <Icon size={15} strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0">
+                    <p
+                      className="text-[13px] font-semibold text-foreground leading-tight"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {v.title}
+                    </p>
+                    <p
+                      className="mt-0.5 text-[12.5px] text-black/55 leading-snug"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {v.desc}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -1,0 +1,111 @@
+Add a fixed bottom “How it works” summary strip below the carousel area, exactly in the empty space marked in red.
+
+Goal:
+
+* This summary strip should appear below the 3-slide carousel
+* It must remain the same for Slide 1, Slide 2, and Slide 3
+* It should NOT change when users click through the carousel slides
+* It should match the reference image style I provided
+
+Placement:
+
+* Put this strip below the carousel content, under the pagination dots / slide area
+* It should be outside the slide content so it stays static across all slides
+* Do NOT place it inside any individual slide
+
+Layout:
+
+* Use a full-width white rounded card container
+* Inside, split into 2 sections:
+
+  1. Left section: “HOW IT WORKS” process flow
+  2. Right section: “ONE SYSTEM. EVERY ORDER. TOTAL CONTROL.” value summary
+* Add a vertical divider between the two sections
+
+Left section content:
+Title:
+HOW IT WORKS
+
+Create a horizontal 5-step process flow:
+
+1. ORDER ANYWHERE
+   Customers order via kiosk, online, dine-in, or delivery.
+
+2. ORDERS SYNC INSTANTLY
+   All orders are sent to the system in real-time.
+
+3. DISPLAY IN KITCHEN
+   Kitchen Display organizes and shows orders clearly.
+
+4. COOK & SERVE
+   Your team prepares with confidence.
+
+5. HAPPY CUSTOMERS
+   Better service, less wait, more satisfaction.
+
+Design:
+
+* Each step has a teal/light icon box
+* Step title is small uppercase teal/bold
+* Description is small muted text
+* Add small arrows between steps
+* Keep spacing compact and clean
+
+Right section content:
+Title:
+ONE SYSTEM. EVERY ORDER. TOTAL CONTROL.
+
+Subtitle:
+Kiolyn connects your front-of-house and kitchen seamlessly.
+
+Add 4 small value items:
+
+1. Unified Platform
+   All channels in one system
+
+2. Real-time Sync
+   No delays, no manual input
+
+3. Fewer Errors
+   Reduce missed or duplicate orders
+
+4. Data Insights
+   Smarter decisions for your business
+
+Design:
+
+* Small teal icons
+* Compact text
+* Clean SaaS style
+* Similar to the reference image
+
+Styling:
+
+* Background: white
+* Border: 1px solid rgba(0,0,0,0.06)
+* Border-radius: 16px–20px
+* Soft shadow
+* Padding: 24px–32px
+* Max-width should align with the carousel container
+* Use teal accent color
+* Use Inter for body text and existing bold condensed heading style for titles
+
+Behavior:
+
+* This strip is static and persistent
+* Do not animate it with slide transitions
+* Carousel arrows and dots should only control the main slide area above
+* The strip should remain visible and unchanged when switching Slide 1, Slide 2, and Slide 3
+
+Responsive:
+
+* Desktop: two-column strip
+* Tablet: stack left process flow above right summary
+* Mobile: steps stack vertically or become horizontally scrollable
+
+Important:
+
+* Do not modify existing slide content
+* Do not remove pagination dots
+* Do not make this strip part of the slide animation
+* It must stay fixed/static below all 3 slides
