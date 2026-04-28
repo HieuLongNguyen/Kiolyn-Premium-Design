@@ -175,25 +175,32 @@ export function Customer() {
                           "{t.quote}"
                         </p>
                         <div>
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex items-center gap-3.5">
                             <p
-                              className="text-sm font-semibold text-foreground"
+                              className="text-sm font-semibold text-foreground leading-none"
                               style={{ fontFamily: "'Inter', sans-serif" }}
                             >
                               {t.author}
                             </p>
                             {isSarah && (
-                              <img
-                                src={sarahLogo}
-                                alt="Rice Barn"
-                                loading="lazy"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none";
-                                }}
-                                data-testid="sarah-inline-logo"
-                                className="inline-block object-contain align-middle opacity-90"
-                                style={{ height: "20px", width: "auto" }}
-                              />
+                              <span
+                                data-testid="sarah-inline-logo-badge"
+                                className="inline-flex items-center justify-center bg-white rounded-lg px-2 py-1.5 shadow-[0_2px_6px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04]"
+                              >
+                                <img
+                                  src={sarahLogo}
+                                  alt="Rice Barn"
+                                  loading="lazy"
+                                  onError={(e) => {
+                                    const img = e.currentTarget;
+                                    const badge = img.parentElement;
+                                    if (badge) badge.style.display = "none";
+                                  }}
+                                  data-testid="sarah-inline-logo"
+                                  className="block object-contain opacity-95"
+                                  style={{ height: "30px", width: "auto" }}
+                                />
+                              </span>
                             )}
                           </div>
                           {t.role && (
