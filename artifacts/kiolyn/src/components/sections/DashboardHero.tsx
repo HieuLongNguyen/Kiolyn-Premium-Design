@@ -32,7 +32,7 @@ const features: Feature[] = [
     label: "Food & Beverage",
     icon: <Utensils size={18} />,
     content:
-      "Operate your restaurant more efficiently with a feature set built for quick-service, full-service, and bar environments. Connect your front-of-house and kitchen workflows seamlessly to speed up service and improve the overall customer experience.",
+      "Run your restaurant efficiently with tools for quick service, full service, and bar operations. Keep front and back of house connected to serve faster.",
     closing: "Easily manage key functions like:",
     bullets: [
       "Rapid order input",
