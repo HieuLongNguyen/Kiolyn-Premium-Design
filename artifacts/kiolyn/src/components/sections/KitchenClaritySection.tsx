@@ -447,7 +447,7 @@ function HowItWorksSummary() {
 
 function SlideKitchenClarity() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-10 gap-x-12 lg:gap-x-16 items-center">
       <FadeIn className="order-1 lg:col-start-1 lg:row-start-1">
         <h2
           data-testid="kitchen-clarity-headline"
@@ -462,33 +462,8 @@ function SlideKitchenClarity() {
           From kiosk, online ordering, dine-in, and delivery — every order
           flows into one kitchen display. Cook smarter. Serve faster.
         </p>
-      </FadeIn>
 
-      <FadeIn
-        direction="right"
-        className="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 flex flex-col items-center justify-center"
-      >
-        <img
-          src={kioskImage}
-          alt="Kiolyn self-service kiosk"
-          data-testid="kitchen-clarity-kiosk-image"
-          className="w-full max-w-[420px] md:max-w-[480px] lg:max-w-[520px] h-auto object-contain"
-          style={{
-            filter:
-              "drop-shadow(0 30px 50px rgba(0,0,0,0.14)) drop-shadow(0 10px 20px rgba(0,0,0,0.06))",
-          }}
-        />
-        <p
-          data-testid="kitchen-clarity-kiosk-label"
-          className="mt-5 text-[12px] md:text-[13px] font-semibold uppercase text-primary"
-          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.2em" }}
-        >
-          Self-service Kiosk
-        </p>
-      </FadeIn>
-
-      <FadeIn className="order-3 lg:col-start-1 lg:row-start-2">
-        <ul className="space-y-5 md:space-y-6">
+        <ul className="mt-8 md:mt-10 space-y-5 md:space-y-6">
           {benefits.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -512,6 +487,29 @@ function SlideKitchenClarity() {
             );
           })}
         </ul>
+      </FadeIn>
+
+      <FadeIn
+        direction="right"
+        className="order-2 lg:col-start-2 lg:row-start-1 flex flex-col items-center justify-center"
+      >
+        <img
+          src={kioskImage}
+          alt="Kiolyn self-service kiosk"
+          data-testid="kitchen-clarity-kiosk-image"
+          className="w-full max-w-[420px] md:max-w-[480px] lg:max-w-[520px] h-auto object-contain"
+          style={{
+            filter:
+              "drop-shadow(0 30px 50px rgba(0,0,0,0.14)) drop-shadow(0 10px 20px rgba(0,0,0,0.06))",
+          }}
+        />
+        <p
+          data-testid="kitchen-clarity-kiosk-label"
+          className="mt-5 text-[12px] md:text-[13px] font-semibold uppercase text-primary"
+          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.2em" }}
+        >
+          Self-service Kiosk
+        </p>
       </FadeIn>
     </div>
   );
