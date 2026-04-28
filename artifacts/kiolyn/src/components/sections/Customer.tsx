@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import customerLogo from "@assets/image_1777357040587.png";
+import sarahLogo from "@assets/image_1777357229574.png";
 
 const testimonials = [
   {
@@ -123,6 +124,7 @@ export function Customer() {
             >
               {testimonials.map((t, i) => {
                 const inView = i >= start && i < start + visibleCount;
+                const isSarah = t.author === "Sarah L.";
                 return (
                   <div
                     key={i}
@@ -134,35 +136,37 @@ export function Customer() {
                     className="bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm"
                   >
                     <div className="flex items-start gap-5 h-full">
-                      <div
-                        className="shrink-0 mt-1 flex items-center justify-center bg-primary/10 rounded-[10px] p-2 w-12 h-12 overflow-hidden transition-transform duration-300 ease-out hover:scale-[1.03]"
-                        data-testid={`testimonial-logo-${i}`}
-                      >
-                        <img
-                          src={customerLogo}
-                          alt="Customer logo"
-                          loading="lazy"
-                          onError={(e) => {
-                            const img = e.currentTarget;
-                            img.style.display = "none";
-                            const fallback = img.nextElementSibling as HTMLElement | null;
-                            if (fallback) fallback.style.display = "block";
-                          }}
-                          className="block max-w-full max-h-full object-contain"
-                          style={{ width: "32px", height: "auto" }}
-                        />
-                        <svg
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="currentColor"
-                          aria-hidden
-                          className="text-primary"
-                          style={{ display: "none" }}
+                      {!isSarah && (
+                        <div
+                          className="shrink-0 mt-1 flex items-center justify-center bg-primary/10 rounded-[10px] p-2 w-12 h-12 overflow-hidden transition-transform duration-300 ease-out hover:scale-[1.03]"
+                          data-testid={`testimonial-logo-${i}`}
                         >
-                          <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
-                        </svg>
-                      </div>
+                          <img
+                            src={customerLogo}
+                            alt="Customer logo"
+                            loading="lazy"
+                            onError={(e) => {
+                              const img = e.currentTarget;
+                              img.style.display = "none";
+                              const fallback = img.nextElementSibling as HTMLElement | null;
+                              if (fallback) fallback.style.display = "block";
+                            }}
+                            className="block max-w-full max-h-full object-contain"
+                            style={{ width: "32px", height: "auto" }}
+                          />
+                          <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden
+                            className="text-primary"
+                            style={{ display: "none" }}
+                          >
+                            <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
+                          </svg>
+                        </div>
+                      )}
                       <div className="flex-1 min-w-0">
                         <p
                           className="text-[15.5px] md:text-base leading-[1.7] tracking-[-0.005em] font-normal text-foreground/85 mb-5"
@@ -171,12 +175,27 @@ export function Customer() {
                           "{t.quote}"
                         </p>
                         <div>
-                          <p
-                            className="text-sm font-semibold text-foreground"
-                            style={{ fontFamily: "'Inter', sans-serif" }}
-                          >
-                            {t.author}
-                          </p>
+                          <div className="flex items-center gap-2.5">
+                            <p
+                              className="text-sm font-semibold text-foreground"
+                              style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                              {t.author}
+                            </p>
+                            {isSarah && (
+                              <img
+                                src={sarahLogo}
+                                alt="Rice Barn"
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                                data-testid="sarah-inline-logo"
+                                className="inline-block object-contain align-middle opacity-90"
+                                style={{ height: "20px", width: "auto" }}
+                              />
+                            )}
+                          </div>
                           {t.role && (
                             <p
                               className="text-xs text-muted-foreground font-normal mt-0.5"
