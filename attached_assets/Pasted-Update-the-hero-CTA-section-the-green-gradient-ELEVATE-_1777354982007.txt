@@ -1,0 +1,118 @@
+Update the hero CTA section (the green gradient "ELEVATE YOUR STANDARD" block) to include a **simple lead capture form** for requesting a demo.
+
+GOAL:
+
+* Replace the current single "Request a Demo" button with a **minimal inline form**
+* Keep the design clean, premium, and centered
+* Do NOT break the existing layout, spacing, or typography
+
+---
+
+FORM REQUIREMENTS
+
+Fields:
+
+1. Full Name (text input)
+2. Email (email input)
+
+Button:
+
+* "Request a Demo →"
+
+Optional note below:
+
+* "No credit card required • Setup in minutes"
+
+---
+
+LAYOUT (VERY IMPORTANT)
+
+Keep everything CENTERED like current design.
+
+Structure:
+
+[ Small badge: GET STARTED ]
+
+[ Main heading ]
+ELEVATE YOUR STANDARD.
+
+[ Subtitle text ]
+
+## [ FORM BLOCK - centered ]
+
+| Name input                  |
+| Email input                 |
+| [ Request a Demo → ]        |
+-------------------------------
+
+[ small helper text below ]
+
+---
+
+DESIGN STYLE
+
+* Inputs:
+
+  * Rounded corners (8–12px)
+  * Soft white background or slightly transparent white
+  * Border: subtle (rgba white 20–30%)
+  * Text color: dark for readability
+  * Placeholder: muted
+
+* Button:
+
+  * Same style as current "Request a Demo"
+  * Slight hover animation (lift + shadow)
+
+* Spacing:
+
+  * Inputs stacked vertically (NOT inline)
+  * Gap between fields: 12–16px
+  * Form max width: ~420px
+  * Center align everything
+
+---
+
+INTERACTION
+
+* Basic validation:
+
+  * Name required
+  * Email must be valid format
+
+* On submit:
+
+  * For now just console.log(name, email)
+  * Do NOT integrate backend yet
+
+* Optional:
+
+  * Show success message:
+    "Thanks! We'll contact you shortly."
+
+---
+
+RESPONSIVE
+
+* Mobile:
+
+  * Full width inputs
+  * Maintain padding left/right
+  * Button full width
+
+---
+
+TECH NOTES
+
+* Do NOT change the background gradient
+* Do NOT change typography of headings
+* Keep Inter font for inputs
+* Keep animation subtle and premium
+
+---
+
+IMPORTANT
+
+Do NOT redesign the section.
+Only enhance it by adding the form in place of the button.
+Keep everything visually consistent with the current page.

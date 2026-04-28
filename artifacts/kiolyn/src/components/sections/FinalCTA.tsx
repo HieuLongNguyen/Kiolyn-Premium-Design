@@ -1,6 +1,34 @@
+import { useState, type FormEvent } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function FinalCTA() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName) {
+      setError("Please enter your name.");
+      return;
+    }
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    setError(null);
+    // eslint-disable-next-line no-console
+    console.log("Demo request:", { name: trimmedName, email: trimmedEmail });
+    setSubmitted(true);
+  };
+
   return (
     <section className="relative overflow-hidden py-40 md:py-48 text-white">
       <div
@@ -46,7 +74,7 @@ export function FinalCTA() {
 
           <FadeIn delay={200}>
             <p
-              className="text-lg md:text-xl text-white/85 font-light leading-relaxed mb-14 max-w-2xl"
+              className="text-lg md:text-xl text-white/85 font-light leading-relaxed mb-12 max-w-2xl"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
               Join the vanguard of businesses that demand more from their software.
@@ -55,36 +83,127 @@ export function FinalCTA() {
           </FadeIn>
 
           <FadeIn delay={300}>
-            <div className="relative inline-flex">
+            <div className="relative w-full max-w-[420px]">
               <div
-                className="absolute -inset-6 rounded-full pointer-events-none opacity-70"
+                className="absolute -inset-6 rounded-3xl pointer-events-none opacity-60"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 70%)",
-                  filter: "blur(20px)",
+                    "radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%)",
+                  filter: "blur(24px)",
                 }}
               />
-              <a
-                href="#contact"
-                className="group relative inline-flex items-center gap-2.5 px-9 py-4 rounded-xl bg-white text-[#014e50] font-medium text-base tracking-wide shadow-[0_10px_40px_-10px_rgba(0,0,0,0.4)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-12px_rgba(0,0,0,0.5)] hover:bg-white/95"
-              >
-                Request a Demo
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+
+              {submitted ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  data-testid="final-cta-success"
+                  className="relative rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/20 px-6 py-7 text-center"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  <path
-                    d="M3 8h10M9 4l4 4-4 4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 border border-white/25">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden
+                    >
+                      <path
+                        d="M3 8.5l3 3 7-7"
+                        stroke="currentColor"
+                        strokeWidth="1.75"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <p className="text-base font-semibold text-white mb-1">
+                    Thanks! We'll contact you shortly.
+                  </p>
+                  <p className="text-[13px] text-white/70">
+                    We've received your request and will reach out soon.
+                  </p>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  data-testid="final-cta-form"
+                  className="relative flex flex-col gap-3"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  <label className="sr-only" htmlFor="cta-name">
+                    Full name
+                  </label>
+                  <input
+                    id="cta-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Full name"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    data-testid="input-cta-name"
+                    className="w-full rounded-xl bg-white/95 border border-white/30 px-4 py-3 text-[15px] text-foreground placeholder:text-black/40 shadow-[0_4px_18px_-8px_rgba(0,0,0,0.25)] outline-none transition-all duration-200 focus:bg-white focus:border-white focus:ring-2 focus:ring-white/40"
                   />
-                </svg>
-              </a>
+
+                  <label className="sr-only" htmlFor="cta-email">
+                    Email
+                  </label>
+                  <input
+                    id="cta-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="Work email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError(null);
+                    }}
+                    data-testid="input-cta-email"
+                    className="w-full rounded-xl bg-white/95 border border-white/30 px-4 py-3 text-[15px] text-foreground placeholder:text-black/40 shadow-[0_4px_18px_-8px_rgba(0,0,0,0.25)] outline-none transition-all duration-200 focus:bg-white focus:border-white focus:ring-2 focus:ring-white/40"
+                  />
+
+                  <button
+                    type="submit"
+                    data-testid="button-cta-submit"
+                    className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-white px-9 py-3.5 text-[15px] font-medium tracking-wide text-[#014e50] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.4)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.5)] hover:bg-white/95"
+                  >
+                    Request a Demo
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+                      aria-hidden
+                    >
+                      <path
+                        d="M3 8h10M9 4l4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  {error && (
+                    <p
+                      role="alert"
+                      data-testid="final-cta-error"
+                      className="text-[12.5px] text-white/95 bg-red-500/30 border border-red-200/30 rounded-lg px-3 py-2 mt-1"
+                    >
+                      {error}
+                    </p>
+                  )}
+                </form>
+              )}
             </div>
           </FadeIn>
 
