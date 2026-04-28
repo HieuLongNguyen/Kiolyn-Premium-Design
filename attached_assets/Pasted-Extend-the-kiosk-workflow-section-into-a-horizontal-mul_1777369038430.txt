@@ -1,0 +1,160 @@
+Extend the kiosk workflow section into a horizontal multi-step carousel/slider.
+
+Current section:
+
+* Step 1 shows the kiosk workflow intro:
+  “ALL ORDERS. ONE PLACE. TOTAL KITCHEN CLARITY.”
+* It includes the kiosk image and feature benefits.
+
+Now add:
+
+* A right arrow button to move to the next step/section
+* The next slide should match the reference image I provided: “All Order Sources” flowing into the central POS dashboard.
+
+---
+
+## Interaction
+
+Add a right arrow button:
+
+* Position it on the right side of the section
+* Use a clean circular button
+* Icon: arrow right →
+* On click, slide horizontally to the next section
+* Add smooth left-to-right transition
+
+Optional:
+
+* Add left arrow on the second slide to go back
+* Add pagination dots at the bottom:
+
+  * Slide 1
+  * Slide 2
+  * More slides can be added later
+
+Animation:
+
+* Use smooth slide transition
+* Duration: 0.45s–0.6s
+* Easing: cubic-bezier(0.16, 1, 0.3, 1)
+* No page refresh
+
+---
+
+## Slide 2 Design: “All Order Sources”
+
+Design this slide to closely match the reference image.
+
+Top heading:
+ALL ORDER SOURCES
+
+Order source cards:
+Create 5 small cards in a horizontal row:
+
+1. Self-service Kiosk
+2. Online Ordering
+3. Dine-in (POS)
+4. Delivery Apps
+5. Phone Orders
+
+Each source card should include:
+
+* Teal line icon
+* Short label
+* White card background
+* Light border
+* Rounded corners
+* Soft shadow
+
+Connector lines:
+
+* Add dotted teal lines from each source card downward
+* Lines should visually connect into one central arrow
+* The central arrow points down to the POS dashboard
+
+Main visual:
+
+* Place the uploaded POS order dashboard image in the center
+* Make it large and prominent
+* Use white card styling, rounded corners, soft shadow
+* Keep the image sharp and not cropped
+
+Bottom label:
+ALL ORDERS SYNC
+Instantly & Automatically
+
+Add a small circular teal icon above this label, similar to the reference.
+
+Right-side mini feature cards:
+On the right side of the slide, add 4 small cards:
+
+1. REAL-TIME UPDATES
+   Orders appear instantly as they’re placed.
+
+2. SMART ORGANIZATION
+   Orders are grouped by status and priority.
+
+3. EASY TRACKING
+   Track preparation time and order progress.
+
+4. FEWER MISTAKES
+   Clear display reduces missed or duplicate orders.
+
+Style:
+
+* Compact cards
+* White background
+* Light border
+* Teal icons
+* Bold uppercase title
+* Smaller muted description
+
+---
+
+## Layout
+
+Desktop layout for Slide 2:
+
+* Top row: order source cards centered
+* Middle: POS dashboard image centered
+* Right side: 4 mini benefit cards
+* Bottom: “All Orders Sync” label under dashboard
+
+Keep plenty of whitespace.
+Use light background #f6fbfb.
+Use teal accent color.
+
+---
+
+## Technical requirements
+
+* Create this as a carousel/slider component
+* Store slides in data structure so more steps can be added later
+* Do not hardcode messy repeated markup
+* Keep the current section reusable
+* Keep existing content and styling from Slide 1
+* Add Slide 2 without breaking Slide 1
+* Use my uploaded assets for kiosk/dashboard images
+* Do not use AI-generated images
+
+---
+
+## Responsive behavior
+
+Tablet:
+
+* Stack source cards in 2 rows if needed
+* Dashboard centered
+* Feature cards below
+
+Mobile:
+
+* One slide at a time
+* Source cards become horizontally scrollable
+* Dashboard image full width
+* Feature cards stack vertically
+
+---
+
+Final result:
+Users see Slide 1 first. When they click the right arrow, the section smoothly slides to Slide 2, showing the “All Order Sources → POS Dashboard → All Orders Sync” flow exactly like the reference design.
