@@ -1,0 +1,245 @@
+Create the `/kiosk-how-it-works` page based on the reference design, but split the content into **3 horizontal scenes/slides** instead of showing everything at once.
+
+Goal:
+
+* Avoid overwhelming users with too much information on one screen
+* Create a smoother storytelling experience
+* Users can navigate left/right between 3 sections
+* Layout should feel clean, breathable, premium, and modern
+
+Page route:
+
+* `/kiosk-how-it-works`
+
+Page title:
+"All orders. One place. Total kitchen clarity."
+
+Core concept:
+Show how orders from multiple sources flow into the Kiolyn POS and then to the Kitchen Display System.
+
+---
+
+PAGE STRUCTURE
+
+Create a horizontal scene/slide experience with 3 scenes:
+
+Scene 1: Order Sources
+Focus:
+Where orders come from.
+
+Content:
+Heading:
+"All order sources, connected."
+
+Subtitle:
+"From kiosk, online ordering, dine-in, delivery apps, and phone orders — every order flows into one system."
+
+Order source cards:
+
+* Self-service Kiosk
+* Online Ordering
+* Dine-in POS
+* Delivery Apps
+* Phone Orders
+
+Visual:
+
+* Show the kiosk image or source icons
+* Use arrows or dotted connector lines pointing toward the next step
+
+CTA/navigation:
+
+* Button: "Next: Sync orders"
+
+---
+
+Scene 2: Order Sync
+Focus:
+All orders sync into the POS.
+
+Heading:
+"Every order syncs instantly."
+
+Subtitle:
+"Kiolyn brings every channel into one live order hub, helping your team stay organized and respond faster."
+
+Feature points:
+
+* Unified order dashboard
+* Real-time updates
+* Smart organization by status and priority
+* Fewer duplicate or missed orders
+
+Visual:
+
+* Show POS/order dashboard mockup in the center
+* Optional: small source icons flowing into the dashboard
+
+CTA/navigation:
+
+* Back button
+* Button: "Next: Kitchen display"
+
+---
+
+Scene 3: Kitchen Display
+Focus:
+Orders move to the kitchen display for preparation.
+
+Heading:
+"Kitchen clarity from first order to final pickup."
+
+Subtitle:
+"Kitchen Display keeps prep teams aligned with real-time order status, timing, and priority."
+
+Feature points:
+
+* Orders appear instantly
+* Track preparation progress
+* Organize by new, in progress, ready, and pickup
+* Reduce mistakes and missed items
+
+Visual:
+
+* Show Kitchen Display System mockup
+* Optional: arrows from POS to KDS
+
+CTA/navigation:
+
+* Back button
+* Final CTA: "Request a Demo"
+
+---
+
+INTERACTION REQUIREMENTS
+
+1. Horizontal slide transition
+
+* Users should navigate between scenes left-to-right
+* Add smooth slide animation:
+
+  * current scene exits left/right
+  * next scene enters from opposite direction
+* Animation should feel smooth and premium
+* Duration: ~0.45s–0.6s
+* Easing: cubic-bezier(0.16, 1, 0.3, 1)
+
+2. Navigation controls
+   Add:
+
+* Left arrow button
+* Right arrow button
+* Scene dots/progress indicator
+* Optional text labels:
+
+  * 1 Sources
+  * 2 Sync
+  * 3 Kitchen
+
+3. Keyboard/touch support
+
+* Support arrow key navigation if possible
+* Support swipe gestures on mobile if possible
+
+4. Responsive behavior
+
+* Desktop: full-width horizontal scene layout
+* Tablet: stack visuals and text more compactly
+* Mobile: one scene at a time, vertical stacking inside each slide
+
+---
+
+DESIGN STYLE
+
+Visual style:
+
+* Modern SaaS
+* Clean, premium
+* Similar to Square / Stripe / Apple product storytelling
+* Light background with soft gradients
+* White cards with soft border and shadow
+* Teal accent color
+* Icons should be consistent
+
+Typography:
+
+* Use Inter for body text
+* Keep the current bold condensed heading font if used elsewhere
+* Large clear headings
+* Short readable supporting text
+
+Scene layout:
+
+* Each scene should have:
+
+  * left text/content area
+  * right visual/mockup area
+* Keep lots of whitespace
+* Avoid cramming too many items into one screen
+
+---
+
+CONTENT DETAILS
+
+Scene 1 cards:
+
+1. Self-service Kiosk
+   "Customers place orders directly from the kiosk."
+
+2. Online Ordering
+   "Orders from your website flow into the same system."
+
+3. Dine-in POS
+   "Staff-entered orders stay synced with every channel."
+
+4. Delivery Apps
+   "Delivery orders can be tracked alongside in-store orders."
+
+5. Phone Orders
+   "Manual phone orders can be entered and managed in one place."
+
+Scene 2 cards:
+
+1. Real-time visibility
+   "Orders appear instantly as they are placed."
+
+2. Smart organization
+   "Orders are grouped by status, channel, and priority."
+
+3. Easy tracking
+   "Track order progress from placement to fulfillment."
+
+4. Fewer mistakes
+   "Clear order flow helps reduce missed or duplicate orders."
+
+Scene 3 cards:
+
+1. Kitchen Display
+   "Send orders directly to the kitchen display."
+
+2. Prep status
+   "Track new, in-progress, ready, and pickup orders."
+
+3. Faster fulfillment
+   "Help teams prioritize and prepare orders faster."
+
+4. Better customer experience
+   "Serve customers with less waiting and fewer errors."
+
+---
+
+TECHNICAL REQUIREMENTS
+
+* Create page/component for `/kiosk-how-it-works`
+* Keep existing site header/footer
+* Link the existing “How it works” CTA in the Kiosk Operations section to this page
+* Build the slide scenes using reusable data arrays
+* Do not hardcode everything messy
+* Keep images easy to replace later
+* Do not break existing homepage sections
+
+Optional:
+
+* Add auto-height adjustment per slide
+* Add subtle fade-up animation for cards inside each scene
+* Add progress line connecting the 3 steps
