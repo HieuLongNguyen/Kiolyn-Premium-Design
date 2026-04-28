@@ -73,10 +73,23 @@ export function SelfServiceKiosk() {
               >
                 Self-service kiosks built for faster operations
               </h2>
-              <p className="text-[16px] md:text-[17px] leading-[1.6] text-black/65 max-w-xl mb-10 md:mb-12">
+              <p className="text-[16px] md:text-[17px] leading-[1.6] text-black/65 max-w-xl mb-4">
                 Let customers order, customize, and pay on their own while your
                 team focuses on service quality and fulfillment.
               </p>
+
+              <Link
+                href="/kiosk-how-it-works"
+                className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-primary mb-8 md:mb-10 transition-colors duration-300 hover:text-primary/80 hover:underline underline-offset-4 decoration-primary/40"
+                data-testid="link-kiosk-how-it-works"
+              >
+                How it works
+                <ArrowRight
+                  size={15}
+                  strokeWidth={2.25}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </Link>
             </FadeIn>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
@@ -99,23 +112,6 @@ export function SelfServiceKiosk() {
                 );
               })}
             </div>
-
-            <FadeIn delay={features.length * 80}>
-              <div className="mt-8 md:mt-10">
-                <Link
-                  href="/kiosk-how-it-works"
-                  className="group inline-flex items-center gap-2 text-[14px] font-semibold text-primary transition-colors duration-200 hover:text-primary/80"
-                  data-testid="link-kiosk-how-it-works"
-                >
-                  How it works
-                  <ArrowRight
-                    size={16}
-                    strokeWidth={2.25}
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </Link>
-              </div>
-            </FadeIn>
           </div>
         </div>
       </div>
