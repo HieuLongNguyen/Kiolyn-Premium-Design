@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import kioskImage from "@assets/image_1777025057839_clean.png";
+import kioskImage from "@assets/image_1777025057839_transparent.png";
 
 type SceneCard = {
   icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;

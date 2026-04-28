@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { FadeIn } from "@/components/ui/FadeIn";
-import kioskImage from "@assets/image_1777025057839_clean.png";
+import kioskImage from "@assets/image_1777025057839_transparent.png";
 
 const features = [
   {
