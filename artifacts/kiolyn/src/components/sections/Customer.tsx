@@ -185,7 +185,7 @@ export function Customer() {
                             {isSarah && (
                               <span
                                 data-testid="sarah-inline-logo-badge"
-                                className="inline-flex items-center justify-center bg-white rounded-lg px-2 py-1.5 shadow-[0_2px_6px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04]"
+                                className="inline-flex items-center justify-center bg-white rounded-xl px-2.5 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04]"
                               >
                                 <img
                                   src={sarahLogo}
@@ -198,7 +198,7 @@ export function Customer() {
                                   }}
                                   data-testid="sarah-inline-logo"
                                   className="block object-contain opacity-95"
-                                  style={{ height: "30px", width: "auto" }}
+                                  style={{ height: "48px", width: "auto" }}
                                 />
                               </span>
                             )}
