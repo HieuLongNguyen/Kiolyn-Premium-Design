@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import customerLogo from "@assets/image_1777357040587.png";
 
 const testimonials = [
   {
@@ -133,8 +134,32 @@ export function Customer() {
                     className="bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm"
                   >
                     <div className="flex items-start gap-5 h-full">
-                      <div className="text-primary shrink-0 mt-1">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                      <div
+                        className="shrink-0 mt-1 flex items-center justify-center bg-primary/10 rounded-[10px] p-2 w-12 h-12 overflow-hidden transition-transform duration-300 ease-out hover:scale-[1.03]"
+                        data-testid={`testimonial-logo-${i}`}
+                      >
+                        <img
+                          src={customerLogo}
+                          alt="Customer logo"
+                          loading="lazy"
+                          onError={(e) => {
+                            const img = e.currentTarget;
+                            img.style.display = "none";
+                            const fallback = img.nextElementSibling as HTMLElement | null;
+                            if (fallback) fallback.style.display = "block";
+                          }}
+                          className="block max-w-full max-h-full object-contain"
+                          style={{ width: "32px", height: "auto" }}
+                        />
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          aria-hidden
+                          className="text-primary"
+                          style={{ display: "none" }}
+                        >
                           <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
                         </svg>
                       </div>
