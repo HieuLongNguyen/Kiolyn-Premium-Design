@@ -395,10 +395,9 @@ function SlideOrderSources() {
         <FlowConnector />
       </div>
 
-      {/* Main grid: POS dashboard + benefit cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 lg:gap-10 items-start">
-        {/* POS Dashboard */}
-        <FadeIn>
+      {/* POS Dashboard centered */}
+      <FadeIn className="flex justify-center">
+        <div className="w-full max-w-3xl">
           <PosDashboardMockup />
 
           {/* All orders sync label */}
@@ -419,36 +418,8 @@ function SlideOrderSources() {
               Instantly &amp; Automatically
             </p>
           </div>
-        </FadeIn>
-
-        {/* Right-side benefit cards */}
-        <FadeIn direction="right">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-            {benefits.map((b, i) => {
-              const Icon = b.icon;
-              return (
-                <li
-                  key={b.title}
-                  data-testid={`order-sources-benefit-${i}`}
-                  className="group flex items-start gap-3 rounded-xl border border-black/[0.06] bg-white p-3.5 shadow-[0_4px_14px_-8px_rgba(0,0,0,0.08)] transition-all duration-300 hover:border-primary/25 hover:shadow-[0_10px_24px_-12px_rgba(1,139,143,0.22)]"
-                >
-                  <span className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                    <Icon size={16} strokeWidth={2} />
-                  </span>
-                  <div className="min-w-0">
-                    <h4 className="text-[11.5px] font-semibold tracking-[0.14em] uppercase text-foreground mb-0.5">
-                      {b.title}
-                    </h4>
-                    <p className="text-[12.5px] leading-[1.5] text-black/55">
-                      {b.description}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </FadeIn>
-      </div>
+        </div>
+      </FadeIn>
     </div>
   );
 }
