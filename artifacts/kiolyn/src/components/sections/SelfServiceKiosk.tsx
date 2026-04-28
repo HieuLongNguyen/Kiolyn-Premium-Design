@@ -3,7 +3,9 @@ import {
   Settings2,
   CreditCard,
   RefreshCw,
+  ArrowRight,
 } from "lucide-react";
+import { Link } from "wouter";
 import { FadeIn } from "@/components/ui/FadeIn";
 import kioskImage from "@assets/image_1777025057839_clean.png";
 
@@ -97,6 +99,23 @@ export function SelfServiceKiosk() {
                 );
               })}
             </div>
+
+            <FadeIn delay={features.length * 80}>
+              <div className="mt-8 md:mt-10">
+                <Link
+                  href="/kiosk-how-it-works"
+                  className="group inline-flex items-center gap-2 text-[14px] font-semibold text-primary transition-colors duration-200 hover:text-primary/80"
+                  data-testid="link-kiosk-how-it-works"
+                >
+                  How it works
+                  <ArrowRight
+                    size={16}
+                    strokeWidth={2.25}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </Link>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </div>

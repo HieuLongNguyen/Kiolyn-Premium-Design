@@ -7,6 +7,7 @@ import LandingPage from "@/pages/LandingPage";
 import ProductsPage from "@/pages/ProductsPage";
 import PricingPage from "@/pages/PricingPage";
 import HowItWorksPage from "@/pages/HowItWorksPage";
+import KioskHowItWorksPage from "@/pages/KioskHowItWorksPage";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/products" component={ProductsPage} />
       <Route path="/pricing" component={PricingPage} />
       <Route path="/how-it-works" component={HowItWorksPage} />
+      <Route path="/kiosk-how-it-works" component={KioskHowItWorksPage} />
       <Route component={NotFound} />
     </Switch>
   );
