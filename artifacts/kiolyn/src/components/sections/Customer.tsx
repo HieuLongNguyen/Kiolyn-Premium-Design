@@ -5,12 +5,14 @@ import sarahLogo from "@assets/image_1777357229574.png";
 import marcusLogo from "@assets/image_1777357898232.png";
 import sayokoLogo from "@assets/image_1777358096599.png";
 import doriLogo from "@assets/image_1777358306914.png";
+import andreLogo from "@assets/image_1777358474796.png";
 
 const inlineAuthorLogos: Record<string, string> = {
   "Sarah L.": sarahLogo,
   "Marcus R.": marcusLogo,
   "Sayoko": sayokoLogo,
   "Dori": doriLogo,
+  "Andre K.": andreLogo,
 };
 
 const testimonials = [
