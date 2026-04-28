@@ -354,7 +354,7 @@ function HowItWorksSummary() {
                 <Fragment key={step.title}>
                   <div
                     data-testid={`how-it-works-step-${i}`}
-                    className="flex items-start gap-2.5 lg:flex-1 lg:min-w-0 shrink-0 lg:shrink w-[210px] lg:w-auto"
+                    className="flex items-center gap-2.5 lg:flex-1 lg:min-w-0 shrink-0 lg:shrink"
                   >
                     <span
                       aria-hidden
@@ -362,20 +362,12 @@ function HowItWorksSummary() {
                     >
                       <Icon size={17} strokeWidth={2} />
                     </span>
-                    <div className="min-w-0">
-                      <p
-                        className="text-[11px] font-semibold tracking-[0.06em] text-primary uppercase leading-[1.1]"
-                        style={{ fontFamily: "'Inter', sans-serif" }}
-                      >
-                        {step.title}
-                      </p>
-                      <p
-                        className="mt-1 text-[12px] leading-[1.35] text-black/55"
-                        style={{ fontFamily: "'Inter', sans-serif" }}
-                      >
-                        {step.desc}
-                      </p>
-                    </div>
+                    <p
+                      className="min-w-0 text-[12px] font-semibold tracking-[0.06em] text-primary uppercase leading-[1.15]"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {step.title}
+                    </p>
                   </div>
 
                   {i < howItWorksSteps.length - 1 && (
