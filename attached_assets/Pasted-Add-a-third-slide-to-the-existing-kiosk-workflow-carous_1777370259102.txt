@@ -1,0 +1,125 @@
+Add a third slide to the existing kiosk workflow carousel/slider.
+
+This slide should match the new reference image I provided: the **Kitchen Display (KDS)** view.
+
+Goal:
+
+* Continue the same horizontal workflow storytelling
+* Slide 1 = Kiosk / order entry
+* Slide 2 = All order sources sync into POS
+* Slide 3 = Kitchen Display (KDS)
+
+---
+
+## Interaction
+
+* Add this as Slide 3 in the existing carousel
+* Users should click the right arrow from Slide 2 to move to Slide 3
+* Users can click the left arrow from Slide 3 to return to Slide 2
+* Keep pagination dots updated:
+
+  * Slide 1
+  * Slide 2
+  * Slide 3
+* Use the same smooth horizontal transition as before
+
+Animation:
+
+* Slide left/right transition
+* Duration: 0.45s–0.6s
+* Easing: cubic-bezier(0.16, 1, 0.3, 1)
+
+---
+
+## Slide 3 Design: Kitchen Display
+
+Create a clean layout similar to the reference image.
+
+Top feature row:
+Add 4 compact feature cards across the top:
+
+1. REAL-TIME UPDATES
+   Orders appear instantly as they’re placed.
+
+2. SMART ORGANIZATION
+   Orders are grouped by status and priority.
+
+3. EASY TRACKING
+   Track preparation time and order progress.
+
+4. FEWER MISTAKES
+   Clear display reduces missed or duplicate orders.
+
+Card style:
+
+* White background
+* Light border
+* Rounded corners
+* Teal icon
+* Bold uppercase title
+* Small muted description
+* Compact spacing
+
+---
+
+## Main visual
+
+* Use the uploaded Kitchen Display (KDS) image/mockup
+* Place it large and centered in the main area
+* The image should look like a monitor/KDS screen
+* Keep it sharp, readable, and not cropped
+* Add soft shadow
+* Keep white/light background consistent with the previous slides
+
+Important:
+
+* Do NOT show any cropped leftover UI from the previous POS dashboard on the left side
+* The KDS image should stand alone cleanly
+* Remove any partial cut-off elements from the previous slide
+* Make sure the KDS monitor is centered and fully visible
+
+---
+
+## Bottom label
+
+Under the KDS image, add:
+
+KITCHEN DISPLAY (KDS)
+One screen. Real-time. Organized.
+
+Style:
+
+* Title in teal, uppercase, bold condensed
+* Subtitle smaller, muted
+
+---
+
+## Layout
+
+Desktop:
+
+* Top: 4 feature cards in a horizontal row
+* Middle: large KDS image centered
+* Bottom: KDS label centered
+* Keep right arrow visible to continue if future slides are added
+* Keep left arrow visible to go back
+
+Tablet/mobile:
+
+* Feature cards can wrap into 2x2 or single column
+* KDS image full width
+* Bottom label centered
+
+---
+
+## Technical requirements
+
+* Add Slide 3 to the existing carousel data structure
+* Do not break Slide 1 or Slide 2
+* Keep navigation reusable
+* Use my uploaded KDS image asset
+* Do not use AI-generated images
+* Keep the same visual language: light background, teal accents, soft shadows
+
+Final result:
+When users navigate to Slide 3, they see a clean Kitchen Display section with 4 benefit cards on top, a large KDS monitor image centered, and the label “KITCHEN DISPLAY (KDS)” underneath.

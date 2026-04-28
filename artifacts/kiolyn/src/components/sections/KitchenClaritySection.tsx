@@ -80,6 +80,7 @@ interface KitchenClaritySectionProps {
 const slides = [
   { id: "kitchen-clarity", render: () => <SlideKitchenClarity /> },
   { id: "order-sources", render: () => <SlideOrderSources /> },
+  { id: "kitchen-display", render: () => <SlideKitchenDisplay /> },
 ];
 
 export function KitchenClaritySection({ withTopPadding = false }: KitchenClaritySectionProps) {
@@ -579,6 +580,289 @@ function PosDashboardMockup() {
             </span>
           </motion.div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------- Slide 3 ----------------------------- */
+
+function SlideKitchenDisplay() {
+  return (
+    <div data-testid="slide-kitchen-display" className="flex flex-col gap-8 md:gap-10">
+      {/* Heading */}
+      <div className="text-center">
+        <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-primary mb-3">
+          Step 03 — Kitchen Display
+        </p>
+        <h2
+          className="text-[2rem] md:text-[2.6rem] lg:text-[3rem] leading-[1.02] tracking-[0.005em] text-foreground"
+          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        >
+          Kitchen clarity, <span className="text-primary">on one screen</span>
+        </h2>
+      </div>
+
+      {/* Top feature row */}
+      <FadeIn>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {benefits.map((b, i) => {
+            const Icon = b.icon;
+            return (
+              <li
+                key={b.title}
+                data-testid={`kds-feature-${i}`}
+                className="group flex items-start gap-3 rounded-xl border border-black/[0.06] bg-white p-3.5 shadow-[0_4px_14px_-8px_rgba(0,0,0,0.08)] transition-all duration-300 hover:border-primary/25 hover:shadow-[0_10px_24px_-12px_rgba(1,139,143,0.22)]"
+              >
+                <span className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                  <Icon size={16} strokeWidth={2} />
+                </span>
+                <div className="min-w-0">
+                  <h4 className="text-[11.5px] font-semibold tracking-[0.14em] uppercase text-foreground mb-0.5">
+                    {b.title}
+                  </h4>
+                  <p className="text-[12.5px] leading-[1.5] text-black/55">
+                    {b.description}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </FadeIn>
+
+      {/* KDS Monitor */}
+      <FadeIn className="flex justify-center">
+        <div className="w-full max-w-4xl">
+          <KdsMonitorMockup />
+        </div>
+      </FadeIn>
+
+      {/* Bottom label */}
+      <div className="flex flex-col items-center text-center">
+        <h3
+          className="text-[1.6rem] md:text-[1.9rem] tracking-[0.01em] text-primary"
+          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        >
+          KITCHEN DISPLAY (KDS)
+        </h3>
+        <p className="text-[13.5px] md:text-[14px] text-black/55 mt-1">
+          One screen. Real-time. Organized.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+type KdsItem = { name: string; qty: number; mod?: string };
+type KdsTicket = {
+  order: string;
+  channel: string;
+  time: string;
+  status: "new" | "prep" | "ready";
+  items: KdsItem[];
+};
+
+function KdsMonitorMockup() {
+  const tickets: KdsTicket[] = [
+    {
+      order: "#1042",
+      channel: "Kiosk · Table 4",
+      time: "0:42",
+      status: "new",
+      items: [
+        { name: "Pho Bo", qty: 2, mod: "no onion" },
+        { name: "Spring Rolls", qty: 1 },
+        { name: "Iced Coffee", qty: 2 },
+      ],
+    },
+    {
+      order: "#1041",
+      channel: "Online · Pickup",
+      time: "2:18",
+      status: "prep" as const,
+      items: [
+        { name: "Banh Mi Combo", qty: 1, mod: "extra spicy" },
+        { name: "Vermicelli Bowl", qty: 1 },
+      ],
+    },
+    {
+      order: "#1040",
+      channel: "Dine-in · Table 7",
+      time: "4:05",
+      status: "prep" as const,
+      items: [
+        { name: "Beef Pho XL", qty: 1 },
+        { name: "Chicken Wings", qty: 2 },
+        { name: "Mango Smoothie", qty: 1 },
+        { name: "Spring Rolls", qty: 1 },
+      ],
+    },
+    {
+      order: "#1039",
+      channel: "Delivery · DoorDash",
+      time: "6:34",
+      status: "ready" as const,
+      items: [
+        { name: "Vegetarian Bun", qty: 1 },
+        { name: "Lemonade", qty: 1 },
+      ],
+    },
+  ];
+
+  const statusStyles: Record<
+    string,
+    { headerBg: string; headerText: string; pill: string; label: string; ring: string }
+  > = {
+    new: {
+      headerBg: "bg-primary/[0.07]",
+      headerText: "text-primary",
+      pill: "bg-primary text-white",
+      label: "NEW",
+      ring: "ring-primary/30",
+    },
+    prep: {
+      headerBg: "bg-amber-50",
+      headerText: "text-amber-700",
+      pill: "bg-amber-500 text-white",
+      label: "IN PREP",
+      ring: "ring-amber-300/50",
+    },
+    ready: {
+      headerBg: "bg-emerald-50",
+      headerText: "text-emerald-700",
+      pill: "bg-emerald-500 text-white",
+      label: "READY",
+      ring: "ring-emerald-300/50",
+    },
+  };
+
+  return (
+    <div
+      data-testid="kds-monitor-mockup"
+      className="relative rounded-[20px] border border-black/[0.06] bg-white shadow-[0_30px_70px_-30px_rgba(0,0,0,0.25)] overflow-hidden"
+    >
+      {/* Top status bar */}
+      <div className="flex items-center justify-between border-b border-black/[0.05] bg-[#fafbfc] px-4 md:px-5 py-3">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+        </div>
+        <p className="text-[11.5px] font-semibold text-foreground/70">
+          Kiolyn KDS · Hot Line
+        </p>
+        <span className="flex items-center gap-1.5 text-[10.5px] text-black/45">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]" />
+          Live · 12 active
+        </span>
+      </div>
+
+      {/* Filter pills (decorative — purely visual mockup) */}
+      <div
+        data-no-drag="true"
+        aria-hidden="true"
+        className="flex items-center gap-2 px-4 md:px-5 pt-3.5 pb-1 overflow-x-auto scrollbar-hide"
+      >
+        {[
+          { label: "All", count: 12, active: true },
+          { label: "New", count: 4 },
+          { label: "In Prep", count: 6 },
+          { label: "Ready", count: 2 },
+        ].map((f) => (
+          <span
+            key={f.label}
+            className={[
+              "flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold whitespace-nowrap select-none",
+              f.active ? "bg-foreground text-white" : "bg-black/[0.04] text-black/55",
+            ].join(" ")}
+          >
+            {f.label}
+            <span
+              className={[
+                "rounded-full px-1.5 py-0.5 text-[9.5px] font-bold",
+                f.active ? "bg-white/15 text-white" : "bg-black/[0.06] text-black/50",
+              ].join(" ")}
+            >
+              {f.count}
+            </span>
+          </span>
+        ))}
+      </div>
+
+      {/* Tickets grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 md:p-5">
+        {tickets.map((t, i) => {
+          const s = statusStyles[t.status];
+          return (
+            <motion.div
+              key={t.order}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.4,
+                delay: 0.2 + i * 0.07,
+                ease: SLIDE_EASE,
+              }}
+              data-testid={`kds-ticket-${i}`}
+              className={`flex flex-col rounded-xl border border-black/[0.06] bg-white overflow-hidden ring-1 ${s.ring}`}
+            >
+              {/* Ticket header */}
+              <div
+                className={`flex items-center justify-between px-3 py-2 ${s.headerBg}`}
+              >
+                <div className="min-w-0">
+                  <p className={`text-[12.5px] font-bold ${s.headerText} leading-tight`}>
+                    {t.order}
+                  </p>
+                  <p className="text-[10px] text-black/55 leading-tight truncate">
+                    {t.channel}
+                  </p>
+                </div>
+                <div className="flex flex-col items-end gap-0.5">
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider ${s.pill}`}
+                  >
+                    {s.label}
+                  </span>
+                  <span className="font-mono text-[11px] tabular-nums text-black/55">
+                    {t.time}
+                  </span>
+                </div>
+              </div>
+
+              {/* Items */}
+              <ul className="flex-1 px-3 py-2.5 space-y-1.5">
+                {t.items.map((item, idx) => (
+                  <li
+                    key={`${t.order}-${idx}`}
+                    className="flex items-start gap-2 text-[11.5px] leading-tight"
+                  >
+                    <span className="mt-[3px] inline-block h-1.5 w-1.5 flex-shrink-0 rounded-full bg-foreground/30" />
+                    <div className="min-w-0">
+                      <p className="text-foreground">
+                        <span className="font-bold">{item.qty}×</span>{" "}
+                        <span className="font-medium">{item.name}</span>
+                      </p>
+                      {item.mod && (
+                        <p className="text-[10px] italic text-black/45">
+                          {item.mod}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Footer action hint */}
+              <div className="border-t border-black/[0.05] px-3 py-1.5 bg-[#fbfcfd]">
+                <p className="text-[9.5px] tracking-[0.12em] uppercase text-black/40 font-semibold">
+                  {t.status === "ready" ? "Tap to complete" : "Tap to advance"}
+                </p>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </div>
   );
