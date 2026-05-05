@@ -3,7 +3,7 @@ import { Utensils, Sparkles, LayoutGrid } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import foodKitchenImage from "@assets/image_1776929185888.png";
-import beautyBookingImage from "@assets/image_1777373725783.png";
+import beautyBookingImage from "@assets/image_1777963679207.png";
 import othersDashboardImage from "@assets/image_1776763039832.png";
 
 type FeatureMedia =
