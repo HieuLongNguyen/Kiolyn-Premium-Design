@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Utensils, Sparkles, LayoutGrid } from "lucide-react";
+import { Utensils, Sparkles, ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/8_(1)_1776743132694.png";
 import foodKitchenImage from "@assets/image_1776929185888.png";
@@ -66,9 +66,9 @@ const features: Feature[] = [
     },
   },
   {
-    key: "others",
-    label: "Others",
-    icon: <LayoutGrid size={18} />,
+    key: "retail",
+    label: "Retail",
+    icon: <ShoppingBag size={18} />,
     content:
       "Use a complete set of essential POS tools to process payments quickly and efficiently. Set up items for any product or service, or enter custom amounts on the spot to complete transactions with ease.",
     closing: "Quickly access features such as:",
