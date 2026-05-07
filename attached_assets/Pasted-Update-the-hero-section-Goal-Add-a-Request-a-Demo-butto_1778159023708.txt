@@ -1,0 +1,102 @@
+Update the hero section.
+
+Goal:
+Add a **Request a Demo** button under the subheading, and add a small language selector next to it.
+
+Placement:
+
+* Put this new CTA row directly under the hero subheading paragraph
+* Keep it aligned with the hero text on the left
+* Do not remove the existing top-right “Request a Demo” button
+
+CTA row layout:
+
+* Left: primary button
+* Right: small language selector group
+
+Content:
+Button text:
+Request a Demo →
+
+Language text:
+Demo available in
+
+Dropdown options:
+
+* English
+* 日本語
+* 中文
+* ไทย
+* Tiếng Việt
+
+Layout example:
+[ Request a Demo → ]   Demo available in [ English ▼ ]
+
+Design:
+
+* Button should match the current teal brand style
+* Button should have rounded corners, strong contrast, and subtle hover lift
+* Language text should be small, muted, and clean
+* Dropdown should be compact, rounded, and premium-looking
+* Keep spacing between button and language selector around 16–24px
+
+CSS guidance:
+
+```css
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-demo-button {
+  background: #008f92;
+  color: white;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.hero-demo-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 143, 146, 0.25);
+}
+
+.hero-language-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-language-label {
+  font-size: 13px;
+  color: rgba(0,0,0,0.55);
+}
+
+.hero-language-select {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  color: #111;
+}
+```
+
+Responsive:
+
+* Desktop: button and language selector stay on one row
+* Mobile: stack neatly if needed
+* Keep the CTA row readable and not cramped
+
+Important:
+
+* Do not change the hero headline
+* Do not change the hero background image
+* Do not remove the existing header button
+* Only add this new CTA row under the subheading
