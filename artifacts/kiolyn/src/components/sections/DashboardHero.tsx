@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Utensils, Sparkles, ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import foodPosImage from "@assets/8_(1)_1776743132694.png";
+import foodPosImage from "@assets/image_1778239887558.png";
 import foodKitchenImage from "@assets/image_1776929185888.png";
 import beautyBookingImage from "@assets/image_1777963679207.png";
 import othersDashboardImage from "@assets/image_1776763039832.png";
