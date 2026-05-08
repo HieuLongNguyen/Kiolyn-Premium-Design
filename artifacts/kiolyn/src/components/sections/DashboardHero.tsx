@@ -55,9 +55,9 @@ const features: Feature[] = [
       "Keep appointments aligned with staff availability and automatically calculate salaries, tips, and commissions at the end of each shift.",
     closing: "Access essential features such as:",
     bullets: [
-      "Scheduling for classes and appointments",
-      "Dedicated online booking platform",
-      "Waitlist management and no-show safeguards",
+      "Real-time appointment booking and scheduling",
+      "Staff performance and service reporting",
+      "Automatic time tracking, payroll, and tip calculations",
     ],
     media: {
       type: "image",
