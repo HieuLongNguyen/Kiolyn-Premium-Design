@@ -195,7 +195,7 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full">
-            <div className="relative w-full max-w-[680px] rounded-3xl overflow-hidden shadow-xl shadow-black/[0.08] border border-black/[0.04] bg-[#f0f1f3]">
+            <div className="relative w-full max-w-[780px] lg:max-w-[820px] xl:max-w-[880px] rounded-3xl overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18),0_10px_30px_-10px_rgba(0,0,0,0.08)] border border-black/[0.04] bg-[#f0f1f3]">
               {sizerSrc ? (
                 <img
                   src={sizerSrc}
