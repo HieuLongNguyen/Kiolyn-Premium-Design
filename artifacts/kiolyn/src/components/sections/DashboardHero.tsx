@@ -177,11 +177,6 @@ export function DashboardHero() {
                   <p className="text-[15px] text-black/65 leading-[1.6] font-normal">
                     {active.content}
                   </p>
-                  {active.closing && (
-                    <p className="text-[15px] text-black/75 leading-[1.6] font-medium">
-                      {active.closing}
-                    </p>
-                  )}
                   {active.bullets && (
                     <ul className="text-[14.5px] text-black/65 leading-[1.6] font-normal space-y-2 pl-5 list-disc marker:text-primary/70">
                       {active.bullets.map((b) => (
