@@ -52,7 +52,7 @@ const features: Feature[] = [
     label: "Beauty & Wellness",
     icon: <Sparkles size={18} />,
     content:
-      "Deliver a premium booking experience with easy scheduling, organized team calendars, and minimal downtime between appointments.",
+      "Keep appointments aligned with staff availability and automatically calculate salaries, tips, and commissions at the end of each shift.",
     closing: "Access essential features such as:",
     bullets: [
       "Scheduling for classes and appointments",
