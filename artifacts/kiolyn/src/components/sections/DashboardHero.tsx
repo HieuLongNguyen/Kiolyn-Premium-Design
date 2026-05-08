@@ -32,12 +32,12 @@ const features: Feature[] = [
     label: "Food & Beverage",
     icon: <Utensils size={18} />,
     content:
-      "Run your restaurant efficiently with tools for quick service, full service, and bar operations. Keep front and back of house connected to serve faster.",
+      "Flexible tools for ordering, payments, kitchen operations, and delivery management for modern restaurants. Keep orders flowing automatically between online channels, front-of-house, and the kitchen in one connected system.",
     closing: "Easily manage key functions like:",
     bullets: [
-      "Rapid order input",
-      "Table assignments and course sequencing",
-      "Pre-authorized tabs for bar service",
+      "Payments across multiple channels",
+      "Online and in-store ordering",
+      "Kiosks, kitchen displays, POS terminals, and mobile devices in one connected system",
     ],
     media: {
       type: "imageSlider",
