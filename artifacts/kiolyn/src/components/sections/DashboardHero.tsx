@@ -122,7 +122,7 @@ export function DashboardHero() {
     : null;
 
   return (
-    <section className="relative pt-8 pb-14 lg:pt-12 lg:pb-20 bg-[#f7f8fa]">
+    <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
       <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -195,7 +195,7 @@ export function DashboardHero() {
           </div>
 
           <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full">
-            <div className="relative w-full max-w-[860px] lg:max-w-[920px] xl:max-w-[980px] lg:min-h-[600px] xl:min-h-[660px] rounded-3xl overflow-hidden shadow-[0_32px_80px_-20px_rgba(0,0,0,0.18),0_12px_30px_-10px_rgba(0,0,0,0.08)] border border-black/[0.04] bg-[#f0f1f3]">
+            <div className="relative w-full max-w-[860px] lg:max-w-[920px] xl:max-w-[980px] rounded-3xl overflow-hidden shadow-[0_32px_80px_-20px_rgba(0,0,0,0.18),0_12px_30px_-10px_rgba(0,0,0,0.08)] border border-black/[0.04] bg-[#f0f1f3]">
               {sizerSrc ? (
                 <img
                   src={sizerSrc}
