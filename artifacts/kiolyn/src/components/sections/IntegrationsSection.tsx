@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import paxLogo from "@assets/image_1778415062443.png";
+import doordashLogo from "@assets/image_1778415100491.png";
 
 /* -------------------------------------------------------------------------- */
 /*  Brand logo marks (CSS/SVG since no real assets uploaded)                  */
@@ -34,22 +35,12 @@ function LogoPax() {
 
 function LogoDoorDash() {
   return (
-    <div className="flex items-center gap-1.5">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M3 7h13a4 4 0 0 1 4 4v0a4 4 0 0 1-4 4H8l-3 3V7z"
-          stroke="#EB1700"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span
-        className="text-[16px] font-bold tracking-tight text-[#EB1700]"
-        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-      >
-        DoorDash
-      </span>
-    </div>
+    <img
+      src={doordashLogo}
+      alt="DoorDash"
+      className="h-7 w-auto object-contain"
+      loading="lazy"
+    />
   );
 }
 
