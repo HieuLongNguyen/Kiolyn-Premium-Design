@@ -1,0 +1,261 @@
+Refine the **Powerful Integrations. Seamless Operations.** section to match the original reference image much more closely.
+
+Current issues:
+
+* The section layout is too small and too centered
+* The reference has a wider, more detailed 2-column dashboard-style layout
+* Brand logos are missing or only shown as plain text
+* The right workflow diagram is too simplified
+* The center hub is missing the POS machine/screen visual
+* The partner nodes do not match the reference style
+
+---
+
+## 1. Overall layout
+
+Make the section closer to the reference:
+
+* Use a large white rounded outer container
+* Make the content wider and more spacious
+* Use a true 50/50 two-column layout
+* Left column: integration cards
+* Right column: workflow diagram
+* Bottom: benefits bar across the full width
+
+Suggested:
+
+```css
+.integrations-card {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 48px 56px;
+  border-radius: 28px;
+}
+
+.integrations-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+```
+
+---
+
+## 2. Heading position and style
+
+Match the reference more closely:
+
+* Heading should be inside/near the top-left of the section, not too far above the card
+* Keep:
+  “Powerful Integrations.” dark navy
+  “Seamless Operations.” teal/green
+* Subtitle centered or slightly left-aligned depending on layout balance
+
+Heading:
+Powerful Integrations. Seamless Operations.
+
+Subtitle:
+Connect your Web POS with trusted partners and tools to automate operations, accept payments, manage orders, and grow your business.
+
+---
+
+## 3. Add real brand logos / logo placeholders
+
+Replace plain text brand names with actual logo images where available.
+
+Use uploaded assets if available, otherwise create clean logo placeholders that look like real brand marks.
+
+Brands required:
+
+* PAX
+* DoorDash
+* Deliverect
+* NMI
+* Visa
+* Mastercard
+* PayPal
+* Apple Pay
+* Epson
+* Star
+
+Important:
+
+* Do not show only plain text if a logo asset exists
+* Logos should appear on the right side of each integration card
+* Keep logo sizing balanced and premium
+* Use `object-fit: contain`
+
+Suggested logo CSS:
+
+```css
+.partner-logo {
+  max-width: 150px;
+  max-height: 44px;
+  object-fit: contain;
+}
+
+.payment-logos {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+```
+
+---
+
+## 4. Left integration cards
+
+Make them larger and closer to the reference.
+
+Each card should:
+
+* Be horizontal
+* Icon box on the left
+* Title and description in the middle
+* Brand logo area on the right
+* Have consistent height
+* Use stronger spacing
+
+Cards:
+
+1. Credit Card Payments
+   Secure and reliable payment integration with PAX.
+   Logo: PAX + small paxtechnology.com link
+
+2. Automate Processes
+   Streamline delivery and operations with DoorDash.
+   Logo: DoorDash
+
+3. Marketplace Integration
+   Deliverect centralizes marketplace orders into your POS.
+   Logo: Deliverect
+
+4. Online Payments (NMI)
+   Accept online payments via NMI with multiple payment methods.
+   Logo: NMI + Visa, Mastercard, PayPal, Apple Pay badges
+
+5. Printer Integration
+   Connect with leading receipt and kitchen printers.
+   Logo: Epson + Star + “and more…”
+
+---
+
+## 5. Right workflow diagram
+
+Redesign the right side to match the reference much more closely.
+
+Right heading:
+How It All Works Together
+
+Subtitle:
+A simple workflow powered by seamless integrations.
+
+Center hub:
+
+* Must show a POS monitor/screen visual in the center
+* Text below:
+  Web POS
+  Central Hub
+* Use circular rings around the center
+* Add dotted orbital/connector lines around the hub
+
+Center should not be just an icon. It should visually look like a POS screen/terminal/monitor.
+
+Nodes around center:
+
+1. PAX Terminal
+
+* include terminal image/icon
+* number badge “1”
+* text: In-person card payments processed securely.
+
+2. NMI Online Payment
+
+* include NMI logo
+* number badge “2”
+* include Visa, Mastercard, PayPal, Apple Pay badges
+
+3. DoorDash
+
+* include DoorDash logo
+* number badge “3”
+* text: Delivery orders flow automatically to POS.
+
+4. Deliverect
+
+* include Deliverect logo
+* number badge “4”
+* text: Marketplace orders centralized into POS.
+
+5. Printers
+
+* include printer icon
+* number badge “5”
+* include Epson / Star / and more…
+
+Connections:
+
+* Add dashed arrows between nodes and center Web POS
+* Add small labels near arrows:
+  Payment Request
+  Payment Result
+  Online Payment Request
+  Payment Confirmation
+  Orders
+  Order Status Update
+  Print Order
+  Print Confirmation
+
+Important:
+
+* The diagram should be much richer and closer to the reference image
+* It should not look like a simple 5-card grid
+* It should feel like a circular workflow diagram with Web POS at the center
+
+---
+
+## 6. Bottom benefits bar
+
+Make the bottom benefit bar closer to the reference:
+
+* Full width inside the outer card
+* Light blue/white background
+* Rounded rectangle
+* 5 evenly spaced items
+* Subtle vertical dividers
+
+Items:
+
+1. Secure & Reliable Transactions
+2. Automated Workflows
+3. Real-time Sync
+4. Operational Efficiency
+5. Better Customer Experience
+
+---
+
+## 7. Visual polish
+
+Use:
+
+* White cards
+* Soft shadows
+* Light blue section background
+* Teal/green accents
+* Rounded corners
+* Clean SaaS styling
+* Consistent icon sizes
+
+Do not make the layout too small. It should feel detailed and high-value like the reference.
+
+---
+
+## 8. Important
+
+* Do not change other sections
+* Only update the integrations section
+* Match the original reference image as closely as possible
+* Add or use real logos where possible
+* Replace simplified right diagram with a richer circular Web POS workflow
+* Keep everything responsive

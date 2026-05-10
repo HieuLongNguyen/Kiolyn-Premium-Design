@@ -13,6 +13,142 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 
+/* -------------------------------------------------------------------------- */
+/*  Brand logo marks (CSS/SVG since no real assets uploaded)                  */
+/* -------------------------------------------------------------------------- */
+
+function LogoPax() {
+  return (
+    <div className="flex flex-col items-end leading-none">
+      <span
+        className="text-[22px] font-extrabold tracking-tight text-[#0033A0]"
+        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+      >
+        PAX
+      </span>
+      <span className="text-[10px] text-slate-400 mt-1">paxtechnology.com</span>
+    </div>
+  );
+}
+
+function LogoDoorDash() {
+  return (
+    <div className="flex items-center gap-1.5">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M3 7h13a4 4 0 0 1 4 4v0a4 4 0 0 1-4 4H8l-3 3V7z"
+          stroke="#EB1700"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span
+        className="text-[16px] font-bold tracking-tight text-[#EB1700]"
+        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+      >
+        DoorDash
+      </span>
+    </div>
+  );
+}
+
+function LogoDeliverect() {
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="w-4 h-4 rounded-sm bg-[#0FAE5A] flex items-center justify-center">
+        <span className="text-white text-[10px] font-bold">d</span>
+      </div>
+      <span
+        className="text-[15px] font-bold lowercase tracking-tight text-[#0FAE5A]"
+        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+      >
+        deliverect
+      </span>
+    </div>
+  );
+}
+
+function LogoNMI() {
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="w-5 h-5 rounded bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] flex items-center justify-center">
+        <span className="text-white text-[10px] font-extrabold">N</span>
+      </div>
+      <span
+        className="text-[16px] font-extrabold tracking-tight text-[#5B21B6]"
+        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+      >
+        NMI
+      </span>
+    </div>
+  );
+}
+
+function LogoEpson() {
+  return (
+    <span
+      className="text-[12px] font-bold tracking-wider text-[#003DA5]"
+      style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+    >
+      EPSON
+    </span>
+  );
+}
+
+function LogoStar() {
+  return (
+    <div className="flex items-center gap-1">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="#1E3A8A">
+        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" />
+      </svg>
+      <span
+        className="text-[12px] font-bold tracking-wider text-[#1E3A8A]"
+        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+      >
+        Star
+      </span>
+    </div>
+  );
+}
+
+/* Payment method badges */
+function BadgeVisa() {
+  return (
+    <span className="text-[9px] font-extrabold italic tracking-wider text-[#1A1F71] bg-white border border-slate-200 rounded px-1.5 py-1 shadow-sm">
+      VISA
+    </span>
+  );
+}
+function BadgeMC() {
+  return (
+    <span className="inline-flex items-center bg-white border border-slate-200 rounded px-1 py-0.5 shadow-sm">
+      <span className="w-3 h-3 rounded-full bg-[#EB001B]" />
+      <span className="w-3 h-3 rounded-full bg-[#F79E1B] -ml-1.5 mix-blend-multiply" />
+    </span>
+  );
+}
+function BadgePayPal() {
+  return (
+    <span className="text-[9px] font-extrabold italic text-[#003087] bg-white border border-slate-200 rounded px-1.5 py-1 shadow-sm">
+      Pay<span className="text-[#009CDE]">Pal</span>
+    </span>
+  );
+}
+function BadgeApplePay() {
+  return (
+    <span className="text-[9px] font-bold text-slate-900 bg-white border border-slate-200 rounded px-1.5 py-1 shadow-sm inline-flex items-center gap-0.5">
+      <svg width="8" height="9" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.05 11.97c-.04-3.13 2.57-4.65 2.69-4.72-1.46-2.13-3.74-2.43-4.55-2.46-1.94-.2-3.78 1.14-4.77 1.14-.99 0-2.5-1.11-4.11-1.08-2.12.03-4.07 1.23-5.16 3.13-2.2 3.81-.56 9.45 1.58 12.55 1.05 1.51 2.3 3.21 3.94 3.15 1.58-.06 2.18-1.02 4.09-1.02 1.91 0 2.45 1.02 4.13.99 1.7-.03 2.78-1.54 3.82-3.06 1.2-1.76 1.7-3.46 1.73-3.55-.04-.02-3.32-1.27-3.36-5.04zM13.83 2.79c.86-1.05 1.45-2.5 1.29-3.95-1.24.05-2.75.83-3.65 1.87-.8.92-1.51 2.4-1.32 3.81 1.39.11 2.81-.71 3.68-1.73z" />
+      </svg>
+      Pay
+    </span>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Data                                                                      */
+/* -------------------------------------------------------------------------- */
+
 type Integration = {
   icon: typeof CreditCard;
   iconBg: string;
@@ -29,24 +165,15 @@ const integrations: Integration[] = [
     iconColor: "text-blue-600",
     title: "Credit Card Payments",
     description: "Secure and reliable payment integration with PAX.",
-    brand: (
-      <div className="text-right">
-        <div className="text-[15px] font-bold tracking-tight text-slate-900">PAX</div>
-        <div className="text-[11px] text-slate-500">paxtechnology.com</div>
-      </div>
-    ),
+    brand: <LogoPax />,
   },
   {
     icon: Truck,
     iconBg: "bg-red-50",
-    iconColor: "text-red-500",
+    iconColor: "text-[#EB1700]",
     title: "Automate Processes",
     description: "Streamline delivery and operations with DoorDash.",
-    brand: (
-      <div className="text-[15px] font-bold tracking-tight text-red-500">
-        DoorDash
-      </div>
-    ),
+    brand: <LogoDoorDash />,
   },
   {
     icon: Store,
@@ -54,11 +181,7 @@ const integrations: Integration[] = [
     iconColor: "text-emerald-600",
     title: "Marketplace Integration",
     description: "Deliverect centralizes marketplace orders into your POS.",
-    brand: (
-      <div className="text-[15px] font-bold lowercase tracking-tight text-emerald-600">
-        deliverect
-      </div>
-    ),
+    brand: <LogoDeliverect />,
   },
   {
     icon: Globe,
@@ -68,16 +191,12 @@ const integrations: Integration[] = [
     description: "Accept online payments via NMI with multiple payment methods.",
     brand: (
       <div className="flex flex-col items-end gap-1.5">
-        <div className="text-[15px] font-bold tracking-tight text-purple-700">NMI</div>
+        <LogoNMI />
         <div className="flex items-center gap-1">
-          {["Visa", "MC", "PP", "Pay"].map((p) => (
-            <span
-              key={p}
-              className="text-[9px] font-semibold text-slate-600 bg-white border border-slate-200 rounded px-1.5 py-0.5"
-            >
-              {p}
-            </span>
-          ))}
+          <BadgeVisa />
+          <BadgeMC />
+          <BadgePayPal />
+          <BadgeApplePay />
         </div>
       </div>
     ),
@@ -89,121 +208,82 @@ const integrations: Integration[] = [
     title: "Printer Integration",
     description: "Connect with leading receipt and kitchen printers.",
     brand: (
-      <div className="text-right">
-        <div className="text-[13px] font-semibold tracking-tight text-slate-800">
-          EPSON · Star
+      <div className="flex flex-col items-end gap-1">
+        <div className="flex items-center gap-2">
+          <LogoEpson />
+          <span className="text-slate-300">·</span>
+          <LogoStar />
         </div>
-        <div className="text-[11px] text-slate-500">and more...</div>
+        <span className="text-[10px] text-slate-400">and more...</span>
       </div>
     ),
   },
 ];
 
-type Node = {
-  icon: typeof CreditCard;
-  label: string;
-  sub: string;
-  color: string;
-  bg: string;
-};
-
-const nodes: Node[] = [
-  {
-    icon: CreditCard,
-    label: "PAX Terminal",
-    sub: "In-person card payments",
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-  },
-  {
-    icon: Globe,
-    label: "NMI Online",
-    sub: "Online payments, multiple methods",
-    color: "text-purple-600",
-    bg: "bg-purple-50",
-  },
-  {
-    icon: Truck,
-    label: "DoorDash",
-    sub: "Delivery orders flow to POS",
-    color: "text-red-500",
-    bg: "bg-red-50",
-  },
-  {
-    icon: Store,
-    label: "Deliverect",
-    sub: "Marketplace orders centralized",
-    color: "text-emerald-600",
-    bg: "bg-emerald-50",
-  },
-  {
-    icon: Printer,
-    label: "Printers",
-    sub: "Receipt & kitchen printing",
-    color: "text-orange-500",
-    bg: "bg-orange-50",
-  },
-];
-
 const benefits = [
-  { icon: ShieldCheck, label: "Secure & Reliable" },
+  { icon: ShieldCheck, label: "Secure & Reliable Transactions" },
   { icon: Workflow, label: "Automated Workflows" },
   { icon: RefreshCw, label: "Real-time Sync" },
   { icon: Gauge, label: "Operational Efficiency" },
   { icon: Smile, label: "Better Customer Experience" },
 ];
 
+/* -------------------------------------------------------------------------- */
+/*  Section                                                                   */
+/* -------------------------------------------------------------------------- */
+
 export function IntegrationsSection() {
   return (
-    <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#f4f7fb] via-[#f7f9fc] to-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <FadeIn>
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-[2rem] md:text-[2.5rem] lg:text-[2.85rem] font-bold tracking-[-0.02em] leading-[1.1] text-[#1a1a2e]">
-              Powerful Integrations.{" "}
-              <span className="text-primary">Seamless Operations.</span>
-            </h2>
-            <p className="mt-5 text-[16px] md:text-[17px] text-black/60 leading-[1.6]">
-              Connect your Web POS with trusted partners and tools to automate
-              operations, accept payments, manage orders, and grow your business.
-            </p>
-          </div>
-        </FadeIn>
+    <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
+      <div className="max-w-[1480px] mx-auto px-6 md:px-10">
+        <div className="bg-white rounded-[28px] border border-slate-200/70 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.18),0_8px_24px_-12px_rgba(15,23,42,0.08)] px-6 md:px-12 lg:px-14 py-10 md:py-12 lg:py-14">
+          {/* Heading inside container, top-left aligned */}
+          <FadeIn>
+            <div className="max-w-3xl mb-10 lg:mb-12">
+              <h2 className="text-[2rem] md:text-[2.5rem] lg:text-[2.85rem] font-bold tracking-[-0.02em] leading-[1.1] text-[#1a1a2e]">
+                Powerful Integrations.{" "}
+                <span className="text-primary">Seamless Operations.</span>
+              </h2>
+              <p className="mt-4 text-[16px] md:text-[17px] text-black/60 leading-[1.6]">
+                Connect your Web POS with trusted partners and tools to automate
+                operations, accept payments, manage orders, and grow your business.
+              </p>
+            </div>
+          </FadeIn>
 
-        <FadeIn>
-          <div className="bg-white rounded-[28px] border border-slate-200/70 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.15),0_8px_24px_-12px_rgba(15,23,42,0.08)] p-6 md:p-10 lg:p-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
-              {/* Left: Integration cards */}
-              <div className="space-y-4">
-                {integrations.map((it, i) => {
-                  const Icon = it.icon;
-                  return (
-                    <FadeIn key={it.title} delay={i * 60}>
-                      <div className="group flex items-center gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] hover:shadow-[0_12px_28px_-12px_rgba(15,23,42,0.12)] hover:border-slate-300/80 transition-all duration-300">
-                        <div
-                          className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
-                        >
-                          <Icon className={it.iconColor} size={22} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="text-[15px] font-semibold text-slate-900 tracking-[-0.005em]">
-                            {it.title}
-                          </h3>
-                          <p className="text-[13.5px] text-slate-500 leading-[1.5] mt-0.5">
-                            {it.description}
-                          </p>
-                        </div>
-                        <div className="flex-shrink-0 pl-2">{it.brand}</div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+            {/* Left: Integration cards */}
+            <div className="space-y-4">
+              {integrations.map((it, i) => {
+                const Icon = it.icon;
+                return (
+                  <FadeIn key={it.title} delay={i * 60}>
+                    <div className="flex items-center gap-5 p-5 lg:p-6 rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 min-h-[96px]">
+                      <div
+                        className={`flex-shrink-0 w-14 h-14 rounded-xl ${it.iconBg} flex items-center justify-center`}
+                      >
+                        <Icon className={it.iconColor} size={26} strokeWidth={1.8} />
                       </div>
-                    </FadeIn>
-                  );
-                })}
-              </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-[16px] font-semibold text-slate-900 tracking-[-0.005em]">
+                          {it.title}
+                        </h3>
+                        <p className="text-[13.5px] text-slate-500 leading-[1.5] mt-1">
+                          {it.description}
+                        </p>
+                      </div>
+                      <div className="flex-shrink-0 pl-2">{it.brand}</div>
+                    </div>
+                  </FadeIn>
+                );
+              })}
+            </div>
 
-              {/* Right: Workflow diagram */}
+            {/* Right: Workflow diagram */}
+            <FadeIn delay={120}>
               <div className="flex flex-col">
-                <div className="mb-6">
-                  <h3 className="text-[1.35rem] md:text-[1.5rem] font-bold text-[#1a1a2e] tracking-[-0.01em]">
+                <div className="mb-5">
+                  <h3 className="text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em]">
                     How It All Works Together
                   </h3>
                   <p className="text-[14px] text-slate-500 mt-1.5">
@@ -211,126 +291,318 @@ export function IntegrationsSection() {
                   </p>
                 </div>
 
-                <div className="relative flex-1 bg-gradient-to-br from-[#f8fbff] to-[#f1f6fb] rounded-2xl border border-slate-200/60 p-6 md:p-8 min-h-[440px]">
+                <div className="relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 p-5 md:p-6 overflow-hidden">
                   <WorkflowDiagram />
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom benefits bar */}
-            <FadeIn delay={120}>
-              <div className="mt-10 lg:mt-12 bg-gradient-to-r from-[#f0f7fa] via-white to-[#f0f7fa] rounded-2xl border border-slate-200/60 px-4 md:px-8 py-5">
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-2">
-                  {benefits.map((b, i) => {
-                    const Icon = b.icon;
-                    return (
-                      <div
-                        key={b.label}
-                        className={`flex items-center gap-2.5 justify-center md:justify-start lg:justify-center px-2 ${
-                          i !== 0 ? "lg:border-l lg:border-slate-200/70" : ""
-                        }`}
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                          <Icon className="text-primary" size={18} />
-                        </div>
-                        <span className="text-[13px] font-medium text-slate-700 leading-tight">
-                          {b.label}
-                        </span>
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
             </FadeIn>
           </div>
-        </FadeIn>
+
+          {/* Bottom benefits bar */}
+          <FadeIn delay={180}>
+            <div className="mt-10 lg:mt-12 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-2xl border border-slate-200/60 px-4 md:px-6 py-5">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-2">
+                {benefits.map((b, i) => {
+                  const Icon = b.icon;
+                  return (
+                    <div
+                      key={b.label}
+                      className={`flex items-center gap-3 justify-center px-3 ${
+                        i !== 0 ? "lg:border-l lg:border-slate-200/70" : ""
+                      }`}
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="text-primary" size={20} strokeWidth={2} />
+                      </div>
+                      <span className="text-[13px] font-semibold text-slate-700 leading-tight">
+                        {b.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Workflow diagram                                                          */
+/* -------------------------------------------------------------------------- */
+
+type DiagramNode = {
+  num: number;
+  title: string;
+  description: string;
+  brand: React.ReactNode;
+  /* coords in % */
+  x: number;
+  y: number;
+  /* anchor edge for arrow target on the chip ("right" | "left" | "top" | "bottom") */
+  anchor: "right" | "left" | "top" | "bottom";
+  arrowLabel: string;
+  arrowLabelOut?: string;
+};
+
+const diagramNodes: DiagramNode[] = [
+  {
+    num: 1,
+    title: "PAX Terminal",
+    description: "In-person card payments processed securely.",
+    brand: <LogoPax />,
+    x: 4,
+    y: 4,
+    anchor: "right",
+    arrowLabel: "Payment Request",
+    arrowLabelOut: "Payment Result",
+  },
+  {
+    num: 2,
+    title: "NMI Online Payment",
+    description: "Online payments via NMI with multiple methods.",
+    brand: (
+      <div className="flex flex-col items-end gap-1">
+        <LogoNMI />
+        <div className="flex items-center gap-1">
+          <BadgeVisa />
+          <BadgeMC />
+          <BadgePayPal />
+          <BadgeApplePay />
+        </div>
+      </div>
+    ),
+    x: 96,
+    y: 4,
+    anchor: "left",
+    arrowLabel: "Online Payment",
+    arrowLabelOut: "Confirmation",
+  },
+  {
+    num: 3,
+    title: "DoorDash",
+    description: "Delivery orders flow automatically to POS.",
+    brand: <LogoDoorDash />,
+    x: 4,
+    y: 96,
+    anchor: "right",
+    arrowLabel: "Orders",
+    arrowLabelOut: "Order Status",
+  },
+  {
+    num: 4,
+    title: "Deliverect",
+    description: "Marketplace orders centralized into POS.",
+    brand: <LogoDeliverect />,
+    x: 96,
+    y: 96,
+    anchor: "left",
+    arrowLabel: "Marketplace Orders",
+  },
+  {
+    num: 5,
+    title: "Printers",
+    description: "Orders sent to receipt and kitchen printers.",
+    brand: (
+      <div className="flex items-center gap-2">
+        <LogoEpson />
+        <span className="text-slate-300">·</span>
+        <LogoStar />
+      </div>
+    ),
+    x: 50,
+    y: 100,
+    anchor: "top",
+    arrowLabel: "Print Order",
+  },
+];
+
 function WorkflowDiagram() {
-  // 5 nodes positioned around a central hub on a 2-col responsive grid
-  // Use absolute SVG dotted lines on lg, simple stacked layout on mobile
   return (
-    <div className="relative w-full h-full min-h-[400px]">
-      {/* SVG dotted connectors (visible on md+) */}
+    <div className="relative w-full h-[640px] md:h-[680px]">
+      {/* SVG dashed connectors layer (md+) */}
       <svg
         className="absolute inset-0 w-full h-full hidden md:block pointer-events-none"
-        viewBox="0 0 400 440"
+        viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
-        {[
-          { x: 80, y: 70 },
-          { x: 320, y: 70 },
-          { x: 50, y: 220 },
-          { x: 350, y: 220 },
-          { x: 200, y: 380 },
-        ].map((p, i) => (
+        {/* Each node connects to center (50, 50) */}
+        {diagramNodes.map((n) => (
           <line
-            key={i}
-            x1={p.x}
-            y1={p.y}
-            x2="200"
-            y2="220"
+            key={`line-${n.num}`}
+            x1={n.x}
+            y1={n.y}
+            x2="50"
+            y2="50"
             stroke="#018B8F"
-            strokeOpacity="0.35"
-            strokeWidth="1.3"
-            strokeDasharray="4 4"
+            strokeOpacity="0.4"
+            strokeWidth="0.25"
+            strokeDasharray="0.8 0.8"
           />
         ))}
+        {/* Decorative orbital ring around the hub */}
+        <circle
+          cx="50"
+          cy="50"
+          r="14"
+          fill="none"
+          stroke="#018B8F"
+          strokeOpacity="0.15"
+          strokeWidth="0.2"
+          strokeDasharray="0.6 0.8"
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r="20"
+          fill="none"
+          stroke="#018B8F"
+          strokeOpacity="0.08"
+          strokeWidth="0.2"
+          strokeDasharray="0.4 0.8"
+        />
       </svg>
 
-      {/* Nodes layout */}
-      <div className="relative w-full h-full grid grid-cols-3 grid-rows-3 gap-3 items-center justify-items-center">
-        {/* Top-left: PAX */}
-        <NodeChip node={nodes[0]} className="col-start-1 row-start-1" />
-        {/* Top-right: NMI */}
-        <NodeChip node={nodes[1]} className="col-start-3 row-start-1" />
+      {/* Arrow direction labels (positioned absolutely) */}
+      <ArrowLabel text="Payment Request" sub="Payment Result" left="22%" top="22%" />
+      <ArrowLabel text="Online Payment" sub="Confirmation" right="22%" top="22%" />
+      <ArrowLabel text="Orders" sub="Order Status" left="22%" bottom="22%" />
+      <ArrowLabel text="Marketplace Orders" right="22%" bottom="22%" />
+      <ArrowLabel text="Print Order" sub="Print Confirmation" left="50%" bottom="20%" translateX />
 
-        {/* Center hub */}
-        <div className="col-start-2 row-start-2 flex flex-col items-center">
-          <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-primary to-[#015F62] shadow-[0_12px_30px_-8px_rgba(1,139,143,0.5)] flex items-center justify-center">
-            <Monitor className="text-white" size={34} strokeWidth={1.8} />
-            <div className="absolute -inset-2 rounded-full border border-primary/20" />
+      {/* Center hub: POS monitor inside circular halo */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+        <div className="relative">
+          {/* Outer halo */}
+          <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 blur-md" />
+          <div className="relative w-[160px] h-[160px] rounded-full bg-gradient-to-br from-primary to-[#015F62] shadow-[0_18px_40px_-12px_rgba(1,139,143,0.55)] flex items-center justify-center">
+            {/* POS monitor mockup */}
+            <div className="w-[112px]">
+              <div className="bg-white rounded-md p-1.5 shadow-md">
+                <div className="bg-slate-100 rounded-sm h-[64px] flex flex-col p-1.5 gap-1">
+                  <div className="flex items-center gap-1">
+                    <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <div className="ml-auto h-1 w-6 bg-primary/40 rounded" />
+                  </div>
+                  <div className="grid grid-cols-3 gap-0.5 mt-0.5">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <div
+                        key={i}
+                        className={`h-[14px] rounded-[2px] ${
+                          i % 3 === 0
+                            ? "bg-primary/60"
+                            : i % 3 === 1
+                              ? "bg-slate-300"
+                              : "bg-slate-200"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+                {/* Stand */}
+                <div className="mx-auto mt-1 w-8 h-1 bg-slate-300 rounded-b" />
+                <div className="mx-auto mt-0.5 w-12 h-0.5 bg-slate-400 rounded" />
+              </div>
+            </div>
           </div>
-          <div className="mt-3 text-center">
-            <div className="text-[14px] font-bold text-slate-900">Web POS</div>
-            <div className="text-[11px] text-slate-500 uppercase tracking-wider">
+          <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 text-center">
+            <div className="text-[15px] font-bold text-slate-900">Web POS</div>
+            <div className="text-[10.5px] text-slate-500 uppercase tracking-[0.15em]">
               Central Hub
             </div>
           </div>
+          {/* Decorative ring */}
+          <div className="absolute -inset-3 rounded-full border border-primary/20 pointer-events-none" />
+          <Monitor className="hidden" />
         </div>
+      </div>
 
-        {/* Mid-left: Deliverect (visual swap to balance) */}
-        <NodeChip node={nodes[3]} className="col-start-1 row-start-2" />
-        {/* Mid-right: DoorDash */}
-        <NodeChip node={nodes[2]} className="col-start-3 row-start-2" />
+      {/* Nodes */}
+      {diagramNodes.map((n) => (
+        <NodeCard key={n.num} node={n} />
+      ))}
+    </div>
+  );
+}
 
-        {/* Bottom center: Printers */}
-        <NodeChip node={nodes[4]} className="col-start-2 row-start-3" />
+function NodeCard({ node }: { node: DiagramNode }) {
+  // Determine anchor positioning so chip corner anchors at (x, y)%
+  const positionStyle: React.CSSProperties = {
+    position: "absolute",
+    width: "min(220px, 42%)",
+  };
+  if (node.x <= 10) positionStyle.left = "0%";
+  else if (node.x >= 90) positionStyle.right = "0%";
+  else {
+    positionStyle.left = "50%";
+    positionStyle.transform = "translateX(-50%)";
+  }
+  if (node.y <= 10) positionStyle.top = "0%";
+  else if (node.y >= 90) positionStyle.bottom = "0%";
+
+  return (
+    <div style={positionStyle} className="z-10">
+      <div className="relative bg-white rounded-xl border border-slate-200/80 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.10)] p-3.5">
+        {/* Number badge */}
+        <div className="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-gradient-to-br from-primary to-[#015F62] text-white text-[12px] font-bold flex items-center justify-center shadow-[0_4px_10px_-2px_rgba(1,139,143,0.5)]">
+          {node.num}
+        </div>
+        <div className="flex items-start justify-between gap-2 mb-1.5">
+          <div className="text-[13px] font-bold text-slate-900 leading-tight">
+            {node.title}
+          </div>
+        </div>
+        <div className="text-[11.5px] text-slate-500 leading-snug mb-2">
+          {node.description}
+        </div>
+        <div className="pt-2 border-t border-slate-100 flex justify-end">
+          {node.brand}
+        </div>
       </div>
     </div>
   );
 }
 
-function NodeChip({ node, className = "" }: { node: Node; className?: string }) {
-  const Icon = node.icon;
+function ArrowLabel({
+  text,
+  sub,
+  left,
+  right,
+  top,
+  bottom,
+  translateX,
+}: {
+  text: string;
+  sub?: string;
+  left?: string;
+  right?: string;
+  top?: string;
+  bottom?: string;
+  translateX?: boolean;
+}) {
   return (
     <div
-      className={`relative z-10 w-full max-w-[140px] bg-white rounded-xl border border-slate-200/80 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.08)] px-3 py-2.5 flex flex-col items-center text-center ${className}`}
+      className="absolute z-[15] hidden md:flex flex-col items-center gap-0.5 pointer-events-none"
+      style={{
+        left,
+        right,
+        top,
+        bottom,
+        transform: translateX ? "translateX(-50%)" : undefined,
+      }}
     >
-      <div
-        className={`w-9 h-9 rounded-lg ${node.bg} flex items-center justify-center mb-1.5`}
-      >
-        <Icon className={node.color} size={18} />
-      </div>
-      <div className="text-[12px] font-semibold text-slate-900 leading-tight">
-        {node.label}
-      </div>
-      <div className="text-[10.5px] text-slate-500 leading-tight mt-0.5 line-clamp-2">
-        {node.sub}
-      </div>
+      <span className="text-[9.5px] font-semibold text-primary bg-white/90 backdrop-blur-sm border border-primary/20 rounded-full px-2 py-0.5 shadow-sm whitespace-nowrap">
+        → {text}
+      </span>
+      {sub && (
+        <span className="text-[9.5px] font-medium text-slate-500 bg-white/90 backdrop-blur-sm border border-slate-200 rounded-full px-2 py-0.5 shadow-sm whitespace-nowrap">
+          ← {sub}
+        </span>
+      )}
     </div>
   );
 }
