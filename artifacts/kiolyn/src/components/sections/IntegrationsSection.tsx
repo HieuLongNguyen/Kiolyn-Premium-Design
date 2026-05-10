@@ -302,11 +302,11 @@ export function IntegrationsSection() {
               </div>
 
               {/* Right: workflow panel — swaps between simple timeline and full diagram */}
-              <FadeIn delay={120}>
-                <div className="flex flex-col">
-                  <div className="mb-5 flex items-end justify-between gap-4">
+              <FadeIn delay={0}>
+                <div className="flex flex-col mt-0 pt-0 -translate-y-1">
+                  <div className="mb-4 flex items-end justify-between gap-4">
                     <div>
-                      <h3 className="text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em]">
+                      <h3 className="mt-0 pt-0 text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em] leading-[1.15]">
                         How It All Works Together
                       </h3>
                       <p className="text-[14px] text-slate-500 mt-1.5">
