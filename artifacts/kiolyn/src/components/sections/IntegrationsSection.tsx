@@ -12,6 +12,7 @@ import {
   Monitor,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import paxLogo from "@assets/image_1778415062443.png";
 
 /* -------------------------------------------------------------------------- */
 /*  Brand logo marks (CSS/SVG since no real assets uploaded)                  */
@@ -19,14 +20,14 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 function LogoPax() {
   return (
-    <div className="flex flex-col items-end leading-none">
-      <span
-        className="text-[22px] font-extrabold tracking-tight text-[#0033A0]"
-        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-      >
-        PAX
-      </span>
-      <span className="text-[10px] text-slate-400 mt-1">paxtechnology.com</span>
+    <div className="flex flex-col items-end gap-1">
+      <img
+        src={paxLogo}
+        alt="PAX"
+        className="h-8 w-auto object-contain"
+        loading="lazy"
+      />
+      <span className="text-[10px] text-slate-400">paxtechnology.com</span>
     </div>
   );
 }
