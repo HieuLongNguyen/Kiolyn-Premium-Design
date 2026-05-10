@@ -1,0 +1,186 @@
+Update the **Powerful Integrations** section with an expandable workflow layout.
+
+Goal:
+
+* Keep the left integration cards mostly the same
+* Replace the right side with a simpler vertical workflow preview, like the reference image
+* Add a “View full workflow →” link/button
+* When clicked, the section expands:
+
+  * Left column shrinks to 1/3 width
+  * Right column expands to 2/3 width
+  * Right side changes from simple workflow preview into the full workflow diagram we created earlier
+
+---
+
+## Default state layout
+
+Use 2 columns:
+
+Left column:
+
+* Keep the current content:
+
+  * Powerful Integrations. Seamless Operations.
+  * Subtitle
+  * 5 integration cards
+* Width: around 55%
+
+Right column:
+
+* Show simple vertical workflow preview
+* Width: around 45%
+
+Suggested CSS:
+
+```css
+.integrations-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: start;
+}
+```
+
+---
+
+## Right side default preview
+
+Heading:
+How It All Works Together
+
+Subtitle:
+A simple workflow powered by seamless integrations.
+
+Create a vertical timeline with 5 steps, matching the reference style:
+
+1. Payment
+   Process payments securely via PAX or NMI.
+
+2. Orders In
+   Marketplace and online orders flow into your POS.
+
+3. Web POS
+   All orders are managed in one central hub.
+
+4. Delivery & Operations
+   Orders are sent to DoorDash for delivery and operations.
+
+5. Print & Fulfill
+   Orders are printed to kitchen and receipt printers.
+
+Timeline design:
+
+* Vertical dotted line on the left
+* Number circles: 1–5
+* Each step has:
+
+  * Large circular icon background
+  * Step title
+  * Short description
+* Use different accent colors:
+
+  * Payment: blue
+  * Orders In: green
+  * Web POS: orange
+  * Delivery: red
+  * Print: purple
+* Keep the preview clean and readable
+
+Add CTA below timeline:
+Text:
+View full workflow →
+
+Style:
+
+* Teal text button/link
+* Slight underline on hover
+* Arrow moves right on hover
+* Cursor pointer
+
+---
+
+## Expanded state behavior
+
+When user clicks “View full workflow →”:
+
+1. Change layout widths:
+
+```css
+.integrations-grid.expanded {
+  grid-template-columns: 1fr 2fr;
+}
+```
+
+2. Left column becomes compact:
+
+* Keep title, subtitle, and cards
+* Reduce card padding slightly
+* Keep cards readable
+* Do not remove left content
+* Left column should occupy about 1/3 of the full section
+
+3. Right column expands:
+
+* Replace the simple vertical timeline with the full workflow diagram we built earlier:
+
+  * Web POS center hub
+  * partner nodes around it
+  * PAX, NMI, DoorDash, Deliverect, Epson/Star
+  * connector lines and payment/order/print labels
+  * bottom benefits bar if it fits
+* Right side should occupy about 2/3 of the section
+* Make sure the full diagram is not clipped
+
+4. Add a way to collapse:
+
+* Change CTA text to:
+  Back to overview ↑
+  or
+  Hide full workflow ↑
+* Clicking it returns to the default two-column preview state
+
+---
+
+## Animation
+
+Add smooth transition when expanding/collapsing:
+
+* Column widths animate smoothly
+* Right content fades/slides between preview and full diagram
+* Duration: 0.45s–0.6s
+* Easing: cubic-bezier(0.16, 1, 0.3, 1)
+
+Suggested:
+
+```css
+.integrations-grid {
+  transition: grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.workflow-panel {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+```
+
+---
+
+## Important
+
+* Do not change other website sections
+* Keep left integration content the same
+* Use real brand logos where available:
+
+  * PAX
+  * DoorDash
+  * Deliverect
+  * NMI
+  * Epson
+  * Star
+  * Visa
+  * Mastercard
+  * PayPal
+  * Apple Pay
+* Default right side should match the new reference image vertical workflow preview
+* Expanded right side should use the full workflow diagram we already created
+* Make the interaction feel premium, smooth, and SaaS-like
