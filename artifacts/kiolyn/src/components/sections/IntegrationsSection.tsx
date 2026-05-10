@@ -14,6 +14,10 @@ import {
 import { FadeIn } from "@/components/ui/FadeIn";
 import paxLogo from "@assets/image_1778415062443.png";
 import doordashLogo from "@assets/image_1778415100491.png";
+import deliverectLogo from "@assets/image_1778415127663.png";
+import nmiLogo from "@assets/image_1778415153018.png";
+import epsonLogo from "@assets/image_1778415174764.png";
+import starLogo from "@assets/image_1778415211313.png";
 
 /* -------------------------------------------------------------------------- */
 /*  Brand logo marks (CSS/SVG since no real assets uploaded)                  */
@@ -46,60 +50,45 @@ function LogoDoorDash() {
 
 function LogoDeliverect() {
   return (
-    <div className="flex items-center gap-1.5">
-      <div className="w-4 h-4 rounded-sm bg-[#0FAE5A] flex items-center justify-center">
-        <span className="text-white text-[10px] font-bold">d</span>
-      </div>
-      <span
-        className="text-[15px] font-bold lowercase tracking-tight text-[#0FAE5A]"
-        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-      >
-        deliverect
-      </span>
-    </div>
+    <img
+      src={deliverectLogo}
+      alt="Deliverect"
+      className="h-6 w-auto object-contain"
+      loading="lazy"
+    />
   );
 }
 
 function LogoNMI() {
   return (
-    <div className="flex items-center gap-1.5">
-      <div className="w-5 h-5 rounded bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] flex items-center justify-center">
-        <span className="text-white text-[10px] font-extrabold">N</span>
-      </div>
-      <span
-        className="text-[16px] font-extrabold tracking-tight text-[#5B21B6]"
-        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-      >
-        NMI
-      </span>
-    </div>
+    <img
+      src={nmiLogo}
+      alt="NMI"
+      className="h-9 w-auto object-contain rounded"
+      loading="lazy"
+    />
   );
 }
 
 function LogoEpson() {
   return (
-    <span
-      className="text-[12px] font-bold tracking-wider text-[#003DA5]"
-      style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-    >
-      EPSON
-    </span>
+    <img
+      src={epsonLogo}
+      alt="EPSON"
+      className="h-5 w-auto object-contain"
+      loading="lazy"
+    />
   );
 }
 
 function LogoStar() {
   return (
-    <div className="flex items-center gap-1">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="#1E3A8A">
-        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" />
-      </svg>
-      <span
-        className="text-[12px] font-bold tracking-wider text-[#1E3A8A]"
-        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-      >
-        Star
-      </span>
-    </div>
+    <img
+      src={starLogo}
+      alt="Star"
+      className="h-5 w-auto object-contain"
+      loading="lazy"
+    />
   );
 }
 
