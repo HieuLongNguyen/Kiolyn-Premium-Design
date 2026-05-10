@@ -251,28 +251,28 @@ export function IntegrationsSection() {
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.8fr] gap-10 lg:gap-12 items-start">
             {/* Left: Integration cards */}
             <div className="space-y-4">
               {integrations.map((it, i) => {
                 const Icon = it.icon;
                 return (
                   <FadeIn key={it.title} delay={i * 60}>
-                    <div className="flex items-center gap-5 p-5 lg:p-6 rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 min-h-[96px]">
+                    <div className="flex items-center gap-4 p-4 lg:p-[18px] rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 min-h-[88px]">
                       <div
-                        className={`flex-shrink-0 w-14 h-14 rounded-xl ${it.iconBg} flex items-center justify-center`}
+                        className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
                       >
-                        <Icon className={it.iconColor} size={26} strokeWidth={1.8} />
+                        <Icon className={it.iconColor} size={22} strokeWidth={1.8} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-[16px] font-semibold text-slate-900 tracking-[-0.005em]">
+                        <h3 className="text-[14.5px] font-semibold text-slate-900 tracking-[-0.005em]">
                           {it.title}
                         </h3>
-                        <p className="text-[13.5px] text-slate-500 leading-[1.5] mt-1">
+                        <p className="text-[12.5px] text-slate-500 leading-[1.5] mt-0.5">
                           {it.description}
                         </p>
                       </div>
-                      <div className="flex-shrink-0 pl-2">{it.brand}</div>
+                      <div className="flex-shrink-0 pl-1">{it.brand}</div>
                     </div>
                   </FadeIn>
                 );
@@ -291,7 +291,7 @@ export function IntegrationsSection() {
                   </p>
                 </div>
 
-                <div className="relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 p-5 md:p-6 overflow-hidden">
+                <div className="relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 p-4 md:p-6">
                   <WorkflowDiagram />
                 </div>
               </div>
@@ -353,8 +353,8 @@ const diagramNodes: DiagramNode[] = [
     title: "PAX Terminal",
     description: "In-person card payments processed securely.",
     brand: <LogoPax />,
-    x: 4,
-    y: 4,
+    x: 12,
+    y: 8,
     anchor: "right",
     arrowLabel: "Payment Request",
     arrowLabelOut: "Payment Result",
@@ -374,8 +374,8 @@ const diagramNodes: DiagramNode[] = [
         </div>
       </div>
     ),
-    x: 96,
-    y: 4,
+    x: 88,
+    y: 8,
     anchor: "left",
     arrowLabel: "Online Payment",
     arrowLabelOut: "Confirmation",
@@ -385,8 +385,8 @@ const diagramNodes: DiagramNode[] = [
     title: "DoorDash",
     description: "Delivery orders flow automatically to POS.",
     brand: <LogoDoorDash />,
-    x: 4,
-    y: 96,
+    x: 8,
+    y: 92,
     anchor: "right",
     arrowLabel: "Orders",
     arrowLabelOut: "Order Status",
@@ -396,8 +396,8 @@ const diagramNodes: DiagramNode[] = [
     title: "Deliverect",
     description: "Marketplace orders centralized into POS.",
     brand: <LogoDeliverect />,
-    x: 96,
-    y: 96,
+    x: 92,
+    y: 92,
     anchor: "left",
     arrowLabel: "Marketplace Orders",
   },
@@ -421,7 +421,7 @@ const diagramNodes: DiagramNode[] = [
 
 function WorkflowDiagram() {
   return (
-    <div className="relative w-full h-[640px] md:h-[680px]">
+    <div className="relative w-full h-[680px] md:h-[720px]">
       {/* SVG dashed connectors layer (md+) */}
       <svg
         className="absolute inset-0 w-full h-full hidden md:block pointer-events-none"
@@ -533,7 +533,7 @@ function NodeCard({ node }: { node: DiagramNode }) {
   // Determine anchor positioning so chip corner anchors at (x, y)%
   const positionStyle: React.CSSProperties = {
     position: "absolute",
-    width: "min(220px, 42%)",
+    width: "min(200px, 32%)",
   };
   if (node.x <= 10) positionStyle.left = "0%";
   else if (node.x >= 90) positionStyle.right = "0%";
