@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   CreditCard,
   Truck,
@@ -10,6 +11,9 @@ import {
   Gauge,
   Smile,
   Monitor,
+  ShoppingBag,
+  ArrowRight,
+  ArrowUp,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import paxLogo from "@assets/image_1778415062443.png";
@@ -214,6 +218,8 @@ const benefits = [
 /* -------------------------------------------------------------------------- */
 
 export function IntegrationsSection() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
       <div className="max-w-[1480px] mx-auto px-6 md:px-10">
@@ -232,51 +238,166 @@ export function IntegrationsSection() {
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1.8fr] gap-10 lg:gap-12 items-start">
-            {/* Left: Integration cards */}
-            <div className="space-y-4">
-              {integrations.map((it, i) => {
-                const Icon = it.icon;
-                return (
-                  <FadeIn key={it.title} delay={i * 60}>
-                    <div className="flex items-center gap-4 p-4 lg:p-[18px] rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 min-h-[88px]">
+          <div
+            className="grid grid-cols-1 gap-10 lg:gap-12 items-start"
+            style={{
+              gridTemplateColumns: undefined,
+              transition:
+                "grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
+          >
+            <div
+              className="hidden lg:grid gap-10 lg:gap-12 items-start col-span-full"
+              style={{
+                gridTemplateColumns: expanded ? "1fr 2fr" : "1.15fr 0.85fr",
+                transition:
+                  "grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
+              }}
+            >
+              {/* Left: Integration cards */}
+              <div className={expanded ? "space-y-2.5" : "space-y-4"}>
+                {integrations.map((it, i) => {
+                  const Icon = it.icon;
+                  return (
+                    <FadeIn key={it.title} delay={i * 60}>
                       <div
-                        className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
+                        className={`flex items-center gap-3 rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 ${
+                          expanded
+                            ? "p-3 min-h-[64px]"
+                            : "p-4 lg:p-[18px] min-h-[88px] gap-4"
+                        }`}
                       >
-                        <Icon className={it.iconColor} size={22} strokeWidth={1.8} />
+                        <div
+                          className={`flex-shrink-0 rounded-xl ${it.iconBg} flex items-center justify-center transition-all duration-300 ${
+                            expanded ? "w-10 h-10" : "w-12 h-12"
+                          }`}
+                        >
+                          <Icon
+                            className={it.iconColor}
+                            size={expanded ? 18 : 22}
+                            strokeWidth={1.8}
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3
+                            className={`font-semibold text-slate-900 tracking-[-0.005em] ${
+                              expanded ? "text-[13px]" : "text-[14.5px]"
+                            }`}
+                          >
+                            {it.title}
+                          </h3>
+                          {!expanded && (
+                            <p className="text-[12.5px] text-slate-500 leading-[1.5] mt-0.5">
+                              {it.description}
+                            </p>
+                          )}
+                        </div>
+                        {!expanded && (
+                          <div className="flex-shrink-0 pl-1">{it.brand}</div>
+                        )}
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-[14.5px] font-semibold text-slate-900 tracking-[-0.005em]">
-                          {it.title}
-                        </h3>
-                        <p className="text-[12.5px] text-slate-500 leading-[1.5] mt-0.5">
-                          {it.description}
-                        </p>
-                      </div>
-                      <div className="flex-shrink-0 pl-1">{it.brand}</div>
+                    </FadeIn>
+                  );
+                })}
+              </div>
+
+              {/* Right: workflow panel — swaps between simple timeline and full diagram */}
+              <FadeIn delay={120}>
+                <div className="flex flex-col">
+                  <div className="mb-5 flex items-end justify-between gap-4">
+                    <div>
+                      <h3 className="text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em]">
+                        How It All Works Together
+                      </h3>
+                      <p className="text-[14px] text-slate-500 mt-1.5">
+                        A simple workflow powered by seamless integrations.
+                      </p>
                     </div>
-                  </FadeIn>
-                );
-              })}
+                  </div>
+
+                  <div
+                    className={`relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 ${
+                      expanded ? "p-4 md:p-6" : "p-5 md:p-7"
+                    }`}
+                  >
+                    <div
+                      key={expanded ? "full" : "simple"}
+                      className="workflow-panel"
+                      style={{
+                        animation:
+                          "workflowFade 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+                      }}
+                    >
+                      {expanded ? <WorkflowDiagram /> : <SimpleTimeline />}
+                    </div>
+                  </div>
+
+                  {/* Toggle CTA */}
+                  <div className="mt-5 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setExpanded((v) => !v)}
+                      className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-primary hover:text-[#015F62] transition-colors cursor-pointer"
+                      data-testid="button-toggle-workflow"
+                    >
+                      <span className="border-b border-transparent group-hover:border-current transition-colors">
+                        {expanded ? "Hide full workflow" : "View full workflow"}
+                      </span>
+                      {expanded ? (
+                        <ArrowUp
+                          size={16}
+                          strokeWidth={2.2}
+                          className="transition-transform group-hover:-translate-y-0.5"
+                        />
+                      ) : (
+                        <ArrowRight
+                          size={16}
+                          strokeWidth={2.2}
+                          className="transition-transform group-hover:translate-x-0.5"
+                        />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </FadeIn>
             </div>
 
-            {/* Right: Workflow diagram */}
-            <FadeIn delay={120}>
-              <div className="flex flex-col">
-                <div className="mb-5">
-                  <h3 className="text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em]">
-                    How It All Works Together
-                  </h3>
-                  <p className="text-[14px] text-slate-500 mt-1.5">
-                    A simple workflow powered by seamless integrations.
-                  </p>
-                </div>
-
-                <div className="relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 p-4 md:p-6">
-                  <WorkflowDiagram />
-                </div>
+            {/* Mobile: stacked cards + simple timeline (no expand) */}
+            <div className="lg:hidden space-y-6 col-span-full">
+              <div className="space-y-4">
+                {integrations.map((it, i) => {
+                  const Icon = it.icon;
+                  return (
+                    <FadeIn key={it.title} delay={i * 60}>
+                      <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] min-h-[88px]">
+                        <div
+                          className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
+                        >
+                          <Icon className={it.iconColor} size={22} strokeWidth={1.8} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-[14.5px] font-semibold text-slate-900">
+                            {it.title}
+                          </h3>
+                          <p className="text-[12.5px] text-slate-500 leading-[1.5] mt-0.5">
+                            {it.description}
+                          </p>
+                        </div>
+                      </div>
+                    </FadeIn>
+                  );
+                })}
               </div>
-            </FadeIn>
+              <div className="bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 p-5">
+                <h3 className="text-[1.25rem] font-bold text-[#1a1a2e] mb-1">
+                  How It All Works Together
+                </h3>
+                <p className="text-[13px] text-slate-500 mb-5">
+                  A simple workflow powered by seamless integrations.
+                </p>
+                <SimpleTimeline />
+              </div>
+            </div>
           </div>
 
           {/* Bottom benefits bar */}
@@ -306,7 +427,123 @@ export function IntegrationsSection() {
           </FadeIn>
         </div>
       </div>
+
+      <style>{`
+        @keyframes workflowFade {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Simple vertical timeline (default right-side preview)                     */
+/* -------------------------------------------------------------------------- */
+
+type TimelineStep = {
+  num: number;
+  icon: typeof CreditCard;
+  title: string;
+  description: string;
+  accent: string; // tailwind text color
+  bg: string; // tailwind bg color
+  ring: string; // ring border color
+};
+
+const timelineSteps: TimelineStep[] = [
+  {
+    num: 1,
+    icon: CreditCard,
+    title: "Payment",
+    description: "Process payments securely via PAX or NMI.",
+    accent: "text-blue-600",
+    bg: "bg-blue-50",
+    ring: "border-blue-100",
+  },
+  {
+    num: 2,
+    icon: ShoppingBag,
+    title: "Orders In",
+    description: "Marketplace and online orders flow into your POS.",
+    accent: "text-emerald-600",
+    bg: "bg-emerald-50",
+    ring: "border-emerald-100",
+  },
+  {
+    num: 3,
+    icon: Monitor,
+    title: "Web POS",
+    description: "All orders are managed in one central hub.",
+    accent: "text-orange-500",
+    bg: "bg-orange-50",
+    ring: "border-orange-100",
+  },
+  {
+    num: 4,
+    icon: Truck,
+    title: "Delivery & Operations",
+    description: "Orders are sent to DoorDash for delivery and operations.",
+    accent: "text-[#EB1700]",
+    bg: "bg-red-50",
+    ring: "border-red-100",
+  },
+  {
+    num: 5,
+    icon: Printer,
+    title: "Print & Fulfill",
+    description: "Orders are printed to kitchen and receipt printers.",
+    accent: "text-purple-600",
+    bg: "bg-purple-50",
+    ring: "border-purple-100",
+  },
+];
+
+function SimpleTimeline() {
+  return (
+    <div className="relative pl-2">
+      {/* Vertical dotted line */}
+      <div
+        className="absolute top-4 bottom-4 left-[30px] w-px"
+        style={{
+          backgroundImage:
+            "linear-gradient(to bottom, rgba(15,23,42,0.18) 50%, transparent 50%)",
+          backgroundSize: "1px 6px",
+          backgroundRepeat: "repeat-y",
+        }}
+      />
+      <ol className="space-y-5">
+        {timelineSteps.map((s) => {
+          const Icon = s.icon;
+          return (
+            <li key={s.num} className="relative flex items-start gap-4">
+              {/* Number + icon cluster */}
+              <div className="relative flex-shrink-0">
+                <div
+                  className={`w-[60px] h-[60px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
+                >
+                  <Icon className={s.accent} size={24} strokeWidth={1.9} />
+                </div>
+                <span
+                  className={`absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white border ${s.ring} ${s.accent} text-[10px] font-bold flex items-center justify-center shadow-sm`}
+                >
+                  {s.num}
+                </span>
+              </div>
+              <div className="pt-1.5 min-w-0">
+                <div className="text-[15px] font-bold text-slate-900 leading-tight">
+                  {s.title}
+                </div>
+                <p className="text-[13px] text-slate-500 leading-[1.55] mt-1">
+                  {s.description}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
