@@ -1,0 +1,236 @@
+Create a new section **below Section 2** that closely matches the reference image.
+
+Section concept:
+**Powerful Integrations. Seamless Operations.**
+
+Goal:
+Show how Kiolyn POS connects with payment providers, delivery platforms, online payments, marketplace integrations, and printers.
+
+---
+
+## Overall Layout
+
+Create a large white rounded container with subtle border and soft shadow.
+
+Inside, split into 2 columns:
+
+Left column:
+
+* Integration partner list/cards
+
+Right column:
+
+* Workflow diagram showing how everything connects to Web POS
+
+Desktop layout:
+
+```css
+grid-template-columns: 1fr 1fr;
+gap: 48px;
+```
+
+Mobile/tablet:
+
+* Stack vertically
+* Left list first
+* Diagram second
+
+---
+
+## Section Header
+
+Top-left / centered above left column:
+
+Heading:
+**Powerful Integrations. Seamless Operations.**
+
+Style:
+
+* “Powerful Integrations.” in dark navy
+* “Seamless Operations.” in green/teal
+* Large bold heading
+* Clean SaaS style
+
+Subtitle:
+Connect your Web POS with trusted partners and tools to automate operations, accept payments, manage orders, and grow your business.
+
+---
+
+## Left Column — Integration Cards
+
+Create 5 horizontal cards stacked vertically.
+
+Each card:
+
+* White background
+* Light border
+* Rounded corners: 18–22px
+* Soft shadow
+* Icon box on the left
+* Text in the middle
+* Partner logo/brand area on the right
+
+Cards:
+
+1. Credit Card Payments
+   Description:
+   Secure and reliable payment integration with PAX.
+   Right logo/text:
+   PAX
+   paxtechnology.com
+
+2. Automate Processes
+   Description:
+   Streamline delivery and operations with DoorDash.
+   Right logo/text:
+   DoorDash
+
+3. Marketplace Integration
+   Description:
+   Deliverect centralizes marketplace orders into your POS.
+   Right logo/text:
+   deliverect
+
+4. Online Payments (NMI)
+   Description:
+   Accept online payments via NMI with multiple payment methods.
+   Right logo/text:
+   NMI
+   Payment icons: Visa, Mastercard, PayPal, Apple Pay
+
+5. Printer Integration
+   Description:
+   Connect with leading receipt and kitchen printers.
+   Right logo/text:
+   EPSON, Star, and more...
+
+Style notes:
+
+* Use soft colored icon boxes:
+
+  * Blue for payments
+  * Red for DoorDash
+  * Green for Deliverect
+  * Purple for NMI
+  * Orange for printers
+* Use line icons where possible
+* Keep card height consistent
+
+---
+
+## Right Column — Workflow Diagram
+
+Header:
+**How It All Works Together**
+
+Subtitle:
+A simple workflow powered by seamless integrations.
+
+Create a diagram similar to the reference:
+
+* Center: circular “Web POS” hub
+* Inside center: small monitor/POS icon or mockup
+* Text below:
+  Web POS
+  Central Hub
+
+Around the center, place 5 connected nodes:
+
+1. PAX Terminal
+
+* Label: In-person card payments processed securely.
+* Icon/image: terminal
+
+2. NMI Online Payment
+
+* Label: Online payments via NMI with multiple methods.
+* Include payment badges: Visa, Mastercard, PayPal, Apple Pay
+
+3. DoorDash
+
+* Label: Delivery orders flow automatically to POS.
+
+4. Deliverect
+
+* Label: Marketplace orders centralized into POS.
+
+5. Printers
+
+* Label: Orders sent to receipt and kitchen printers.
+* Include Epson / Star / and more...
+
+Connections:
+
+* Add dotted connector lines/arrows between each node and the Web POS hub
+* Use teal/blue subtle strokes
+* Add small directional labels like:
+
+  * Payment Request
+  * Payment Result
+  * Online Payment Request
+  * Payment Confirmation
+  * Orders
+  * Order Status Update
+  * Print Order
+  * Print Confirmation
+
+Important:
+
+* If complex SVG lines are hard, use simplified dashed connector lines
+* The diagram should feel close to the reference, not necessarily mathematically perfect
+
+---
+
+## Bottom Benefits Bar
+
+Under the diagram, add a horizontal benefit bar with 5 items:
+
+1. Secure & Reliable Transactions
+2. Automated Workflows
+3. Real-time Sync
+4. Operational Efficiency
+5. Better Customer Experience
+
+Style:
+
+* Light blue/white rounded bar
+* Icons above or beside text
+* Subtle dividers between items
+* Teal/blue icons
+
+---
+
+## Visual Style
+
+* Premium SaaS
+* White cards
+* Very light blue background
+* Rounded corners
+* Soft shadows
+* Teal/green accent
+* Clean iconography
+* Use Inter for body text
+* Use current site heading font if available
+
+---
+
+## Technical Requirements
+
+* Add this section below Section 2 only
+* Do not change existing sections
+* Make it reusable as an `IntegrationsSection` component
+* Keep partner logos easy to replace with uploaded assets later
+* If real logos/assets are not available, use clean text placeholders styled like logos
+* Fully responsive
+
+---
+
+## Important
+
+Match the reference image as closely as possible:
+
+* Left: stacked integration cards
+* Right: circular Web POS workflow diagram
+* Bottom: benefits bar
+* Large white rounded outer container
+* Clean enterprise SaaS feel
