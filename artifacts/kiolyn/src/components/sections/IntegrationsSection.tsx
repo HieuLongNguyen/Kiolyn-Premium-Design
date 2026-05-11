@@ -695,9 +695,9 @@ const workflowNodes: WorkflowNode[] = [
         loading="lazy"
       />
     ),
-    pos: { left: "2%", top: "3%" },
+    pos: { left: "0%", top: "0%" },
     orientation: "right",
-    anchor: { x: 20, y: 16 },
+    anchor: { x: 18, y: 14 },
   },
   {
     num: 2,
@@ -719,9 +719,9 @@ const workflowNodes: WorkflowNode[] = [
         <BadgeApplePay />
       </div>
     ),
-    pos: { right: "2%", top: "3%" },
+    pos: { right: "0%", top: "0%" },
     orientation: "left",
-    anchor: { x: 80, y: 16 },
+    anchor: { x: 82, y: 14 },
   },
   {
     num: 3,
@@ -735,9 +735,9 @@ const workflowNodes: WorkflowNode[] = [
         loading="lazy"
       />
     ),
-    pos: { left: "2%", top: "62%" },
+    pos: { left: "0%", top: "62%" },
     orientation: "right",
-    anchor: { x: 20, y: 74 },
+    anchor: { x: 18, y: 70 },
   },
   {
     num: 4,
@@ -751,9 +751,9 @@ const workflowNodes: WorkflowNode[] = [
         loading="lazy"
       />
     ),
-    pos: { right: "2%", top: "62%" },
+    pos: { right: "0%", top: "62%" },
     orientation: "left",
-    anchor: { x: 80, y: 74 },
+    anchor: { x: 82, y: 70 },
   },
   {
     num: 5,
@@ -767,7 +767,7 @@ const workflowNodes: WorkflowNode[] = [
         <LogoStar />
       </div>
     ),
-    pos: { left: "50%", top: "74%", transform: "translateX(-50%)" },
+    pos: { left: "50%", top: "78%", transform: "translateX(-50%)" },
     orientation: "center",
     anchor: { x: 50, y: 86 },
   },
@@ -782,20 +782,20 @@ type FlowLabel = {
 };
 
 const flowLabels: FlowLabel[] = [
-  { arrow: "→", text: "Payment Request", x: 32, y: 28, variant: "primary" },
-  { arrow: "←", text: "Payment Result", x: 32, y: 33, variant: "muted" },
-  { arrow: "→", text: "Online Payment", x: 68, y: 28, variant: "primary" },
-  { arrow: "←", text: "Confirmation", x: 68, y: 33, variant: "muted" },
-  { arrow: "→", text: "Orders", x: 27, y: 58, variant: "primary" },
-  { arrow: "←", text: "Order Status", x: 27, y: 62, variant: "muted" },
-  { arrow: "→", text: "Marketplace Orders", x: 73, y: 60, variant: "primary" },
-  { arrow: "→", text: "Print Order", x: 50, y: 67, variant: "primary" },
-  { arrow: "←", text: "Print Confirmation", x: 50, y: 71, variant: "muted" },
+  { arrow: "→", text: "Payment Request", x: 30, y: 24, variant: "primary" },
+  { arrow: "←", text: "Payment Result", x: 30, y: 30, variant: "muted" },
+  { arrow: "→", text: "Online Payment", x: 70, y: 24, variant: "primary" },
+  { arrow: "←", text: "Confirmation", x: 70, y: 30, variant: "muted" },
+  { arrow: "→", text: "Orders", x: 26, y: 56, variant: "primary" },
+  { arrow: "←", text: "Order Status", x: 26, y: 61, variant: "muted" },
+  { arrow: "→", text: "Marketplace Orders", x: 74, y: 58, variant: "primary" },
+  { arrow: "→", text: "Print Order", x: 50, y: 71, variant: "primary" },
+  { arrow: "←", text: "Print Confirmation", x: 50, y: 75, variant: "muted" },
 ];
 
 function WorkflowDiagram() {
   return (
-    <div className="relative w-full min-h-[920px] px-4 pt-4 pb-6">
+    <div className="relative w-full min-h-[1050px] px-6 pt-16 pb-28">
       {/* SVG dashed connectors layer */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none"
