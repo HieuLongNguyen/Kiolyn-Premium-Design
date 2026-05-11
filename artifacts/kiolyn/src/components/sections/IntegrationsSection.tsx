@@ -79,7 +79,7 @@ function LogoEpson() {
     <img
       src={epsonLogo}
       alt="EPSON"
-      className="h-5 w-auto object-contain"
+      className="h-8 w-auto object-contain"
       loading="lazy"
     />
   );
@@ -90,7 +90,7 @@ function LogoStar() {
     <img
       src={starLogo}
       alt="Star"
-      className="h-5 w-auto object-contain"
+      className="h-8 w-auto object-contain"
       loading="lazy"
     />
   );
