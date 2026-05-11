@@ -379,33 +379,6 @@ export function DashboardHero() {
           </div>
         </div>
 
-        {/* Bottom feature strip — trusted-by quick badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 lg:mt-16"
-        >
-          <div className="bg-white/85 backdrop-blur-xl border border-black/[0.06] rounded-2xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)] px-5 lg:px-7 py-4 inline-flex flex-wrap items-center gap-x-7 gap-y-2.5">
-            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/40 pr-2 border-r border-black/10">
-              Trusted by
-            </div>
-            {[
-              { num: "1,200+", label: "businesses" },
-              { num: "5M+", label: "transactions / mo" },
-              { num: "99.9%", label: "uptime SLA" },
-              { num: "EMV", label: "certified" },
-            ].map((s) => (
-              <div key={s.label} className="inline-flex items-baseline gap-1.5">
-                <span className="text-[14px] font-bold text-foreground tracking-tight">
-                  {s.num}
-                </span>
-                <span className="text-[12px] text-black/55">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
