@@ -68,7 +68,7 @@ function LogoNMI() {
     <img
       src={nmiLogo}
       alt="NMI"
-      className="h-9 w-auto object-contain rounded"
+      className="!h-11 !max-h-11 w-auto object-contain rounded"
       loading="lazy"
     />
   );
