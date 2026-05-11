@@ -3,7 +3,7 @@ import {
   Utensils,
   Sparkles,
   ShoppingBag,
-  ShieldCheck,
+  MousePointer2,
   Zap,
   Headphones,
   TrendingUp,
@@ -226,7 +226,7 @@ export function DashboardHero() {
             {/* Icon-based benefit list */}
             <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               {[
-                { icon: ShieldCheck, label: "PCI DSS compliant" },
+                { icon: MousePointer2, label: "Intuitive UI/UX" },
                 { icon: Zap, label: "Setup in 24 hours" },
                 { icon: Headphones, label: "24/7 expert support" },
               ].map(({ icon: Icon, label }) => (
