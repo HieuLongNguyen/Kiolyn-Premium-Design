@@ -695,9 +695,9 @@ const workflowNodes: WorkflowNode[] = [
         loading="lazy"
       />
     ),
-    pos: { left: "2%", top: "2%" },
+    pos: { left: "2%", top: "3%" },
     orientation: "right",
-    anchor: { x: 20, y: 18 },
+    anchor: { x: 20, y: 16 },
   },
   {
     num: 2,
@@ -707,7 +707,7 @@ const workflowNodes: WorkflowNode[] = [
       <img
         src={nmiLogo}
         alt="NMI"
-        className="max-w-[72px] max-h-11 object-contain"
+        className="max-w-[76px] max-h-12 object-contain"
         loading="lazy"
       />
     ),
@@ -719,9 +719,9 @@ const workflowNodes: WorkflowNode[] = [
         <BadgeApplePay />
       </div>
     ),
-    pos: { right: "2%", top: "2%" },
+    pos: { right: "2%", top: "3%" },
     orientation: "left",
-    anchor: { x: 80, y: 18 },
+    anchor: { x: 80, y: 16 },
   },
   {
     num: 3,
@@ -731,13 +731,13 @@ const workflowNodes: WorkflowNode[] = [
       <img
         src={doordashLogo}
         alt="DoorDash"
-        className="max-w-[72px] max-h-9 object-contain"
+        className="max-w-[76px] max-h-10 object-contain"
         loading="lazy"
       />
     ),
-    pos: { left: "2%", bottom: "16%" },
+    pos: { left: "2%", top: "62%" },
     orientation: "right",
-    anchor: { x: 20, y: 72 },
+    anchor: { x: 20, y: 74 },
   },
   {
     num: 4,
@@ -747,48 +747,55 @@ const workflowNodes: WorkflowNode[] = [
       <img
         src={deliverectLogo}
         alt="Deliverect"
-        className="max-w-[72px] max-h-8 object-contain"
+        className="max-w-[76px] max-h-9 object-contain"
         loading="lazy"
       />
     ),
-    pos: { right: "2%", bottom: "16%" },
+    pos: { right: "2%", top: "62%" },
     orientation: "left",
-    anchor: { x: 80, y: 72 },
+    anchor: { x: 80, y: 74 },
   },
   {
     num: 5,
     title: "Printers",
     description: "Orders sent to receipt and kitchen printers.",
-    logo: <Printer className="text-primary" size={36} strokeWidth={1.7} />,
+    logo: <Printer className="text-primary" size={40} strokeWidth={1.6} />,
     accessory: (
-      <div className="inline-flex items-center gap-2 mt-2 bg-white border border-slate-200/80 rounded-full px-3 py-1.5 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
+      <div className="inline-flex items-center gap-2 mt-2.5 bg-white border border-slate-200/80 rounded-full px-3.5 py-2 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
         <LogoEpson />
         <span className="text-slate-300">·</span>
         <LogoStar />
       </div>
     ),
-    pos: { left: "50%", bottom: "0%", transform: "translateX(-50%)" },
+    pos: { left: "50%", top: "74%", transform: "translateX(-50%)" },
     orientation: "center",
-    anchor: { x: 50, y: 92 },
+    anchor: { x: 50, y: 86 },
   },
 ];
 
-const flowLabels: {
+type FlowLabel = {
+  arrow: "→" | "←";
   text: string;
-  sub?: string;
   x: number;
   y: number;
-}[] = [
-  { text: "Payment Request", sub: "Payment Result", x: 33, y: 32 },
-  { text: "Online Payment", sub: "Confirmation", x: 67, y: 32 },
-  { text: "Orders", sub: "Order Status", x: 33, y: 63 },
-  { text: "Marketplace Orders", x: 67, y: 63 },
-  { text: "Print Order", sub: "Print Confirmation", x: 50, y: 73 },
+  variant?: "primary" | "muted";
+};
+
+const flowLabels: FlowLabel[] = [
+  { arrow: "→", text: "Payment Request", x: 32, y: 28, variant: "primary" },
+  { arrow: "←", text: "Payment Result", x: 32, y: 33, variant: "muted" },
+  { arrow: "→", text: "Online Payment", x: 68, y: 28, variant: "primary" },
+  { arrow: "←", text: "Confirmation", x: 68, y: 33, variant: "muted" },
+  { arrow: "→", text: "Orders", x: 27, y: 58, variant: "primary" },
+  { arrow: "←", text: "Order Status", x: 27, y: 62, variant: "muted" },
+  { arrow: "→", text: "Marketplace Orders", x: 73, y: 60, variant: "primary" },
+  { arrow: "→", text: "Print Order", x: 50, y: 67, variant: "primary" },
+  { arrow: "←", text: "Print Confirmation", x: 50, y: 71, variant: "muted" },
 ];
 
 function WorkflowDiagram() {
   return (
-    <div className="relative w-full min-h-[760px] py-2">
+    <div className="relative w-full min-h-[920px] px-4 pt-4 pb-6">
       {/* SVG dashed connectors layer */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -835,8 +842,9 @@ function WorkflowDiagram() {
       {flowLabels.map((l, i) => (
         <FloatingLabel
           key={i}
+          arrow={l.arrow}
           text={l.text}
-          sub={l.sub}
+          variant={l.variant}
           style={{
             left: `${l.x}%`,
             top: `${l.y}%`,
@@ -846,7 +854,7 @@ function WorkflowDiagram() {
       ))}
 
       {/* Center hub */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[4]">
         <CenterHub />
       </div>
 
@@ -902,7 +910,7 @@ function CenterHub() {
         </div>
       </div>
       {/* Label below */}
-      <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+      <div className="absolute -bottom-[68px] left-1/2 -translate-x-1/2 text-center whitespace-nowrap z-[5] bg-white/80 backdrop-blur-sm rounded-xl px-4 py-1.5">
         <div className="text-[18px] font-bold text-slate-900 leading-none">
           Web POS
         </div>
@@ -922,7 +930,7 @@ function NodeCard({ node }: { node: WorkflowNode }) {
   return (
     <div
       style={{ position: "absolute", ...node.pos }}
-      className="z-10"
+      className="z-[7]"
     >
       <div
         className={`flex gap-4 ${
@@ -940,8 +948,11 @@ function NodeCard({ node }: { node: WorkflowNode }) {
             {node.num}
           </div>
           <div
-            className="w-[104px] h-[104px] rounded-full flex items-center justify-center shadow-[0_14px_34px_rgba(0,0,0,0.06)] border border-primary/10"
-            style={{ background: "rgba(1, 139, 143, 0.08)" }}
+            className="w-[112px] h-[112px] rounded-full bg-white flex items-center justify-center border border-primary/15"
+            style={{
+              boxShadow:
+                "0 18px 45px rgba(0,0,0,0.08), 0 0 0 14px rgba(1,139,143,0.06)",
+            }}
           >
             {node.logo}
           </div>
@@ -971,27 +982,31 @@ function NodeCard({ node }: { node: WorkflowNode }) {
 }
 
 function FloatingLabel({
+  arrow,
   text,
-  sub,
+  variant = "primary",
   style,
 }: {
+  arrow: "→" | "←";
   text: string;
-  sub?: string;
+  variant?: "primary" | "muted";
   style?: React.CSSProperties;
 }) {
+  const isPrimary = variant === "primary";
   return (
     <div
-      className="absolute z-[15] flex flex-col items-center gap-1 pointer-events-none"
+      className="absolute z-[6] pointer-events-none"
       style={style}
     >
-      <span className="text-[11px] font-semibold text-primary bg-white border border-primary/20 rounded-full px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.08)] whitespace-nowrap">
-        → {text}
+      <span
+        className={`inline-block text-[10px] font-semibold rounded-full px-2.5 py-[5px] shadow-[0_4px_12px_rgba(0,0,0,0.06)] whitespace-nowrap border ${
+          isPrimary
+            ? "text-primary bg-white/95 border-primary/15"
+            : "text-slate-500 bg-white/95 border-slate-200"
+        }`}
+      >
+        {arrow} {text}
       </span>
-      {sub && (
-        <span className="text-[11px] font-medium text-slate-500 bg-white border border-slate-200 rounded-full px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.06)] whitespace-nowrap">
-          ← {sub}
-        </span>
-      )}
     </div>
   );
 }

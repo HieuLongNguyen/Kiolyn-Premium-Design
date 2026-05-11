@@ -1,0 +1,229 @@
+Refine the expanded full workflow diagram spacing and logo bubbles.
+
+Current issues:
+
+* The center area is too crowded
+* Workflow label pills are overlapping with the Web POS title and each other
+* Orders / Marketplace Orders / Print Order / Print Confirmation labels are too close together
+* Bottom nodes overlap visually with the center hub
+* Logo bubbles currently use a tinted background, making logos feel less clean
+
+Goal:
+
+* Make the diagram more breathable
+* Prevent all overlapping between labels, nodes, and the Web POS title
+* Make logo/icon bubbles white so brand logos stand out clearly
+* Keep the layout close to the reference image
+
+---
+
+## 1. Increase diagram height and breathing room
+
+Make the diagram container taller so nodes and labels have more room.
+
+```css
+.full-workflow-diagram {
+  position: relative;
+  min-height: 880px;
+  padding: 56px 64px 72px;
+  overflow: visible;
+}
+```
+
+If still crowded, increase to:
+
+```css
+min-height: 940px;
+```
+
+---
+
+## 2. Make logo bubbles white
+
+Change all circular logo/icon bubbles to white background.
+
+```css
+.logo-bubble {
+  width: 112px;
+  height: 112px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 143, 146, 0.12);
+  box-shadow:
+    0 18px 45px rgba(0,0,0,0.08),
+    0 0 0 18px rgba(0,143,146,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
+
+Logo sizing:
+
+```css
+.logo-bubble img {
+  max-width: 76px;
+  max-height: 48px;
+  object-fit: contain;
+}
+```
+
+Important:
+
+* Use white bubble background for PAX, NMI, DoorDash, Deliverect, and printer icon
+* Keep the soft teal outer glow/ring only as decoration
+* The actual logo should sit on white
+
+---
+
+## 3. Move bottom nodes farther down
+
+Move DoorDash, Printers, and Deliverect lower so they do not collide with the center labels.
+
+Suggested positions:
+
+```css
+.node-doordash {
+  left: 6%;
+  top: 64%;
+}
+
+.node-printers {
+  left: 50%;
+  top: 76%;
+  transform: translateX(-50%);
+}
+
+.node-deliverect {
+  right: 6%;
+  top: 64%;
+}
+```
+
+---
+
+## 4. Move center Web POS label slightly lower
+
+The Web POS label currently collides with the workflow labels.
+
+```css
+.center-hub-label {
+  margin-top: 18px;
+  position: relative;
+  z-index: 5;
+}
+```
+
+---
+
+## 5. Separate workflow label pills
+
+Do not stack too many labels at the exact center.
+
+Move the labels outward along their connection paths.
+
+Suggested label positions:
+
+```css
+.label-orders {
+  left: 27%;
+  top: 57%;
+}
+
+.label-order-status {
+  left: 25%;
+  top: 61%;
+}
+
+.label-marketplace-orders {
+  right: 25%;
+  top: 57%;
+}
+
+.label-print-order {
+  left: 50%;
+  top: 66%;
+  transform: translateX(-50%);
+}
+
+.label-print-confirmation {
+  left: 50%;
+  top: 70%;
+  transform: translateX(-50%);
+}
+```
+
+Important:
+
+* No pill should cover “Web POS”
+* No pill should overlap another pill
+* No pill should cover connector lines too heavily
+
+---
+
+## 6. Reduce label visual weight
+
+Make label pills smaller and lighter.
+
+```css
+.workflow-label {
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(0,143,146,0.12);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  white-space: nowrap;
+  z-index: 6;
+}
+```
+
+---
+
+## 7. Keep center hub dominant but clear
+
+Make sure center hub stays on top visually but does not cover labels.
+
+```css
+.center-hub {
+  z-index: 4;
+}
+
+.workflow-label {
+  z-index: 6;
+}
+
+.workflow-node {
+  z-index: 7;
+}
+```
+
+---
+
+## 8. Improve bottom spacing
+
+Ensure the bottom printer node and its logo pill do not touch the bottom edge.
+
+```css
+.node-printers .node-text {
+  margin-top: 12px;
+}
+
+.printer-logo-pill {
+  margin-top: 10px;
+  background: white;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+```
+
+---
+
+## Expected result:
+
+* No overlapping around the center
+* Web POS title is readable
+* Labels are separated and positioned along their lines
+* Bottom nodes are lower and cleaner
+* Logo bubbles are white with soft teal outer glow
+* Diagram looks lighter, cleaner, and closer to the reference
