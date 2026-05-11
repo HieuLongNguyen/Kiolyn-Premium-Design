@@ -243,65 +243,7 @@ export function DashboardHero() {
             </ul>
           </div>
 
-          <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full relative">
-            {/* Floating callout card — live metric, top-left of dashboard */}
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:block absolute -top-2 -left-2 xl:-left-6 z-20 pointer-events-none"
-            >
-              <div className="bg-white/90 backdrop-blur-xl border border-white/70 rounded-2xl shadow-[0_18px_50px_-15px_rgba(1,139,143,0.25),0_4px_14px_-4px_rgba(0,0,0,0.08)] px-4 py-3 min-w-[220px]">
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
-                    <Activity size={15} className="text-emerald-600" strokeWidth={2.2} />
-                  </div>
-                  <div>
-                    <div className="text-[10.5px] font-semibold text-emerald-600 uppercase tracking-wider flex items-center gap-1.5">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                      </span>
-                      Live Sales
-                    </div>
-                    <div className="text-[10px] text-black/50">Today · in-store</div>
-                  </div>
-                </div>
-                <div className="flex items-end justify-between gap-2">
-                  <div className="text-[22px] font-bold text-foreground tracking-tight leading-none">
-                    $12,486
-                  </div>
-                  <div className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-emerald-600 bg-emerald-50 rounded-full px-2 py-0.5">
-                    <TrendingUp size={11} strokeWidth={2.5} />
-                    +18%
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Floating rating chip — bottom-right of dashboard */}
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:flex absolute -bottom-3 -right-2 xl:-right-6 z-20 pointer-events-none bg-white/90 backdrop-blur-xl border border-white/70 rounded-xl shadow-[0_12px_32px_-10px_rgba(0,0,0,0.14)] px-3.5 py-2.5 items-center gap-2"
-            >
-              <div className="flex items-center gap-0.5">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star
-                    key={i}
-                    size={11}
-                    className="fill-amber-400 text-amber-400"
-                    strokeWidth={1.5}
-                  />
-                ))}
-              </div>
-              <div className="text-[11.5px] font-semibold text-foreground">4.9</div>
-              <div className="text-[10.5px] text-black/50">· 1,200+ businesses</div>
-            </motion.div>
-
+          <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full">
             <div className="relative w-full max-w-[900px] lg:max-w-[1000px] xl:max-w-[1100px] rounded-3xl overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.16),0_12px_30px_-10px_rgba(0,0,0,0.08)] border border-black/[0.04] bg-[#f0f1f3]">
               {sizerSrc ? (
                 <img
