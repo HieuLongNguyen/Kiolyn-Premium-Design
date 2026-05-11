@@ -163,23 +163,6 @@ export function DashboardHero() {
       <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16" style={{ fontFamily: "'Inter', sans-serif" }}>
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-stretch">
           <div className="lg:pr-4 xl:pr-8">
-            {/* Eyebrow feature pills */}
-            <div className="mb-5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-primary/15 pl-2 pr-3 py-1 text-[12px] font-semibold text-primary shadow-[0_4px_14px_-4px_rgba(1,139,143,0.18)]">
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary/10">
-                  <Sparkles size={11} strokeWidth={2.4} className="text-primary" />
-                </span>
-                Built for hospitality & retail
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-black/[0.08] px-3 py-1 text-[12px] font-medium text-black/65">
-                POS
-                <span className="text-black/25">·</span>
-                Kiosk
-                <span className="text-black/25">·</span>
-                KDS
-              </span>
-            </div>
-
             <h2
               className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
