@@ -4,7 +4,7 @@ import {
   Sparkles,
   ShoppingBag,
   MousePointer2,
-  Zap,
+  WifiOff,
   Headphones,
   TrendingUp,
   Activity,
@@ -227,7 +227,7 @@ export function DashboardHero() {
             <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               {[
                 { icon: MousePointer2, label: "Intuitive UI/UX" },
-                { icon: Zap, label: "Setup in 24 hours" },
+                { icon: WifiOff, label: "Offline mode" },
                 { icon: Headphones, label: "24/7 expert support" },
               ].map(({ icon: Icon, label }) => (
                 <li
