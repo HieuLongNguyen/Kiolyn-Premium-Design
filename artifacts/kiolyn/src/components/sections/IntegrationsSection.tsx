@@ -199,7 +199,6 @@ const integrations: Integration[] = [
           <span className="text-slate-300">·</span>
           <LogoStar />
         </div>
-        <span className="text-[10px] text-slate-400">and more...</span>
       </div>
     ),
   },
