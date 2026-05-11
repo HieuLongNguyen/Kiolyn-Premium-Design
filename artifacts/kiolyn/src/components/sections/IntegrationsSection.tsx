@@ -224,10 +224,10 @@ export function IntegrationsSection() {
     <section className="relative py-20 lg:py-[80px] lg:pb-14 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
         <div>
-          {/* Heading top-left aligned, full-width */}
+          {/* Heading — mobile only (desktop heading lives inside left column for vertical alignment) */}
           <FadeIn>
-            <div className="mb-12">
-              <h2 className="max-w-[760px] text-[2.5rem] md:text-[3.25rem] lg:text-[72px] font-bold tracking-[-0.03em] leading-[0.95] text-[#1a1a2e]">
+            <div className="mb-12 lg:hidden">
+              <h2 className="max-w-[760px] text-[2.5rem] md:text-[3.25rem] font-bold tracking-[-0.03em] leading-[0.95] text-[#1a1a2e]">
                 Powerful Integrations.{" "}
                 <span className="text-primary">Seamless Operations.</span>
               </h2>
@@ -255,8 +255,20 @@ export function IntegrationsSection() {
                   "grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
             >
-              {/* Left: Integration cards */}
-              <div className={expanded ? "space-y-2.5" : "space-y-[14px]"}>
+              {/* Left: heading + subtitle + integration cards */}
+              <div className="flex flex-col">
+                <FadeIn>
+                  <h2 className="text-[2.5rem] md:text-[3.25rem] lg:text-[56px] xl:text-[64px] font-bold tracking-[-0.03em] leading-[1.02] text-[#1a1a2e]">
+                    Powerful Integrations.{" "}
+                    <span className="text-primary">Seamless Operations.</span>
+                  </h2>
+                  <p className="mt-5 mb-8 text-[17px] md:text-[18px] text-black/60 leading-[1.65]">
+                    Connect your Web POS with trusted partners and tools to
+                    automate operations, accept payments, manage orders, and grow
+                    your business.
+                  </p>
+                </FadeIn>
+                <div className={expanded ? "space-y-2.5" : "space-y-[14px]"}>
                 {integrations.map((it, i) => {
                   const Icon = it.icon;
                   return (
@@ -302,17 +314,18 @@ export function IntegrationsSection() {
                     </FadeIn>
                   );
                 })}
+                </div>
               </div>
 
               {/* Right: workflow panel — swaps between simple timeline and full diagram */}
-              <FadeIn delay={0} className="-mt-[140px]">
+              <FadeIn delay={0}>
                 <div className="flex flex-col mt-0 pt-0">
-                  <div className="mb-4 flex items-end justify-between gap-4">
+                  <div className="mb-5 flex items-end justify-between gap-4">
                     <div>
-                      <h3 className="mt-0 pt-0 text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em] leading-[1.15]">
+                      <h3 className="mt-0 pt-0 text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] font-bold text-[#1a1a2e] tracking-[-0.02em] leading-[1.05]">
                         How It All Works Together
                       </h3>
-                      <p className="text-[14px] text-slate-500 mt-1.5">
+                      <p className="text-[16px] text-slate-500 mt-3 leading-[1.6]">
                         A simple workflow powered by seamless integrations.
                       </p>
                     </div>

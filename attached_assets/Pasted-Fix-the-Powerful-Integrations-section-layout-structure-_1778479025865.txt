@@ -1,0 +1,109 @@
+Fix the Powerful Integrations section layout structure.
+
+Current problem:
+The right column still starts too low because it is aligned with the integration cards area, not with the main heading area.
+
+Goal:
+Make the right column start at the same vertical level as the main heading:
+“Powerful Integrations. Seamless Operations.”
+
+The right title “How It All Works Together” should align near the top of the main heading area, not below the subtitle/cards.
+
+Important:
+Do not solve this with negative margin only. Restructure the layout.
+
+Required layout structure:
+
+Desktop layout should be:
+
+LEFT COLUMN:
+
+* Main heading
+* Subtitle
+* Integration cards
+
+RIGHT COLUMN:
+
+* How It All Works Together
+* Subtitle
+* Workflow preview card
+* View full workflow link
+
+Both LEFT COLUMN and RIGHT COLUMN must start at the same top line.
+
+Use this structure:
+
+```jsx
+<section className="integrations-section">
+  <div className="integrations-inner">
+    <div className="integrations-grid">
+      <div className="integrations-left">
+        <h2>Powerful Integrations. <span>Seamless Operations.</span></h2>
+        <p>Connect your Web POS...</p>
+        <div className="integration-cards">...</div>
+      </div>
+
+      <div className="workflow-column">
+        <h3>How It All Works Together</h3>
+        <p>A simple workflow powered by seamless integrations.</p>
+        <div className="workflow-preview">...</div>
+        <a>View full workflow →</a>
+      </div>
+    </div>
+
+    <div className="integrations-benefits">...</div>
+  </div>
+</section>
+```
+
+CSS:
+
+```css
+.integrations-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.integrations-left,
+.workflow-column {
+  margin-top: 0;
+  padding-top: 0;
+  align-self: start;
+}
+
+.workflow-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+```
+
+Remove any CSS that pushes the right column down:
+
+```css
+.workflow-column {
+  margin-top: 0 !important;
+  transform: none !important;
+}
+
+.workflow-preview-wrapper,
+.workflow-content {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+```
+
+Spacing:
+
+* The workflow heading should start around the same Y-position as the main heading
+* The workflow preview card can start below its subtitle
+* Keep the left cards below the left subtitle
+
+Expected result:
+
+* Right column top aligns with the main heading area
+* No large empty space above the right column
+* Layout matches the reference better
+* Benefits bar remains full width below both columns
