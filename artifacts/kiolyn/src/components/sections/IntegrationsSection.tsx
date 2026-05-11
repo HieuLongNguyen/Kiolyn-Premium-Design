@@ -247,7 +247,7 @@ export function IntegrationsSection() {
             }}
           >
             <div
-              className="hidden lg:grid items-stretch col-span-full"
+              className="hidden lg:grid items-start col-span-full"
               style={{
                 gridTemplateColumns: expanded ? "1fr 2fr" : "1.15fr 0.85fr",
                 gap: "64px",
@@ -305,8 +305,8 @@ export function IntegrationsSection() {
               </div>
 
               {/* Right: workflow panel — swaps between simple timeline and full diagram */}
-              <FadeIn delay={0} className="h-full">
-                <div className="flex flex-col h-full mt-0 pt-0 -translate-y-1">
+              <FadeIn delay={0} className="-mt-[140px]">
+                <div className="flex flex-col mt-0 pt-0">
                   <div className="mb-4 flex items-end justify-between gap-4">
                     <div>
                       <h3 className="mt-0 pt-0 text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em] leading-[1.15]">
