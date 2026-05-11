@@ -6,6 +6,7 @@ import {
   MousePointer2,
   WifiOff,
   Headphones,
+  Check,
   TrendingUp,
   Activity,
   Star,
@@ -213,9 +214,14 @@ export function DashboardHero() {
                     {active.content}
                   </p>
                   {active.bullets && (
-                    <ul className="text-[14.5px] text-black/65 leading-[1.6] font-normal space-y-2 pl-5 list-disc marker:text-primary/70">
+                    <ul className="text-[14.5px] text-black/65 leading-[1.6] font-normal space-y-2.5">
                       {active.bullets.map((b) => (
-                        <li key={b} className="pl-1">{b}</li>
+                        <li key={b} className="flex items-start gap-2.5">
+                          <span className="mt-[5px] inline-flex shrink-0 items-center justify-center w-[18px] h-[18px] rounded-full bg-primary/10 text-primary">
+                            <Check size={11} strokeWidth={3} />
+                          </span>
+                          <span>{b}</span>
+                        </li>
                       ))}
                     </ul>
                   )}
