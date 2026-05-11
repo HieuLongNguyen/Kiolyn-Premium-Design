@@ -247,7 +247,7 @@ export function IntegrationsSection() {
             }}
           >
             <div
-              className="hidden lg:grid items-start col-span-full"
+              className="hidden lg:grid items-stretch col-span-full"
               style={{
                 gridTemplateColumns: expanded ? "1fr 2fr" : "1.15fr 0.85fr",
                 gap: "64px",
@@ -305,8 +305,8 @@ export function IntegrationsSection() {
               </div>
 
               {/* Right: workflow panel — swaps between simple timeline and full diagram */}
-              <FadeIn delay={0}>
-                <div className="flex flex-col mt-0 pt-0 -translate-y-1">
+              <FadeIn delay={0} className="h-full">
+                <div className="flex flex-col h-full mt-0 pt-0 -translate-y-1">
                   <div className="mb-4 flex items-end justify-between gap-4">
                     <div>
                       <h3 className="mt-0 pt-0 text-[1.4rem] md:text-[1.6rem] font-bold text-[#1a1a2e] tracking-[-0.01em] leading-[1.15]">
@@ -319,15 +319,15 @@ export function IntegrationsSection() {
                   </div>
 
                   <div
-                    className={`relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] border border-slate-200/60 ${
+                    className={`relative flex-1 flex flex-col bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] border border-slate-200/60 ${
                       expanded
                         ? "p-4 md:p-6 rounded-2xl"
-                        : "p-9 rounded-[28px]"
+                        : "px-[42px] py-10 rounded-[28px]"
                     }`}
                   >
                     <div
                       key={expanded ? "full" : "simple"}
-                      className="workflow-panel"
+                      className="workflow-panel flex-1 flex flex-col"
                       style={{
                         animation:
                           "workflowFade 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -338,7 +338,7 @@ export function IntegrationsSection() {
                   </div>
 
                   {/* Toggle CTA */}
-                  <div className="mt-4 flex justify-end">
+                  <div className="mt-auto pt-6 flex justify-end">
                     <button
                       type="button"
                       onClick={() => setExpanded((v) => !v)}
@@ -507,10 +507,10 @@ const timelineSteps: TimelineStep[] = [
 
 function SimpleTimeline() {
   return (
-    <div className="relative pl-2">
+    <div className="relative pl-2 h-full flex">
       {/* Vertical dotted line */}
       <div
-        className="absolute top-4 bottom-4 left-[30px] w-px"
+        className="absolute top-6 bottom-6 left-[34px] w-px"
         style={{
           backgroundImage:
             "linear-gradient(to bottom, rgba(15,23,42,0.18) 50%, transparent 50%)",
@@ -518,32 +518,29 @@ function SimpleTimeline() {
           backgroundRepeat: "repeat-y",
         }}
       />
-      <ol>
+      <ol className="flex flex-col justify-between gap-[34px] w-full">
         {timelineSteps.map((s) => {
           const Icon = s.icon;
           return (
-            <li
-              key={s.num}
-              className="relative flex items-start gap-4 py-[14px] first:pt-0 last:pb-0"
-            >
+            <li key={s.num} className="relative flex items-start gap-5">
               {/* Number + icon cluster */}
               <div className="relative flex-shrink-0">
                 <div
-                  className={`w-[68px] h-[68px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
+                  className={`w-[72px] h-[72px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
                 >
-                  <Icon className={s.accent} size={28} strokeWidth={1.9} />
+                  <Icon className={s.accent} size={30} strokeWidth={1.9} />
                 </div>
                 <span
-                  className={`absolute -top-1 -right-1 w-[22px] h-[22px] rounded-full bg-white border ${s.ring} ${s.accent} text-[12px] font-bold flex items-center justify-center shadow-sm`}
+                  className={`absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white border ${s.ring} ${s.accent} text-[12px] font-bold flex items-center justify-center shadow-sm`}
                 >
                   {s.num}
                 </span>
               </div>
               <div className="pt-2 min-w-0">
-                <div className="text-[20px] font-bold text-slate-900 leading-tight mb-1">
+                <div className="text-[22px] font-bold text-slate-900 leading-[1.3] mb-1">
                   {s.title}
                 </div>
-                <p className="text-[15px] text-slate-500 leading-[1.55]">
+                <p className="text-[15px] text-slate-500 leading-[1.7] max-w-[280px]">
                   {s.description}
                 </p>
               </div>

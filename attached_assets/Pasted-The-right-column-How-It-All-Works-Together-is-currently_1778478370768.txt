@@ -1,0 +1,143 @@
+The right column (“How It All Works Together”) is currently too short compared to the left integrations column, making the section visually unbalanced.
+
+Adjust the right workflow column so its total height aligns closely with the full height of the left column.
+
+---
+
+# Main Goal
+
+Make both columns feel vertically balanced:
+
+* left integrations list
+* right workflow timeline
+
+The workflow section should visually stretch downward and feel equally important.
+
+---
+
+# 1. Make the right column match left column height
+
+Update the grid container:
+
+```css id="qf0m7r"
+.integrations-grid {
+  align-items: stretch;
+}
+```
+
+Then force the right side to fill available height:
+
+```css id="yq7m1e"
+.workflow-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+```
+
+---
+
+# 2. Expand the workflow card vertically
+
+Increase the height of the workflow panel:
+
+```css id="8bsl4a"
+.workflow-preview {
+  flex: 1;
+  min-height: 100%;
+  padding: 40px 42px;
+  border-radius: 28px;
+}
+```
+
+This should visually extend the gray workflow box downward.
+
+---
+
+# 3. Increase spacing between workflow items
+
+The current rows are too compressed vertically.
+
+Increase spacing between each step:
+
+```css id="2ubq79"
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 34px;
+  height: 100%;
+}
+```
+
+Alternative if using individual step cards:
+
+```css id="slw6r2"
+.workflow-step {
+  margin-bottom: 34px;
+}
+```
+
+---
+
+# 4. Increase line-height and breathing room
+
+Make the right column feel less dense.
+
+```css id="4djlwm"
+.workflow-step-title {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.workflow-step-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 280px;
+}
+```
+
+---
+
+# 5. Slightly enlarge workflow icons
+
+```css id="38k5h2"
+.workflow-icon {
+  width: 72px;
+  height: 72px;
+}
+```
+
+Increase number badges slightly:
+
+```css id="lc6v3s"
+.workflow-step-number {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+```
+
+---
+
+# 6. Move “View full workflow” lower
+
+The CTA should align visually with the bottom of the left column.
+
+```css id="9e7mzc"
+.workflow-footer-link {
+  margin-top: auto;
+  padding-top: 24px;
+}
+```
+
+---
+
+# Expected Result
+
+After the update:
+
+* both columns should appear equal in visual height
+* the workflow side should feel more premium and spacious
+* vertical rhythm should match the integrations cards
+* the section should feel symmetrical and balanced like a high-end SaaS layout
