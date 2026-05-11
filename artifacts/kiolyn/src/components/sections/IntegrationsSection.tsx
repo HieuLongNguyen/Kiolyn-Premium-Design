@@ -262,7 +262,7 @@ export function IntegrationsSection() {
               <div className="flex flex-col">
                 <FadeIn>
                   <h2
-                    className="md:text-[4rem] lg:text-[72px] xl:text-[82px] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e] text-[64px]"
+                    className="text-[56px] font-normal tracking-[0.005em] leading-[1] text-[#1a1a2e]"
                     style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                   >
                     Powerful Integrations.{" "}
