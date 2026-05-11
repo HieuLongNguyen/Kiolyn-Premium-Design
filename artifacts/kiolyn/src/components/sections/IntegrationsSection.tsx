@@ -172,7 +172,7 @@ const integrations: Integration[] = [
     icon: Globe,
     iconBg: "bg-purple-50",
     iconColor: "text-purple-600",
-    title: "Online Payments (NMI)",
+    title: "Online Payments",
     description: "Accept online payments via NMI with multiple payment methods.",
     brand: (
       <div className="flex flex-col items-end gap-1.5">
