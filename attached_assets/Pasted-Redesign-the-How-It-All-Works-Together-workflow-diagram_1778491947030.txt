@@ -1,0 +1,293 @@
+Redesign the “How It All Works Together” workflow diagram to match the provided enterprise integration reference almost exactly.
+
+Current issue:
+
+* The workflow layout still feels too simplified
+* Node positions are incorrect
+* Missing several logos and connection labels
+* The center hub is too small and not visually dominant
+* The overall composition does not match the premium SaaS workflow style from the reference
+
+Goal:
+Rebuild the workflow section so it visually matches the reference diagram:
+
+* central Web POS hub
+* dashed radial connection lines
+* floating connection labels
+* partner cards positioned around the hub
+* real brand logos
+* proper spacing and hierarchy
+
+This section should feel like a polished enterprise systems integration diagram.
+
+---
+
+# 1. Overall Layout
+
+The workflow diagram should use:
+
+* one large centered hub
+* 5 surrounding partner nodes/cards
+* radial dashed connection lines
+* floating action labels between connections
+
+Structure:
+
+TOP LEFT:
+
+* PAX Terminal
+
+TOP RIGHT:
+
+* NMI Online Payment
+
+BOTTOM LEFT:
+
+* DoorDash
+
+BOTTOM CENTER:
+
+* Printers
+
+BOTTOM RIGHT:
+
+* Deliverect
+
+CENTER:
+
+* Web POS CENTRAL HUB
+
+The layout should form a balanced radial network.
+
+---
+
+# 2. Increase workflow section size
+
+Make the workflow diagram much larger and more readable.
+
+```css
+.workflow-preview {
+  position: relative;
+  min-height: 760px;
+  padding: 40px;
+}
+```
+
+The diagram should occupy most of the right column width.
+
+---
+
+# 3. Center Hub Design
+
+The Web POS hub should be visually dominant.
+
+Requirements:
+
+* teal circular background
+* glowing outer ring
+* browser-style POS illustration inside
+* “Web POS”
+* “CENTRAL HUB”
+
+Center circle:
+
+```css
+width: 190px;
+height: 190px;
+border-radius: 999px;
+background: #008c95;
+```
+
+Add:
+
+* soft teal glow
+* subtle dotted orbital ring
+* centered illustration
+
+Typography:
+
+```css
+Web POS → bold
+CENTRAL HUB → smaller uppercase with tracking
+```
+
+---
+
+# 4. Connection Lines
+
+Use dashed diagonal connection lines from the hub to each node.
+
+Style:
+
+```css
+border-style: dashed;
+border-color: #7fd0d7;
+border-width: 2px;
+```
+
+The lines should feel clean and technical.
+
+---
+
+# 5. Floating Action Labels
+
+Add floating pills along connection lines.
+
+Examples:
+
+* Payment Request
+* Payment Result
+* Online Payment
+* Confirmation
+* Orders
+* Order Status
+* Print Order
+* Print Confirmation
+* Marketplace Orders
+
+Style:
+
+```css
+background: white;
+border-radius: 999px;
+padding: 6px 14px;
+font-size: 12px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+```
+
+---
+
+# 6. Partner Cards
+
+Each partner node should be a floating white card.
+
+Card style:
+
+```css
+background: white;
+border-radius: 18px;
+padding: 20px;
+box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+```
+
+Cards should contain:
+
+* step number badge
+* title
+* short description
+* REAL brand logo(s)
+
+---
+
+# 7. Use REAL Brand Logos
+
+Use official logos (SVG/PNG preferred).
+
+Required logos:
+
+* PAX
+* DoorDash
+* Deliverect
+* NMI
+* VISA
+* Mastercard
+* PayPal
+* Apple Pay
+* EPSON
+* Star Micronics
+
+Do NOT use placeholder text logos.
+
+Logos should preserve original colors.
+
+---
+
+# 8. Node Details
+
+## PAX Terminal
+
+* image of payment terminal
+* title: PAX Terminal
+* subtitle: In-person card payments processed securely.
+* PAX logo below
+
+## NMI Online Payment
+
+* NMI logo large
+* payment method logos below
+* subtitle:
+  Online payments via NMI with multiple methods.
+
+## DoorDash
+
+* DoorDash logo
+* subtitle:
+  Delivery orders flow automatically to POS.
+
+## Deliverect
+
+* Deliverect logo
+* subtitle:
+  Marketplace orders centralized into POS.
+
+## Printers
+
+* printer icon
+* EPSON + Star logos
+* subtitle:
+  Orders sent to receipt and kitchen printers.
+
+---
+
+# 9. Step Number Badges
+
+Use floating numbered badges:
+
+* teal circular badges
+* white numbers
+* positioned slightly outside each card
+
+Style:
+
+```css
+width: 38px;
+height: 38px;
+border-radius: 999px;
+background: #008c95;
+color: white;
+font-weight: 700;
+```
+
+---
+
+# 10. Improve Positioning
+
+Current spacing is too loose.
+
+Adjust:
+
+* top cards closer to center
+* bottom cards slightly raised
+* all nodes visually balanced around center hub
+
+The composition should resemble a circular workflow system.
+
+---
+
+# 11. Final Visual Goal
+
+The finished section should look:
+
+* enterprise-grade
+* modern SaaS
+* visually technical
+* clean and premium
+* almost identical to the provided reference image
+
+Most important:
+
+* center hub prominence
+* authentic logos
+* balanced radial layout
+* dashed integration lines
+* floating workflow labels

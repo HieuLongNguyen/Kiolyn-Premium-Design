@@ -666,38 +666,120 @@ const diagramNodes: DiagramNode[] = [
   },
 ];
 
+type WorkflowNode = {
+  num: number;
+  title: string;
+  description: string;
+  brand: React.ReactNode;
+  /* Card position in container (percentage strings) */
+  pos: React.CSSProperties;
+  /* Anchor point (in % within 0–100 viewBox) where dashed line meets the card */
+  anchor: { x: number; y: number };
+};
+
+const workflowNodes: WorkflowNode[] = [
+  {
+    num: 1,
+    title: "PAX Terminal",
+    description: "In-person card payments processed securely.",
+    brand: <LogoPax />,
+    pos: { left: "0%", top: "0%" },
+    anchor: { x: 20, y: 18 },
+  },
+  {
+    num: 2,
+    title: "NMI Online Payment",
+    description: "Online payments via NMI with multiple methods.",
+    brand: (
+      <div className="flex flex-col items-end gap-1.5">
+        <LogoNMI />
+        <div className="flex items-center gap-1">
+          <BadgeVisa />
+          <BadgeMC />
+          <BadgePayPal />
+          <BadgeApplePay />
+        </div>
+      </div>
+    ),
+    pos: { right: "0%", top: "0%" },
+    anchor: { x: 80, y: 18 },
+  },
+  {
+    num: 3,
+    title: "DoorDash",
+    description: "Delivery orders flow automatically to POS.",
+    brand: <LogoDoorDash />,
+    pos: { left: "0%", bottom: "12%" },
+    anchor: { x: 20, y: 72 },
+  },
+  {
+    num: 4,
+    title: "Deliverect",
+    description: "Marketplace orders centralized into POS.",
+    brand: <LogoDeliverect />,
+    pos: { right: "0%", bottom: "12%" },
+    anchor: { x: 80, y: 72 },
+  },
+  {
+    num: 5,
+    title: "Printers",
+    description: "Orders sent to receipt and kitchen printers.",
+    brand: (
+      <div className="flex items-center gap-2">
+        <LogoEpson />
+        <span className="text-slate-300">·</span>
+        <LogoStar />
+      </div>
+    ),
+    pos: { left: "50%", bottom: "0%", transform: "translateX(-50%)" },
+    anchor: { x: 50, y: 92 },
+  },
+];
+
+const flowLabels: {
+  text: string;
+  sub?: string;
+  x: number;
+  y: number;
+}[] = [
+  { text: "Payment Request", sub: "Payment Result", x: 33, y: 32 },
+  { text: "Online Payment", sub: "Confirmation", x: 67, y: 32 },
+  { text: "Orders", sub: "Order Status", x: 33, y: 63 },
+  { text: "Marketplace Orders", x: 67, y: 63 },
+  { text: "Print Order", sub: "Print Confirmation", x: 50, y: 73 },
+];
+
 function WorkflowDiagram() {
   return (
-    <div className="relative w-full h-[680px] md:h-[720px]">
-      {/* SVG dashed connectors layer (md+) */}
+    <div className="relative w-full min-h-[760px] py-2">
+      {/* SVG dashed connectors layer */}
       <svg
-        className="absolute inset-0 w-full h-full hidden md:block pointer-events-none"
+        className="absolute inset-0 w-full h-full pointer-events-none"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
       >
-        {/* Each node connects to center (50, 50) */}
-        {diagramNodes.map((n) => (
+        {workflowNodes.map((n) => (
           <line
             key={`line-${n.num}`}
-            x1={n.x}
-            y1={n.y}
+            x1={n.anchor.x}
+            y1={n.anchor.y}
             x2="50"
             y2="50"
-            stroke="#018B8F"
-            strokeOpacity="0.4"
-            strokeWidth="0.25"
-            strokeDasharray="0.8 0.8"
+            stroke="#7fd0d7"
+            strokeWidth="0.3"
+            strokeDasharray="1 1"
+            strokeLinecap="round"
           />
         ))}
-        {/* Decorative orbital ring around the hub */}
+        {/* Decorative orbital rings around the hub */}
         <circle
           cx="50"
           cy="50"
           r="14"
           fill="none"
           stroke="#018B8F"
-          strokeOpacity="0.15"
-          strokeWidth="0.2"
+          strokeOpacity="0.18"
+          strokeWidth="0.18"
           strokeDasharray="0.6 0.8"
         />
         <circle
@@ -706,107 +788,114 @@ function WorkflowDiagram() {
           r="20"
           fill="none"
           stroke="#018B8F"
-          strokeOpacity="0.08"
-          strokeWidth="0.2"
+          strokeOpacity="0.1"
+          strokeWidth="0.15"
           strokeDasharray="0.4 0.8"
         />
       </svg>
 
-      {/* Arrow direction labels (positioned absolutely) */}
-      <ArrowLabel text="Payment Request" sub="Payment Result" left="22%" top="22%" />
-      <ArrowLabel text="Online Payment" sub="Confirmation" right="22%" top="22%" />
-      <ArrowLabel text="Orders" sub="Order Status" left="22%" bottom="22%" />
-      <ArrowLabel text="Marketplace Orders" right="22%" bottom="22%" />
-      <ArrowLabel text="Print Order" sub="Print Confirmation" left="50%" bottom="20%" translateX />
+      {/* Floating action labels along connection lines */}
+      {flowLabels.map((l, i) => (
+        <FloatingLabel
+          key={i}
+          text={l.text}
+          sub={l.sub}
+          style={{
+            left: `${l.x}%`,
+            top: `${l.y}%`,
+            transform: "translate(-50%, -50%)",
+          }}
+        />
+      ))}
 
-      {/* Center hub: POS monitor inside circular halo */}
+      {/* Center hub */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-        <div className="relative">
-          {/* Outer halo */}
-          <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 blur-md" />
-          <div className="relative w-[160px] h-[160px] rounded-full bg-gradient-to-br from-primary to-[#015F62] shadow-[0_18px_40px_-12px_rgba(1,139,143,0.55)] flex items-center justify-center">
-            {/* POS monitor mockup */}
-            <div className="w-[112px]">
-              <div className="bg-white rounded-md p-1.5 shadow-md">
-                <div className="bg-slate-100 rounded-sm h-[64px] flex flex-col p-1.5 gap-1">
-                  <div className="flex items-center gap-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <div className="ml-auto h-1 w-6 bg-primary/40 rounded" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-0.5 mt-0.5">
-                    {Array.from({ length: 6 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className={`h-[14px] rounded-[2px] ${
-                          i % 3 === 0
-                            ? "bg-primary/60"
-                            : i % 3 === 1
-                              ? "bg-slate-300"
-                              : "bg-slate-200"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-                {/* Stand */}
-                <div className="mx-auto mt-1 w-8 h-1 bg-slate-300 rounded-b" />
-                <div className="mx-auto mt-0.5 w-12 h-0.5 bg-slate-400 rounded" />
-              </div>
-            </div>
-          </div>
-          <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 text-center">
-            <div className="text-[15px] font-bold text-slate-900">Web POS</div>
-            <div className="text-[10.5px] text-slate-500 uppercase tracking-[0.15em]">
-              Central Hub
-            </div>
-          </div>
-          {/* Decorative ring */}
-          <div className="absolute -inset-3 rounded-full border border-primary/20 pointer-events-none" />
-          <Monitor className="hidden" />
-        </div>
+        <CenterHub />
       </div>
 
-      {/* Nodes */}
-      {diagramNodes.map((n) => (
+      {/* Partner cards */}
+      {workflowNodes.map((n) => (
         <NodeCard key={n.num} node={n} />
       ))}
     </div>
   );
 }
 
-function NodeCard({ node }: { node: DiagramNode }) {
-  // Determine anchor positioning so chip corner anchors at (x, y)%
-  const positionStyle: React.CSSProperties = {
-    position: "absolute",
-    width: "min(200px, 32%)",
-  };
-  if (node.x <= 10) positionStyle.left = "0%";
-  else if (node.x >= 90) positionStyle.right = "0%";
-  else {
-    positionStyle.left = "50%";
-    positionStyle.transform = "translateX(-50%)";
-  }
-  if (node.y <= 10) positionStyle.top = "0%";
-  else if (node.y >= 90) positionStyle.bottom = "0%";
-
+function CenterHub() {
   return (
-    <div style={positionStyle} className="z-10">
-      <div className="relative bg-white rounded-xl border border-slate-200/80 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.10)] p-3.5">
-        {/* Number badge */}
-        <div className="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full bg-gradient-to-br from-primary to-[#015F62] text-white text-[12px] font-bold flex items-center justify-center shadow-[0_4px_10px_-2px_rgba(1,139,143,0.5)]">
-          {node.num}
-        </div>
-        <div className="flex items-start justify-between gap-2 mb-1.5">
-          <div className="text-[13px] font-bold text-slate-900 leading-tight">
-            {node.title}
+    <div className="relative">
+      {/* Soft outer glow */}
+      <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 blur-xl" />
+      {/* Dotted orbital ring */}
+      <div
+        className="absolute -inset-5 rounded-full pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, transparent 64%, transparent 64%)",
+          border: "1.5px dashed rgba(1,139,143,0.25)",
+        }}
+      />
+      <div className="relative w-[190px] h-[190px] rounded-full bg-gradient-to-br from-primary to-[#015F62] shadow-[0_22px_50px_-14px_rgba(1,139,143,0.6)] flex items-center justify-center">
+        {/* Browser-style POS mockup */}
+        <div className="w-[126px]">
+          <div className="bg-white rounded-lg p-2 shadow-lg">
+            {/* Browser top bar */}
+            <div className="flex items-center gap-1 mb-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+              <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <div className="ml-auto h-1.5 w-8 bg-primary/40 rounded-sm" />
+            </div>
+            {/* POS grid */}
+            <div className="grid grid-cols-3 gap-1">
+              {Array.from({ length: 9 }).map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-[18px] rounded-[3px] ${
+                    i % 3 === 0
+                      ? "bg-primary/70"
+                      : i % 3 === 1
+                        ? "bg-slate-300"
+                        : "bg-slate-200"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
-        <div className="text-[11.5px] text-slate-500 leading-snug mb-2">
+      </div>
+      {/* Label below */}
+      <div className="absolute -bottom-14 left-1/2 -translate-x-1/2 text-center whitespace-nowrap">
+        <div className="text-[18px] font-bold text-slate-900 leading-none">
+          Web POS
+        </div>
+        <div className="text-[10.5px] text-slate-500 uppercase tracking-[0.22em] mt-1.5 font-semibold">
+          Central Hub
+        </div>
+      </div>
+      <Monitor className="hidden" />
+    </div>
+  );
+}
+
+function NodeCard({ node }: { node: WorkflowNode }) {
+  return (
+    <div
+      style={{ position: "absolute", width: "min(238px, 30%)", ...node.pos }}
+      className="z-10"
+    >
+      <div className="relative bg-white rounded-[18px] border border-slate-200/80 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] p-5">
+        {/* Step number badge */}
+        <div className="absolute -top-3 -left-3 w-9 h-9 rounded-full bg-gradient-to-br from-primary to-[#015F62] text-white text-[14px] font-bold flex items-center justify-center shadow-[0_6px_14px_-3px_rgba(1,139,143,0.55)] ring-4 ring-white">
+          {node.num}
+        </div>
+        <div className="text-[14px] font-bold text-slate-900 leading-tight mb-1.5">
+          {node.title}
+        </div>
+        <div className="text-[12px] text-slate-500 leading-[1.5] mb-3">
           {node.description}
         </div>
-        <div className="pt-2 border-t border-slate-100 flex justify-end">
+        <div className="pt-3 border-t border-slate-100 flex justify-end items-center min-h-[36px] [&_img]:max-h-9 [&_img]:max-w-[120px] [&_img]:object-contain">
           {node.brand}
         </div>
       </div>
@@ -814,39 +903,25 @@ function NodeCard({ node }: { node: DiagramNode }) {
   );
 }
 
-function ArrowLabel({
+function FloatingLabel({
   text,
   sub,
-  left,
-  right,
-  top,
-  bottom,
-  translateX,
+  style,
 }: {
   text: string;
   sub?: string;
-  left?: string;
-  right?: string;
-  top?: string;
-  bottom?: string;
-  translateX?: boolean;
+  style?: React.CSSProperties;
 }) {
   return (
     <div
-      className="absolute z-[15] hidden md:flex flex-col items-center gap-0.5 pointer-events-none"
-      style={{
-        left,
-        right,
-        top,
-        bottom,
-        transform: translateX ? "translateX(-50%)" : undefined,
-      }}
+      className="absolute z-[15] flex flex-col items-center gap-1 pointer-events-none"
+      style={style}
     >
-      <span className="text-[9.5px] font-semibold text-primary bg-white/90 backdrop-blur-sm border border-primary/20 rounded-full px-2 py-0.5 shadow-sm whitespace-nowrap">
+      <span className="text-[11px] font-semibold text-primary bg-white border border-primary/20 rounded-full px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.08)] whitespace-nowrap">
         → {text}
       </span>
       {sub && (
-        <span className="text-[9.5px] font-medium text-slate-500 bg-white/90 backdrop-blur-sm border border-slate-200 rounded-full px-2 py-0.5 shadow-sm whitespace-nowrap">
+        <span className="text-[11px] font-medium text-slate-500 bg-white border border-slate-200 rounded-full px-3 py-1 shadow-[0_4px_12px_rgba(0,0,0,0.06)] whitespace-nowrap">
           ← {sub}
         </span>
       )}
