@@ -258,7 +258,7 @@ export function IntegrationsSection() {
               {/* Left: heading + subtitle + integration cards */}
               <div className="flex flex-col">
                 <FadeIn>
-                  <h2 className="text-[2.5rem] md:text-[3.25rem] lg:text-[56px] xl:text-[64px] font-bold tracking-[-0.03em] leading-[1.02] text-[#1a1a2e]">
+                  <h2 className="md:text-[3.25rem] lg:text-[56px] xl:text-[64px] font-bold tracking-[-0.03em] text-[#1a1a2e] text-[56px]">
                     Powerful Integrations.{" "}
                     <span className="text-primary">Seamless Operations.</span>
                   </h2>
@@ -445,7 +445,6 @@ export function IntegrationsSection() {
           </FadeIn>
         </div>
       </div>
-
       <style>{`
         @keyframes workflowFade {
           from { opacity: 0; transform: translateY(8px); }
