@@ -670,10 +670,15 @@ type WorkflowNode = {
   num: number;
   title: string;
   description: string;
-  brand: React.ReactNode;
-  /* Card position in container (percentage strings) */
+  /* Logo to render inside the circular bubble */
+  logo: React.ReactNode;
+  /* Optional accessory rendered under the text (payment badges, printer brands…) */
+  accessory?: React.ReactNode;
+  /* Bubble position in container (percentage strings) */
   pos: React.CSSProperties;
-  /* Anchor point (in % within 0–100 viewBox) where dashed line meets the card */
+  /* Where the text block sits relative to the bubble */
+  orientation: "left" | "right" | "center";
+  /* Anchor point (in 0–100 viewBox %) where dashed line meets the bubble */
   anchor: { x: number; y: number };
 };
 
@@ -682,56 +687,88 @@ const workflowNodes: WorkflowNode[] = [
     num: 1,
     title: "PAX Terminal",
     description: "In-person card payments processed securely.",
-    brand: <LogoPax />,
-    pos: { left: "0%", top: "0%" },
+    logo: (
+      <img
+        src={paxLogo}
+        alt="PAX"
+        className="max-w-[68px] max-h-10 object-contain"
+        loading="lazy"
+      />
+    ),
+    pos: { left: "2%", top: "2%" },
+    orientation: "right",
     anchor: { x: 20, y: 18 },
   },
   {
     num: 2,
     title: "NMI Online Payment",
-    description: "Online payments via NMI with multiple methods.",
-    brand: (
-      <div className="flex flex-col items-end gap-1.5">
-        <LogoNMI />
-        <div className="flex items-center gap-1">
-          <BadgeVisa />
-          <BadgeMC />
-          <BadgePayPal />
-          <BadgeApplePay />
-        </div>
+    description: "Online payments via multiple methods.",
+    logo: (
+      <img
+        src={nmiLogo}
+        alt="NMI"
+        className="max-w-[72px] max-h-11 object-contain"
+        loading="lazy"
+      />
+    ),
+    accessory: (
+      <div className="flex items-center gap-1 mt-2">
+        <BadgeVisa />
+        <BadgeMC />
+        <BadgePayPal />
+        <BadgeApplePay />
       </div>
     ),
-    pos: { right: "0%", top: "0%" },
+    pos: { right: "2%", top: "2%" },
+    orientation: "left",
     anchor: { x: 80, y: 18 },
   },
   {
     num: 3,
     title: "DoorDash",
     description: "Delivery orders flow automatically to POS.",
-    brand: <LogoDoorDash />,
-    pos: { left: "0%", bottom: "12%" },
+    logo: (
+      <img
+        src={doordashLogo}
+        alt="DoorDash"
+        className="max-w-[72px] max-h-9 object-contain"
+        loading="lazy"
+      />
+    ),
+    pos: { left: "2%", bottom: "16%" },
+    orientation: "right",
     anchor: { x: 20, y: 72 },
   },
   {
     num: 4,
     title: "Deliverect",
     description: "Marketplace orders centralized into POS.",
-    brand: <LogoDeliverect />,
-    pos: { right: "0%", bottom: "12%" },
+    logo: (
+      <img
+        src={deliverectLogo}
+        alt="Deliverect"
+        className="max-w-[72px] max-h-8 object-contain"
+        loading="lazy"
+      />
+    ),
+    pos: { right: "2%", bottom: "16%" },
+    orientation: "left",
     anchor: { x: 80, y: 72 },
   },
   {
     num: 5,
     title: "Printers",
     description: "Orders sent to receipt and kitchen printers.",
-    brand: (
-      <div className="flex items-center gap-2">
+    logo: <Printer className="text-primary" size={36} strokeWidth={1.7} />,
+    accessory: (
+      <div className="inline-flex items-center gap-2 mt-2 bg-white border border-slate-200/80 rounded-full px-3 py-1.5 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
         <LogoEpson />
         <span className="text-slate-300">·</span>
         <LogoStar />
       </div>
     ),
     pos: { left: "50%", bottom: "0%", transform: "translateX(-50%)" },
+    orientation: "center",
     anchor: { x: 50, y: 92 },
   },
 ];
@@ -879,24 +916,54 @@ function CenterHub() {
 }
 
 function NodeCard({ node }: { node: WorkflowNode }) {
+  const isCenter = node.orientation === "center";
+  const isLeft = node.orientation === "left"; // text sits to the LEFT of bubble
+
   return (
     <div
-      style={{ position: "absolute", width: "min(238px, 30%)", ...node.pos }}
+      style={{ position: "absolute", ...node.pos }}
       className="z-10"
     >
-      <div className="relative bg-white rounded-[18px] border border-slate-200/80 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)] p-5">
-        {/* Step number badge */}
-        <div className="absolute -top-3 -left-3 w-9 h-9 rounded-full bg-gradient-to-br from-primary to-[#015F62] text-white text-[14px] font-bold flex items-center justify-center shadow-[0_6px_14px_-3px_rgba(1,139,143,0.55)] ring-4 ring-white">
-          {node.num}
+      <div
+        className={`flex gap-4 ${
+          isCenter
+            ? "flex-col items-center text-center"
+            : isLeft
+              ? "flex-row-reverse items-center"
+              : "flex-row items-center"
+        }`}
+      >
+        {/* Logo bubble */}
+        <div className="relative flex-shrink-0">
+          {/* Step number badge */}
+          <div className="absolute -top-1 -left-1 z-10 w-[30px] h-[30px] rounded-full bg-primary text-white text-[13px] font-bold flex items-center justify-center shadow-[0_4px_10px_-2px_rgba(1,139,143,0.5)] ring-[3px] ring-white">
+            {node.num}
+          </div>
+          <div
+            className="w-[104px] h-[104px] rounded-full flex items-center justify-center shadow-[0_14px_34px_rgba(0,0,0,0.06)] border border-primary/10"
+            style={{ background: "rgba(1, 139, 143, 0.08)" }}
+          >
+            {node.logo}
+          </div>
         </div>
-        <div className="text-[14px] font-bold text-slate-900 leading-tight mb-1.5">
-          {node.title}
-        </div>
-        <div className="text-[12px] text-slate-500 leading-[1.5] mb-3">
-          {node.description}
-        </div>
-        <div className="pt-3 border-t border-slate-100 flex justify-end items-center min-h-[36px] [&_img]:max-h-9 [&_img]:max-w-[120px] [&_img]:object-contain">
-          {node.brand}
+
+        {/* Text block */}
+        <div
+          className={`max-w-[180px] ${
+            isCenter
+              ? "items-center"
+              : isLeft
+                ? "text-right items-end"
+                : "text-left items-start"
+          } flex flex-col`}
+        >
+          <h4 className="text-[15px] font-bold text-primary leading-tight">
+            {node.title}
+          </h4>
+          <p className="text-[12px] text-slate-500 leading-[1.45] mt-1">
+            {node.description}
+          </p>
+          {node.accessory}
         </div>
       </div>
     </div>

@@ -1,0 +1,242 @@
+Redesign the **expanded full workflow diagram** to match the reference image more closely and make it less crowded.
+
+Current issue:
+
+* The partner cards contain too much text
+* The diagram feels heavy and cramped
+* The layout does not match the reference
+* Partner nodes should be logo-focused, not text-heavy cards
+
+Goal:
+
+* Simplify the surrounding nodes so each one mostly shows the brand/logo
+* Keep only short labels beside the nodes, like the reference
+* Make the center Web POS hub more important
+* Make the overall diagram lighter, cleaner, and closer to the provided reference
+
+---
+
+## 1. Remove heavy partner cards
+
+Replace the current large white cards around the diagram with cleaner logo nodes.
+
+Do NOT use full text-heavy cards for:
+
+* PAX
+* NMI
+* DoorDash
+* Deliverect
+* Printers
+
+Instead, each node should be:
+
+* circular or soft rounded logo bubble
+* real brand logo inside
+* small title + short description beside it
+
+Example structure:
+
+```html
+<div class="workflow-node pax-node">
+  <div class="node-number">1</div>
+  <div class="logo-bubble">
+    <img src="/logos/pax.svg" alt="PAX" />
+  </div>
+  <div class="node-text">
+    <h4>PAX Terminal</h4>
+    <p>In-person card payments processed securely.</p>
+  </div>
+</div>
+```
+
+---
+
+## 2. Node style
+
+Logo bubble:
+
+```css
+.logo-bubble {
+  width: 104px;
+  height: 104px;
+  border-radius: 999px;
+  background: rgba(0, 150, 140, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.06);
+}
+```
+
+Logo:
+
+```css
+.logo-bubble img {
+  max-width: 72px;
+  max-height: 44px;
+  object-fit: contain;
+}
+```
+
+Number badge:
+
+```css
+.node-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #008f92;
+  color: white;
+  font-weight: 700;
+}
+```
+
+Text:
+
+```css
+.node-text h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #008f92;
+}
+
+.node-text p {
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: 170px;
+}
+```
+
+---
+
+## 3. Layout positions
+
+Arrange nodes like the reference:
+
+* PAX Terminal: top-left
+* NMI Online Payment: top-right
+* DoorDash: left-middle/bottom-left
+* Deliverect: right-middle/bottom-right
+* Printers: bottom-center
+
+Center:
+
+* Web POS hub in the middle
+* monitor/POS screen inside the hub
+
+Important:
+
+* Nodes should not look like cards
+* Nodes should feel like floating bubbles around the center
+
+---
+
+## 4. NMI payment logos
+
+For NMI:
+
+* show NMI logo in the bubble
+* place Visa, Mastercard, PayPal, Apple Pay badges in a small row beside/below the NMI text
+
+Do not place them inside a large card.
+
+---
+
+## 5. Printer logos
+
+For Printers:
+
+* show a printer icon in the bubble
+* place Epson and Star logos in a small white pill beside/below the Printers text
+* Keep it compact
+
+---
+
+## 6. Connection lines
+
+Keep dashed connector lines from each node to Web POS.
+
+Make them thinner and cleaner:
+
+```css
+.workflow-line {
+  border-top: 1.5px dashed rgba(0, 143, 146, 0.45);
+}
+```
+
+Use small arrows where possible.
+
+---
+
+## 7. Floating labels
+
+Keep small workflow labels like:
+
+* Payment Request
+* Payment Result
+* Online Payment Request
+* Payment Confirmation
+* Orders
+* Order Status Update
+* Marketplace Orders
+* Print Order
+* Print Confirmation
+
+But make them small, subtle, and not crowded.
+
+```css
+.workflow-label {
+  font-size: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+```
+
+---
+
+## 8. Center hub
+
+Make the center hub the strongest visual anchor:
+
+* teal circle
+* POS monitor image/icon inside
+* dotted orbital ring around it
+* label below:
+  Web POS
+  Central Hub
+
+The center should feel larger than all partner nodes.
+
+---
+
+## 9. Remove unnecessary visual weight
+
+Remove:
+
+* large white partner cards
+* repeated long descriptions
+* huge shadows
+* oversized boxes
+
+Keep:
+
+* real logos
+* short labels
+* clean bubbles
+* dashed lines
+* central hub
+
+---
+
+## Final result
+
+The full workflow diagram should look much closer to the reference:
+
+* airy
+* circular
+* logo-driven
+* less crowded
+* more premium
+* easier to understand at a glance
