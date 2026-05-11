@@ -56,7 +56,7 @@ export function Navbar() {
             : "bg-white/70 backdrop-blur-xl py-5 navbar-top"
         }`}
       >
-        <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16 flex items-center justify-between">
           <Link href="/" className="flex items-center shrink-0" data-testid="link-home">
             <img
               src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
