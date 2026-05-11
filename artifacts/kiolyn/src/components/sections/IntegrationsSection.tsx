@@ -333,9 +333,6 @@ export function IntegrationsSection() {
                       >
                         How It All Works Together
                       </h3>
-                      <p className="text-[16px] text-slate-500 mt-3 leading-[1.6]">
-                        A simple workflow powered by seamless integrations.
-                      </p>
                     </div>
                   </div>
 
