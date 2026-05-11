@@ -222,16 +222,16 @@ export function IntegrationsSection() {
 
   return (
     <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
-      <div className="max-w-[1480px] mx-auto px-6 md:px-10">
-        <div className="bg-white rounded-[28px] border border-slate-200/70 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.18),0_8px_24px_-12px_rgba(15,23,42,0.08)] px-6 md:px-12 lg:px-14 py-10 md:py-12 lg:py-14">
+      <div className="max-w-[1240px] mx-auto px-6 md:px-10">
+        <div className="bg-white rounded-[28px] border border-slate-200/70 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.18),0_8px_24px_-12px_rgba(15,23,42,0.08)] px-6 md:px-10 lg:px-[52px] py-10 md:py-12 lg:pt-12 lg:pb-10">
           {/* Heading inside container, top-left aligned */}
           <FadeIn>
-            <div className="max-w-3xl mb-10 lg:mb-12">
-              <h2 className="text-[2rem] md:text-[2.5rem] lg:text-[2.85rem] font-bold tracking-[-0.02em] leading-[1.1] text-[#1a1a2e]">
+            <div className="mb-[34px]">
+              <h2 className="max-w-[620px] text-[2.25rem] md:text-[2.75rem] lg:text-[58px] font-bold tracking-[-0.03em] leading-[0.95] text-[#1a1a2e]">
                 Powerful Integrations.{" "}
                 <span className="text-primary">Seamless Operations.</span>
               </h2>
-              <p className="mt-4 text-[16px] md:text-[17px] text-black/60 leading-[1.6]">
+              <p className="max-w-[640px] mt-5 text-[16px] md:text-[17px] text-black/60 leading-[1.7]">
                 Connect your Web POS with trusted partners and tools to automate
                 operations, accept payments, manage orders, and grow your business.
               </p>
@@ -247,24 +247,25 @@ export function IntegrationsSection() {
             }}
           >
             <div
-              className="hidden lg:grid gap-10 lg:gap-12 items-start col-span-full"
+              className="hidden lg:grid items-start col-span-full"
               style={{
-                gridTemplateColumns: expanded ? "1fr 2fr" : "1.15fr 0.85fr",
+                gridTemplateColumns: expanded ? "1fr 2fr" : "1.18fr 0.82fr",
+                gap: "42px",
                 transition:
                   "grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
             >
               {/* Left: Integration cards */}
-              <div className={expanded ? "space-y-2.5" : "space-y-4"}>
+              <div className={expanded ? "space-y-2.5" : "space-y-[14px]"}>
                 {integrations.map((it, i) => {
                   const Icon = it.icon;
                   return (
                     <FadeIn key={it.title} delay={i * 60}>
                       <div
-                        className={`flex items-center gap-3 rounded-2xl bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 ${
+                        className={`flex items-center gap-3 bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 ${
                           expanded
-                            ? "p-3 min-h-[64px]"
-                            : "p-4 lg:p-[18px] min-h-[88px] gap-4"
+                            ? "p-3 min-h-[64px] rounded-2xl"
+                            : "px-5 py-[18px] min-h-[84px] gap-4 rounded-[18px]"
                         }`}
                       >
                         <div
@@ -280,20 +281,22 @@ export function IntegrationsSection() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3
-                            className={`font-semibold text-slate-900 tracking-[-0.005em] ${
-                              expanded ? "text-[13px]" : "text-[14.5px]"
+                            className={`font-semibold text-slate-900 tracking-[-0.005em] leading-tight ${
+                              expanded ? "text-[13px]" : "text-[18px] mb-1"
                             }`}
                           >
                             {it.title}
                           </h3>
                           {!expanded && (
-                            <p className="text-[12.5px] text-slate-500 leading-[1.5] mt-0.5">
+                            <p className="text-[14px] text-slate-500 leading-[1.45]">
                               {it.description}
                             </p>
                           )}
                         </div>
                         {!expanded && (
-                          <div className="flex-shrink-0 pl-1">{it.brand}</div>
+                          <div className="flex-shrink-0 pl-1 [&_img]:max-h-9 [&_img]:max-w-[120px] [&_img]:object-contain">
+                            {it.brand}
+                          </div>
                         )}
                       </div>
                     </FadeIn>
@@ -316,8 +319,10 @@ export function IntegrationsSection() {
                   </div>
 
                   <div
-                    className={`relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 ${
-                      expanded ? "p-4 md:p-6" : "p-5 md:p-7"
+                    className={`relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] border border-slate-200/60 ${
+                      expanded
+                        ? "p-4 md:p-6 rounded-2xl"
+                        : "px-[30px] py-7 rounded-[22px]"
                     }`}
                   >
                     <div
@@ -333,11 +338,11 @@ export function IntegrationsSection() {
                   </div>
 
                   {/* Toggle CTA */}
-                  <div className="mt-5 flex justify-end">
+                  <div className="mt-4 flex justify-end">
                     <button
                       type="button"
                       onClick={() => setExpanded((v) => !v)}
-                      className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-primary hover:text-[#015F62] transition-colors cursor-pointer"
+                      className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:text-[#015F62] transition-colors cursor-pointer"
                       data-testid="button-toggle-workflow"
                     >
                       <span className="border-b border-transparent group-hover:border-current transition-colors">
@@ -402,7 +407,7 @@ export function IntegrationsSection() {
 
           {/* Bottom benefits bar */}
           <FadeIn delay={180}>
-            <div className="mt-10 lg:mt-12 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-2xl border border-slate-200/60 px-4 md:px-6 py-5">
+            <div className="mt-9 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-6 py-[18px]">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-2">
                 {benefits.map((b, i) => {
                   const Icon = b.icon;
@@ -413,10 +418,10 @@ export function IntegrationsSection() {
                         i !== 0 ? "lg:border-l lg:border-slate-200/70" : ""
                       }`}
                     >
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <Icon className="text-primary" size={20} strokeWidth={2} />
+                      <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <Icon className="text-primary" size={18} strokeWidth={2} />
                       </div>
-                      <span className="text-[13px] font-semibold text-slate-700 leading-tight">
+                      <span className="text-[14px] font-semibold text-slate-700 leading-tight">
                         {b.label}
                       </span>
                     </div>
@@ -513,29 +518,32 @@ function SimpleTimeline() {
           backgroundRepeat: "repeat-y",
         }}
       />
-      <ol className="space-y-5">
+      <ol>
         {timelineSteps.map((s) => {
           const Icon = s.icon;
           return (
-            <li key={s.num} className="relative flex items-start gap-4">
+            <li
+              key={s.num}
+              className="relative flex items-start gap-4 py-[14px] first:pt-0 last:pb-0"
+            >
               {/* Number + icon cluster */}
               <div className="relative flex-shrink-0">
                 <div
-                  className={`w-[60px] h-[60px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
+                  className={`w-[58px] h-[58px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
                 >
                   <Icon className={s.accent} size={24} strokeWidth={1.9} />
                 </div>
                 <span
-                  className={`absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white border ${s.ring} ${s.accent} text-[10px] font-bold flex items-center justify-center shadow-sm`}
+                  className={`absolute -top-1 -right-1 w-[22px] h-[22px] rounded-full bg-white border ${s.ring} ${s.accent} text-[12px] font-bold flex items-center justify-center shadow-sm`}
                 >
                   {s.num}
                 </span>
               </div>
-              <div className="pt-1.5 min-w-0">
-                <div className="text-[15px] font-bold text-slate-900 leading-tight">
+              <div className="pt-2 min-w-0">
+                <div className="text-[17px] font-bold text-slate-900 leading-tight mb-1">
                   {s.title}
                 </div>
-                <p className="text-[13px] text-slate-500 leading-[1.55] mt-1">
+                <p className="text-[14px] text-slate-500 leading-[1.5]">
                   {s.description}
                 </p>
               </div>

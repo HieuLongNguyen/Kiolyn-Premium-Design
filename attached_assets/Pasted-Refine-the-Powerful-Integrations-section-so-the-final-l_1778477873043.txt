@@ -1,0 +1,286 @@
+Refine the **Powerful Integrations** section so the final layout matches the reference composition more closely.
+
+Current issues:
+
+* The heading is too large and wraps awkwardly
+* Left and right columns feel too far apart
+* Cards are too tall
+* Timeline preview area is too large vertically
+* Typography hierarchy does not match the reference
+* The section overall feels oversized and less compact than the target reference
+
+Goal:
+Match the visual balance, spacing, proportions, and alignment of the provided reference layout as closely as possible.
+
+---
+
+# 1. Main container width and spacing
+
+Reduce the overall visual scale slightly.
+
+Use:
+
+```css
+.integrations-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 52px 40px;
+}
+```
+
+Reduce excessive whitespace between elements.
+
+---
+
+# 2. Heading sizing
+
+Current heading is too large.
+
+Adjust to:
+
+```css
+.integrations-title {
+  font-size: 58px;
+  line-height: 0.95;
+  letter-spacing: -1.8px;
+  max-width: 620px;
+}
+```
+
+Important:
+
+* Keep the heading on 2 lines only
+* Do NOT let “Operations.” wrap onto a third line
+* “Seamless Operations.” stays teal
+
+Reference layout feel:
+
+* bold
+* compact
+* dense
+* premium SaaS typography
+
+---
+
+# 3. Subtitle spacing
+
+Reduce subtitle width and spacing below heading.
+
+```css
+.integrations-subtitle {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-top: 20px;
+  margin-bottom: 34px;
+}
+```
+
+---
+
+# 4. Two-column layout proportions
+
+Current right column is too wide.
+
+Adjust layout:
+
+```css
+.integrations-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 42px;
+  align-items: start;
+}
+```
+
+This should:
+
+* make left cards slightly wider
+* make right workflow preview more compact
+* visually match the reference proportions
+
+---
+
+# 5. Left integration cards
+
+Cards are currently too tall and too spaced apart.
+
+Refine cards:
+
+```css
+.integration-card {
+  min-height: 84px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+```
+
+Inside cards:
+
+```css
+.integration-card h4 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.integration-card p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+```
+
+---
+
+# 6. Brand logo sizing
+
+Reduce logo sizes slightly for cleaner balance.
+
+```css
+.partner-logo {
+  max-width: 120px;
+  max-height: 36px;
+  object-fit: contain;
+}
+```
+
+Payment badges:
+
+```css
+.payment-logos img {
+  height: 20px;
+}
+```
+
+---
+
+# 7. Right workflow preview
+
+Current preview box is too tall and oversized.
+
+Make it more compact like the reference.
+
+```css
+.workflow-preview {
+  padding: 28px 30px;
+  border-radius: 22px;
+  min-height: auto;
+}
+```
+
+Reduce step spacing:
+
+```css
+.workflow-step {
+  gap: 16px;
+  padding: 14px 0;
+}
+```
+
+---
+
+# 8. Timeline icon circles
+
+Reduce icon size slightly.
+
+```css
+.workflow-icon {
+  width: 58px;
+  height: 58px;
+}
+```
+
+Number badges:
+
+```css
+.workflow-step-number {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+```
+
+---
+
+# 9. Workflow typography
+
+Reduce typography slightly to match reference.
+
+```css
+.workflow-step-title {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.workflow-step-desc {
+  font-size: 14px;
+  line-height: 1.5;
+}
+```
+
+---
+
+# 10. View full workflow link
+
+Current CTA is too low and detached.
+
+Move it closer to the preview card.
+
+```css
+.view-workflow-link {
+  margin-top: 16px;
+  font-size: 15px;
+}
+```
+
+Align right:
+
+```css
+justify-content: flex-end;
+```
+
+---
+
+# 11. Bottom benefits bar
+
+Reduce vertical padding and height.
+
+```css
+.integrations-benefits {
+  margin-top: 36px;
+  padding: 18px 24px;
+  border-radius: 18px;
+}
+```
+
+Benefits typography:
+
+```css
+.benefit-item {
+  font-size: 14px;
+}
+```
+
+---
+
+# 12. Final visual goal
+
+The final section should feel:
+
+* tighter
+* cleaner
+* more balanced
+* less stretched vertically
+* closer to enterprise SaaS landing page proportions
+
+Match the reference layout closely:
+
+* compact heading
+* balanced columns
+* denser cards
+* smaller workflow preview
+* cleaner spacing rhythm
+* more professional visual hierarchy
+
+Do not redesign the section.
+Only refine sizing, spacing, proportions, and typography.
