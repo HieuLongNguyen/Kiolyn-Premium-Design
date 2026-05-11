@@ -1,6 +1,17 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Globe } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Globe,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+  Headphones,
+  TrendingUp,
+  Activity,
+  Star,
+} from "lucide-react";
 
 export function Hero() {
   const [language, setLanguage] = useState("English");
@@ -38,6 +49,79 @@ export function Hero() {
         background: "radial-gradient(ellipse at 78% 55%, rgba(1,139,143,0.05) 0%, transparent 55%)"
       }} />
 
+      {/* Decorative dotted matrix — top right */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute top-28 right-10 lg:right-20 xl:right-28 w-[160px] h-[64px] opacity-50 pointer-events-none z-[2]"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(1,139,143,0.32) 1.5px, transparent 1.5px)",
+          backgroundSize: "12px 12px",
+        }}
+      />
+
+      {/* Decorative dotted matrix — bottom left near content */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute bottom-44 left-10 xl:left-16 w-[120px] h-[48px] opacity-40 pointer-events-none z-[2]"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(1,139,143,0.32) 1.5px, transparent 1.5px)",
+          backgroundSize: "12px 12px",
+        }}
+      />
+
+      {/* Floating mini callout card — top right (live metric) */}
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.7, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden lg:flex absolute top-[18%] right-[6%] xl:right-[8%] z-[5] flex-col gap-3 pointer-events-none"
+      >
+        <div className="bg-white/85 backdrop-blur-xl border border-white/60 rounded-2xl shadow-[0_18px_50px_-15px_rgba(1,139,143,0.25),0_4px_14px_-4px_rgba(0,0,0,0.08)] px-5 py-4 min-w-[240px]">
+          <div className="flex items-center gap-2.5 mb-2">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
+              <Activity size={16} className="text-emerald-600" strokeWidth={2.2} />
+            </div>
+            <div>
+              <div className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                </span>
+                Live Sales
+              </div>
+              <div className="text-[10.5px] text-black/50">Today · in-store</div>
+            </div>
+          </div>
+          <div className="flex items-end justify-between gap-3">
+            <div className="text-[24px] font-bold text-foreground tracking-tight leading-none">
+              $12,486
+            </div>
+            <div className="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-600 bg-emerald-50 rounded-full px-2 py-0.5">
+              <TrendingUp size={11} strokeWidth={2.5} />
+              +18%
+            </div>
+          </div>
+        </div>
+
+        {/* Mini secondary card — rating */}
+        <div className="self-end bg-white/85 backdrop-blur-xl border border-white/60 rounded-xl shadow-[0_10px_30px_-10px_rgba(0,0,0,0.12)] px-3.5 py-2.5 inline-flex items-center gap-2">
+          <div className="flex items-center gap-0.5">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Star
+                key={i}
+                size={11}
+                className="fill-amber-400 text-amber-400"
+                strokeWidth={1.5}
+              />
+            ))}
+          </div>
+          <div className="text-[11px] font-semibold text-foreground">4.9</div>
+          <div className="text-[10.5px] text-black/50">· 1,200+ businesses</div>
+        </div>
+      </motion.div>
+
       <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 pt-28 pb-16">
         <motion.div
           className="max-w-[520px] lg:max-w-[580px] xl:max-w-[640px]"
@@ -45,6 +129,22 @@ export function Hero() {
           initial="hidden"
           animate="visible"
         >
+          <motion.div variants={fadeUp} className="mb-5 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 backdrop-blur-md border border-primary/15 pl-2 pr-3 py-1 text-[12px] font-semibold text-primary shadow-[0_4px_14px_-4px_rgba(1,139,143,0.25)]">
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary/10">
+                <Sparkles size={11} strokeWidth={2.4} className="text-primary" />
+              </span>
+              All-in-one platform
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/60 backdrop-blur-md border border-black/[0.08] px-3 py-1 text-[12px] font-medium text-black/70">
+              POS
+              <span className="text-black/25">·</span>
+              Kiosk
+              <span className="text-black/25">·</span>
+              KDS
+            </span>
+          </motion.div>
+
           <motion.div variants={fadeUp} className="mb-6 md:mb-8">
             <p
               className="text-[2rem] leading-[1.05] md:text-[2.8rem] lg:text-[3.2rem] xl:text-[3.6rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-4"
@@ -124,10 +224,61 @@ export function Hero() {
             </div>
           </motion.div>
 
+          {/* Icon-based benefit list */}
+          <motion.ul
+            variants={fadeUp}
+            className="flex flex-wrap items-center gap-x-6 gap-y-3"
+            data-testid="hero-benefit-list"
+          >
+            {[
+              { icon: ShieldCheck, label: "PCI DSS compliant" },
+              { icon: Zap, label: "Setup in 24 hours" },
+              { icon: Headphones, label: "24/7 expert support" },
+            ].map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="inline-flex items-center gap-2 text-[13px] font-medium text-black/65"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
+                  <Icon size={13} strokeWidth={2.2} />
+                </span>
+                {label}
+              </li>
+            ))}
+          </motion.ul>
+
         </motion.div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-20" />
+      {/* Bottom feature strip — trusted-by / quick badges */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden md:block absolute bottom-10 lg:bottom-12 left-6 md:left-12 lg:left-16 xl:left-24 right-6 md:right-12 lg:right-16 z-[15] pointer-events-none"
+      >
+        <div className="bg-white/75 backdrop-blur-xl border border-white/60 rounded-2xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.10)] px-5 lg:px-7 py-3.5 inline-flex flex-wrap items-center gap-x-6 gap-y-2 max-w-full">
+          <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/40 pr-2 border-r border-black/10">
+            Trusted by
+          </div>
+          {[
+            { num: "1,200+", label: "businesses" },
+            { num: "5M+", label: "transactions / mo" },
+            { num: "99.9%", label: "uptime SLA" },
+            { num: "EMV", label: "certified" },
+          ].map((s) => (
+            <div key={s.label} className="inline-flex items-baseline gap-1.5">
+              <span className="text-[14px] font-bold text-foreground tracking-tight">
+                {s.num}
+              </span>
+              <span className="text-[12px] text-black/55">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10 pointer-events-none" />
     </section>
   );
 }
