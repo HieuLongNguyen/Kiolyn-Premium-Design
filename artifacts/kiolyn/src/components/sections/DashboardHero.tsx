@@ -84,7 +84,7 @@ const features: Feature[] = [
     label: "Retail",
     icon: <ShoppingBag size={18} />,
     content:
-      "Use a complete set of essential POS tools to process payments quickly and efficiently. Set up items for any product or service, or enter custom amounts on the spot to complete transactions with ease.",
+      "Support in-store sales, product inventory, and flexible payment options with tools built for modern retail businesses. Get real-time visibility into sales trends, stock levels, and everyday store activity.",
     closing: "Quickly access features such as:",
     bullets: [
       "Accepting payments in-store and remotely",
