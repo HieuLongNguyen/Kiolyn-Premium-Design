@@ -1,0 +1,206 @@
+The layout is currently constrained inside a centered white container, which is causing the entire section to appear too small and compressed.
+
+Refactor this section into a full-width layout directly on the page background.
+
+---
+
+# Main Goal
+
+Remove the large white boxed container entirely and let the section breathe naturally across the page width.
+
+The section should feel:
+
+* wider
+* more premium
+* more immersive
+* balanced like a modern SaaS landing page
+
+Reference feeling:
+
+* content spans the viewport naturally
+* no “card inside page” feeling
+* cleaner enterprise layout
+
+---
+
+# 1. REMOVE the outer white container completely
+
+Delete:
+
+* white background wrapper
+* boxed card appearance
+* outer border radius
+* large shadow
+
+Remove styles like:
+
+```css
+background: white;
+border-radius: 32px;
+box-shadow: ...
+max-width: 1200px;
+```
+
+Do NOT wrap the section in a centered floating white card anymore.
+
+---
+
+# 2. Make the section full-width
+
+Replace the outer wrapper with:
+
+```css
+.integrations-section {
+  width: 100%;
+  padding: 80px 72px 56px;
+  background: transparent;
+}
+```
+
+Use the page’s light gray background directly.
+
+---
+
+# 3. Create a wider content layout
+
+Use:
+
+```css
+.integrations-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+```
+
+This should let the content expand naturally across the page.
+
+---
+
+# 4. Spread the columns wider
+
+Current layout is too compressed.
+
+Update:
+
+```css
+.integrations-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: start;
+}
+```
+
+Important:
+
+* left cards should have more horizontal breathing room
+* right workflow should no longer feel cramped
+
+---
+
+# 5. Increase overall visual scale
+
+Slightly enlarge everything now that the boxed container is removed.
+
+### Heading
+
+```css
+.integrations-title {
+  font-size: 72px;
+  line-height: 0.95;
+  max-width: 760px;
+}
+```
+
+### Subtitle
+
+```css
+.integrations-subtitle {
+  font-size: 18px;
+  max-width: 760px;
+}
+```
+
+---
+
+# 6. Enlarge left integration cards slightly
+
+```css
+.integration-card {
+  min-height: 100px;
+  padding: 22px 24px;
+}
+```
+
+Increase logo size slightly:
+
+```css
+.partner-logo {
+  max-width: 132px;
+}
+```
+
+---
+
+# 7. Make right workflow section larger
+
+Current right side is visually too small.
+
+Increase width and scale:
+
+```css
+.workflow-preview {
+  padding: 36px;
+  border-radius: 28px;
+}
+```
+
+Increase icon sizes:
+
+```css
+.workflow-icon {
+  width: 68px;
+  height: 68px;
+}
+```
+
+Increase step text:
+
+```css
+.workflow-step-title {
+  font-size: 20px;
+}
+
+.workflow-step-desc {
+  font-size: 15px;
+}
+```
+
+---
+
+# 8. Bottom benefits bar
+
+Make it stretch naturally across the content width instead of feeling boxed.
+
+```css
+.integrations-benefits {
+  width: 100%;
+  margin-top: 48px;
+}
+```
+
+---
+
+# 9. Visual Result Expected
+
+After the changes:
+
+* the section should feel integrated into the page
+* no isolated white square in the center
+* content should spread horizontally
+* typography should feel larger and more premium
+* workflow diagram should be much easier to read
+* overall composition should resemble a high-end SaaS homepage
+
+The entire section should now visually match the proportions and spaciousness of the original reference image.

@@ -221,17 +221,17 @@ export function IntegrationsSection() {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section className="relative py-20 lg:py-28 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
-      <div className="max-w-[1240px] mx-auto px-6 md:px-10">
-        <div className="bg-white rounded-[28px] border border-slate-200/70 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.18),0_8px_24px_-12px_rgba(15,23,42,0.08)] px-6 md:px-10 lg:px-[52px] py-10 md:py-12 lg:pt-12 lg:pb-10">
-          {/* Heading inside container, top-left aligned */}
+    <section className="relative py-20 lg:py-[80px] lg:pb-14 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
+      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
+        <div>
+          {/* Heading top-left aligned, full-width */}
           <FadeIn>
-            <div className="mb-[34px]">
-              <h2 className="max-w-[620px] text-[2.25rem] md:text-[2.75rem] lg:text-[58px] font-bold tracking-[-0.03em] leading-[0.95] text-[#1a1a2e]">
+            <div className="mb-12">
+              <h2 className="max-w-[760px] text-[2.5rem] md:text-[3.25rem] lg:text-[72px] font-bold tracking-[-0.03em] leading-[0.95] text-[#1a1a2e]">
                 Powerful Integrations.{" "}
                 <span className="text-primary">Seamless Operations.</span>
               </h2>
-              <p className="max-w-[640px] mt-5 text-[16px] md:text-[17px] text-black/60 leading-[1.7]">
+              <p className="max-w-[760px] mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7]">
                 Connect your Web POS with trusted partners and tools to automate
                 operations, accept payments, manage orders, and grow your business.
               </p>
@@ -249,8 +249,8 @@ export function IntegrationsSection() {
             <div
               className="hidden lg:grid items-start col-span-full"
               style={{
-                gridTemplateColumns: expanded ? "1fr 2fr" : "1.18fr 0.82fr",
-                gap: "42px",
+                gridTemplateColumns: expanded ? "1fr 2fr" : "1.15fr 0.85fr",
+                gap: "64px",
                 transition:
                   "grid-template-columns 0.55s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
@@ -265,7 +265,7 @@ export function IntegrationsSection() {
                         className={`flex items-center gap-3 bg-white border border-slate-200/80 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300 ${
                           expanded
                             ? "p-3 min-h-[64px] rounded-2xl"
-                            : "px-5 py-[18px] min-h-[84px] gap-4 rounded-[18px]"
+                            : "px-6 py-[22px] min-h-[100px] gap-4 rounded-[18px]"
                         }`}
                       >
                         <div
@@ -294,7 +294,7 @@ export function IntegrationsSection() {
                           )}
                         </div>
                         {!expanded && (
-                          <div className="flex-shrink-0 pl-1 [&_img]:max-h-9 [&_img]:max-w-[120px] [&_img]:object-contain">
+                          <div className="flex-shrink-0 pl-1 [&_img]:max-h-9 [&_img]:max-w-[132px] [&_img]:object-contain">
                             {it.brand}
                           </div>
                         )}
@@ -322,7 +322,7 @@ export function IntegrationsSection() {
                     className={`relative bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] border border-slate-200/60 ${
                       expanded
                         ? "p-4 md:p-6 rounded-2xl"
-                        : "px-[30px] py-7 rounded-[22px]"
+                        : "p-9 rounded-[28px]"
                     }`}
                   >
                     <div
@@ -407,7 +407,7 @@ export function IntegrationsSection() {
 
           {/* Bottom benefits bar */}
           <FadeIn delay={180}>
-            <div className="mt-9 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-6 py-[18px]">
+            <div className="mt-12 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-6 py-[18px]">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-2">
                 {benefits.map((b, i) => {
                   const Icon = b.icon;
@@ -529,9 +529,9 @@ function SimpleTimeline() {
               {/* Number + icon cluster */}
               <div className="relative flex-shrink-0">
                 <div
-                  className={`w-[58px] h-[58px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
+                  className={`w-[68px] h-[68px] rounded-full ${s.bg} border ${s.ring} flex items-center justify-center shadow-[0_4px_14px_-6px_rgba(15,23,42,0.12)]`}
                 >
-                  <Icon className={s.accent} size={24} strokeWidth={1.9} />
+                  <Icon className={s.accent} size={28} strokeWidth={1.9} />
                 </div>
                 <span
                   className={`absolute -top-1 -right-1 w-[22px] h-[22px] rounded-full bg-white border ${s.ring} ${s.accent} text-[12px] font-bold flex items-center justify-center shadow-sm`}
@@ -540,10 +540,10 @@ function SimpleTimeline() {
                 </span>
               </div>
               <div className="pt-2 min-w-0">
-                <div className="text-[17px] font-bold text-slate-900 leading-tight mb-1">
+                <div className="text-[20px] font-bold text-slate-900 leading-tight mb-1">
                   {s.title}
                 </div>
-                <p className="text-[14px] text-slate-500 leading-[1.5]">
+                <p className="text-[15px] text-slate-500 leading-[1.55]">
                   {s.description}
                 </p>
               </div>
