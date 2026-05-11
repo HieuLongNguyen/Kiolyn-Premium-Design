@@ -230,8 +230,8 @@ export function IntegrationsSection() {
                 className="max-w-[760px] text-[3rem] md:text-[4rem] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e]"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                Powerful Integrations.{" "}
-                <span className="text-primary">Seamless Operations.</span>
+                Integrations for{" "}
+                <span className="text-primary">Smoother Operations</span>
               </h2>
               <p className="max-w-[760px] mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7]">
                 Connect your Web POS with trusted partners and tools to automate
@@ -264,8 +264,8 @@ export function IntegrationsSection() {
                     className="text-[56px] font-normal tracking-[0.005em] leading-[1] text-[#1a1a2e]"
                     style={{ fontFamily: "'Bebas Neue', sans-serif" }}
                   >
-                    Powerful Integrations.{" "}
-                    <span className="text-primary">Seamless Operations.</span>
+                    Integrations for{" "}
+                    <span className="text-primary">Smoother Operations</span>
                   </h2>
                   <p className="mt-5 mb-8 text-[17px] md:text-[18px] text-black/60 leading-[1.65]">
                     Connect your Web POS with trusted partners and tools to
