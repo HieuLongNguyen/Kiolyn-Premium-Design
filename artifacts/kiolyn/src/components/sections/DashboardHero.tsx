@@ -16,7 +16,7 @@ import foodPosImage from "@assets/image_1778239887558.png";
 import foodKitchenImage from "@assets/image_1778240003684.png";
 import beautyCustomerListImage from "@assets/image_1778483860183.png";
 import beautyBookingImage from "@assets/image_1778319760807.png";
-import othersDashboardImage from "@assets/image_1776763039832.png";
+import othersDashboardImage from "@assets/image_1778499753239.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
