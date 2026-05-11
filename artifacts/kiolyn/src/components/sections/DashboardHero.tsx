@@ -128,6 +128,28 @@ export function DashboardHero() {
     <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-24 bg-[#f7f8fa]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(1,139,143,0.06),transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_80%,rgba(1,139,143,0.04),transparent_50%)]" />
+
+      {/* Decorative dotted matrix — top right above product image */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute top-8 right-10 lg:right-16 xl:right-24 w-[140px] h-[56px] opacity-50 pointer-events-none z-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(1,139,143,0.28) 1.5px, transparent 1.5px)",
+          backgroundSize: "12px 12px",
+        }}
+      />
+
+      {/* Decorative dotted matrix — bottom right corner */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute bottom-6 right-6 lg:right-12 xl:right-16 w-[180px] h-[72px] opacity-45 pointer-events-none z-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(1,139,143,0.28) 1.5px, transparent 1.5px)",
+          backgroundSize: "12px 12px",
+        }}
+      />
       <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16" style={{ fontFamily: "'Inter', sans-serif" }}>
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-stretch">
           <div className="lg:pr-4 xl:pr-8">
