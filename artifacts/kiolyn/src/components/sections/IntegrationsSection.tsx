@@ -222,7 +222,7 @@ export function IntegrationsSection() {
 
   return (
     <section className="relative py-20 lg:py-[80px] lg:pb-14 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
-      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
+      <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
         <div>
           {/* Heading — mobile only (desktop heading lives inside left column for vertical alignment) */}
           <FadeIn>
