@@ -227,7 +227,10 @@ export function IntegrationsSection() {
           {/* Heading — mobile only (desktop heading lives inside left column for vertical alignment) */}
           <FadeIn>
             <div className="mb-12 lg:hidden">
-              <h2 className="max-w-[760px] text-[2.5rem] md:text-[3.25rem] font-bold tracking-[-0.03em] leading-[0.95] text-[#1a1a2e]">
+              <h2
+                className="max-w-[760px] text-[3rem] md:text-[4rem] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e]"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
                 Powerful Integrations.{" "}
                 <span className="text-primary">Seamless Operations.</span>
               </h2>
@@ -258,7 +261,10 @@ export function IntegrationsSection() {
               {/* Left: heading + subtitle + integration cards */}
               <div className="flex flex-col">
                 <FadeIn>
-                  <h2 className="md:text-[3.25rem] lg:text-[56px] xl:text-[64px] font-bold tracking-[-0.03em] text-[#1a1a2e] text-[56px]">
+                  <h2
+                    className="md:text-[4rem] lg:text-[72px] xl:text-[82px] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e] text-[64px]"
+                    style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  >
                     Powerful Integrations.{" "}
                     <span className="text-primary">Seamless Operations.</span>
                   </h2>
@@ -322,7 +328,10 @@ export function IntegrationsSection() {
                 <div className="flex flex-col mt-0 pt-0">
                   <div className="mb-5 flex items-end justify-between gap-4">
                     <div>
-                      <h3 className="mt-0 pt-0 text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] font-bold text-[#1a1a2e] tracking-[-0.02em] leading-[1.05]">
+                      <h3
+                        className="mt-0 pt-0 text-[2.25rem] md:text-[2.75rem] lg:text-[3rem] font-normal text-[#1a1a2e] tracking-[0.01em] leading-[1.02]"
+                        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                      >
                         How It All Works Together
                       </h3>
                       <p className="text-[16px] text-slate-500 mt-3 leading-[1.6]">
@@ -407,7 +416,10 @@ export function IntegrationsSection() {
                 })}
               </div>
               <div className="bg-gradient-to-br from-[#f6fafd] to-[#eef4fa] rounded-2xl border border-slate-200/60 p-5">
-                <h3 className="text-[1.25rem] font-bold text-[#1a1a2e] mb-1">
+                <h3
+                  className="text-[1.75rem] font-normal text-[#1a1a2e] mb-1 tracking-[0.01em] leading-[1.05]"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                >
                   How It All Works Together
                 </h3>
                 <p className="text-[13px] text-slate-500 mb-5">
