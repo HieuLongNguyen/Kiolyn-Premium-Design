@@ -1,5 +1,15 @@
 import { useState, useEffect } from "react";
-import { Utensils, Sparkles, ShoppingBag } from "lucide-react";
+import {
+  Utensils,
+  Sparkles,
+  ShoppingBag,
+  ShieldCheck,
+  Zap,
+  Headphones,
+  TrendingUp,
+  Activity,
+  Star,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/image_1778239887558.png";
 import foodKitchenImage from "@assets/image_1778240003684.png";
@@ -153,6 +163,23 @@ export function DashboardHero() {
       <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16" style={{ fontFamily: "'Inter', sans-serif" }}>
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-14 items-stretch">
           <div className="lg:pr-4 xl:pr-8">
+            {/* Eyebrow feature pills */}
+            <div className="mb-5 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-primary/15 pl-2 pr-3 py-1 text-[12px] font-semibold text-primary shadow-[0_4px_14px_-4px_rgba(1,139,143,0.18)]">
+                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary/10">
+                  <Sparkles size={11} strokeWidth={2.4} className="text-primary" />
+                </span>
+                Built for hospitality & retail
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-black/[0.08] px-3 py-1 text-[12px] font-medium text-black/65">
+                POS
+                <span className="text-black/25">·</span>
+                Kiosk
+                <span className="text-black/25">·</span>
+                KDS
+              </span>
+            </div>
+
             <h2
               className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -212,9 +239,86 @@ export function DashboardHero() {
                 </motion.div>
               </AnimatePresence>
             </div>
+
+            {/* Icon-based benefit list */}
+            <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {[
+                { icon: ShieldCheck, label: "PCI DSS compliant" },
+                { icon: Zap, label: "Setup in 24 hours" },
+                { icon: Headphones, label: "24/7 expert support" },
+              ].map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="inline-flex items-center gap-2 text-[13px] font-medium text-black/65"
+                >
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
+                    <Icon size={13} strokeWidth={2.2} />
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full">
+          <div className="min-w-0 w-full flex flex-col justify-center items-center lg:h-full relative">
+            {/* Floating callout card — live metric, top-left of dashboard */}
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:block absolute -top-2 -left-2 xl:-left-6 z-20 pointer-events-none"
+            >
+              <div className="bg-white/90 backdrop-blur-xl border border-white/70 rounded-2xl shadow-[0_18px_50px_-15px_rgba(1,139,143,0.25),0_4px_14px_-4px_rgba(0,0,0,0.08)] px-4 py-3 min-w-[220px]">
+                <div className="flex items-center gap-2.5 mb-1.5">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
+                    <Activity size={15} className="text-emerald-600" strokeWidth={2.2} />
+                  </div>
+                  <div>
+                    <div className="text-[10.5px] font-semibold text-emerald-600 uppercase tracking-wider flex items-center gap-1.5">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                      </span>
+                      Live Sales
+                    </div>
+                    <div className="text-[10px] text-black/50">Today · in-store</div>
+                  </div>
+                </div>
+                <div className="flex items-end justify-between gap-2">
+                  <div className="text-[22px] font-bold text-foreground tracking-tight leading-none">
+                    $12,486
+                  </div>
+                  <div className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-emerald-600 bg-emerald-50 rounded-full px-2 py-0.5">
+                    <TrendingUp size={11} strokeWidth={2.5} />
+                    +18%
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Floating rating chip — bottom-right of dashboard */}
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="hidden lg:flex absolute -bottom-3 -right-2 xl:-right-6 z-20 pointer-events-none bg-white/90 backdrop-blur-xl border border-white/70 rounded-xl shadow-[0_12px_32px_-10px_rgba(0,0,0,0.14)] px-3.5 py-2.5 items-center gap-2"
+            >
+              <div className="flex items-center gap-0.5">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star
+                    key={i}
+                    size={11}
+                    className="fill-amber-400 text-amber-400"
+                    strokeWidth={1.5}
+                  />
+                ))}
+              </div>
+              <div className="text-[11.5px] font-semibold text-foreground">4.9</div>
+              <div className="text-[10.5px] text-black/50">· 1,200+ businesses</div>
+            </motion.div>
+
             <div className="relative w-full max-w-[900px] lg:max-w-[1000px] xl:max-w-[1100px] rounded-3xl overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.16),0_12px_30px_-10px_rgba(0,0,0,0.08)] border border-black/[0.04] bg-[#f0f1f3]">
               {sizerSrc ? (
                 <img
@@ -272,6 +376,7 @@ export function DashboardHero() {
               </AnimatePresence>
             </div>
 
+            {/* asymmetrical balance spacer for floating chips */}
             {sliderImages && sliderImages.length > 1 && (
               <div className="flex items-center justify-center gap-2 mt-5">
                 {sliderImages.map((_, i) => (
@@ -290,6 +395,34 @@ export function DashboardHero() {
             )}
           </div>
         </div>
+
+        {/* Bottom feature strip — trusted-by quick badges */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 lg:mt-16"
+        >
+          <div className="bg-white/85 backdrop-blur-xl border border-black/[0.06] rounded-2xl shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)] px-5 lg:px-7 py-4 inline-flex flex-wrap items-center gap-x-7 gap-y-2.5">
+            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-black/40 pr-2 border-r border-black/10">
+              Trusted by
+            </div>
+            {[
+              { num: "1,200+", label: "businesses" },
+              { num: "5M+", label: "transactions / mo" },
+              { num: "99.9%", label: "uptime SLA" },
+              { num: "EMV", label: "certified" },
+            ].map((s) => (
+              <div key={s.label} className="inline-flex items-baseline gap-1.5">
+                <span className="text-[14px] font-bold text-foreground tracking-tight">
+                  {s.num}
+                </span>
+                <span className="text-[12px] text-black/55">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
