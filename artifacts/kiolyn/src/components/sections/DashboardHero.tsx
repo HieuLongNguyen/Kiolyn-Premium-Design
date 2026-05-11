@@ -3,7 +3,7 @@ import { Utensils, Sparkles, ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/image_1778239887558.png";
 import foodKitchenImage from "@assets/image_1778240003684.png";
-import foodCustomerListImage from "@assets/image_1778483860183.png";
+import beautyCustomerListImage from "@assets/image_1778483860183.png";
 import beautyBookingImage from "@assets/image_1778319760807.png";
 import othersDashboardImage from "@assets/image_1776763039832.png";
 
@@ -45,7 +45,6 @@ const features: Feature[] = [
       images: [
         { src: foodPosImage, alt: "Kiolyn restaurant POS dine-in floor view" },
         { src: foodKitchenImage, alt: "Kiolyn Kitchen Display System with active orders" },
-        { src: foodCustomerListImage, alt: "Kiolyn restaurant customer list management" },
       ],
     },
   },
@@ -62,9 +61,11 @@ const features: Feature[] = [
       "Automatic time tracking, payroll, and tip calculations",
     ],
     media: {
-      type: "image",
-      src: beautyBookingImage,
-      alt: "Kiolyn Beauty & Wellness booking management dashboard",
+      type: "imageSlider",
+      images: [
+        { src: beautyBookingImage, alt: "Kiolyn Beauty & Wellness booking management dashboard" },
+        { src: beautyCustomerListImage, alt: "Kiolyn Beauty & Wellness customer list" },
+      ],
     },
   },
   {
