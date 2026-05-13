@@ -476,8 +476,8 @@ function WorkflowMap() {
       card: doordash,
       left: 20,
       top: 20,
-      width: 410,
-      height: 170,
+      width: 360,
+      height: 130,
       bubbleBg: "bg-[#fde2d4]",
       bubbleContent: <LogoDoorDash />,
       borderColor: "border-[#f4b89d]/70",
@@ -486,9 +486,9 @@ function WorkflowMap() {
       key: "deliverect",
       card: deliverect,
       left: 20,
-      top: 240,
-      width: 410,
-      height: 170,
+      top: 260,
+      width: 360,
+      height: 130,
       bubbleBg: "bg-emerald-100",
       bubbleContent: <LogoDeliverect />,
       borderColor: "border-emerald-300/60",
@@ -498,8 +498,8 @@ function WorkflowMap() {
       card: nmi,
       left: 20,
       top: 540,
-      width: 470,
-      height: 210,
+      width: 420,
+      height: 170,
       bubbleBg: "bg-emerald-50 border border-emerald-200",
       bubbleContent: <LogoNMI />,
       borderColor: "border-emerald-300/60",
@@ -508,20 +508,20 @@ function WorkflowMap() {
       key: "webapp",
       card: webapp,
       centerX: true,
-      top: 580,
-      width: 470,
-      height: 180,
+      top: 560,
+      width: 420,
+      height: 150,
       bubbleBg: "bg-blue-100",
-      bubbleContent: <ShoppingBag className="text-blue-600" size={54} strokeWidth={1.8} />,
+      bubbleContent: <ShoppingBag className="text-blue-600" size={46} strokeWidth={1.8} />,
       borderColor: "border-blue-300/60",
     },
     {
       key: "pax",
       card: pax,
       right: 20,
-      top: 120,
-      width: 430,
-      height: 170,
+      top: 100,
+      width: 440,
+      height: 180,
       bubbleBg: "bg-violet-100",
       bubbleContent: <img src={paxLogo} alt="PAX" className="w-20 h-20 object-contain" />,
       borderColor: "border-violet-300/60",
@@ -530,18 +530,18 @@ function WorkflowMap() {
       key: "printer",
       card: printer,
       right: 20,
-      top: 520,
-      width: 430,
-      height: 210,
+      top: 500,
+      width: 380,
+      height: 170,
       bubbleBg: "bg-orange-100",
-      bubbleContent: <Printer className="text-orange-500" size={52} strokeWidth={1.8} />,
+      bubbleContent: <Printer className="text-orange-500" size={44} strokeWidth={1.8} />,
       borderColor: "border-orange-300/60",
     },
   ];
 
   /* coordinates */
   const W = 1500;
-  const H = 780;
+  const H = 760;
   const cx = W / 2;
 
   /* POS hub: 420x320, centered, top 95 */
@@ -553,21 +553,22 @@ function WorkflowMap() {
   const yPosBot = posTop + posH;
 
   /* left edges */
-  const xDoorBubbleCenter = 20 + 32 + 56; /* card-left + px-8 + half bubble (112/2) = 108 */
-  const xLeftCardRight = 20 + 410;
-  const xNmiRight = 20 + 470;
+  const xDoorBubbleCenter = 20 + 28 + 48; /* card-left + px-7 + half bubble (96/2) = 96 */
+  const xLeftCardRight = 20 + 360;
+  const xNmiRight = 20 + 420;
 
-  /* right edges */
-  const xRightCardLeft = W - 20 - 430;
+  /* right edges (PAX is wider than Printer) */
+  const xPaxLeft = W - 20 - 440;
+  const xPrinterLeft = W - 20 - 380;
 
   /* y-mids */
-  const yDoorBot = 20 + 170;
-  const yDeliTop = 240;
-  const yDeliMid = 240 + 85;
-  const yNmiMid = 540 + 105;
-  const yWebTop = 580;
-  const yPaxMid = 120 + 85;
-  const yPrnMid = 520 + 105;
+  const yDoorBot = 20 + 130;
+  const yDeliTop = 260;
+  const yDeliMid = 260 + 65;
+  const yNmiMid = 540 + 85;
+  const yWebTop = 560;
+  const yPaxMid = 100 + 90;
+  const yPrnMid = 500 + 85;
 
   return (
     <div
@@ -609,12 +610,12 @@ function WorkflowMap() {
         <Dot cx={cx} cy={yWebTop} fill="#1d7fe8" />
 
         {/* POS → PAX (blue horizontal) */}
-        <line x1={xPosRight} y1={yPaxMid} x2={xRightCardLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
+        <line x1={xPosRight} y1={yPaxMid} x2={xPaxLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
         <Dot cx={xPosRight} cy={yPaxMid} fill="#1d7fe8" />
 
         {/* POS → Printer (blue elbow) */}
         <polyline
-          points={`${xPosRight},${yPosBot - 40} ${(xPosRight + xRightCardLeft) / 2},${yPosBot - 40} ${(xPosRight + xRightCardLeft) / 2},${yPrnMid} ${xRightCardLeft - 6},${yPrnMid}`}
+          points={`${xPosRight},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPrnMid} ${xPrinterLeft - 6},${yPrnMid}`}
           fill="none"
           stroke="#1d7fe8"
           strokeWidth="3"
@@ -671,24 +672,25 @@ function Dot({ cx, cy, fill }: { cx: number; cy: number; fill: string }) {
 
 function BigCard({ cp }: { cp: CardPos }) {
   const { card, bubbleBg, bubbleContent, borderColor } = cp;
+  const isPax = cp.key === "pax";
   return (
     <div
-      className={`bg-white/85 backdrop-blur-md border ${borderColor} rounded-[32px] px-8 py-7 h-full shadow-[0_24px_70px_-20px_rgba(15,23,42,0.14),0_8px_24px_-10px_rgba(15,23,42,0.07)] flex items-center gap-7`}
+      className={`bg-white/85 backdrop-blur-md border ${borderColor} ${isPax ? "rounded-[32px] px-8 py-7 gap-7" : "rounded-[28px] px-7 py-6 gap-6"} h-full shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12),0_6px_20px_-10px_rgba(15,23,42,0.06)] flex items-center`}
     >
       <div
-        className={`flex-shrink-0 w-[112px] h-[112px] rounded-full ${bubbleBg} flex items-center justify-center [&_img]:max-w-[80px] [&_img]:max-h-[68px] [&_img]:object-contain`}
+        className={`flex-shrink-0 ${isPax ? "w-[112px] h-[112px] [&_img]:max-w-[80px] [&_img]:max-h-[68px]" : "w-[96px] h-[96px] [&_img]:max-w-[68px] [&_img]:max-h-[56px]"} rounded-full ${bubbleBg} flex items-center justify-center [&_img]:object-contain`}
       >
         {bubbleContent}
       </div>
       <div className="flex-1 min-w-0">
-        <h4 className={`text-[26px] font-extrabold ${card.titleColor} leading-[1.15] tracking-tight`}>
+        <h4 className={`${isPax ? "text-[26px]" : "text-[22px]"} font-extrabold ${card.titleColor} leading-tight tracking-tight`}>
           {card.title}
         </h4>
-        <p className="text-[16px] text-slate-700 leading-[1.45] mt-2">
+        <p className={`${isPax ? "text-[16px] mt-2" : "text-[15px] mt-1.5"} text-slate-700 leading-[1.45]`}>
           {card.description}
         </p>
         {card.accessory && (
-          <div className="mt-2.5 flex items-center [&_img]:max-h-8 [&_img]:max-w-[100px] [&_img]:object-contain">
+          <div className="mt-2 flex items-center [&_img]:max-h-7 [&_img]:max-w-[90px] [&_img]:object-contain">
             {card.accessory}
           </div>
         )}
