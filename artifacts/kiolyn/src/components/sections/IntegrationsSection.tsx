@@ -241,7 +241,7 @@ export function IntegrationsSection() {
               Integrations for{" "}
               <span className="text-primary">Smoother Operations</span>
             </h2>
-            <p className="mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7] max-w-[760px]">
+            <p className="mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7] whitespace-nowrap">
               Connect your Web POS with trusted partners and tools to automate
               operations, accept payments, manage orders, and grow your business.
             </p>
