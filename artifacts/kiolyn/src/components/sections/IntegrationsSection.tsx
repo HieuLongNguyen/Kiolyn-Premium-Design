@@ -14,7 +14,7 @@ import {
 import { FadeIn } from "@/components/ui/FadeIn";
 import paxLogo from "@assets/image_1778415062443.png";
 import doordashLogo from "@assets/image_1778415100491.png";
-import deliverectLogo from "@assets/image_1778415127663.png";
+import deliverectLogo from "@assets/image_1778671086958.png";
 import nmiLogo from "@assets/image_1778415153018.png";
 import epsonLogo from "@assets/image_1778415174764.png";
 import starLogo from "@assets/image_1778415211313.png";
