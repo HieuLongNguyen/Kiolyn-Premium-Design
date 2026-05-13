@@ -293,7 +293,7 @@ export function IntegrationsSection() {
 
         {/* Bottom benefits bar */}
         <FadeIn delay={180}>
-          <div className="mt-16 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-6 py-[18px]">
+          <div className="mt-6 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-6 py-[18px]">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-2">
               {benefits.map((b, i) => {
                 const Icon = b.icon;
