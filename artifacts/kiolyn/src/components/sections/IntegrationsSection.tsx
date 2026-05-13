@@ -449,131 +449,171 @@ const cardData: WorkflowCard[] = [
   },
 ];
 
+/* Container 1080 x 540 — all positions in pixels */
+const COL_LEFT = 0;
+const COL_RIGHT = 800;
+const COL_CENTER = 410;
+const CARD_W = 280;
+const CENTER_W = 280;
+
 function WorkflowMap() {
-  const doordash = cardData[0];
-  const deliverect = cardData[1];
-  const nmi = cardData[2];
-  const webapp = cardData[3];
-  const pax = cardData[4];
-  const printer = cardData[5];
+  const [doordash, deliverect, nmi, webapp, pax, printer] = cardData;
+
+  /* card y positions and heights */
+  const yDoor = 30;
+  const yDeli = 200;
+  const yNmi = 370;
+  const hCard = 110;
+  const hNmi = 150;
+
+  const yPax = 130;
+  const yPrn = 320;
+  const hPrn = 140;
+
+  const yMon = 0;
+  const hMon = 240; /* monitor frame + stand height */
+  const yWeb = 380;
+
+  /* line endpoints in container coords */
+  /* monitor screen edges */
+  const monLeft = COL_CENTER + 20;
+  const monRight = COL_CENTER + CENTER_W - 20;
+  const monBottom = yMon + 200; /* bottom of screen frame */
 
   return (
     <div
       className="relative w-full hidden lg:block mx-auto"
-      style={{ maxWidth: "1080px" }}
+      style={{ maxWidth: "1080px", height: "540px" }}
     >
-      {/* SVG connectors layer (behind cards) */}
+      {/* SVG connectors */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
-        viewBox="0 0 1080 600"
-        preserveAspectRatio="none"
+        viewBox="0 0 1080 540"
+        preserveAspectRatio="xMidYMid meet"
       >
-        {/* DoorDash → Deliverect (vertical, orange) */}
-        <line x1="160" y1="125" x2="160" y2="195" stroke="#EB1700" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="160" cy="125" r="4" fill="#EB1700" />
-        <circle cx="160" cy="195" r="4" fill="#EB1700" />
+        {/* DoorDash → Deliverect (vertical orange) */}
+        <line x1={COL_LEFT + 70} y1={yDoor + hCard} x2={COL_LEFT + 70} y2={yDeli} stroke="#EB1700" strokeWidth="2" strokeLinecap="round" />
+        <Dot cx={COL_LEFT + 70} cy={yDoor + hCard} fill="#EB1700" />
+        <Dot cx={COL_LEFT + 70} cy={yDeli} fill="#EB1700" />
 
-        {/* Deliverect → POS (horizontal, green) */}
-        <line x1="290" y1="240" x2="430" y2="240" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="290" cy="240" r="4" fill="#10b981" />
-        <circle cx="430" cy="240" r="4" fill="#10b981" />
+        {/* Deliverect → Monitor (horizontal green) */}
+        <line x1={COL_LEFT + CARD_W} y1={yDeli + hCard / 2} x2={monLeft} y2={yDeli + hCard / 2} stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
+        <Dot cx={COL_LEFT + CARD_W} cy={yDeli + hCard / 2} fill="#10b981" />
+        <Dot cx={monLeft} cy={yDeli + hCard / 2} fill="#10b981" />
 
-        {/* NMI → Webapp (horizontal, slate) */}
-        <line x1="290" y1="455" x2="430" y2="455" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="290" cy="455" r="4" fill="#94a3b8" />
-        <circle cx="430" cy="455" r="4" fill="#94a3b8" />
+        {/* NMI → Webapp (horizontal slate) */}
+        <line x1={COL_LEFT + CARD_W} y1={yNmi + hNmi / 2} x2={COL_CENTER} y2={yNmi + hNmi / 2} stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+        <Dot cx={COL_LEFT + CARD_W} cy={yNmi + hNmi / 2} fill="#94a3b8" />
+        <Dot cx={COL_CENTER} cy={yNmi + hNmi / 2} fill="#94a3b8" />
 
-        {/* Webapp → POS (vertical, blue) */}
-        <line x1="540" y1="395" x2="540" y2="335" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="540" cy="395" r="4" fill="#3b82f6" />
-        <circle cx="540" cy="335" r="4" fill="#3b82f6" />
+        {/* Webapp → Monitor (vertical blue) */}
+        <line x1={COL_CENTER + CENTER_W / 2} y1={yWeb} x2={COL_CENTER + CENTER_W / 2} y2={monBottom} stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+        <Dot cx={COL_CENTER + CENTER_W / 2} cy={yWeb} fill="#3b82f6" />
+        <Dot cx={COL_CENTER + CENTER_W / 2} cy={monBottom} fill="#3b82f6" />
 
-        {/* POS → PAX (horizontal, blue) */}
-        <line x1="650" y1="155" x2="790" y2="155" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="650" cy="155" r="4" fill="#3b82f6" />
-        <circle cx="790" cy="155" r="4" fill="#3b82f6" />
+        {/* Monitor → PAX (horizontal blue) */}
+        <line x1={monRight} y1={yPax + hCard / 2} x2={COL_RIGHT} y2={yPax + hCard / 2} stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+        <Dot cx={monRight} cy={yPax + hCard / 2} fill="#3b82f6" />
+        <Dot cx={COL_RIGHT} cy={yPax + hCard / 2} fill="#3b82f6" />
 
-        {/* POS → Printer (L-shape, blue) */}
-        <polyline points="650,310 720,310 720,335 790,335" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="650" cy="310" r="4" fill="#3b82f6" />
-        <circle cx="790" cy="335" r="4" fill="#3b82f6" />
+        {/* Monitor → Printer (L-shape blue) */}
+        <polyline
+          points={`${monRight},${yDeli + hCard / 2} ${(monRight + COL_RIGHT) / 2},${yDeli + hCard / 2} ${(monRight + COL_RIGHT) / 2},${yPrn + hPrn / 2} ${COL_RIGHT},${yPrn + hPrn / 2}`}
+          fill="none"
+          stroke="#3b82f6"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <Dot cx={monRight} cy={yDeli + hCard / 2} fill="#3b82f6" />
+        <Dot cx={COL_RIGHT} cy={yPrn + hPrn / 2} fill="#3b82f6" />
       </svg>
 
-      {/* 3-column grid */}
-      <div
-        className="relative grid z-[2]"
-        style={{
-          gridTemplateColumns: "260px 1fr 260px",
-          columnGap: "60px",
-          rowGap: "30px",
-        }}
-      >
-        {/* Left column */}
-        <div className="flex flex-col gap-[30px]">
-          <CardItem c={doordash} />
-          <CardItem c={deliverect} />
-          <CardItem c={nmi} />
-        </div>
+      {/* Cards positioned absolutely */}
+      <div className="absolute z-[2]" style={{ left: COL_LEFT, top: yDoor, width: CARD_W, height: hCard }}>
+        <CardItem c={doordash} />
+      </div>
+      <div className="absolute z-[2]" style={{ left: COL_LEFT, top: yDeli, width: CARD_W, height: hCard }}>
+        <CardItem c={deliverect} />
+      </div>
+      <div className="absolute z-[2]" style={{ left: COL_LEFT, top: yNmi, width: CARD_W, height: hNmi }}>
+        <CardItem c={nmi} />
+      </div>
 
-        {/* Center column: Monitor + Webapp */}
-        <div className="flex flex-col items-center gap-7 pt-1">
-          <MonitorPOS />
-          <div className="w-full max-w-[280px]">
-            <CardItem c={webapp} compact />
-          </div>
-        </div>
+      <div className="absolute z-[2]" style={{ left: COL_CENTER, top: yMon, width: CENTER_W, height: hMon }}>
+        <MonitorPOS />
+      </div>
+      <div className="absolute z-[2]" style={{ left: COL_CENTER, top: yWeb, width: CENTER_W, height: hCard }}>
+        <CardItem c={webapp} />
+      </div>
 
-        {/* Right column */}
-        <div className="flex flex-col gap-[60px] pt-[110px]">
-          <CardItem c={pax} />
-          <CardItem c={printer} />
-        </div>
+      <div className="absolute z-[2]" style={{ left: COL_RIGHT, top: yPax, width: CARD_W, height: hCard }}>
+        <CardItem c={pax} />
+      </div>
+      <div className="absolute z-[2]" style={{ left: COL_RIGHT, top: yPrn, width: CARD_W, height: hPrn }}>
+        <CardItem c={printer} />
       </div>
     </div>
   );
 }
 
+function Dot({ cx, cy, fill }: { cx: number; cy: number; fill: string }) {
+  return (
+    <>
+      <circle cx={cx} cy={cy} r="5" fill="#ffffff" />
+      <circle cx={cx} cy={cy} r="4" fill={fill} />
+    </>
+  );
+}
+
 function MonitorPOS() {
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center w-full">
       {/* Monitor frame */}
-      <div className="relative bg-gradient-to-b from-slate-100 to-slate-200 rounded-[16px] p-2.5 border border-slate-300/80 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)]">
-        <div className="bg-white rounded-[10px] p-3 w-[220px] h-[140px] overflow-hidden">
-          {/* Browser-style POS mockup */}
-          <div className="flex items-center gap-1 mb-2 pb-1.5 border-b border-slate-100">
-            <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
-            <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <div className="ml-auto h-1.5 w-10 bg-primary/30 rounded-sm" />
+      <div className="relative bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] rounded-[14px] p-[10px] border border-slate-300/70 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)]">
+        <div className="bg-white rounded-[8px] p-2.5 w-[240px] h-[150px] overflow-hidden">
+          {/* POS UI mockup */}
+          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+            <div className="flex items-center gap-1">
+              <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+              <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            </div>
+            <div className="h-1.5 w-12 bg-primary/30 rounded-sm" />
           </div>
-          <div className="grid grid-cols-3 gap-1">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <div
-                key={i}
-                className={`h-[26px] rounded-[3px] ${
-                  i % 3 === 0
-                    ? "bg-primary/70"
-                    : i % 3 === 1
-                      ? "bg-amber-200"
-                      : "bg-blue-200"
-                }`}
-              />
+          <div className="grid grid-cols-4 gap-1">
+            {[
+              "bg-emerald-300",
+              "bg-blue-300",
+              "bg-amber-300",
+              "bg-rose-300",
+              "bg-blue-300",
+              "bg-amber-300",
+              "bg-emerald-300",
+              "bg-violet-300",
+              "bg-amber-300",
+              "bg-rose-300",
+              "bg-blue-300",
+              "bg-emerald-300",
+            ].map((bg, i) => (
+              <div key={i} className={`h-[24px] rounded-[3px] ${bg}/70`} />
             ))}
           </div>
         </div>
       </div>
-      {/* Monitor stand */}
-      <div className="w-12 h-2 bg-slate-300/80 rounded-b-[6px]" />
-      <div className="w-24 h-1.5 bg-slate-300/60 rounded-full mt-0.5" />
+      {/* Stand neck */}
+      <div className="w-3 h-3 bg-slate-300" />
+      {/* Stand base */}
+      <div className="w-20 h-1.5 bg-slate-300 rounded-full" />
       {/* Label */}
-      <div className="mt-4 text-center">
+      <div className="mt-2.5 text-center">
         <div
-          className="text-[28px] font-normal text-slate-900 leading-none tracking-[0.02em]"
+          className="text-[26px] font-normal text-slate-900 leading-none tracking-[0.02em]"
           style={{ fontFamily: "'Bebas Neue', sans-serif" }}
         >
           POS
         </div>
-        <div className="text-[11px] text-slate-500 uppercase tracking-[0.22em] mt-1.5 font-semibold">
+        <div className="text-[10px] text-slate-500 uppercase tracking-[0.22em] mt-1 font-semibold">
           Central Hub
         </div>
       </div>
@@ -581,38 +621,32 @@ function MonitorPOS() {
   );
 }
 
-function CardItem({
-  c,
-  compact = false,
-}: {
-  c: WorkflowCard;
-  compact?: boolean;
-}) {
+function CardItem({ c }: { c: WorkflowCard }) {
   const Icon = c.icon;
   return (
     <div
-      className={`${c.cardBg} ${c.cardBorder} border rounded-2xl ${
-        compact ? "p-3.5" : "p-4"
-      } shadow-[0_4px_14px_-6px_rgba(15,23,42,0.06)]`}
+      className={`${c.cardBg} ${c.cardBorder} border rounded-[14px] px-3.5 py-3 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.06)] h-full flex flex-col justify-center`}
     >
-      <div className="flex items-center gap-3">
+      <div className="flex items-start gap-3">
         <div
-          className={`flex-shrink-0 w-10 h-10 rounded-xl ${c.iconBg} flex items-center justify-center`}
+          className={`flex-shrink-0 w-9 h-9 rounded-[10px] ${c.iconBg} flex items-center justify-center mt-0.5`}
         >
-          <Icon className={c.iconColor} size={20} strokeWidth={1.9} />
+          <Icon className={c.iconColor} size={18} strokeWidth={2} />
         </div>
-        <h4 className={`text-[16px] font-bold ${c.titleColor} leading-tight`}>
-          {c.title}
-        </h4>
+        <div className="flex-1 min-w-0">
+          <h4 className={`text-[15px] font-bold ${c.titleColor} leading-tight`}>
+            {c.title}
+          </h4>
+          <p className="text-[12px] text-slate-600 leading-[1.45] mt-1">
+            {c.description}
+          </p>
+          {c.accessory && (
+            <div className="mt-1.5 flex items-center [&_img]:max-h-6 [&_img]:max-w-[90px] [&_img]:object-contain">
+              {c.accessory}
+            </div>
+          )}
+        </div>
       </div>
-      <p className="text-[12.5px] text-slate-600 leading-[1.5] mt-2 ml-[52px] pr-1">
-        {c.description}
-      </p>
-      {c.accessory && (
-        <div className="mt-2 ml-[52px] flex items-center [&_img]:max-h-7 [&_img]:max-w-[100px] [&_img]:object-contain">
-          {c.accessory}
-        </div>
-      )}
     </div>
   );
 }
