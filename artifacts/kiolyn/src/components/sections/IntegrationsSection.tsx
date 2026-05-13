@@ -272,7 +272,7 @@ export function IntegrationsSection() {
           <div className="lg:hidden space-y-4 mt-6">
             {workflowCards.map((c, i) => (
               <FadeIn key={c.num} delay={i * 60}>
-                <WorkflowCardItem card={c} mobile />
+                <WorkflowCardItem card={c} />
               </FadeIn>
             ))}
           </div>
@@ -353,269 +353,276 @@ type WorkflowCard = {
   title: string;
   description: string;
   icon: typeof Truck;
-  accent: string;
-  accentBg: string;
-  brand?: React.ReactNode;
-  /* Card position inside the relative container */
-  pos: React.CSSProperties;
-  /* Anchor in 0–100 viewBox % where connector touches the card */
-  anchor: { x: number; y: number };
-  arrowColor: string;
+  /* Tailwind classes for tinted card */
+  cardBg: string;
+  cardBorder: string;
+  iconBg: string;
+  iconColor: string;
+  titleColor: string;
+  /* Optional brand/accessory rendered under the body */
+  accessory?: React.ReactNode;
 };
 
-const workflowCards: WorkflowCard[] = [
+const cardData: WorkflowCard[] = [
   {
     num: 1,
     title: "DoorDash",
     description: "Delivery orders flow automatically to POS.",
     icon: Truck,
-    accent: "text-[#EB1700]",
-    accentBg: "bg-red-50",
-    brand: <LogoDoorDash />,
-    pos: { left: "0%", top: "0px" },
-    anchor: { x: 24, y: 9 },
-    arrowColor: "#EB1700",
+    cardBg: "bg-[#fff4ef]",
+    cardBorder: "border-[#f4b89d]/60",
+    iconBg: "bg-[#fde2d4]",
+    iconColor: "text-[#EB1700]",
+    titleColor: "text-[#EB1700]",
+    accessory: <LogoDoorDash />,
   },
   {
     num: 2,
     title: "Deliverect",
     description: "Marketplace orders centralized into POS.",
     icon: Store,
-    accent: "text-emerald-600",
-    accentBg: "bg-emerald-50",
-    brand: <LogoDeliverect />,
-    pos: { left: "0%", top: "270px" },
-    anchor: { x: 24, y: 41 },
-    arrowColor: "#10b981",
+    cardBg: "bg-emerald-50/60",
+    cardBorder: "border-emerald-200/60",
+    iconBg: "bg-emerald-100/80",
+    iconColor: "text-emerald-600",
+    titleColor: "text-emerald-600",
+    accessory: <LogoDeliverect />,
   },
   {
     num: 3,
     title: "NMI",
     description: "Online payments via NMI with multiple methods.",
     icon: Globe,
-    accent: "text-primary",
-    accentBg: "bg-teal-50",
-    brand: (
-      <div className="flex flex-col items-end gap-1.5">
-        <LogoNMI />
-        <div className="flex items-center gap-1">
-          <BadgeVisa />
-          <BadgeMC />
-          <BadgePayPal />
-          <BadgeApplePay />
-        </div>
+    cardBg: "bg-slate-50/80",
+    cardBorder: "border-slate-200/80",
+    iconBg: "bg-white border border-slate-200/80",
+    iconColor: "text-slate-700",
+    titleColor: "text-slate-800",
+    accessory: (
+      <div className="flex items-center gap-1.5 mt-2.5 flex-wrap">
+        <BadgeVisa />
+        <BadgeMC />
+        <BadgePayPal />
+        <BadgeApplePay />
       </div>
     ),
-    pos: { left: "0%", top: "540px" },
-    anchor: { x: 24, y: 76 },
-    arrowColor: "#018B8F",
   },
   {
     num: 4,
     title: "Online Ordering",
     description: "Online ordering platform for customers.",
     icon: ShoppingBag,
-    accent: "text-blue-600",
-    accentBg: "bg-blue-50",
-    pos: { left: "50%", top: "700px", transform: "translateX(-50%)" },
-    anchor: { x: 50, y: 92 },
-    arrowColor: "#2563eb",
+    cardBg: "bg-blue-50/60",
+    cardBorder: "border-blue-200/60",
+    iconBg: "bg-blue-100/80",
+    iconColor: "text-blue-600",
+    titleColor: "text-blue-600",
   },
   {
     num: 5,
     title: "PAX Terminal",
     description: "In-person card payments processed securely.",
     icon: CreditCard,
-    accent: "text-purple-600",
-    accentBg: "bg-purple-50",
-    brand: <LogoPax />,
-    pos: { right: "0%", top: "60px" },
-    anchor: { x: 76, y: 16 },
-    arrowColor: "#7c3aed",
+    cardBg: "bg-violet-50/60",
+    cardBorder: "border-violet-200/60",
+    iconBg: "bg-violet-100/80",
+    iconColor: "text-violet-600",
+    titleColor: "text-violet-600",
+    accessory: <LogoPax />,
   },
   {
     num: 6,
     title: "Printer",
     description: "Orders sent to receipt and kitchen printers.",
     icon: Printer,
-    accent: "text-orange-500",
-    accentBg: "bg-orange-50",
-    brand: (
-      <div className="flex items-center gap-2">
+    cardBg: "bg-orange-50/60",
+    cardBorder: "border-orange-200/60",
+    iconBg: "bg-orange-100/80",
+    iconColor: "text-orange-500",
+    titleColor: "text-orange-500",
+    accessory: (
+      <div className="flex items-center gap-2.5 mt-2">
         <LogoEpson />
-        <span className="text-slate-300">·</span>
         <LogoStar />
       </div>
     ),
-    pos: { right: "0%", top: "440px" },
-    anchor: { x: 76, y: 64 },
-    arrowColor: "#f97316",
   },
 ];
 
 function WorkflowMap() {
+  const doordash = cardData[0];
+  const deliverect = cardData[1];
+  const nmi = cardData[2];
+  const webapp = cardData[3];
+  const pax = cardData[4];
+  const printer = cardData[5];
+
   return (
     <div
       className="relative w-full hidden lg:block mx-auto"
-      style={{ minHeight: "860px", maxWidth: "1200px" }}
+      style={{ maxWidth: "1080px" }}
     >
-      {/* SVG connector lines */}
+      {/* SVG connectors layer (behind cards) */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
-        viewBox="0 0 100 100"
+        viewBox="0 0 1080 600"
         preserveAspectRatio="none"
       >
-        <defs>
-          {workflowCards.map((c) => (
-            <marker
-              key={`m-${c.num}`}
-              id={`arrow-${c.num}`}
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M0 0 L10 5 L0 10 z" fill={c.arrowColor} />
-            </marker>
-          ))}
-        </defs>
-        {/* Decorative orbital ring */}
-        <ellipse
-          cx="50"
-          cy="50"
-          rx="22"
-          ry="28"
-          fill="none"
-          stroke="#018B8F"
-          strokeOpacity="0.12"
-          strokeWidth="0.18"
-          strokeDasharray="0.6 0.8"
-        />
-        {workflowCards.map((c) => (
-          <line
-            key={c.num}
-            x1={c.anchor.x}
-            y1={c.anchor.y}
-            x2="50"
-            y2="50"
-            stroke={c.arrowColor}
-            strokeWidth="0.35"
-            strokeOpacity="0.55"
-            strokeDasharray="1.4 1.2"
-            strokeLinecap="round"
-            markerEnd={`url(#arrow-${c.num})`}
-          />
-        ))}
+        {/* DoorDash → Deliverect (vertical, orange) */}
+        <line x1="160" y1="125" x2="160" y2="195" stroke="#EB1700" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="160" cy="125" r="4" fill="#EB1700" />
+        <circle cx="160" cy="195" r="4" fill="#EB1700" />
+
+        {/* Deliverect → POS (horizontal, green) */}
+        <line x1="290" y1="240" x2="430" y2="240" stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="290" cy="240" r="4" fill="#10b981" />
+        <circle cx="430" cy="240" r="4" fill="#10b981" />
+
+        {/* NMI → Webapp (horizontal, slate) */}
+        <line x1="290" y1="455" x2="430" y2="455" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="290" cy="455" r="4" fill="#94a3b8" />
+        <circle cx="430" cy="455" r="4" fill="#94a3b8" />
+
+        {/* Webapp → POS (vertical, blue) */}
+        <line x1="540" y1="395" x2="540" y2="335" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="540" cy="395" r="4" fill="#3b82f6" />
+        <circle cx="540" cy="335" r="4" fill="#3b82f6" />
+
+        {/* POS → PAX (horizontal, blue) */}
+        <line x1="650" y1="155" x2="790" y2="155" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="650" cy="155" r="4" fill="#3b82f6" />
+        <circle cx="790" cy="155" r="4" fill="#3b82f6" />
+
+        {/* POS → Printer (L-shape, blue) */}
+        <polyline points="650,310 720,310 720,335 790,335" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="650" cy="310" r="4" fill="#3b82f6" />
+        <circle cx="790" cy="335" r="4" fill="#3b82f6" />
       </svg>
 
-      {/* Center POS Hub */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[5]">
-        <CenterPOSHub />
-      </div>
+      {/* 3-column grid */}
+      <div
+        className="relative grid z-[2]"
+        style={{
+          gridTemplateColumns: "260px 1fr 260px",
+          columnGap: "60px",
+          rowGap: "30px",
+        }}
+      >
+        {/* Left column */}
+        <div className="flex flex-col gap-[30px]">
+          <CardItem c={doordash} />
+          <CardItem c={deliverect} />
+          <CardItem c={nmi} />
+        </div>
 
-      {/* Partner cards */}
-      {workflowCards.map((c) => (
-        <WorkflowCardItem key={c.num} card={c} />
-      ))}
+        {/* Center column: Monitor + Webapp */}
+        <div className="flex flex-col items-center gap-7 pt-1">
+          <MonitorPOS />
+          <div className="w-full max-w-[280px]">
+            <CardItem c={webapp} compact />
+          </div>
+        </div>
+
+        {/* Right column */}
+        <div className="flex flex-col gap-[60px] pt-[110px]">
+          <CardItem c={pax} />
+          <CardItem c={printer} />
+        </div>
+      </div>
     </div>
   );
 }
 
-function CenterPOSHub() {
+function MonitorPOS() {
   return (
-    <div className="relative w-[340px]">
-      {/* Soft glow */}
-      <div className="absolute -inset-6 rounded-[36px] bg-gradient-to-br from-primary/20 to-primary/5 blur-2xl" />
-      <div className="relative bg-white rounded-[28px] border border-primary/15 shadow-[0_24px_60px_rgba(1,139,143,0.18)] p-7">
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(1,139,143,0.55)]">
+    <div className="flex flex-col items-center">
+      {/* Monitor frame */}
+      <div className="relative bg-gradient-to-b from-slate-100 to-slate-200 rounded-[16px] p-2.5 border border-slate-300/80 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)]">
+        <div className="bg-white rounded-[10px] p-3 w-[220px] h-[140px] overflow-hidden">
+          {/* Browser-style POS mockup */}
+          <div className="flex items-center gap-1 mb-2 pb-1.5 border-b border-slate-100">
+            <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+            <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <div className="ml-auto h-1.5 w-10 bg-primary/30 rounded-sm" />
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            {Array.from({ length: 9 }).map((_, i) => (
+              <div
+                key={i}
+                className={`h-[26px] rounded-[3px] ${
+                  i % 3 === 0
+                    ? "bg-primary/70"
+                    : i % 3 === 1
+                      ? "bg-amber-200"
+                      : "bg-blue-200"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* Monitor stand */}
+      <div className="w-12 h-2 bg-slate-300/80 rounded-b-[6px]" />
+      <div className="w-24 h-1.5 bg-slate-300/60 rounded-full mt-0.5" />
+      {/* Label */}
+      <div className="mt-4 text-center">
+        <div
+          className="text-[28px] font-normal text-slate-900 leading-none tracking-[0.02em]"
+          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+        >
+          POS
+        </div>
+        <div className="text-[11px] text-slate-500 uppercase tracking-[0.22em] mt-1.5 font-semibold">
           Central Hub
         </div>
-        {/* Browser-style POS mockup */}
-        <div className="bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-3.5 border border-primary/10">
-          <div className="bg-white rounded-lg p-3 shadow-sm">
-            <div className="flex items-center gap-1.5 mb-2.5 pb-2 border-b border-slate-100">
-              <div className="w-2 h-2 rounded-full bg-red-400" />
-              <div className="w-2 h-2 rounded-full bg-amber-400" />
-              <div className="w-2 h-2 rounded-full bg-emerald-400" />
-              <div className="ml-auto h-2 w-12 bg-primary/30 rounded-sm" />
-            </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`h-7 rounded-md ${
-                    i % 3 === 0
-                      ? "bg-primary/70"
-                      : i % 3 === 1
-                        ? "bg-slate-300"
-                        : "bg-slate-200"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="mt-4 text-center">
-          <div
-            className="text-[28px] font-normal text-slate-900 leading-none tracking-[0.02em]"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
-            POS
-          </div>
-          <div className="text-[10.5px] text-slate-500 uppercase tracking-[0.22em] mt-1.5 font-semibold">
-            Web Platform
-          </div>
-        </div>
       </div>
     </div>
   );
 }
 
-function WorkflowCardItem({
-  card,
-  mobile = false,
+function CardItem({
+  c,
+  compact = false,
 }: {
-  card: WorkflowCard;
-  mobile?: boolean;
+  c: WorkflowCard;
+  compact?: boolean;
 }) {
-  const Icon = card.icon;
-  const positionStyle = mobile ? undefined : { position: "absolute" as const, ...card.pos };
+  const Icon = c.icon;
   return (
     <div
-      style={positionStyle}
-      className={mobile ? "" : "z-[7] w-[300px]"}
+      className={`${c.cardBg} ${c.cardBorder} border rounded-2xl ${
+        compact ? "p-3.5" : "p-4"
+      } shadow-[0_4px_14px_-6px_rgba(15,23,42,0.06)]`}
     >
-      <div className="relative bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-[20px] p-5 shadow-[0_18px_40px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_50px_rgba(15,23,42,0.12)] transition-shadow">
-        {/* Step number badge */}
+      <div className="flex items-center gap-3">
         <div
-          className="absolute -top-2.5 -left-2.5 w-7 h-7 rounded-full text-white text-[12px] font-bold flex items-center justify-center shadow-[0_4px_10px_-2px_rgba(0,0,0,0.2)] ring-[3px] ring-white"
-          style={{ backgroundColor: card.arrowColor }}
+          className={`flex-shrink-0 w-10 h-10 rounded-xl ${c.iconBg} flex items-center justify-center`}
         >
-          {card.num}
+          <Icon className={c.iconColor} size={20} strokeWidth={1.9} />
         </div>
-        <div className="flex items-start gap-3">
-          <div
-            className={`flex-shrink-0 w-11 h-11 rounded-xl ${card.accentBg} flex items-center justify-center`}
-          >
-            <Icon className={card.accent} size={20} strokeWidth={1.9} />
-          </div>
-          <div className="flex-1 min-w-0">
-            <h4 className="text-[16px] font-bold text-slate-900 leading-tight">
-              {card.title}
-            </h4>
-            <p className="text-[12.5px] text-slate-500 leading-[1.5] mt-1">
-              {card.description}
-            </p>
-          </div>
-        </div>
-        {card.brand && (
-          <div className="mt-3 pt-3 border-t border-slate-100 flex justify-end items-center [&_img]:max-h-7 [&_img]:max-w-[100px] [&_img]:object-contain">
-            {card.brand}
-          </div>
-        )}
+        <h4 className={`text-[16px] font-bold ${c.titleColor} leading-tight`}>
+          {c.title}
+        </h4>
       </div>
+      <p className="text-[12.5px] text-slate-600 leading-[1.5] mt-2 ml-[52px] pr-1">
+        {c.description}
+      </p>
+      {c.accessory && (
+        <div className="mt-2 ml-[52px] flex items-center [&_img]:max-h-7 [&_img]:max-w-[100px] [&_img]:object-contain">
+          {c.accessory}
+        </div>
+      )}
     </div>
   );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Mobile workflow list                                                      */
+/* -------------------------------------------------------------------------- */
+
+const workflowCards = cardData;
+
+function WorkflowCardItem({ card }: { card: WorkflowCard }) {
+  return <CardItem c={card} />;
 }
