@@ -457,6 +457,7 @@ const cardData: WorkflowCard[] = [
       <div className="flex items-center gap-2.5 mt-2">
         <LogoEpson />
         <LogoStar />
+        <LogoTysso />
       </div>
     ),
   },
