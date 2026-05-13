@@ -201,7 +201,7 @@ const integrations: Integration[] = [
     title: "Printer Integration",
     description: "Connect with leading receipt and kitchen printers.",
     brand: (
-      <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-col items-end gap-1.5 [&_img]:max-h-6">
         <LogoEpson />
         <LogoStar />
         <LogoTysso />
@@ -330,35 +330,6 @@ function IntegrationCard({
   delay: number;
 }) {
   const Icon = it.icon;
-  const isPrinter = it.title === "Printer Integration";
-
-  if (isPrinter) {
-    return (
-      <FadeIn delay={delay}>
-        <div className="flex flex-col bg-white border border-slate-200/80 rounded-[18px] px-5 py-5 min-h-[336px] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300">
-          <div className="flex items-center gap-4">
-            <div
-              className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
-            >
-              <Icon className={it.iconColor} size={22} strokeWidth={1.8} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="text-[17px] font-semibold text-slate-900 mb-1 tracking-[-0.005em] leading-tight">
-                {it.title}
-              </h3>
-              <p className="text-[13.5px] text-slate-500 leading-[1.5]">
-                {it.description}
-              </p>
-            </div>
-          </div>
-          <div className="flex-1 mt-5 flex items-center justify-center [&_img]:max-h-9 [&_img]:max-w-[140px] [&_img]:object-contain">
-            {it.brand}
-          </div>
-        </div>
-      </FadeIn>
-    );
-  }
-
   return (
     <FadeIn delay={delay}>
       <div className="flex items-center gap-4 bg-white border border-slate-200/80 rounded-[18px] px-5 py-5 min-h-[96px] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300">
