@@ -267,7 +267,7 @@ export function IntegrationsSection() {
           <FadeIn>
             <div className="text-center mb-10 lg:mb-14 px-6">
               <h3
-                className="text-[3rem] md:text-[4rem] lg:text-[4.875rem] font-normal text-[#1a1a2e] tracking-[0.01em] leading-[1.02]"
+                className="text-[30px] font-normal text-[#1a1a2e] tracking-[0.005em] leading-[0.95]"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 How It All Works Together
