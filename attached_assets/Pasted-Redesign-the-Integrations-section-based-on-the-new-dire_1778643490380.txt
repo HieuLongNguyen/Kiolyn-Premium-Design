@@ -1,0 +1,353 @@
+Redesign the **Integrations** section based on the new direction.
+
+Goal:
+
+* Remove the current right-side vertical “How It All Works Together” column
+* Keep the integration cards, but split them into 2 columns
+* Add a new full-width workflow diagram below the integration cards, matching the first reference image
+
+---
+
+## 1. Remove current right column
+
+Delete/remove the current right-side workflow preview column completely:
+
+* Remove “How It All Works Together” vertical timeline preview
+* Remove its gray box
+* Remove the current “View full workflow →” link from that right column
+
+The top section should no longer be split as “cards left / workflow right”.
+
+---
+
+## 2. Keep integration content, but make it 2 columns
+
+Under the heading and subtitle, display the integration cards in 2 columns.
+
+Left column should contain:
+
+1. Automate Processes
+2. Marketplace Integration
+3. Online Payments
+
+Right column should contain:
+
+1. Credit Card Payments
+2. Printer Integration
+
+Layout:
+
+```css
+.integrations-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  align-items: start;
+}
+```
+
+Card style:
+
+* Keep current white card style
+* Rounded corners
+* Soft shadow
+* Icon on the left
+* Text in the middle
+* Brand logo on the right
+* Use real logos:
+
+  * DoorDash
+  * Deliverect
+  * NMI
+  * Visa
+  * Mastercard
+  * PayPal
+  * Apple Pay
+  * PAX
+  * Epson
+  * Star
+
+Important:
+
+* Make both columns visually balanced
+* Cards should be readable and not too tall
+* Do not stretch cards awkwardly
+
+---
+
+## 3. Add new workflow diagram below the cards
+
+Below the 2-column integration cards, create a large full-width workflow diagram matching the first reference image.
+
+Heading above workflow:
+HOW IT ALL WORKS TOGETHER
+
+Workflow layout:
+
+* Large POS Central Hub in the center
+* Left side:
+
+  * DoorDash card top-left
+  * Deliverect card middle-left
+  * NMI card bottom-left
+* Bottom center:
+
+  * Online Ordering Webapp card
+* Right side:
+
+  * PAX Terminal card top-right
+  * Printer card bottom-right
+
+Center:
+
+* A large POS card in the middle
+* Include monitor image/mockup on top
+* Text:
+  POS
+  Central Hub
+
+---
+
+## 4. Workflow card content
+
+### DoorDash card
+
+Title:
+DoorDash
+
+Description:
+Delivery orders flow automatically to POS.
+
+Logo:
+DoorDash logo
+
+Accent color:
+Red/orange
+
+### Deliverect card
+
+Title:
+Deliverect
+
+Description:
+Marketplace orders centralized into POS.
+
+Logo:
+Deliverect logo
+
+Accent color:
+Green
+
+### NMI card
+
+Title:
+NMI
+
+Description:
+Online payments via NMI with multiple methods.
+
+Logos:
+NMI + Visa + Mastercard + PayPal + Apple Pay
+
+Accent color:
+Green / teal
+
+### Online Ordering Webapp card
+
+Title:
+Online Ordering
+
+Main label:
+Webapp
+
+Description:
+Online ordering platform for customers.
+
+Icon:
+Shopping bag / online ordering icon
+
+Accent color:
+Blue
+
+### PAX Terminal card
+
+Title:
+PAX Terminal
+
+Description:
+In-person card payments processed securely.
+
+Image/logo:
+PAX terminal image if available, otherwise PAX logo
+
+Accent color:
+Purple / blue
+
+### Printer card
+
+Title:
+Printer
+
+Description:
+Orders sent to receipt and kitchen printers.
+
+Logos:
+Epson + Star
+
+Icon:
+Printer icon
+
+Accent color:
+Orange
+
+---
+
+## 5. Connector lines
+
+Add clean connector lines/arrows like the reference image:
+
+* DoorDash flows down into Deliverect
+* Deliverect flows into POS center
+* NMI flows into Online Ordering/Webapp, then up into POS
+* POS flows to PAX Terminal
+* POS flows to Printer
+
+Use:
+
+* thin lines
+* arrowheads
+* color-coded accents:
+
+  * red/orange for DoorDash
+  * green for Deliverect
+  * blue for POS/PAX/Printer connections
+
+The connector lines should look like a clean system diagram, not a decorative pattern.
+
+---
+
+## 6. Workflow layout style
+
+Workflow diagram container:
+
+* Full width
+* Lots of whitespace
+* Light background
+* No cramped layout
+* Cards should look like soft glass / SaaS cards
+
+Suggested:
+
+```css
+.workflow-map {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  margin-top: 72px;
+}
+```
+
+Cards:
+
+```css
+.workflow-card {
+  position: absolute;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.08);
+}
+```
+
+Center POS card:
+
+```css
+.pos-hub-card {
+  width: 420px;
+  min-height: 300px;
+  left: 50%;
+  top: 26%;
+  transform: translateX(-50%);
+}
+```
+
+---
+
+## 7. Approximate positioning
+
+Use this positioning as a starting point:
+
+```css
+.workflow-card.doordash {
+  left: 0;
+  top: 0;
+  width: 360px;
+}
+
+.workflow-card.deliverect {
+  left: 0;
+  top: 230px;
+  width: 360px;
+}
+
+.workflow-card.nmi {
+  left: 0;
+  top: 520px;
+  width: 430px;
+}
+
+.workflow-card.pos-hub {
+  left: 50%;
+  top: 170px;
+  width: 420px;
+  transform: translateX(-50%);
+}
+
+.workflow-card.webapp {
+  left: 50%;
+  top: 570px;
+  width: 420px;
+  transform: translateX(-50%);
+}
+
+.workflow-card.pax {
+  right: 0;
+  top: 80px;
+  width: 360px;
+}
+
+.workflow-card.printer {
+  right: 0;
+  top: 440px;
+  width: 360px;
+}
+```
+
+Adjust as needed so it visually matches the first reference image.
+
+---
+
+## 8. Benefits bar
+
+Keep the bottom benefits bar, but place it below the workflow diagram.
+
+Benefits:
+
+* Secure & Reliable Transactions
+* Automated Workflows
+* Real-time Sync
+* Operational Efficiency
+* Better Customer Experience
+
+---
+
+## 9. Important
+
+* Do not keep the old right timeline column
+* Do not keep the old vertical workflow preview
+* Integration cards should be above
+* New workflow map should be below
+* Match the first reference image as closely as possible
+* Use real brand logos where available
+* Keep the whole section clean, wide, premium, and not cramped
