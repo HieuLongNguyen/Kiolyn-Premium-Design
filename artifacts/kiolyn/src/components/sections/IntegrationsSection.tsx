@@ -233,7 +233,7 @@ export function IntegrationsSection() {
       <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
         {/* Heading */}
         <FadeIn>
-          <div className="mb-12 text-right">
+          <div className="mb-12">
             <h2
               className="text-[3rem] md:text-[3.75rem] lg:text-[4rem] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e] whitespace-nowrap"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
@@ -241,7 +241,7 @@ export function IntegrationsSection() {
               Integrations for{" "}
               <span className="text-primary">Smoother Operations</span>
             </h2>
-            <p className="mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7] max-w-[760px] ml-auto">
+            <p className="mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7] max-w-[760px]">
               Connect your Web POS with trusted partners and tools to automate
               operations, accept payments, manage orders, and grow your business.
             </p>
