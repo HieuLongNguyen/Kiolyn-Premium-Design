@@ -1,0 +1,225 @@
+The workflow section is still too narrow and centered, leaving large empty spaces on both the left and right sides of the page.
+
+Refactor the entire workflow layout so it stretches naturally across the content container and feels “full-width” like a real product showcase section.
+
+---
+
+## Main goal
+
+Make the workflow:
+
+* wider
+* more immersive
+* better balanced horizontally
+* aligned with the overall website grid
+* use more of the available screen width
+* reduce the huge empty margins on both sides
+
+The final result should feel similar to a modern SaaS landing page section.
+
+---
+
+# 1. Increase overall workflow width
+
+Replace the current centered narrow wrapper.
+
+Use:
+
+```css
+.workflow-section {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 80px 48px 120px;
+}
+```
+
+Important:
+
+* Remove any narrow container like `max-width: 1100px`
+* Remove excessive horizontal padding
+* The workflow should occupy around 85–90% of the screen width on desktop
+
+---
+
+# 2. Make the workflow map span wider
+
+Update:
+
+```css
+.integration-workflow-map {
+  position: relative;
+  width: 100%;
+  max-width: 1500px;
+  height: 760px;
+  margin: 40px auto 0;
+}
+```
+
+Current problem:
+
+* everything is compressed into the center
+* side cards are too close to POS hub
+* too much unused outer space
+
+---
+
+# 3. Push left and right cards outward
+
+Spread the cards across the layout more aggressively.
+
+Use positions closer to the page edges.
+
+```css
+.workflow-card.doordash {
+  left: 20px;
+  top: 20px;
+}
+
+.workflow-card.deliverect {
+  left: 20px;
+  top: 260px;
+}
+
+.workflow-card.nmi {
+  left: 20px;
+  top: 540px;
+}
+
+.workflow-card.pax {
+  right: 20px;
+  top: 120px;
+}
+
+.workflow-card.printer {
+  right: 20px;
+  top: 500px;
+}
+```
+
+This creates:
+
+* strong left/right balance
+* wider connector flow
+* more premium layout spacing
+
+---
+
+# 4. Slightly enlarge center POS hub
+
+The center POS hub should dominate the composition visually.
+
+```css
+.workflow-card.pos-hub {
+  width: 420px;
+  height: 320px;
+}
+```
+
+Also enlarge the monitor:
+
+```css
+.pos-monitor {
+  width: 220px;
+}
+```
+
+And enlarge title:
+
+```css
+.pos-title {
+  font-size: 56px;
+}
+```
+
+---
+
+# 5. Increase spacing between center hub and side cards
+
+Currently connectors feel cramped.
+
+Add more breathing room:
+
+* left cards farther left
+* right cards farther right
+* center stays fixed
+
+The arrows should feel longer and cleaner like a professional architecture diagram.
+
+---
+
+# 6. Make the Online Ordering card wider
+
+```css
+.workflow-card.webapp {
+  width: 420px;
+  height: 150px;
+  left: 50%;
+  top: 560px;
+}
+```
+
+This helps fill lower-center whitespace.
+
+---
+
+# 7. Improve visual balance vertically
+
+Current top area still feels empty.
+
+Move title block slightly lower and enlarge it.
+
+```css
+.workflow-title {
+  font-size: 78px;
+  margin-bottom: 56px;
+}
+```
+
+Reduce empty space above the diagram.
+
+---
+
+# 8. Make cards feel more premium
+
+Increase card sizes slightly:
+
+```css
+.workflow-card {
+  border-radius: 28px;
+  padding: 28px 32px;
+}
+```
+
+Add softer but larger shadows:
+
+```css
+box-shadow:
+  0 20px 60px rgba(15, 23, 42, 0.08),
+  0 6px 20px rgba(15, 23, 42, 0.04);
+```
+
+---
+
+# 9. Improve connector proportions
+
+Since the layout is now wider:
+
+* extend connector lines proportionally
+* avoid short cramped arrows
+* preserve clean geometry
+
+Connector lines should feel intentional and architectural.
+
+---
+
+# 10. Final desired result
+
+The workflow should now:
+
+* visually fill the page width
+* feel balanced left-to-right
+* remove excessive side whitespace
+* look like a polished enterprise SaaS integration diagram
+* resemble the reference image proportions much more closely
+* maintain clean spacing between all cards and connectors
