@@ -201,9 +201,11 @@ const integrations: Integration[] = [
     title: "Printer Integration",
     description: "Connect with leading receipt and kitchen printers.",
     brand: (
-      <div className="flex flex-col items-end gap-1.5 [&_img]:max-h-6">
+      <div className="flex items-center gap-2">
         <LogoEpson />
+        <span className="text-slate-300">·</span>
         <LogoStar />
+        <span className="text-slate-300">·</span>
         <LogoTysso />
       </div>
     ),
@@ -247,13 +249,13 @@ export function IntegrationsSection() {
         </FadeIn>
 
         {/* Integration cards — 2 columns on desktop, 1 on mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-7 gap-y-[18px] items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-7 gap-y-[18px] items-stretch">
           <div className="space-y-[18px]">
             {leftCards.map((it, i) => (
               <IntegrationCard key={it.title} it={it} delay={i * 60} />
             ))}
           </div>
-          <div className="space-y-[18px]">
+          <div className="flex flex-col justify-center gap-[18px]">
             {rightCards.map((it, i) => (
               <IntegrationCard key={it.title} it={it} delay={i * 60} />
             ))}
