@@ -12,7 +12,8 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import paxLogo from "@assets/image_1778673384239.png";
+import paxLogo from "@assets/image_1778415062443.png";
+import paxDeviceImg from "@assets/image_1778673384239.png";
 import doordashLogo from "@assets/image_1778415100491_nobg.png";
 import deliverectLogo from "@assets/image_1778671086958.png";
 import nmiLogo from "@assets/image_1778415153018.png";
@@ -535,7 +536,7 @@ function WorkflowMap() {
       width: 440,
       height: 180,
       bubbleBg: "bg-violet-100",
-      bubbleContent: <img src={paxLogo} alt="PAX" className="!max-h-[100px] !max-w-[64px] h-auto w-auto object-contain" />,
+      bubbleContent: <img src={paxDeviceImg} alt="PAX A920 Pro" className="!max-h-[100px] !max-w-[64px] h-auto w-auto object-contain" />,
       borderColor: "border-violet-300/60",
     },
     {
