@@ -201,12 +201,10 @@ const integrations: Integration[] = [
     title: "Printer Integration",
     description: "Connect with leading receipt and kitchen printers.",
     brand: (
-      <div className="flex flex-col items-end gap-1">
-        <div className="flex items-center gap-2">
-          <LogoEpson />
-          <span className="text-slate-300">·</span>
-          <LogoStar />
-        </div>
+      <div className="flex flex-col items-center gap-5">
+        <LogoEpson />
+        <LogoStar />
+        <LogoTysso />
       </div>
     ),
   },
@@ -332,6 +330,35 @@ function IntegrationCard({
   delay: number;
 }) {
   const Icon = it.icon;
+  const isPrinter = it.title === "Printer Integration";
+
+  if (isPrinter) {
+    return (
+      <FadeIn delay={delay}>
+        <div className="flex flex-col bg-white border border-slate-200/80 rounded-[18px] px-5 py-5 min-h-[336px] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300">
+          <div className="flex items-center gap-4">
+            <div
+              className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
+            >
+              <Icon className={it.iconColor} size={22} strokeWidth={1.8} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-[17px] font-semibold text-slate-900 mb-1 tracking-[-0.005em] leading-tight">
+                {it.title}
+              </h3>
+              <p className="text-[13.5px] text-slate-500 leading-[1.5]">
+                {it.description}
+              </p>
+            </div>
+          </div>
+          <div className="flex-1 mt-5 flex items-center justify-center [&_img]:max-h-9 [&_img]:max-w-[140px] [&_img]:object-contain">
+            {it.brand}
+          </div>
+        </div>
+      </FadeIn>
+    );
+  }
+
   return (
     <FadeIn delay={delay}>
       <div className="flex items-center gap-4 bg-white border border-slate-200/80 rounded-[18px] px-5 py-5 min-h-[96px] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300">
@@ -453,10 +480,9 @@ const cardData: WorkflowCard[] = [
     iconColor: "text-orange-500",
     titleColor: "text-orange-500",
     accessory: (
-      <div className="flex flex-col items-center gap-4 mt-4">
+      <div className="flex items-center gap-2.5 mt-2">
         <LogoEpson />
         <LogoStar />
-        <LogoTysso />
       </div>
     ),
   },
@@ -543,11 +569,11 @@ function WorkflowMap() {
       key: "printer",
       card: printer,
       right: 20,
-      top: 20,
+      top: 500,
       width: 380,
-      height: 690,
+      height: 170,
       bubbleBg: "bg-orange-100",
-      bubbleContent: <Printer className="text-orange-500" size={56} strokeWidth={1.8} />,
+      bubbleContent: <Printer className="text-orange-500" size={44} strokeWidth={1.8} />,
       borderColor: "border-orange-300/60",
     },
   ];
@@ -581,7 +607,7 @@ function WorkflowMap() {
   const yNmiMid = 540 + 85;
   const yWebTop = 560;
   const yPaxMid = 100 + 90;
-  const yPrnMid = 20 + 345; /* printer is now tall (top:20, h:690), enter at vertical mid */
+  const yPrnMid = 500 + 85;
 
   return (
     <div
@@ -626,9 +652,17 @@ function WorkflowMap() {
         <line x1={xPosRight} y1={yPaxMid} x2={xPaxLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
         <Dot cx={xPosRight} cy={yPaxMid} fill="#1d7fe8" />
 
-        {/* POS → Printer (blue horizontal — printer is tall) */}
-        <line x1={xPosRight} y1={yPrnMid} x2={xPrinterLeft - 6} y2={yPrnMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
-        <Dot cx={xPosRight} cy={yPrnMid} fill="#1d7fe8" />
+        {/* POS → Printer (blue elbow) */}
+        <polyline
+          points={`${xPosRight},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPrnMid} ${xPrinterLeft - 6},${yPrnMid}`}
+          fill="none"
+          stroke="#1d7fe8"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd="url(#arrowBlue)"
+        />
+        <Dot cx={xPosRight} cy={yPosBot - 40} fill="#1d7fe8" />
       </svg>
 
       {/* Cards */}
@@ -678,32 +712,6 @@ function Dot({ cx, cy, fill }: { cx: number; cy: number; fill: string }) {
 function BigCard({ cp }: { cp: CardPos }) {
   const { card, bubbleBg, bubbleContent, borderColor } = cp;
   const isPax = cp.key === "pax";
-  const isPrinter = cp.key === "printer";
-
-  if (isPrinter) {
-    return (
-      <div
-        className={`bg-white/85 backdrop-blur-md border ${borderColor} rounded-[28px] px-7 py-8 h-full shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12),0_6px_20px_-10px_rgba(15,23,42,0.06)] flex flex-col items-center text-center`}
-      >
-        <div
-          className={`flex-shrink-0 w-[112px] h-[112px] rounded-full ${bubbleBg} flex items-center justify-center`}
-        >
-          {bubbleContent}
-        </div>
-        <h4 className={`mt-5 text-[24px] font-extrabold ${card.titleColor} leading-tight tracking-tight`}>
-          {card.title}
-        </h4>
-        <p className="mt-2 text-[15px] text-slate-700 leading-[1.5] px-2">
-          {card.description}
-        </p>
-        {card.accessory && (
-          <div className="mt-auto pt-6 w-full flex flex-col items-center justify-end gap-5 [&_img]:max-h-9 [&_img]:max-w-[150px] [&_img]:object-contain">
-            {card.accessory}
-          </div>
-        )}
-      </div>
-    );
-  }
 
   return (
     <div
