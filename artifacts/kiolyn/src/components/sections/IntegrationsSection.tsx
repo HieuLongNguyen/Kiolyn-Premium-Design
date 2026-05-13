@@ -449,109 +449,201 @@ const cardData: WorkflowCard[] = [
   },
 ];
 
-/* Container 1080 x 540 — all positions in pixels */
-const COL_LEFT = 0;
-const COL_RIGHT = 800;
-const COL_CENTER = 410;
-const CARD_W = 280;
-const CENTER_W = 280;
+/* -------------------------------------------------------------------------- */
+/*  Workflow map — absolute layout 1280 x 640                                 */
+/* -------------------------------------------------------------------------- */
+
+type CardPos = {
+  key: string;
+  card: WorkflowCard;
+  left?: number;
+  right?: number;
+  centerX?: boolean;
+  top: number;
+  width: number;
+  height: number;
+  bubbleBg: string;
+  bubbleContent: React.ReactNode;
+  borderColor: string;
+};
 
 function WorkflowMap() {
   const [doordash, deliverect, nmi, webapp, pax, printer] = cardData;
 
-  /* card y positions and heights */
-  const yDoor = 30;
-  const yDeli = 200;
-  const yNmi = 370;
-  const hCard = 110;
-  const hNmi = 150;
+  const cards: CardPos[] = [
+    {
+      key: "doordash",
+      card: doordash,
+      left: 40,
+      top: 0,
+      width: 330,
+      height: 118,
+      bubbleBg: "bg-[#fde2d4]",
+      bubbleContent: <LogoDoorDash />,
+      borderColor: "border-[#f4b89d]/70",
+    },
+    {
+      key: "deliverect",
+      card: deliverect,
+      left: 40,
+      top: 205,
+      width: 330,
+      height: 118,
+      bubbleBg: "bg-emerald-100",
+      bubbleContent: <LogoDeliverect />,
+      borderColor: "border-emerald-300/60",
+    },
+    {
+      key: "nmi",
+      card: nmi,
+      left: 40,
+      top: 430,
+      width: 390,
+      height: 150,
+      bubbleBg: "bg-emerald-50 border border-emerald-200",
+      bubbleContent: <LogoNMI />,
+      borderColor: "border-emerald-300/60",
+    },
+    {
+      key: "webapp",
+      card: webapp,
+      centerX: true,
+      top: 455,
+      width: 360,
+      height: 118,
+      bubbleBg: "bg-blue-100",
+      bubbleContent: <ShoppingBag className="text-blue-600" size={42} strokeWidth={1.8} />,
+      borderColor: "border-blue-300/60",
+    },
+    {
+      key: "pax",
+      card: pax,
+      right: 40,
+      top: 100,
+      width: 350,
+      height: 118,
+      bubbleBg: "bg-violet-100",
+      bubbleContent: <img src={paxLogo} alt="PAX" className="w-14 h-14 object-contain" />,
+      borderColor: "border-violet-300/60",
+    },
+    {
+      key: "printer",
+      card: printer,
+      right: 40,
+      top: 385,
+      width: 350,
+      height: 150,
+      bubbleBg: "bg-orange-100",
+      bubbleContent: <Printer className="text-orange-500" size={40} strokeWidth={1.8} />,
+      borderColor: "border-orange-300/60",
+    },
+  ];
 
-  const yPax = 130;
-  const yPrn = 320;
-  const hPrn = 140;
+  /* coordinates */
+  const W = 1280;
+  const cx = W / 2;
 
-  const yMon = 0;
-  const hMon = 240; /* monitor frame + stand height */
-  const yWeb = 380;
-
-  /* line endpoints in container coords */
-  /* monitor screen edges */
-  const monLeft = COL_CENTER + 20;
-  const monRight = COL_CENTER + CENTER_W - 20;
-  const monBottom = yMon + 200; /* bottom of screen frame */
+  const xDoorVert = 40 + 110; /* under bubble center */
+  const yDoorBot = 0 + 118;
+  const yDeliTop = 205;
+  const yDeliMid = 205 + 59;
+  const xLeftRight = 40 + 330; /* right edge of DoorDash/Deliverect */
+  const xNmiRight = 40 + 390;
+  const yNmiMid = 430 + 75;
+  const xPosLeft = cx - 180;
+  const xPosRight = cx + 180;
+  const yPosBot = 95 + 270;
+  const yWebTop = 455;
+  const xRightLeft = W - 40 - 350;
+  const yPaxMid = 100 + 59;
+  const yPrnMid = 385 + 75;
 
   return (
     <div
       className="relative w-full hidden lg:block mx-auto"
-      style={{ maxWidth: "1080px", height: "540px" }}
+      style={{ maxWidth: "1280px", height: "640px" }}
     >
       {/* SVG connectors */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none z-[1]"
-        viewBox="0 0 1080 540"
+        viewBox={`0 0 ${W} 640`}
         preserveAspectRatio="xMidYMid meet"
       >
-        {/* DoorDash → Deliverect (vertical orange) */}
-        <line x1={COL_LEFT + 70} y1={yDoor + hCard} x2={COL_LEFT + 70} y2={yDeli} stroke="#EB1700" strokeWidth="2" strokeLinecap="round" />
-        <Dot cx={COL_LEFT + 70} cy={yDoor + hCard} fill="#EB1700" />
-        <Dot cx={COL_LEFT + 70} cy={yDeli} fill="#EB1700" />
+        <defs>
+          <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#ff4b1f" />
+          </marker>
+          <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#13a86b" />
+          </marker>
+          <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 Z" fill="#1d7fe8" />
+          </marker>
+        </defs>
 
-        {/* Deliverect → Monitor (horizontal green) */}
-        <line x1={COL_LEFT + CARD_W} y1={yDeli + hCard / 2} x2={monLeft} y2={yDeli + hCard / 2} stroke="#10b981" strokeWidth="2" strokeLinecap="round" />
-        <Dot cx={COL_LEFT + CARD_W} cy={yDeli + hCard / 2} fill="#10b981" />
-        <Dot cx={monLeft} cy={yDeli + hCard / 2} fill="#10b981" />
+        {/* DoorDash → Deliverect (orange vertical) */}
+        <line x1={xDoorVert} y1={yDoorBot} x2={xDoorVert} y2={yDeliTop - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
+        <Dot cx={xDoorVert} cy={yDoorBot} fill="#ff4b1f" />
 
-        {/* NMI → Webapp (horizontal slate) */}
-        <line x1={COL_LEFT + CARD_W} y1={yNmi + hNmi / 2} x2={COL_CENTER} y2={yNmi + hNmi / 2} stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
-        <Dot cx={COL_LEFT + CARD_W} cy={yNmi + hNmi / 2} fill="#94a3b8" />
-        <Dot cx={COL_CENTER} cy={yNmi + hNmi / 2} fill="#94a3b8" />
+        {/* Deliverect → POS (green horizontal) */}
+        <line x1={xLeftRight} y1={yDeliMid} x2={xPosLeft - 6} y2={yDeliMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        <Dot cx={xLeftRight} cy={yDeliMid} fill="#13a86b" />
 
-        {/* Webapp → Monitor (vertical blue) */}
-        <line x1={COL_CENTER + CENTER_W / 2} y1={yWeb} x2={COL_CENTER + CENTER_W / 2} y2={monBottom} stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
-        <Dot cx={COL_CENTER + CENTER_W / 2} cy={yWeb} fill="#3b82f6" />
-        <Dot cx={COL_CENTER + CENTER_W / 2} cy={monBottom} fill="#3b82f6" />
+        {/* NMI → Webapp (green horizontal) */}
+        <line x1={xNmiRight} y1={yNmiMid} x2={cx - 180 - 6} y2={yNmiMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        <Dot cx={xNmiRight} cy={yNmiMid} fill="#13a86b" />
 
-        {/* Monitor → PAX (horizontal blue) */}
-        <line x1={monRight} y1={yPax + hCard / 2} x2={COL_RIGHT} y2={yPax + hCard / 2} stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" />
-        <Dot cx={monRight} cy={yPax + hCard / 2} fill="#3b82f6" />
-        <Dot cx={COL_RIGHT} cy={yPax + hCard / 2} fill="#3b82f6" />
+        {/* Webapp → POS (blue vertical up) */}
+        <line x1={cx} y1={yWebTop} x2={cx} y2={yPosBot + 6} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
+        <Dot cx={cx} cy={yWebTop} fill="#1d7fe8" />
 
-        {/* Monitor → Printer (L-shape blue) */}
+        {/* POS → PAX (blue horizontal) */}
+        <line x1={xPosRight} y1={yPaxMid} x2={xRightLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
+        <Dot cx={xPosRight} cy={yPaxMid} fill="#1d7fe8" />
+
+        {/* POS → Printer (blue elbow) */}
         <polyline
-          points={`${monRight},${yDeli + hCard / 2} ${(monRight + COL_RIGHT) / 2},${yDeli + hCard / 2} ${(monRight + COL_RIGHT) / 2},${yPrn + hPrn / 2} ${COL_RIGHT},${yPrn + hPrn / 2}`}
+          points={`${xPosRight},${yPosBot - 30} ${(xPosRight + xRightLeft) / 2},${yPosBot - 30} ${(xPosRight + xRightLeft) / 2},${yPrnMid} ${xRightLeft - 6},${yPrnMid}`}
           fill="none"
-          stroke="#3b82f6"
-          strokeWidth="2"
+          stroke="#1d7fe8"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
+          markerEnd="url(#arrowBlue)"
         />
-        <Dot cx={monRight} cy={yDeli + hCard / 2} fill="#3b82f6" />
-        <Dot cx={COL_RIGHT} cy={yPrn + hPrn / 2} fill="#3b82f6" />
+        <Dot cx={xPosRight} cy={yPosBot - 30} fill="#1d7fe8" />
       </svg>
 
-      {/* Cards positioned absolutely */}
-      <div className="absolute z-[2]" style={{ left: COL_LEFT, top: yDoor, width: CARD_W, height: hCard }}>
-        <CardItem c={doordash} />
-      </div>
-      <div className="absolute z-[2]" style={{ left: COL_LEFT, top: yDeli, width: CARD_W, height: hCard }}>
-        <CardItem c={deliverect} />
-      </div>
-      <div className="absolute z-[2]" style={{ left: COL_LEFT, top: yNmi, width: CARD_W, height: hNmi }}>
-        <CardItem c={nmi} />
-      </div>
+      {/* Cards */}
+      {cards.map((cp) => (
+        <div
+          key={cp.key}
+          className="absolute z-[2]"
+          style={{
+            left: cp.centerX ? "50%" : cp.left,
+            right: cp.right,
+            top: cp.top,
+            width: cp.width,
+            height: cp.height,
+            transform: cp.centerX ? "translateX(-50%)" : undefined,
+          }}
+        >
+          <BigCard cp={cp} />
+        </div>
+      ))}
 
-      <div className="absolute z-[2]" style={{ left: COL_CENTER, top: yMon, width: CENTER_W, height: hMon }}>
-        <MonitorPOS />
-      </div>
-      <div className="absolute z-[2]" style={{ left: COL_CENTER, top: yWeb, width: CENTER_W, height: hCard }}>
-        <CardItem c={webapp} />
-      </div>
-
-      <div className="absolute z-[2]" style={{ left: COL_RIGHT, top: yPax, width: CARD_W, height: hCard }}>
-        <CardItem c={pax} />
-      </div>
-      <div className="absolute z-[2]" style={{ left: COL_RIGHT, top: yPrn, width: CARD_W, height: hPrn }}>
-        <CardItem c={printer} />
+      {/* POS hub (center anchor) */}
+      <div
+        className="absolute z-[2]"
+        style={{
+          left: "50%",
+          top: 95,
+          width: 360,
+          height: 270,
+          transform: "translateX(-50%)",
+        }}
+      >
+        <PosHubCard />
       </div>
     </div>
   );
@@ -560,92 +652,86 @@ function WorkflowMap() {
 function Dot({ cx, cy, fill }: { cx: number; cy: number; fill: string }) {
   return (
     <>
-      <circle cx={cx} cy={cy} r="5" fill="#ffffff" />
-      <circle cx={cx} cy={cy} r="4" fill={fill} />
+      <circle cx={cx} cy={cy} r="6" fill="#ffffff" />
+      <circle cx={cx} cy={cy} r="4.5" fill={fill} />
     </>
   );
 }
 
-function MonitorPOS() {
+function BigCard({ cp }: { cp: CardPos }) {
+  const { card, bubbleBg, bubbleContent, borderColor } = cp;
   return (
-    <div className="flex flex-col items-center w-full">
-      {/* Monitor frame */}
-      <div className="relative bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] rounded-[14px] p-[10px] border border-slate-300/70 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)]">
-        <div className="bg-white rounded-[8px] p-2.5 w-[240px] h-[150px] overflow-hidden">
-          {/* POS UI mockup */}
-          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
-            <div className="flex items-center gap-1">
-              <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
-              <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            </div>
-            <div className="h-1.5 w-12 bg-primary/30 rounded-sm" />
-          </div>
-          <div className="grid grid-cols-4 gap-1">
-            {[
-              "bg-emerald-300",
-              "bg-blue-300",
-              "bg-amber-300",
-              "bg-rose-300",
-              "bg-blue-300",
-              "bg-amber-300",
-              "bg-emerald-300",
-              "bg-violet-300",
-              "bg-amber-300",
-              "bg-rose-300",
-              "bg-blue-300",
-              "bg-emerald-300",
-            ].map((bg, i) => (
-              <div key={i} className={`h-[24px] rounded-[3px] ${bg}/70`} />
-            ))}
-          </div>
-        </div>
+    <div
+      className={`bg-white/85 backdrop-blur-md border ${borderColor} rounded-[24px] px-6 py-5 h-full shadow-[0_18px_46px_-22px_rgba(15,23,42,0.18)] flex items-center gap-5`}
+    >
+      <div
+        className={`flex-shrink-0 w-[88px] h-[88px] rounded-full ${bubbleBg} flex items-center justify-center [&_img]:max-w-[64px] [&_img]:max-h-[52px] [&_img]:object-contain`}
+      >
+        {bubbleContent}
       </div>
-      {/* Stand neck */}
-      <div className="w-3 h-3 bg-slate-300" />
-      {/* Stand base */}
-      <div className="w-20 h-1.5 bg-slate-300 rounded-full" />
-      {/* Label */}
-      <div className="mt-2.5 text-center">
-        <div
-          className="text-[26px] font-normal text-slate-900 leading-none tracking-[0.02em]"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-        >
-          POS
-        </div>
-        <div className="text-[10px] text-slate-500 uppercase tracking-[0.22em] mt-1 font-semibold">
-          Central Hub
-        </div>
+      <div className="flex-1 min-w-0">
+        <h4 className={`text-[20px] font-extrabold ${card.titleColor} leading-tight tracking-tight`}>
+          {card.title}
+        </h4>
+        <p className="text-[14px] text-slate-700 leading-[1.45] mt-1.5">
+          {card.description}
+        </p>
+        {card.accessory && (
+          <div className="mt-2 flex items-center [&_img]:max-h-6 [&_img]:max-w-[80px] [&_img]:object-contain">
+            {card.accessory}
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-function CardItem({ c }: { c: WorkflowCard }) {
-  const Icon = c.icon;
+function PosHubCard() {
   return (
-    <div
-      className={`${c.cardBg} ${c.cardBorder} border rounded-[14px] px-3.5 py-3 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.06)] h-full flex flex-col justify-center`}
-    >
-      <div className="flex items-start gap-3">
-        <div
-          className={`flex-shrink-0 w-9 h-9 rounded-[10px] ${c.iconBg} flex items-center justify-center mt-0.5`}
-        >
-          <Icon className={c.iconColor} size={18} strokeWidth={2} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h4 className={`text-[15px] font-bold ${c.titleColor} leading-tight`}>
-            {c.title}
-          </h4>
-          <p className="text-[12px] text-slate-600 leading-[1.45] mt-1">
-            {c.description}
-          </p>
-          {c.accessory && (
-            <div className="mt-1.5 flex items-center [&_img]:max-h-6 [&_img]:max-w-[90px] [&_img]:object-contain">
-              {c.accessory}
+    <div className="bg-white/90 backdrop-blur-md border border-blue-300/40 rounded-[24px] px-6 py-6 h-full shadow-[0_22px_56px_-24px_rgba(29,127,232,0.28)] flex flex-col items-center justify-center text-center">
+      {/* Monitor */}
+      <div className="flex flex-col items-center mb-3">
+        <div className="bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] rounded-[12px] p-[8px] border border-slate-300/70 shadow-[0_10px_24px_-10px_rgba(15,23,42,0.2)]">
+          <div className="bg-white rounded-[6px] p-2 w-[170px] h-[105px] overflow-hidden">
+            <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-slate-100">
+              <div className="flex items-center gap-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              </div>
+              <div className="h-1.5 w-10 bg-primary/30 rounded-sm" />
             </div>
-          )}
+            <div className="grid grid-cols-4 gap-[3px]">
+              {[
+                "bg-emerald-300",
+                "bg-blue-300",
+                "bg-amber-300",
+                "bg-rose-300",
+                "bg-blue-300",
+                "bg-amber-300",
+                "bg-emerald-300",
+                "bg-violet-300",
+                "bg-amber-300",
+                "bg-rose-300",
+                "bg-blue-300",
+                "bg-emerald-300",
+              ].map((bg, i) => (
+                <div key={i} className={`h-[16px] rounded-[2px] ${bg}/70`} />
+              ))}
+            </div>
+          </div>
         </div>
+        <div className="w-2.5 h-2 bg-slate-300" />
+        <div className="w-16 h-1.5 bg-slate-300 rounded-full" />
+      </div>
+      {/* Title */}
+      <div
+        className="text-[40px] font-extrabold text-[#1a1a2e] leading-none tracking-tight"
+      >
+        POS
+      </div>
+      <div className="text-[14px] text-slate-600 mt-1.5 font-medium">
+        Central Hub
       </div>
     </div>
   );
@@ -658,5 +744,27 @@ function CardItem({ c }: { c: WorkflowCard }) {
 const workflowCards = cardData;
 
 function WorkflowCardItem({ card }: { card: WorkflowCard }) {
-  return <CardItem c={card} />;
+  const Icon = card.icon;
+  return (
+    <div className={`${card.cardBg} ${card.cardBorder} border rounded-2xl p-4`}>
+      <div className="flex items-start gap-3">
+        <div className={`flex-shrink-0 w-10 h-10 rounded-xl ${card.iconBg} flex items-center justify-center`}>
+          <Icon className={card.iconColor} size={20} strokeWidth={2} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h4 className={`text-[15px] font-bold ${card.titleColor} leading-tight`}>
+            {card.title}
+          </h4>
+          <p className="text-[12.5px] text-slate-600 leading-[1.5] mt-1">
+            {card.description}
+          </p>
+          {card.accessory && (
+            <div className="mt-1.5 flex items-center [&_img]:max-h-6 [&_img]:max-w-[90px] [&_img]:object-contain">
+              {card.accessory}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }

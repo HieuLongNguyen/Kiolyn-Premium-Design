@@ -1,0 +1,409 @@
+Refine the **How It All Works Together** workflow diagram so it matches the reference image much more closely.
+
+Current issues:
+
+* The cards are too small and uneven
+* Card positions do not match the reference layout
+* The POS center card is missing the correct visual hierarchy
+* Information inside the cards is not matching the reference
+* The whole diagram feels too spread out horizontally and too empty in the middle
+* Connector lines are too thin/simple and do not feel like the reference
+
+---
+
+## Main goal
+
+Make the workflow diagram look like the reference:
+
+* More compact horizontally
+* Cards larger and more balanced
+* POS Central Hub is the clear center anchor
+* Left-side cards are aligned vertically
+* Right-side cards align with POS output lines
+* Text and logo content match the reference
+* Diagram fits the page without feeling oversized
+
+---
+
+## 1. Resize the workflow canvas
+
+Make the diagram smaller in width but taller and more balanced.
+
+```css
+.integration-workflow-map {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  height: 640px;
+  margin: 48px auto 0;
+}
+```
+
+Do not let the diagram stretch too wide across the whole page.
+
+---
+
+## 2. Card sizes
+
+Use larger, more consistent card sizes like the reference.
+
+```css
+.workflow-card {
+  position: absolute;
+  min-height: 118px;
+  border-radius: 24px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+```
+
+Card widths:
+
+```css
+.workflow-card.doordash,
+.workflow-card.deliverect {
+  width: 330px;
+}
+
+.workflow-card.nmi {
+  width: 390px;
+}
+
+.workflow-card.pax,
+.workflow-card.printer {
+  width: 350px;
+}
+
+.workflow-card.webapp {
+  width: 360px;
+}
+
+.workflow-card.pos-hub {
+  width: 360px;
+  height: 270px;
+}
+```
+
+---
+
+## 3. Exact card positions
+
+Update positions to match the reference more closely.
+
+```css
+.workflow-card.doordash {
+  left: 40px;
+  top: 0;
+}
+
+.workflow-card.deliverect {
+  left: 40px;
+  top: 205px;
+}
+
+.workflow-card.nmi {
+  left: 40px;
+  top: 430px;
+}
+
+.workflow-card.pos-hub {
+  left: 50%;
+  top: 95px;
+  transform: translateX(-50%);
+}
+
+.workflow-card.webapp {
+  left: 50%;
+  top: 455px;
+  transform: translateX(-50%);
+}
+
+.workflow-card.pax {
+  right: 40px;
+  top: 100px;
+}
+
+.workflow-card.printer {
+  right: 40px;
+  top: 385px;
+}
+```
+
+Important:
+
+* DoorDash, Deliverect, and NMI should align on the left side
+* POS should be centered
+* Webapp should be directly below POS
+* PAX and Printer should align on the right side
+
+---
+
+## 4. Update card content to match the reference exactly
+
+### DoorDash
+
+Title:
+DoorDash
+
+Description:
+Delivery orders flow automatically to POS.
+
+Use DoorDash logo large on the left.
+
+### Deliverect
+
+Title:
+Deliverect
+
+Description:
+Marketplace orders centralized into POS.
+
+Use Deliverect logo large on the left.
+
+### NMI
+
+Title:
+NMI
+
+Description:
+Online payments via NMI with multiple methods.
+
+Use:
+
+* NMI logo
+* Visa
+* Mastercard
+* PayPal
+* Apple Pay
+
+### POS center card
+
+Visual:
+
+* POS monitor/mockup at top
+* Below it:
+  POS
+  Central Hub
+
+Important:
+
+* POS text should be large and bold
+* Central Hub should be smaller
+* Monitor should not be empty
+* Use a POS monitor image/mockup if available
+
+### Online Ordering
+
+Title:
+Online Ordering
+
+Main text:
+Webapp
+
+Description:
+Online ordering platform for customers.
+
+Use shopping bag icon in a circular bubble.
+
+### PAX Terminal
+
+Title:
+PAX Terminal
+
+Description:
+In-person card payments processed securely.
+
+Use PAX terminal image in a circular bubble.
+
+### Printer
+
+Title:
+Printer
+
+Description:
+Orders sent to receipt and kitchen printers.
+
+Use printer icon plus Epson and Star logos.
+
+---
+
+## 5. Make logo/icon bubbles match the reference
+
+Logo bubbles should be large, soft, and tinted.
+
+```css
+.workflow-logo-bubble {
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
+
+For each:
+
+* DoorDash: light red/orange
+* Deliverect: light green
+* NMI: light green
+* PAX: light purple
+* Printer: light orange
+* Webapp: light blue
+
+Logo sizes:
+
+```css
+.workflow-logo-bubble img {
+  max-width: 72px;
+  max-height: 58px;
+  object-fit: contain;
+}
+```
+
+---
+
+## 6. Improve POS center card
+
+```css
+.pos-hub {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  border-color: rgba(29,127,232,0.35);
+}
+
+.pos-monitor {
+  width: 180px;
+  margin-bottom: 18px;
+}
+
+.pos-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.pos-subtitle {
+  font-size: 22px;
+  color: #1f2a44;
+}
+```
+
+---
+
+## 7. Connector lines
+
+Use SVG overlay and make connectors match the reference:
+
+* straight lines
+* elbow lines
+* arrowheads
+* dot endpoints
+* colored by flow type
+
+Connections:
+
+1. DoorDash → Deliverect
+   Vertical orange arrow
+
+2. Deliverect → POS
+   Horizontal green arrow
+
+3. NMI → Webapp
+   Horizontal green arrow
+
+4. Webapp → POS
+   Vertical blue arrow up
+
+5. POS → PAX
+   Blue elbow arrow
+
+6. POS → Printer
+   Blue elbow arrow
+
+Do not use diagonal lines.
+
+Line colors:
+
+```css
+--orange: #ff4b1f;
+--green: #13a86b;
+--blue: #1d7fe8;
+--purple: #6d4aff;
+```
+
+Line thickness:
+
+```css
+stroke-width: 3;
+stroke-linecap: round;
+```
+
+---
+
+## 8. Card visual style
+
+Use soft glass card style like the reference:
+
+```css
+.workflow-card {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.06);
+}
+```
+
+Border accents:
+
+* DoorDash: orange border
+* Deliverect: green border
+* NMI: green border
+* POS/Webapp/PAX: blue/purple border
+* Printer: orange border
+
+---
+
+## 9. Typography inside cards
+
+```css
+.workflow-card-title {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.workflow-card-desc {
+  font-size: 17px;
+  line-height: 1.45;
+  color: #1f2a44;
+}
+```
+
+Color titles by brand:
+
+* DoorDash: orange/red
+* Deliverect: green
+* NMI: green/dark
+* Online Ordering: blue
+* PAX Terminal: purple/blue
+* Printer: orange
+
+---
+
+## 10. Final result
+
+The workflow should look like the reference:
+
+* horizontal
+* balanced
+* readable
+* large enough to understand
+* not too wide
+* not too small
+* all card information matches the reference
+* POS center hub is visually dominant
+* connector arrows clearly show flow
