@@ -18,6 +18,7 @@ import deliverectLogo from "@assets/image_1778415127663.png";
 import nmiLogo from "@assets/image_1778415153018.png";
 import epsonLogo from "@assets/image_1778415174764.png";
 import starLogo from "@assets/image_1778415211313.png";
+import tyssoLogo from "@assets/image_1778654928110.png";
 
 /* -------------------------------------------------------------------------- */
 /*  Brand logo marks (CSS/SVG since no real assets uploaded)                  */
@@ -86,6 +87,17 @@ function LogoStar() {
     <img
       src={starLogo}
       alt="Star"
+      className="h-8 w-auto object-contain"
+      loading="lazy"
+    />
+  );
+}
+
+function LogoTysso() {
+  return (
+    <img
+      src={tyssoLogo}
+      alt="TYSSO"
       className="h-8 w-auto object-contain"
       loading="lazy"
     />
@@ -441,9 +453,10 @@ const cardData: WorkflowCard[] = [
     iconColor: "text-orange-500",
     titleColor: "text-orange-500",
     accessory: (
-      <div className="flex items-center gap-2.5 mt-2">
+      <div className="flex flex-col items-center gap-4 mt-4">
         <LogoEpson />
         <LogoStar />
+        <LogoTysso />
       </div>
     ),
   },
@@ -530,11 +543,11 @@ function WorkflowMap() {
       key: "printer",
       card: printer,
       right: 20,
-      top: 500,
+      top: 20,
       width: 380,
-      height: 170,
+      height: 690,
       bubbleBg: "bg-orange-100",
-      bubbleContent: <Printer className="text-orange-500" size={44} strokeWidth={1.8} />,
+      bubbleContent: <Printer className="text-orange-500" size={56} strokeWidth={1.8} />,
       borderColor: "border-orange-300/60",
     },
   ];
@@ -568,7 +581,7 @@ function WorkflowMap() {
   const yNmiMid = 540 + 85;
   const yWebTop = 560;
   const yPaxMid = 100 + 90;
-  const yPrnMid = 500 + 85;
+  const yPrnMid = 20 + 345; /* printer is now tall (top:20, h:690), enter at vertical mid */
 
   return (
     <div
@@ -613,17 +626,9 @@ function WorkflowMap() {
         <line x1={xPosRight} y1={yPaxMid} x2={xPaxLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
         <Dot cx={xPosRight} cy={yPaxMid} fill="#1d7fe8" />
 
-        {/* POS → Printer (blue elbow) */}
-        <polyline
-          points={`${xPosRight},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPrnMid} ${xPrinterLeft - 6},${yPrnMid}`}
-          fill="none"
-          stroke="#1d7fe8"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          markerEnd="url(#arrowBlue)"
-        />
-        <Dot cx={xPosRight} cy={yPosBot - 40} fill="#1d7fe8" />
+        {/* POS → Printer (blue horizontal — printer is tall) */}
+        <line x1={xPosRight} y1={yPrnMid} x2={xPrinterLeft - 6} y2={yPrnMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
+        <Dot cx={xPosRight} cy={yPrnMid} fill="#1d7fe8" />
       </svg>
 
       {/* Cards */}
@@ -673,6 +678,33 @@ function Dot({ cx, cy, fill }: { cx: number; cy: number; fill: string }) {
 function BigCard({ cp }: { cp: CardPos }) {
   const { card, bubbleBg, bubbleContent, borderColor } = cp;
   const isPax = cp.key === "pax";
+  const isPrinter = cp.key === "printer";
+
+  if (isPrinter) {
+    return (
+      <div
+        className={`bg-white/85 backdrop-blur-md border ${borderColor} rounded-[28px] px-7 py-8 h-full shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12),0_6px_20px_-10px_rgba(15,23,42,0.06)] flex flex-col items-center text-center`}
+      >
+        <div
+          className={`flex-shrink-0 w-[112px] h-[112px] rounded-full ${bubbleBg} flex items-center justify-center`}
+        >
+          {bubbleContent}
+        </div>
+        <h4 className={`mt-5 text-[24px] font-extrabold ${card.titleColor} leading-tight tracking-tight`}>
+          {card.title}
+        </h4>
+        <p className="mt-2 text-[15px] text-slate-700 leading-[1.5] px-2">
+          {card.description}
+        </p>
+        {card.accessory && (
+          <div className="mt-auto pt-6 w-full flex flex-col items-center justify-end gap-5 [&_img]:max-h-9 [&_img]:max-w-[150px] [&_img]:object-contain">
+            {card.accessory}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       className={`bg-white/85 backdrop-blur-md border ${borderColor} ${isPax ? "rounded-[32px] px-8 py-7 gap-7" : "rounded-[28px] px-7 py-6 gap-6"} h-full shadow-[0_20px_60px_-20px_rgba(15,23,42,0.12),0_6px_20px_-10px_rgba(15,23,42,0.06)] flex items-center`}
