@@ -17,6 +17,7 @@ import foodKitchenImage from "@assets/image_1778240003684.png";
 import beautyCustomerListImage from "@assets/image_1778483860183.png";
 import beautyBookingImage from "@assets/image_1778319760807.png";
 import othersDashboardImage from "@assets/image_1778499753239.png";
+import retailFashionImage from "@assets/image_1778727968597.png";
 
 type FeatureMedia =
   | { type: "image"; src: string; alt: string }
@@ -92,9 +93,11 @@ const features: Feature[] = [
       "Generating sales reports",
     ],
     media: {
-      type: "image",
-      src: othersDashboardImage,
-      alt: "Kiolyn Others dashboard with POS, inventory, and sales overview",
+      type: "imageSlider",
+      images: [
+        { src: othersDashboardImage, alt: "Kiolyn Others dashboard with POS, inventory, and sales overview" },
+        { src: retailFashionImage, alt: "Kiolyn retail fashion store POS with product catalog" },
+      ],
     },
   },
 ];
