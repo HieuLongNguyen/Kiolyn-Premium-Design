@@ -45,7 +45,7 @@ const features: Feature[] = [
     label: "Food & Beverage",
     icon: <Utensils size={18} />,
     content:
-      "Flexible tools for ordering, payments, kitchen operations, and delivery management for modern restaurants. Keep orders flowing automatically between online channels, front-of-house, and the kitchen in one connected system.",
+      "Flexible tools for ordering, payments, kitchen operations, and delivery management for modern restaurants. Keep orders flowing automatically between online channels and the kitchen in one connected system.",
     closing: "Easily manage key functions like:",
     bullets: [
       "Payments across multiple channels",
