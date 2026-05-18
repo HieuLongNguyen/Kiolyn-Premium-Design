@@ -482,7 +482,7 @@ type CardPos = {
 };
 
 function WorkflowMap() {
-  const [doordash, deliverect, nmi, webapp, pax, printer] = cardData;
+  const [doordash, , nmi, webapp, pax, printer] = cardData;
 
   const cards: CardPos[] = [
     {
@@ -495,17 +495,6 @@ function WorkflowMap() {
       bubbleBg: "bg-[#fde2d4]",
       bubbleContent: <LogoDoorDash />,
       borderColor: "border-[#f4b89d]/70",
-    },
-    {
-      key: "deliverect",
-      card: deliverect,
-      left: 20,
-      top: 260,
-      width: 360,
-      height: 130,
-      bubbleBg: "bg-emerald-100",
-      bubbleContent: <LogoDeliverect />,
-      borderColor: "border-emerald-300/60",
     },
     {
       key: "nmi",
@@ -576,9 +565,7 @@ function WorkflowMap() {
   const xPrinterLeft = W - 20 - 380;
 
   /* y-mids */
-  const yDoorBot = 20 + 130;
-  const yDeliTop = 260;
-  const yDeliMid = 260 + 65;
+  const yDoorMid = 20 + 65;
   const yNmiMid = 540 + 85;
   const yWebTop = 560;
   const yPaxMid = 100 + 90;
@@ -607,13 +594,17 @@ function WorkflowMap() {
           </marker>
         </defs>
 
-        {/* DoorDash → Deliverect (orange vertical) */}
-        <line x1={xDoorBubbleCenter} y1={yDoorBot} x2={xDoorBubbleCenter} y2={yDeliTop - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
-        <Dot cx={xDoorBubbleCenter} cy={yDoorBot} fill="#ff4b1f" />
-
-        {/* Deliverect → POS (green horizontal) */}
-        <line x1={xLeftCardRight} y1={yDeliMid} x2={xPosLeft - 6} y2={yDeliMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
-        <Dot cx={xLeftCardRight} cy={yDeliMid} fill="#13a86b" />
+        {/* DoorDash → POS (orange elbow) */}
+        <polyline
+          points={`${xLeftCardRight},${yDoorMid} ${(xLeftCardRight + xPosLeft) / 2},${yDoorMid} ${(xLeftCardRight + xPosLeft) / 2},${posTop + 50} ${xPosLeft - 6},${posTop + 50}`}
+          fill="none"
+          stroke="#ff4b1f"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd="url(#arrowOrange)"
+        />
+        <Dot cx={xLeftCardRight} cy={yDoorMid} fill="#ff4b1f" />
 
         {/* NMI → Webapp (green horizontal) */}
         <line x1={xNmiRight} y1={yNmiMid} x2={cx - 210 - 6} y2={yNmiMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
