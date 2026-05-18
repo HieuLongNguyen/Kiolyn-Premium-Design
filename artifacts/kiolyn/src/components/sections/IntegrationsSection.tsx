@@ -170,6 +170,14 @@ const integrations: Integration[] = [
     brand: <LogoDoorDash />,
   },
   {
+    icon: Store,
+    iconBg: "bg-emerald-50",
+    iconColor: "text-emerald-600",
+    title: "Marketplace Integration",
+    description: "Deliverect centralizes marketplace orders into your POS.",
+    brand: <LogoDeliverect />,
+  },
+  {
     icon: Globe,
     iconBg: "bg-purple-50",
     iconColor: "text-purple-600",
