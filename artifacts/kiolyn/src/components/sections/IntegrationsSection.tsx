@@ -547,21 +547,18 @@ function WorkflowMap() {
   const H = 760;
   const cx = W / 2;
 
-  /* POS hub: 420x320, placed on left column between DoorDash and NMI */
+  /* POS hub: 420x320, centered, top 95 */
   const posW = 420;
   const posH = 320;
-  const posTop = 185;
-  const posLeft = 20;
-  const xPosLeft = posLeft;
-  const xPosRight = posLeft + posW;
+  const posTop = 95;
+  const xPosLeft = cx - posW / 2;
+  const xPosRight = cx + posW / 2;
   const yPosBot = posTop + posH;
-  const yPosMid = posTop + posH / 2;
 
   /* left edges */
   const xDoorBubbleCenter = 20 + 28 + 48; /* card-left + px-7 + half bubble (96/2) = 96 */
   const xLeftCardRight = 20 + 360;
   const xNmiRight = 20 + 420;
-  const xWebappLeft = cx - 210;
 
   /* right edges (PAX is wider than Printer) */
   const xPaxLeft = W - 20 - 440;
@@ -597,25 +594,25 @@ function WorkflowMap() {
           </marker>
         </defs>
 
-        {/* DoorDash → POS (orange vertical down) */}
-        <line x1={xDoorBubbleCenter} y1={20 + 130} x2={xDoorBubbleCenter} y2={posTop - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
-        <Dot cx={xDoorBubbleCenter} cy={20 + 130} fill="#ff4b1f" />
-
-        {/* NMI → POS (green vertical up) */}
-        <line x1={xDoorBubbleCenter} y1={540} x2={xDoorBubbleCenter} y2={yPosBot + 6} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
-        <Dot cx={xDoorBubbleCenter} cy={540} fill="#13a86b" />
-
-        {/* Webapp → POS (blue elbow up-left) */}
+        {/* DoorDash → POS (orange elbow) */}
         <polyline
-          points={`${xWebappLeft},${yWebTop + 75} ${(xPosRight + xWebappLeft) / 2},${yWebTop + 75} ${(xPosRight + xWebappLeft) / 2},${yPosMid} ${xPosRight + 6},${yPosMid}`}
+          points={`${xLeftCardRight},${yDoorMid} ${(xLeftCardRight + xPosLeft) / 2},${yDoorMid} ${(xLeftCardRight + xPosLeft) / 2},${posTop + 50} ${xPosLeft - 6},${posTop + 50}`}
           fill="none"
-          stroke="#1d7fe8"
+          stroke="#ff4b1f"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          markerEnd="url(#arrowBlue)"
+          markerEnd="url(#arrowOrange)"
         />
-        <Dot cx={xWebappLeft} cy={yWebTop + 75} fill="#1d7fe8" />
+        <Dot cx={xLeftCardRight} cy={yDoorMid} fill="#ff4b1f" />
+
+        {/* NMI → Webapp (green horizontal) */}
+        <line x1={xNmiRight} y1={yNmiMid} x2={cx - 210 - 6} y2={yNmiMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        <Dot cx={xNmiRight} cy={yNmiMid} fill="#13a86b" />
+
+        {/* Webapp → POS (blue vertical up) */}
+        <line x1={cx} y1={yWebTop} x2={cx} y2={yPosBot + 6} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
+        <Dot cx={cx} cy={yWebTop} fill="#1d7fe8" />
 
         {/* POS → PAX (blue horizontal) */}
         <line x1={xPosRight} y1={yPaxMid} x2={xPaxLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
@@ -652,14 +649,15 @@ function WorkflowMap() {
         </div>
       ))}
 
-      {/* POS hub (left column, between DoorDash and NMI) */}
+      {/* POS hub (center anchor) */}
       <div
         className="absolute z-[2]"
         style={{
-          left: posLeft,
+          left: "50%",
           top: posTop,
           width: posW,
           height: posH,
+          transform: "translateX(-50%)",
         }}
       >
         <PosHubCard />
