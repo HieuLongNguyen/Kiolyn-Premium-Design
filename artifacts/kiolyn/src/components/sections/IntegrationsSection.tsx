@@ -218,8 +218,8 @@ const benefits = [
 /* -------------------------------------------------------------------------- */
 
 export function IntegrationsSection() {
-  const leftCards = [integrations[1], integrations[2], integrations[3]];
-  const rightCards = [integrations[0], integrations[4]];
+  const leftCards = [integrations[1], integrations[2]];
+  const rightCards = [integrations[0], integrations[3]];
 
   return (
     <section className="relative py-20 lg:py-[80px] lg:pb-14 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
