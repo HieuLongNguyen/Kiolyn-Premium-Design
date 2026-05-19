@@ -400,7 +400,7 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 2,
-    title: "Deliverect",
+    title: "Marketplace Integration",
     description: "Marketplace orders centralized into POS.",
     icon: Store,
     cardBg: "bg-emerald-50/60",
@@ -408,7 +408,13 @@ const cardData: WorkflowCard[] = [
     iconBg: "bg-emerald-100/80",
     iconColor: "text-emerald-600",
     titleColor: "text-emerald-600",
-    accessory: <LogoDeliverect />,
+    accessory: (
+      <div className="flex items-center gap-2 mt-1">
+        <img src={uberEatsLogo} alt="Uber Eats" className="h-7 w-7 rounded-md object-contain" loading="lazy" />
+        <img src={grabFoodLogo} alt="GrabFood" className="h-7 w-7 rounded-md object-contain" loading="lazy" />
+        <img src={grubhubLogo} alt="Grubhub" className="h-7 w-auto rounded-md object-contain" loading="lazy" />
+      </div>
+    ),
   },
   {
     num: 3,
@@ -491,7 +497,7 @@ type CardPos = {
 };
 
 function WorkflowMap() {
-  const [doordash, , nmi, webapp, pax, printer] = cardData;
+  const [doordash, marketplace, nmi, webapp, pax, printer] = cardData;
 
   const cards: CardPos[] = [
     {
@@ -504,6 +510,17 @@ function WorkflowMap() {
       bubbleBg: "bg-[#fde2d4]",
       bubbleContent: <LogoDoorDash />,
       borderColor: "border-[#f4b89d]/70",
+    },
+    {
+      key: "marketplace",
+      card: marketplace,
+      left: 20,
+      top: 175,
+      width: 420,
+      height: 340,
+      bubbleBg: "bg-emerald-100",
+      bubbleContent: <Store className="text-emerald-600" size={44} strokeWidth={1.8} />,
+      borderColor: "border-emerald-300/60",
     },
     {
       key: "nmi",
@@ -603,17 +620,13 @@ function WorkflowMap() {
           </marker>
         </defs>
 
-        {/* DoorDash → POS (orange elbow) */}
-        <polyline
-          points={`${xLeftCardRight},${yDoorMid} ${(xLeftCardRight + xPosLeft) / 2},${yDoorMid} ${(xLeftCardRight + xPosLeft) / 2},${posTop + 50} ${xPosLeft - 6},${posTop + 50}`}
-          fill="none"
-          stroke="#ff4b1f"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          markerEnd="url(#arrowOrange)"
-        />
-        <Dot cx={xLeftCardRight} cy={yDoorMid} fill="#ff4b1f" />
+        {/* DoorDash → Marketplace (orange vertical) */}
+        <line x1={xDoorBubbleCenter} y1={20 + 130} x2={xDoorBubbleCenter} y2={175 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
+        <Dot cx={xDoorBubbleCenter} cy={20 + 130} fill="#ff4b1f" />
+
+        {/* Marketplace → POS (green horizontal) */}
+        <line x1={20 + 420} y1={175 + 170} x2={xPosLeft - 6} y2={175 + 170} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        <Dot cx={20 + 420} cy={175 + 170} fill="#13a86b" />
 
         {/* NMI → Webapp (green horizontal) */}
         <line x1={xNmiRight} y1={yNmiMid} x2={cx - 210 - 6} y2={yNmiMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
