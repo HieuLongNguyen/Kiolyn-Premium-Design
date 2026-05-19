@@ -515,9 +515,9 @@ function WorkflowMap() {
       key: "marketplace",
       card: marketplace,
       left: 20,
-      top: 175,
+      top: 280,
       width: 420,
-      height: 340,
+      height: 180,
       bubbleBg: "bg-emerald-100",
       bubbleContent: <Store className="text-emerald-600" size={44} strokeWidth={1.8} />,
       borderColor: "border-emerald-300/60",
@@ -621,12 +621,12 @@ function WorkflowMap() {
         </defs>
 
         {/* DoorDash → Marketplace (orange vertical) */}
-        <line x1={xDoorBubbleCenter} y1={20 + 130} x2={xDoorBubbleCenter} y2={175 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
+        <line x1={xDoorBubbleCenter} y1={20 + 130} x2={xDoorBubbleCenter} y2={280 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
         <Dot cx={xDoorBubbleCenter} cy={20 + 130} fill="#ff4b1f" />
 
         {/* Marketplace → POS (green horizontal) */}
-        <line x1={20 + 420} y1={175 + 170} x2={xPosLeft - 6} y2={175 + 170} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
-        <Dot cx={20 + 420} cy={175 + 170} fill="#13a86b" />
+        <line x1={20 + 420} y1={280 + 90} x2={xPosLeft - 6} y2={280 + 90} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        <Dot cx={20 + 420} cy={280 + 90} fill="#13a86b" />
 
         {/* NMI → Webapp (green horizontal) */}
         <line x1={xNmiRight} y1={yNmiMid} x2={cx - 210 - 6} y2={yNmiMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
