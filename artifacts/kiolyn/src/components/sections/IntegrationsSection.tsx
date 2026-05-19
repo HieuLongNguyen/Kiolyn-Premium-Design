@@ -10,10 +10,12 @@ import {
   Gauge,
   Smile,
   ShoppingBag,
+  Monitor,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import paxLogo from "@assets/image_1778415062443.png";
 import paxDeviceImg from "@assets/image_1778673384239.png";
+import kioskImg from "@assets/image_1779164104085.png";
 import doordashLogo from "@assets/image_1778415100491_nobg.png";
 import deliverectLogo from "@assets/image_1778671086958.png";
 import nmiLogo from "@assets/image_1778415153018.png";
@@ -460,6 +462,17 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 6,
+    title: "Kiosk",
+    description: "Self-service kiosks for fast in-store ordering.",
+    icon: Monitor,
+    cardBg: "bg-teal-50/60",
+    cardBorder: "border-teal-200/60",
+    iconBg: "bg-teal-100/80",
+    iconColor: "text-teal-600",
+    titleColor: "text-teal-700",
+  },
+  {
+    num: 7,
     title: "Printer",
     description: "Orders sent to receipt and kitchen printers.",
     icon: Printer,
@@ -497,7 +510,7 @@ type CardPos = {
 };
 
 function WorkflowMap() {
-  const [doordash, marketplace, nmi, webapp, pax, printer] = cardData;
+  const [doordash, marketplace, nmi, webapp, pax, kiosk, printer] = cardData;
 
   const cards: CardPos[] = [
     {
@@ -554,6 +567,17 @@ function WorkflowMap() {
       bubbleBg: "bg-violet-100",
       bubbleContent: <img src={paxDeviceImg} alt="PAX A920 Pro" className="!max-h-[100px] !max-w-[64px] h-auto w-auto object-contain" />,
       borderColor: "border-violet-300/60",
+    },
+    {
+      key: "kiosk",
+      card: kiosk,
+      right: 20,
+      top: 310,
+      width: 380,
+      height: 160,
+      bubbleBg: "bg-teal-100",
+      bubbleContent: <img src={kioskImg} alt="Kiosk" className="!max-h-[100px] !max-w-[64px] h-auto w-auto object-contain" />,
+      borderColor: "border-teal-300/60",
     },
     {
       key: "printer",
@@ -639,6 +663,18 @@ function WorkflowMap() {
         {/* POS → PAX (blue horizontal) */}
         <line x1={xPosRight} y1={yPaxMid} x2={xPaxLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
         <Dot cx={xPosRight} cy={yPaxMid} fill="#1d7fe8" />
+
+        {/* POS → Kiosk (blue elbow) */}
+        <polyline
+          points={`${xPosRight},${yPosBot - 20} ${xPosRight + 50},${yPosBot - 20} ${xPosRight + 50},${310 + 80} ${xPrinterLeft - 6},${310 + 80}`}
+          fill="none"
+          stroke="#1d7fe8"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd="url(#arrowBlue)"
+        />
+        <Dot cx={xPosRight} cy={yPosBot - 20} fill="#1d7fe8" />
 
         {/* POS → Printer (blue elbow) */}
         <polyline
