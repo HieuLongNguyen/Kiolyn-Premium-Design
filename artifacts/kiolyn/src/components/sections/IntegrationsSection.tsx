@@ -20,6 +20,9 @@ import nmiLogo from "@assets/image_1778415153018.png";
 import epsonLogo from "@assets/image_1778415174764.png";
 import starLogo from "@assets/image_1778415211313.png";
 import tyssoLogo from "@assets/image_1778654928110.png";
+import uberEatsLogo from "@assets/image_1779163614536.png";
+import grabFoodLogo from "@assets/image_1779163652024.png";
+import grubhubLogo from "@assets/image_1779163675966.png";
 
 /* -------------------------------------------------------------------------- */
 /*  Brand logo marks (CSS/SVG since no real assets uploaded)                  */
@@ -175,7 +178,13 @@ const integrations: Integration[] = [
     iconColor: "text-emerald-600",
     title: "Marketplace Integration",
     description: "Deliverect centralizes marketplace orders into your POS.",
-    brand: <LogoDeliverect />,
+    brand: (
+      <div className="flex items-center gap-2">
+        <img src={uberEatsLogo} alt="Uber Eats" className="h-7 w-7 rounded-md object-contain" loading="lazy" />
+        <img src={grabFoodLogo} alt="GrabFood" className="h-7 w-7 rounded-md object-contain" loading="lazy" />
+        <img src={grubhubLogo} alt="Grubhub" className="h-7 w-auto rounded-md object-contain" loading="lazy" />
+      </div>
+    ),
   },
   {
     icon: Globe,
