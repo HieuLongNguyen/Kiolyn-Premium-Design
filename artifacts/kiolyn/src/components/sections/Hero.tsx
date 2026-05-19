@@ -1,10 +1,7 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function Hero() {
-  const [language, setLanguage] = useState("English");
-  const languages = ["English", "日本語", "中文", "ไทย", "Tiếng Việt"];
   const stagger = {
     hidden: {},
     visible: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
@@ -85,43 +82,6 @@ export function Hero() {
               />
             </a>
 
-            <div
-              className="inline-flex items-center gap-2.5"
-              data-testid="hero-language-group"
-            >
-              <span
-                className="text-[13px] text-black/55"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                Demo available in
-              </span>
-              <div className="relative">
-                <Globe
-                  size={14}
-                  strokeWidth={2}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-primary"
-                />
-                <ChevronDown
-                  size={14}
-                  strokeWidth={2.25}
-                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-black/55"
-                />
-                <select
-                  value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
-                  data-testid="select-hero-language"
-                  aria-label="Demo language"
-                  className="h-10 appearance-none rounded-full border border-black/[0.12] bg-white/85 pl-9 pr-9 text-[14px] font-medium text-foreground shadow-[0_2px_8px_-4px_rgba(0,0,0,0.08)] backdrop-blur-md transition-colors duration-200 hover:border-primary/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  {languages.map((l) => (
-                    <option key={l} value={l}>
-                      {l}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
           </motion.div>
 
         </motion.div>
