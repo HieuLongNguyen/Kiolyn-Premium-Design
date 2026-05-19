@@ -16,7 +16,7 @@ export default function LandingPage() {
         <DashboardHero />
         <IntegrationsSection />
         <SelfServiceKiosk />
-        <Customer />
+        {/* <Customer /> */}
         <FinalCTA />
       </main>
       <Footer />
