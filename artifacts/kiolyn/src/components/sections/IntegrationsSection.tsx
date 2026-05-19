@@ -518,8 +518,8 @@ function WorkflowMap() {
       card: doordash,
       left: 20,
       top: 20,
-      width: 360,
-      height: 130,
+      width: 420,
+      height: 170,
       bubbleBg: "bg-[#fde2d4]",
       bubbleContent: <LogoDoorDash />,
       borderColor: "border-[#f4b89d]/70",
@@ -528,9 +528,9 @@ function WorkflowMap() {
       key: "marketplace",
       card: marketplace,
       left: 20,
-      top: 200,
+      top: 210,
       width: 420,
-      height: 180,
+      height: 170,
       bubbleBg: "bg-emerald-100",
       bubbleContent: <Store className="text-emerald-600" size={44} strokeWidth={1.8} />,
       borderColor: "border-emerald-300/60",
@@ -539,7 +539,7 @@ function WorkflowMap() {
       key: "nmi",
       card: nmi,
       left: 20,
-      top: 540,
+      top: 400,
       width: 420,
       height: 170,
       bubbleBg: "bg-emerald-50 border border-emerald-200",
@@ -550,7 +550,7 @@ function WorkflowMap() {
       key: "webapp",
       card: webapp,
       centerX: true,
-      top: 560,
+      top: 600,
       width: 420,
       height: 150,
       bubbleBg: "bg-blue-100",
@@ -561,9 +561,9 @@ function WorkflowMap() {
       key: "pax",
       card: pax,
       right: 20,
-      top: 100,
-      width: 440,
-      height: 180,
+      top: 20,
+      width: 420,
+      height: 170,
       bubbleBg: "bg-violet-100",
       bubbleContent: <img src={paxDeviceImg} alt="PAX A920 Pro" className="!max-h-[100px] !max-w-[64px] h-auto w-auto object-contain" />,
       borderColor: "border-violet-300/60",
@@ -572,9 +572,9 @@ function WorkflowMap() {
       key: "kiosk",
       card: kiosk,
       right: 20,
-      top: 310,
-      width: 380,
-      height: 160,
+      top: 210,
+      width: 420,
+      height: 170,
       bubbleBg: "bg-teal-100",
       bubbleContent: <img src={kioskImg} alt="Kiosk" className="!max-h-[100px] !max-w-[64px] h-auto w-auto object-contain" />,
       borderColor: "border-teal-300/60",
@@ -583,8 +583,8 @@ function WorkflowMap() {
       key: "printer",
       card: printer,
       right: 20,
-      top: 500,
-      width: 380,
+      top: 400,
+      width: 420,
       height: 170,
       bubbleBg: "bg-orange-100",
       bubbleContent: <Printer className="text-orange-500" size={44} strokeWidth={1.8} />,
@@ -597,29 +597,32 @@ function WorkflowMap() {
   const H = 760;
   const cx = W / 2;
 
-  /* POS hub: 340x260, centered, top 100 */
+  /* POS hub: 340x260, centered vertically between row1 top (20) and row3 bot (570) */
   const posW = 340;
   const posH = 260;
-  const posTop = 100;
+  const posTop = 165;
   const xPosLeft = cx - posW / 2;
   const xPosRight = cx + posW / 2;
   const yPosBot = posTop + posH;
 
   /* left edges */
   const xDoorBubbleCenter = 20 + 28 + 48; /* card-left + px-7 + half bubble (96/2) = 96 */
-  const xLeftCardRight = 20 + 360;
+  const xLeftCardRight = 20 + 420;
   const xNmiRight = 20 + 420;
 
-  /* right edges (PAX is wider than Printer) */
-  const xPaxLeft = W - 20 - 440;
-  const xPrinterLeft = W - 20 - 380;
+  /* right edges (all right cards same width 420) */
+  const xPaxLeft = W - 20 - 420;
+  const xKioskLeft = W - 20 - 420;
+  const xPrinterLeft = W - 20 - 420;
 
-  /* y-mids */
-  const yDoorMid = 20 + 65;
-  const yNmiMid = 540 + 85;
-  const yWebTop = 560;
-  const yPaxMid = 100 + 90;
-  const yPrnMid = 500 + 85;
+  /* y-mids — rows at top 20, 210, 400 with h=170 */
+  const yDoorMid = 20 + 85;
+  const yMarketMid = 210 + 85;
+  const yNmiMid = 400 + 85;
+  const yWebTop = 600;
+  const yPaxMid = 20 + 85;
+  const yKioskMid = 210 + 85;
+  const yPrnMid = 400 + 85;
 
   return (
     <div
@@ -645,12 +648,12 @@ function WorkflowMap() {
         </defs>
 
         {/* DoorDash → Marketplace (orange vertical) */}
-        <line x1={xDoorBubbleCenter} y1={20 + 130} x2={xDoorBubbleCenter} y2={200 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
-        <Dot cx={xDoorBubbleCenter} cy={20 + 130} fill="#ff4b1f" />
+        <line x1={xDoorBubbleCenter} y1={20 + 170} x2={xDoorBubbleCenter} y2={210 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
+        <Dot cx={xDoorBubbleCenter} cy={20 + 170} fill="#ff4b1f" />
 
         {/* Marketplace → POS (green horizontal) */}
-        <line x1={20 + 420} y1={200 + 90} x2={xPosLeft - 6} y2={200 + 90} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
-        <Dot cx={20 + 420} cy={200 + 90} fill="#13a86b" />
+        <line x1={xLeftCardRight} y1={yMarketMid} x2={xPosLeft - 6} y2={yMarketMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        <Dot cx={xLeftCardRight} cy={yMarketMid} fill="#13a86b" />
 
         {/* NMI → Webapp (green horizontal) */}
         <line x1={xNmiRight} y1={yNmiMid} x2={cx - 210 - 6} y2={yNmiMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
@@ -660,13 +663,25 @@ function WorkflowMap() {
         <line x1={cx} y1={yWebTop} x2={cx} y2={yPosBot + 6} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
         <Dot cx={cx} cy={yWebTop} fill="#1d7fe8" />
 
-        {/* POS → PAX (blue horizontal) */}
-        <line x1={xPosRight} y1={yPaxMid} x2={xPaxLeft - 6} y2={yPaxMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
-        <Dot cx={xPosRight} cy={yPaxMid} fill="#1d7fe8" />
-
-        {/* POS → Kiosk (blue elbow) */}
+        {/* POS → PAX (blue elbow, top row) */}
         <polyline
-          points={`${xPosRight},${yPosBot - 20} ${xPosRight + 50},${yPosBot - 20} ${xPosRight + 50},${310 + 80} ${xPrinterLeft - 6},${310 + 80}`}
+          points={`${xPosRight},${posTop + 20} ${xPosRight + 30},${posTop + 20} ${xPosRight + 30},${yPaxMid} ${xPaxLeft - 6},${yPaxMid}`}
+          fill="none"
+          stroke="#1d7fe8"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd="url(#arrowBlue)"
+        />
+        <Dot cx={xPosRight} cy={posTop + 20} fill="#1d7fe8" />
+
+        {/* POS → Kiosk (blue horizontal, mid row) */}
+        <line x1={xPosRight} y1={yKioskMid} x2={xKioskLeft - 6} y2={yKioskMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
+        <Dot cx={xPosRight} cy={yKioskMid} fill="#1d7fe8" />
+
+        {/* POS → Printer (blue elbow, bot row) */}
+        <polyline
+          points={`${xPosRight},${yPosBot - 20} ${xPosRight + 30},${yPosBot - 20} ${xPosRight + 30},${yPrnMid} ${xPrinterLeft - 6},${yPrnMid}`}
           fill="none"
           stroke="#1d7fe8"
           strokeWidth="3"
@@ -675,18 +690,6 @@ function WorkflowMap() {
           markerEnd="url(#arrowBlue)"
         />
         <Dot cx={xPosRight} cy={yPosBot - 20} fill="#1d7fe8" />
-
-        {/* POS → Printer (blue elbow) */}
-        <polyline
-          points={`${xPosRight},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPosBot - 40} ${(xPosRight + xPrinterLeft) / 2},${yPrnMid} ${xPrinterLeft - 6},${yPrnMid}`}
-          fill="none"
-          stroke="#1d7fe8"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          markerEnd="url(#arrowBlue)"
-        />
-        <Dot cx={xPosRight} cy={yPosBot - 40} fill="#1d7fe8" />
       </svg>
 
       {/* Cards */}
