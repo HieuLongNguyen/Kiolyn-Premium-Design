@@ -539,9 +539,9 @@ function WorkflowMap() {
       key: "nmi",
       card: nmi,
       left: 20,
-      top: 400,
+      top: 600,
       width: 420,
-      height: 170,
+      height: 150,
       bubbleBg: "bg-emerald-50 border border-emerald-200",
       bubbleContent: <LogoNMI />,
       borderColor: "border-emerald-300/60",
@@ -618,7 +618,7 @@ function WorkflowMap() {
   /* y-mids — rows at top 20, 210, 400 with h=170 */
   const yDoorMid = 20 + 85;
   const yMarketMid = 210 + 85;
-  const yNmiMid = 400 + 85;
+  const yNmiMid = 600 + 75;
   const yWebTop = 600;
   const yPaxMid = 20 + 85;
   const yKioskMid = 210 + 85;
