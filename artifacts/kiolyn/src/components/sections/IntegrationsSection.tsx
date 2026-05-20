@@ -237,8 +237,9 @@ const benefits = [
 /* -------------------------------------------------------------------------- */
 
 export function IntegrationsSection() {
-  const leftCards = [integrations[1], integrations[2], integrations[3]];
+  const leftCards = [integrations[1], integrations[2]];
   const rightCards = [integrations[0], integrations[4]];
+  const centerCard = integrations[3];
 
   return (
     <section className="relative py-20 lg:py-[80px] lg:pb-14 bg-gradient-to-b from-[#eef4f9] via-[#f3f7fb] to-white">
@@ -262,15 +263,22 @@ export function IntegrationsSection() {
 
         {/* Integration cards — 2 columns on desktop, 1 on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-7 gap-y-[18px] items-stretch">
-          <div className="space-y-[18px]">
+          <div className="flex flex-col gap-[18px]">
             {leftCards.map((it, i) => (
               <IntegrationCard key={it.title} it={it} delay={i * 60} />
             ))}
           </div>
-          <div className="flex flex-col justify-center gap-[18px]">
+          <div className="flex flex-col gap-[18px]">
             {rightCards.map((it, i) => (
               <IntegrationCard key={it.title} it={it} delay={i * 60} />
             ))}
+          </div>
+        </div>
+
+        {/* Online Payments — centered full-width row */}
+        <div className="mt-[18px] flex justify-center">
+          <div className="w-full lg:max-w-[640px]">
+            <IntegrationCard it={centerCard} delay={120} />
           </div>
         </div>
 
@@ -345,8 +353,8 @@ function IntegrationCard({
 }) {
   const Icon = it.icon;
   return (
-    <FadeIn delay={delay}>
-      <div className="flex items-center gap-4 bg-white border border-slate-200/80 rounded-[18px] px-5 py-5 min-h-[96px] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300">
+    <FadeIn delay={delay} className="h-full">
+      <div className="flex items-center gap-4 bg-white border border-slate-200/80 rounded-[18px] px-5 py-5 min-h-[96px] h-full shadow-[0_2px_10px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] hover:border-slate-300/80 transition-all duration-300">
         <div
           className={`flex-shrink-0 w-12 h-12 rounded-xl ${it.iconBg} flex items-center justify-center`}
         >
