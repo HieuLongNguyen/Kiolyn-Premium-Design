@@ -780,7 +780,7 @@ function PosHubCard() {
       {/* Monitor */}
       <div className="flex flex-col items-center mb-2">
         <div className="bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] rounded-[10px] p-[7px] border border-slate-300/70 shadow-[0_14px_30px_-12px_rgba(15,23,42,0.22)]">
-          <div className="bg-white rounded-[6px] p-2 w-[160px] h-[100px] overflow-hidden">
+          <div className="relative bg-white rounded-[6px] p-2 w-[160px] h-[100px] overflow-hidden">
             <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-slate-100">
               <div className="flex items-center gap-1">
                 <div className="w-1 h-1 rounded-full bg-red-400" />
@@ -807,6 +807,11 @@ function PosHubCard() {
                 <div key={i} className={`h-[15px] rounded-[2px] ${bg}/75`} />
               ))}
             </div>
+            <img
+              src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
+              alt="Kiolyn"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-7 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+            />
           </div>
         </div>
         <div className="w-2 h-2 bg-slate-300" />
