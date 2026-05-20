@@ -768,20 +768,20 @@ function BigCard({ cp }: { cp: CardPos }) {
 
 function PosHubCard() {
   return (
-    <div className="bg-white/90 backdrop-blur-md border border-blue-300/40 rounded-[28px] px-8 py-7 h-full shadow-[0_28px_70px_-24px_rgba(29,127,232,0.3),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex flex-col items-center justify-center text-center">
+    <div className="bg-white/90 backdrop-blur-md border border-blue-300/40 rounded-[28px] px-6 py-5 h-full shadow-[0_28px_70px_-24px_rgba(29,127,232,0.3),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex flex-col items-center justify-center text-center">
       {/* Monitor */}
-      <div className="flex flex-col items-center mb-4">
-        <div className="bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] rounded-[14px] p-[10px] border border-slate-300/70 shadow-[0_14px_30px_-12px_rgba(15,23,42,0.22)]">
-          <div className="bg-white rounded-[8px] p-2.5 w-[220px] h-[140px] overflow-hidden">
-            <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+      <div className="flex flex-col items-center mb-2">
+        <div className="bg-gradient-to-b from-[#f8fafc] to-[#e2e8f0] rounded-[10px] p-[7px] border border-slate-300/70 shadow-[0_14px_30px_-12px_rgba(15,23,42,0.22)]">
+          <div className="bg-white rounded-[6px] p-2 w-[160px] h-[100px] overflow-hidden">
+            <div className="flex items-center justify-between mb-1.5 pb-1 border-b border-slate-100">
               <div className="flex items-center gap-1">
-                <div className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <div className="w-1 h-1 rounded-full bg-red-400" />
+                <div className="w-1 h-1 rounded-full bg-amber-400" />
+                <div className="w-1 h-1 rounded-full bg-emerald-400" />
               </div>
-              <div className="h-1.5 w-12 bg-primary/30 rounded-sm" />
+              <div className="h-1 w-8 bg-primary/30 rounded-sm" />
             </div>
-            <div className="grid grid-cols-4 gap-1">
+            <div className="grid grid-cols-4 gap-0.5">
               {[
                 "bg-emerald-300",
                 "bg-blue-300",
@@ -796,19 +796,19 @@ function PosHubCard() {
                 "bg-blue-300",
                 "bg-emerald-300",
               ].map((bg, i) => (
-                <div key={i} className={`h-[22px] rounded-[3px] ${bg}/75`} />
+                <div key={i} className={`h-[15px] rounded-[2px] ${bg}/75`} />
               ))}
             </div>
           </div>
         </div>
-        <div className="w-3 h-2.5 bg-slate-300" />
-        <div className="w-20 h-1.5 bg-slate-300 rounded-full" />
+        <div className="w-2 h-2 bg-slate-300" />
+        <div className="w-14 h-1 bg-slate-300 rounded-full" />
       </div>
       {/* Title */}
-      <div className="text-[56px] font-extrabold text-[#1a1a2e] leading-none tracking-tight">
+      <div className="text-[36px] font-extrabold text-[#1a1a2e] leading-none tracking-tight">
         POS
       </div>
-      <div className="text-[18px] text-slate-600 mt-2 font-medium">
+      <div className="text-[13px] text-slate-600 mt-1 font-medium">
         Central Hub
       </div>
     </div>
