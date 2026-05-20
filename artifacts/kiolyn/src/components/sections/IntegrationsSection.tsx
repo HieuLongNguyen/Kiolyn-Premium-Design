@@ -528,7 +528,7 @@ function WorkflowMap() {
       key: "marketplace",
       card: marketplace,
       left: 20,
-      top: 210,
+      top: 280,
       width: 420,
       height: 170,
       bubbleBg: "bg-emerald-100",
@@ -617,7 +617,7 @@ function WorkflowMap() {
 
   /* y-mids — rows at top 20, 210, 400 with h=170 */
   const yDoorMid = 20 + 85;
-  const yMarketMid = 210 + 85;
+  const yMarketMid = 280 + 85;
   const yNmiMid = 540 + 75;
   const yWebTop = 540;
   const yPaxMid = 20 + 85;
