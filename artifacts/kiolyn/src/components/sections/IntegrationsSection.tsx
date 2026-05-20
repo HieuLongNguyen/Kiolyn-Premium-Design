@@ -524,8 +524,8 @@ function WorkflowMap() {
     {
       key: "doordash",
       card: doordash,
-      left: 20,
-      top: 20,
+      right: 20,
+      top: 210,
       width: 420,
       height: 170,
       bubbleBg: "bg-[#fde2d4]",
@@ -579,8 +579,8 @@ function WorkflowMap() {
     {
       key: "kiosk",
       card: kiosk,
-      right: 20,
-      top: 210,
+      left: 20,
+      top: 20,
       width: 420,
       height: 170,
       bubbleBg: "bg-teal-100",
@@ -655,9 +655,17 @@ function WorkflowMap() {
           </marker>
         </defs>
 
-        {/* DoorDash → Marketplace (orange vertical) */}
-        <line x1={xDoorBubbleCenter} y1={20 + 170} x2={xDoorBubbleCenter} y2={280 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
-        <Dot cx={xDoorBubbleCenter} cy={20 + 170} fill="#ff4b1f" />
+        {/* Kiosk → POS (teal straight elbow into POS) */}
+        <polyline
+          points={`${xLeftCardRight},${yDoorMid} ${xPosLeft - 30},${yDoorMid} ${xPosLeft - 30},${posTop + 25} ${xPosLeft - 6},${posTop + 25}`}
+          fill="none"
+          stroke="#13a86b"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd="url(#arrowGreen)"
+        />
+        <Dot cx={xLeftCardRight} cy={yDoorMid} fill="#13a86b" />
 
         {/* Marketplace → POS (green elbow into POS center) */}
         <polyline
@@ -691,9 +699,9 @@ function WorkflowMap() {
         />
         <Dot cx={xPosRight} cy={posTop + 20} fill="#1d7fe8" />
 
-        {/* POS → Kiosk (blue horizontal, mid row) */}
-        <line x1={xPosRight} y1={yKioskMid} x2={xKioskLeft - 6} y2={yKioskMid} stroke="#1d7fe8" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowBlue)" />
-        <Dot cx={xPosRight} cy={yKioskMid} fill="#1d7fe8" />
+        {/* POS → DoorDash (orange horizontal, mid row) */}
+        <line x1={xPosRight} y1={yKioskMid} x2={xKioskLeft - 6} y2={yKioskMid} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
+        <Dot cx={xPosRight} cy={yKioskMid} fill="#ff4b1f" />
 
         {/* POS → Printer (blue elbow, bot row) */}
         <polyline
