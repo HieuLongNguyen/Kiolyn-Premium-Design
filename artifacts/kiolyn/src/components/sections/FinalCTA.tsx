@@ -217,14 +217,14 @@ export function FinalCTA() {
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
                   <label className="sr-only" htmlFor="cta-name">
-                    Full name
+                    Name
                   </label>
                   <input
                     id="cta-name"
                     name="name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Full name"
+                    placeholder="Name"
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -242,7 +242,7 @@ export function FinalCTA() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="Work email"
+                    placeholder="Email"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -257,7 +257,7 @@ export function FinalCTA() {
                     data-testid="cta-language-group"
                   >
                     <span className="text-[13px] text-slate-600">
-                      Demo available in
+                      Prefered language
                     </span>
                     <div className="relative">
                       <Globe
