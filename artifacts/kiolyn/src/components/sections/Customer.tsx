@@ -187,21 +187,9 @@ export function Customer() {
                       style={cardHeight ? { height: cardHeight } : undefined}
                       className="relative bg-white border border-slate-200/80 rounded-2xl px-7 md:px-9 pt-7 pb-6 md:pt-8 md:pb-7 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
                     >
-                      {/* Big teal opening quote */}
-                      <span
-                        aria-hidden
-                        className="absolute -top-1 left-5 text-[64px] leading-none text-[#018B8F]"
-                        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-                      >
-                        “
-                      </span>
-
-                      <div className="flex flex-col h-full pt-5">
+                      <div className="flex flex-col h-full">
                         <p className="text-[14.5px] md:text-[15px] leading-[1.7] text-slate-700 font-normal mb-6">
                           {t.quote}
-                          <span aria-hidden className="ml-1 text-[#018B8F] text-base align-baseline">
-                            ”
-                          </span>
                         </p>
 
                         <div className="mt-auto flex items-center gap-4">
