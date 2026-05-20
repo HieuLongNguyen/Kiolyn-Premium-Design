@@ -50,7 +50,7 @@ const features: Feature[] = [
     bullets: [
       "Payments across multiple channels",
       "Online and in-store ordering",
-      "Unified front-of-house and kitchen systems",
+      "Unified kitchen management and operation system",
     ],
     media: {
       type: "imageSlider",
