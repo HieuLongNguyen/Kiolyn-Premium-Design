@@ -86,46 +86,6 @@ export function FinalCTA() {
             </p>
           </FadeIn>
 
-          <FadeIn delay={250}>
-            <div
-              className="mb-8 inline-flex items-center gap-2.5"
-              data-testid="cta-language-group"
-            >
-              <span
-                className="text-[13px] text-white/70"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                Demo available in
-              </span>
-              <div className="relative">
-                <Globe
-                  size={14}
-                  strokeWidth={2}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/80"
-                />
-                <ChevronDown
-                  size={14}
-                  strokeWidth={2.25}
-                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-white/70"
-                />
-                <select
-                  value={language}
-                  onChange={(e) => setLanguage(e.target.value)}
-                  data-testid="select-cta-language"
-                  aria-label="Demo language"
-                  className="h-10 appearance-none rounded-full border border-white/25 bg-white/10 pl-9 pr-9 text-[14px] font-medium text-white backdrop-blur-md transition-colors duration-200 hover:border-white/50 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/30"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  {demoLanguages.map((l) => (
-                    <option key={l} value={l} className="text-foreground">
-                      {l}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </FadeIn>
-
           <FadeIn delay={300}>
             <div className="relative w-full max-w-[420px]">
               <div
@@ -212,6 +172,40 @@ export function FinalCTA() {
                     data-testid="input-cta-email"
                     className="w-full rounded-xl bg-white/95 border border-white/30 px-4 py-3 text-[15px] text-foreground placeholder:text-black/40 shadow-[0_4px_18px_-8px_rgba(0,0,0,0.25)] outline-none transition-all duration-200 focus:bg-white focus:border-white focus:ring-2 focus:ring-white/40"
                   />
+
+                  <div
+                    className="flex items-center justify-center gap-2.5 mt-1"
+                    data-testid="cta-language-group"
+                  >
+                    <span className="text-[13px] text-white/70">
+                      Demo available in
+                    </span>
+                    <div className="relative">
+                      <Globe
+                        size={14}
+                        strokeWidth={2}
+                        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/80"
+                      />
+                      <ChevronDown
+                        size={14}
+                        strokeWidth={2.25}
+                        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-white/70"
+                      />
+                      <select
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                        data-testid="select-cta-language"
+                        aria-label="Demo language"
+                        className="h-10 appearance-none rounded-full border border-white/25 bg-white/10 pl-9 pr-9 text-[14px] font-medium text-white backdrop-blur-md transition-colors duration-200 hover:border-white/50 focus:border-white focus:outline-none focus:ring-2 focus:ring-white/30"
+                      >
+                        {demoLanguages.map((l) => (
+                          <option key={l} value={l} className="text-foreground">
+                            {l}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
 
                   <button
                     type="submit"
