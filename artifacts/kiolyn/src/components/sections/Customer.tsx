@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import customerLogo from "@assets/image_1777357040587.png";
+import { ShieldCheck, Store, Users, BadgeCheck } from "lucide-react";
 import sarahLogo from "@assets/image_1777357229574.png";
 import marcusLogo from "@assets/image_1777357898232.png";
 import sayokoLogo from "@assets/image_1777358096599.png";
@@ -56,7 +56,13 @@ const testimonials = [
   },
 ];
 
-const VISIBLE = 3;
+const VISIBLE = 2;
+
+const stats = [
+  { icon: Store, value: "500+", label: "Restaurants" },
+  { icon: ShieldCheck, value: "99.9%", label: "System Uptime" },
+  { icon: Users, value: "4.9/5", label: "Customer Rating" },
+];
 
 export function Customer() {
   const [start, setStart] = useState(0);
@@ -76,8 +82,7 @@ export function Customer() {
       setCardHeight(Math.ceil(Math.max(...heights)));
     }
     const w = wrapperRef.current?.offsetWidth ?? 0;
-    if (w < 600) setVisibleCount(1);
-    else if (w < 900) setVisibleCount(2);
+    if (w < 500) setVisibleCount(1);
     else setVisibleCount(VISIBLE);
   }, []);
 
@@ -117,198 +122,198 @@ export function Customer() {
   return (
     <section
       id="customer"
-      className="py-24 md:py-32 min-h-[80vh] flex items-center bg-muted text-foreground"
+      className="relative overflow-hidden py-24 md:py-32 min-h-[80vh] flex items-center bg-gradient-to-b from-[#f7fafc] via-white to-[#f3f8fa] text-[#1a1a2e]"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      <div className="container mx-auto px-6 md:px-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div ref={wrapperRef} className="relative w-full max-w-2xl flex gap-4 md:gap-6 order-2 lg:order-1">
-          <div
-            className="relative flex-1 overflow-hidden"
-            style={{ height: containerHeight }}
-          >
+      {/* Decorative background dots & shapes */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden>
+        <svg className="absolute top-16 right-[12%]" width="120" height="80" viewBox="0 0 120 80">
+          {Array.from({ length: 6 }).map((_, r) =>
+            Array.from({ length: 10 }).map((_, c) => (
+              <circle key={`${r}-${c}`} cx={c * 12 + 4} cy={r * 12 + 4} r="1.5" fill="#018B8F" opacity="0.18" />
+            )),
+          )}
+        </svg>
+        <svg className="absolute bottom-20 left-[8%]" width="100" height="60" viewBox="0 0 100 60">
+          {Array.from({ length: 4 }).map((_, r) =>
+            Array.from({ length: 8 }).map((_, c) => (
+              <circle key={`${r}-${c}`} cx={c * 12 + 4} cy={r * 12 + 4} r="1.4" fill="#018B8F" opacity="0.14" />
+            )),
+          )}
+        </svg>
+        <div className="absolute top-24 right-[6%] w-12 h-12 rounded-full border border-[#018B8F]/25 flex items-center justify-center">
+          <ShieldCheck size={20} className="text-[#018B8F]/45" strokeWidth={1.6} />
+        </div>
+        <div className="absolute bottom-24 right-[18%] w-10 h-10 rounded-full border border-[#018B8F]/25 flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-[#018B8F]/45">
+            <path d="M12 2l2.39 6.95H22l-6.2 4.5L18.18 22 12 17.27 5.82 22l2.38-8.55L2 8.95h7.61L12 2z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <div className="absolute top-1/3 left-[44%] w-1.5 h-1.5 rounded-full bg-[#018B8F]/30" />
+        <div className="absolute top-1/4 left-[52%] w-1 h-1 rounded-full bg-[#018B8F]/25" />
+        <svg className="absolute bottom-10 right-[4%]" width="180" height="60" viewBox="0 0 180 60" fill="none">
+          <path d="M0 30 Q 45 0 90 30 T 180 30" stroke="#018B8F" strokeOpacity="0.12" strokeWidth="1.5" fill="none" />
+          <path d="M0 40 Q 45 10 90 40 T 180 40" stroke="#018B8F" strokeOpacity="0.08" strokeWidth="1.5" fill="none" />
+        </svg>
+      </div>
+
+      <div className="relative container mx-auto px-6 md:px-12 w-full z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-20 items-center">
+          {/* Left: testimonials carousel */}
+          <div ref={wrapperRef} className="relative w-full flex gap-3 md:gap-5 order-2 lg:order-1">
             <div
-              className="flex flex-col"
-              style={{
-                gap: `${gap}px`,
-                transform: `translateY(${translateY}px)`,
-                transition: "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)",
-                willChange: "transform",
-              }}
+              className="relative flex-1 overflow-hidden"
+              style={{ height: containerHeight }}
             >
-              {testimonials.map((t, i) => {
-                const inView = i >= start && i < start + visibleCount;
-                const inlineLogo = inlineAuthorLogos[t.author];
-                const hasInlineLogo = Boolean(inlineLogo);
-                return (
-                  <div
-                    key={i}
-                    ref={(el) => {
-                      measureRefs.current[i] = el;
-                    }}
-                    aria-hidden={!inView}
-                    style={cardHeight ? { height: cardHeight } : undefined}
-                    className="bg-white border border-border rounded-2xl p-7 md:p-8 shadow-sm"
-                  >
-                    <div className="flex items-start gap-5 h-full">
-                      {!hasInlineLogo && (
-                        <div
-                          className="shrink-0 mt-1 flex items-center justify-center bg-primary/10 rounded-[10px] p-2 w-12 h-12 overflow-hidden transition-transform duration-300 ease-out hover:scale-[1.03]"
-                          data-testid={`testimonial-logo-${i}`}
-                        >
-                          <img
-                            src={customerLogo}
-                            alt="Customer logo"
-                            loading="lazy"
-                            onError={(e) => {
-                              const img = e.currentTarget;
-                              img.style.display = "none";
-                              const fallback = img.nextElementSibling as HTMLElement | null;
-                              if (fallback) fallback.style.display = "block";
-                            }}
-                            className="block max-w-full max-h-full object-contain"
-                            style={{ width: "32px", height: "auto" }}
-                          />
-                          <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            aria-hidden
-                            className="text-primary"
-                            style={{ display: "none" }}
-                          >
-                            <path d="M14.017 21L16.41 14.596H11.597V3H21V10.81L18.053 21H14.017ZM5.017 21L7.41 14.596H2.597V3H12V10.81L9.053 21H5.017Z" />
-                          </svg>
-                        </div>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <p
-                          className="text-[15.5px] md:text-base leading-[1.7] tracking-[-0.005em] font-normal text-foreground/85 mb-5"
-                          style={{ fontFamily: "'Inter', sans-serif" }}
-                        >
-                          "{t.quote}"
+              <div
+                className="flex flex-col"
+                style={{
+                  gap: `${gap}px`,
+                  transform: `translateY(${translateY}px)`,
+                  transition: "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  willChange: "transform",
+                }}
+              >
+                {testimonials.map((t, i) => {
+                  const inView = i >= start && i < start + visibleCount;
+                  const inlineLogo = inlineAuthorLogos[t.author];
+                  return (
+                    <div
+                      key={i}
+                      ref={(el) => {
+                        measureRefs.current[i] = el;
+                      }}
+                      aria-hidden={!inView}
+                      style={cardHeight ? { height: cardHeight } : undefined}
+                      className="relative bg-white border border-slate-200/80 rounded-2xl px-7 md:px-9 pt-7 pb-6 md:pt-8 md:pb-7 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
+                    >
+                      {/* Big teal opening quote */}
+                      <span
+                        aria-hidden
+                        className="absolute -top-1 left-5 text-[64px] leading-none text-[#018B8F]"
+                        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                      >
+                        “
+                      </span>
+
+                      <div className="flex flex-col h-full pt-5">
+                        <p className="text-[14.5px] md:text-[15px] leading-[1.7] text-slate-700 font-normal mb-6">
+                          {t.quote}
+                          <span aria-hidden className="ml-1 text-[#018B8F] text-base align-baseline">
+                            ”
+                          </span>
                         </p>
-                        {hasInlineLogo ? (
-                          <div className="flex items-center gap-4">
+
+                        <div className="mt-auto flex items-center gap-4">
+                          {inlineLogo && (
                             <span
-                              data-testid={`author-inline-logo-badge-${i}`}
                               className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden"
-                              style={{ width: "64px", height: "64px", padding: "6px" }}
+                              style={{ width: "56px", height: "56px", padding: "5px" }}
                             >
                               <img
                                 src={inlineLogo}
                                 alt={`${t.author} brand logo`}
                                 loading="lazy"
-                                onError={(e) => {
-                                  const img = e.currentTarget;
-                                  const badge = img.parentElement;
-                                  if (badge) badge.style.display = "none";
-                                }}
-                                data-testid={`author-inline-logo-${i}`}
                                 className="block w-full h-full object-contain opacity-95"
                               />
                             </span>
-                            <div className="flex flex-col justify-center min-w-0">
-                              <p
-                                className="text-sm font-semibold text-foreground"
-                                style={{ fontFamily: "'Inter', sans-serif" }}
-                              >
-                                {t.author}
-                              </p>
-                              {t.role && (
-                                <p
-                                  className="text-xs text-muted-foreground font-normal mt-1"
-                                  style={{ fontFamily: "'Inter', sans-serif" }}
-                                >
-                                  {t.role}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        ) : (
-                          <div>
-                            <p
-                              className="text-sm font-semibold text-foreground"
-                              style={{ fontFamily: "'Inter', sans-serif" }}
-                            >
+                          )}
+                          <div className="flex flex-col min-w-0">
+                            <p className="text-[14px] font-semibold text-slate-900 leading-tight">
                               {t.author}
                             </p>
                             {t.role && (
-                              <p
-                                className="text-xs text-muted-foreground font-normal mt-0.5"
-                                style={{ fontFamily: "'Inter', sans-serif" }}
-                              >
+                              <p className="text-[12.5px] text-slate-500 font-normal mt-0.5">
                                 {t.role}
                               </p>
                             )}
+                            <span className="inline-flex items-center gap-1 mt-1.5 text-[11.5px] font-medium text-[#0e9f6e]">
+                              <BadgeCheck size={13} strokeWidth={2.2} className="text-[#0e9f6e]" />
+                              Verified Customer
+                            </span>
                           </div>
-                        )}
+                        </div>
                       </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Vertical controls */}
+            <div className="flex flex-col items-center justify-center gap-2 shrink-0">
+              <button
+                onClick={prev}
+                aria-label="Previous testimonials"
+                className="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-[#018B8F] hover:border-[#018B8F]/40 hover:shadow-md transition-all duration-250 ease-out"
+              >
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                  <path d="M4 11L9 6L14 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              <div className="flex flex-col items-center gap-1.5 py-1.5">
+                {Array.from({ length: maxStart + 1 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setStart(i)}
+                    aria-label={`Go to testimonial group ${i + 1}`}
+                    className={`rounded-full transition-all duration-300 ${
+                      i === start ? "h-5 w-1.5 bg-[#018B8F]" : "h-1.5 w-1.5 bg-slate-300 hover:bg-slate-400"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={next}
+                aria-label="Next testimonials"
+                className="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-[#018B8F] hover:border-[#018B8F]/40 hover:shadow-md transition-all duration-250 ease-out"
+              >
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                  <path d="M4 7L9 12L14 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Right: heading + subheading + stats */}
+          <FadeIn className="order-1 lg:order-2 text-left">
+            <h2
+              className="text-5xl md:text-6xl lg:text-[5rem] leading-[1.02] tracking-[0.01em] text-[#1a1a2e]"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            >
+              Trusted by those who <br className="hidden md:block" />
+              dictate <span className="text-[#018B8F]">culture.</span>
+            </h2>
+            <div className="mt-4 mb-7 h-[3px] w-20 rounded-full bg-[#018B8F]" />
+
+            <p className="text-[16px] md:text-[17px] text-slate-600 leading-[1.65] max-w-xl mb-10">
+              Thousands of businesses trust Kiolyn to power their operations and
+              deliver exceptional experiences.
+            </p>
+
+            <div className="grid grid-cols-3 gap-3 md:gap-4 max-w-xl">
+              {stats.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <div
+                    key={s.label}
+                    className="bg-white border border-slate-200/80 rounded-2xl px-3 py-5 text-center shadow-[0_8px_28px_-16px_rgba(15,23,42,0.18)] hover:shadow-[0_14px_36px_-14px_rgba(1,139,143,0.25)] hover:border-[#018B8F]/30 transition-all duration-300"
+                  >
+                    <div className="mx-auto w-11 h-11 rounded-full bg-[#018B8F]/10 flex items-center justify-center mb-3">
+                      <Icon size={20} strokeWidth={1.8} className="text-[#018B8F]" />
+                    </div>
+                    <div className="text-[26px] md:text-[28px] font-bold text-[#018B8F] leading-none tracking-tight">
+                      {s.value}
+                    </div>
+                    <div className="text-[12.5px] text-slate-500 mt-2 font-medium">
+                      {s.label}
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
-
-          <div className="flex flex-col items-center justify-center gap-3 shrink-0">
-            <button
-              onClick={prev}
-              aria-label="Previous testimonials"
-              className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 hover:shadow-md transition-all duration-250 ease-out"
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                <path
-                  d="M4 11L9 6L14 11"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-
-            <div className="flex flex-col items-center gap-1.5 py-1">
-              {Array.from({ length: maxStart + 1 }).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setStart(i)}
-                  aria-label={`Go to testimonial group ${i + 1}`}
-                  className={`rounded-full transition-all duration-300 ${
-                    i === start
-                      ? "h-6 w-2 bg-primary"
-                      : "h-2 w-2 bg-border hover:bg-muted-foreground/40"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={next}
-              aria-label="Next testimonials"
-              className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-border bg-white flex items-center justify-center text-foreground/60 hover:text-foreground hover:border-foreground/30 hover:translate-y-0.5 hover:shadow-md transition-all duration-250 ease-out"
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                <path
-                  d="M4 7L9 12L14 7"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          </div>
-          </div>
-
-          <FadeIn className="order-1 lg:order-2 text-left lg:text-right">
-            <h2
-              className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-[0.01em]"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-            >
-              Trusted by those who <br className="hidden md:block" /> dictate culture.
-            </h2>
           </FadeIn>
         </div>
       </div>
