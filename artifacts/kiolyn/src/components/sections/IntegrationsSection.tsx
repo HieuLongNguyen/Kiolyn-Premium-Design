@@ -648,11 +648,19 @@ function WorkflowMap() {
         </defs>
 
         {/* DoorDash → Marketplace (orange vertical) */}
-        <line x1={xDoorBubbleCenter} y1={20 + 170} x2={xDoorBubbleCenter} y2={210 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
+        <line x1={xDoorBubbleCenter} y1={20 + 170} x2={xDoorBubbleCenter} y2={280 - 6} stroke="#ff4b1f" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowOrange)" />
         <Dot cx={xDoorBubbleCenter} cy={20 + 170} fill="#ff4b1f" />
 
-        {/* Marketplace → POS (green horizontal) */}
-        <line x1={xLeftCardRight} y1={yMarketMid} x2={xPosLeft - 6} y2={yMarketMid} stroke="#13a86b" strokeWidth="3" strokeLinecap="round" markerEnd="url(#arrowGreen)" />
+        {/* Marketplace → POS (green elbow into POS center) */}
+        <polyline
+          points={`${xLeftCardRight},${yMarketMid} ${(xLeftCardRight + xPosLeft) / 2},${yMarketMid} ${(xLeftCardRight + xPosLeft) / 2},${posTop + posH / 2} ${xPosLeft - 6},${posTop + posH / 2}`}
+          fill="none"
+          stroke="#13a86b"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd="url(#arrowGreen)"
+        />
         <Dot cx={xLeftCardRight} cy={yMarketMid} fill="#13a86b" />
 
         {/* NMI → Webapp (green horizontal) */}
