@@ -40,7 +40,7 @@ export function FinalCTA() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(120deg, #f3eefe 0%, #f5f7fb 35%, #e8f6f3 70%, #d6f0ec 100%)",
+            "linear-gradient(120deg, #e3d6fb 0%, #dfe6f4 35%, #c5ebe2 70%, #9fdcd0 100%)",
         }}
       />
 
