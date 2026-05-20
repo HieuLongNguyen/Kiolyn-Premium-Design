@@ -539,7 +539,7 @@ function WorkflowMap() {
       key: "nmi",
       card: nmi,
       left: 20,
-      top: 600,
+      top: 540,
       width: 420,
       height: 150,
       bubbleBg: "bg-emerald-50 border border-emerald-200",
@@ -550,7 +550,7 @@ function WorkflowMap() {
       key: "webapp",
       card: webapp,
       centerX: true,
-      top: 600,
+      top: 540,
       width: 420,
       height: 150,
       bubbleBg: "bg-blue-100",
@@ -618,8 +618,8 @@ function WorkflowMap() {
   /* y-mids — rows at top 20, 210, 400 with h=170 */
   const yDoorMid = 20 + 85;
   const yMarketMid = 210 + 85;
-  const yNmiMid = 600 + 75;
-  const yWebTop = 600;
+  const yNmiMid = 540 + 75;
+  const yWebTop = 540;
   const yPaxMid = 20 + 85;
   const yKioskMid = 210 + 85;
   const yPrnMid = 400 + 85;
