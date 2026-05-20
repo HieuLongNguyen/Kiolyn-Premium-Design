@@ -61,7 +61,7 @@ const VISIBLE = 2;
 const stats = [
   { icon: Store, value: "500+", label: "Restaurants" },
   { icon: ShieldCheck, value: "99.9%", label: "System Uptime" },
-  { icon: Users, value: "4.9/5", label: "Customer Rating" },
+  { icon: Users, value: "4.6/5", label: "Customer Rating" },
 ];
 
 export function Customer() {
