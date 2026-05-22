@@ -15,7 +15,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import foodPosImage from "@assets/image_1778239887558.png";
 import foodKitchenImage from "@assets/image_1778240003684.png";
 import beautyCustomerListImage from "@assets/image_1778483860183.png";
-import beautyBookingImage from "@assets/image_1778319760807.png";
+import beautyBookingImage from "@assets/image_1779454759478.png";
 import othersDashboardImage from "@assets/image_1778499753239.png";
 import retailFashionImage from "@assets/image_1778727968597.png";
 
