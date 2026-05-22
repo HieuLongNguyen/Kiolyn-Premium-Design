@@ -297,17 +297,22 @@ export function IntegrationsSection() {
 
           {/* Desktop workflow map */}
           <FadeIn delay={120}>
-            <WorkflowMap />
+            <div className="hidden lg:block">
+              <WorkflowMap />
+            </div>
           </FadeIn>
 
-          {/* Mobile stacked workflow */}
-          <div className="lg:hidden space-y-4 mt-6">
-            {workflowCards.map((c, i) => (
-              <FadeIn key={c.num} delay={i * 60}>
-                <WorkflowCardItem card={c} />
-              </FadeIn>
-            ))}
-          </div>
+          {/* Mobile/tablet: same workflow map, horizontally scrollable */}
+          <FadeIn delay={120}>
+            <div
+              className="lg:hidden w-full overflow-x-auto py-4 -mx-4 px-4"
+              style={{ WebkitOverflowScrolling: "touch" }}
+            >
+              <div style={{ width: "1500px", maxWidth: "none" }}>
+                <WorkflowMap />
+              </div>
+            </div>
+          </FadeIn>
         </div>
 
         {/* Bottom benefits bar */}
@@ -634,7 +639,7 @@ function WorkflowMap() {
 
   return (
     <div
-      className="relative w-full hidden lg:block mx-auto"
+      className="relative w-full mx-auto"
       style={{ maxWidth: "1500px", height: `${H}px` }}
     >
       {/* SVG connectors */}
