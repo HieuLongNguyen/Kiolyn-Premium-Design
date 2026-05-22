@@ -18,17 +18,24 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
+    <section className="relative min-h-[100dvh] max-md:min-h-[760px] flex items-center overflow-hidden">
       <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 z-0 bg-cover bg-no-repeat bg-center max-md:bg-[position:78%_center]"
         style={{
           backgroundImage: `url(${import.meta.env.BASE_URL}images/hero-pos.png)`,
           filter: "brightness(1.04) contrast(1.18) saturate(1.22)",
         }}
       />
 
-      <div className="absolute inset-0 z-[1] pointer-events-none" style={{
+      {/* Desktop overlay */}
+      <div className="absolute inset-0 z-[1] pointer-events-none hidden md:block" style={{
         background: "linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.88) 25%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 85%)"
+      }} />
+
+      {/* Mobile overlay — stronger white veil so text stays readable */}
+      <div className="absolute inset-0 z-[1] pointer-events-none md:hidden" style={{
+        background:
+          "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 34%, rgba(255,255,255,0.52) 58%, rgba(255,255,255,0.12) 100%), linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.85) 100%)"
       }} />
 
       <div className="absolute inset-0 z-[1] pointer-events-none" style={{
