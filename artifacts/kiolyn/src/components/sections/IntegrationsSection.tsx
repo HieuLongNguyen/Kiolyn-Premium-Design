@@ -317,21 +317,21 @@ export function IntegrationsSection() {
 
         {/* Bottom benefits bar */}
         <FadeIn delay={180}>
-          <div className="mt-6 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-6 py-[18px]">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-2">
+          <div className="mt-6 bg-gradient-to-r from-[#eef6f8] via-[#f5fafb] to-[#eef6f8] rounded-[18px] border border-slate-200/60 px-5 py-[18px] md:px-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-4 md:gap-2 items-start">
               {benefits.map((b, i) => {
                 const Icon = b.icon;
                 return (
                   <div
                     key={b.label}
-                    className={`flex items-center gap-3 justify-center px-3 ${
+                    className={`flex items-start lg:items-center gap-2.5 md:gap-3 lg:justify-center px-0 md:px-3 min-w-0 ${
                       i !== 0 ? "lg:border-l lg:border-slate-200/70" : ""
                     }`}
                   >
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 md:w-9 md:h-9 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <Icon className="text-primary" size={18} strokeWidth={2} />
                     </div>
-                    <span className="text-[14px] font-semibold text-slate-700 leading-tight">
+                    <span className="text-[13px] md:text-[14px] font-semibold text-slate-700 leading-[1.25] min-w-0">
                       {b.label}
                     </span>
                   </div>
