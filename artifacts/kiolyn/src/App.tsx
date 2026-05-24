@@ -8,6 +8,7 @@ import ProductsPage from "@/pages/ProductsPage";
 import PricingPage from "@/pages/PricingPage";
 import HowItWorksPage from "@/pages/HowItWorksPage";
 import KioskHowItWorksPage from "@/pages/KioskHowItWorksPage";
+import { FloatingPhone } from "@/components/layout/FloatingPhone";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
+        <FloatingPhone />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
