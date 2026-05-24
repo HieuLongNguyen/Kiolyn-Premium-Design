@@ -99,7 +99,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-light">
-          <p>© {new Date().getFullYear()} Kiolyn Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Chacha POS Inc. All rights reserved.</p>
           <p className="text-white/40">Crafted with care in California.</p>
         </div>
       </div>
