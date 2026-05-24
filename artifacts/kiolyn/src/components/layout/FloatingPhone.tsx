@@ -8,12 +8,18 @@ export function FloatingPhone() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed right-5 bottom-5 md:right-7 md:bottom-7 z-[100] flex flex-col items-end gap-3">
+    <div
+      className="fixed right-4 bottom-4 md:right-7 md:bottom-7 z-[100] flex flex-col items-end gap-3"
+      style={{
+        right: "max(1rem, env(safe-area-inset-right))",
+        bottom: "max(1rem, env(safe-area-inset-bottom))",
+      }}
+    >
       {open && (
         <div
           role="dialog"
           aria-label="Contact us"
-          className="w-[260px] rounded-2xl bg-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25),0_8px_24px_-12px_rgba(15,23,42,0.15)] border border-slate-200/80 p-5 animate-in fade-in slide-in-from-bottom-2 duration-200"
+          className="w-[min(260px,calc(100vw-2rem))] rounded-2xl bg-white shadow-[0_20px_60px_-15px_rgba(15,23,42,0.25),0_8px_24px_-12px_rgba(15,23,42,0.15)] border border-slate-200/80 p-5 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
           <div className="flex items-start justify-between gap-3 mb-3">
             <div>
@@ -58,7 +64,7 @@ export function FloatingPhone() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close contact" : "Call us"}
         aria-expanded={open}
-        className="relative inline-flex items-center gap-2 rounded-full bg-[#018B8F] text-white pl-3.5 pr-4 h-12 md:h-14 shadow-[0_12px_28px_-8px_rgba(1,139,143,0.55),0_6px_16px_-6px_rgba(15,23,42,0.25)] hover:shadow-[0_18px_36px_-10px_rgba(1,139,143,0.6),0_8px_20px_-6px_rgba(15,23,42,0.3)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-250"
+        className="relative w-14 h-14 md:w-[60px] md:h-[60px] rounded-full bg-[#018B8F] text-white shadow-[0_12px_28px_-8px_rgba(1,139,143,0.55),0_6px_16px_-6px_rgba(15,23,42,0.25)] hover:shadow-[0_18px_36px_-10px_rgba(1,139,143,0.6),0_8px_20px_-6px_rgba(15,23,42,0.3)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-250 flex items-center justify-center"
       >
         {!open && (
           <>
@@ -67,13 +73,10 @@ export function FloatingPhone() {
           </>
         )}
         {open ? (
-          <X size={20} strokeWidth={2.2} className="relative" />
+          <X size={22} strokeWidth={2.2} className="relative" />
         ) : (
-          <Phone size={20} strokeWidth={2.2} className="relative" />
+          <Phone size={22} strokeWidth={2.2} className="relative" />
         )}
-        <span className="relative text-[14px] md:text-[15px] font-semibold tracking-tight whitespace-nowrap">
-          {open ? "Close" : "Call us"}
-        </span>
       </button>
     </div>
   );
