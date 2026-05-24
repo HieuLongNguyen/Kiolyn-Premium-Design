@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { ShieldCheck, Store, Users, BadgeCheck } from "lucide-react";
+import { ShieldCheck, Store, Users } from "lucide-react";
 import sarahLogo from "@assets/image_1777357229574.png";
 import marcusLogo from "@assets/image_1777357898232.png";
 import sayokoLogo from "@assets/image_1777358096599.png";
@@ -185,10 +185,10 @@ export function Customer() {
                       }}
                       aria-hidden={!inView}
                       style={cardHeight ? { height: cardHeight } : undefined}
-                      className="relative bg-white border border-slate-200/80 rounded-2xl px-7 md:px-9 pt-7 pb-6 md:pt-8 md:pb-7 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
+                      className="relative bg-white border border-slate-200/80 rounded-2xl px-7 md:px-9 pt-6 pb-5 md:pt-7 md:pb-6 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
                     >
                       <div className="flex flex-col h-full">
-                        <p className="text-[14.5px] md:text-[15px] leading-[1.7] text-slate-700 font-normal mb-6">
+                        <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-slate-700 font-normal mb-4">
                           {t.quote}
                         </p>
 
@@ -215,10 +215,6 @@ export function Customer() {
                                 {t.role}
                               </p>
                             )}
-                            <span className="inline-flex items-center gap-1 mt-1.5 text-[11.5px] font-medium text-[#0e9f6e]">
-                              <BadgeCheck size={13} strokeWidth={2.2} className="text-[#0e9f6e]" />
-                              Verified Customer
-                            </span>
                           </div>
                         </div>
                       </div>
