@@ -3,7 +3,7 @@ export function Footer() {
     <footer className="bg-foreground text-white/60 py-20 border-t border-white/10">
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-6">
             <div className="flex items-center mb-6">
               <img
                 src={`${import.meta.env.BASE_URL}images/kiolyn-logo.png`}
@@ -16,36 +16,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <h4 className="text-white font-medium mb-6 uppercase tracking-wider text-xs">Platform</h4>
-            <ul className="space-y-3 text-sm font-light">
-              <li><a href="#" className="hover:text-white transition-colors">Payments</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Operations</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Intelligence</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Hardware</a></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h4 className="text-white font-medium mb-6 uppercase tracking-wider text-xs">Company</h4>
-            <ul className="space-y-3 text-sm font-light">
-              <li><a href="#" className="hover:text-white transition-colors">About</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Customers</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h4 className="text-white font-medium mb-6 uppercase tracking-wider text-xs">Legal</h4>
-            <ul className="space-y-3 text-sm font-light">
-              <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Compliance</a></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-6">
             <h4 className="text-white font-medium mb-6 uppercase tracking-wider text-xs">Contact</h4>
             <ul className="space-y-3 text-sm font-light text-white/55">
               <li>Hayward, CA 94541</li>
