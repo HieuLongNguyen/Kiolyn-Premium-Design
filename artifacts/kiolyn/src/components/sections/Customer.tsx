@@ -267,8 +267,8 @@ export function Customer() {
               className="text-5xl md:text-6xl lg:text-[5rem] leading-[1.02] tracking-[0.01em] text-[#1a1a2e]"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              Trusted by those who <br className="hidden md:block" />
-              dictate <span className="text-[#018B8F]">culture.</span>
+              <span className="text-[#018B8F]">Trusted</span> by businesses <br className="hidden md:block" />
+              and customers.
             </h2>
             <div className="mt-4 mb-7 h-[3px] w-20 rounded-full bg-[#018B8F]" />
 
