@@ -184,19 +184,18 @@ export function Customer() {
                         measureRefs.current[i] = el;
                       }}
                       aria-hidden={!inView}
-                      style={cardHeight ? { height: cardHeight } : undefined}
-                      className="relative bg-white border border-slate-200/80 rounded-2xl px-7 md:px-9 pt-6 pb-5 md:pt-7 md:pb-6 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
+                      style={cardHeight ? { minHeight: cardHeight } : undefined}
+                      className="relative bg-white border border-slate-200/80 rounded-2xl px-5 py-6 md:px-9 md:pt-7 md:pb-6 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
                     >
                       <div className="flex flex-col h-full">
                         <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-slate-700 font-normal mb-4">
                           {t.quote}
                         </p>
 
-                        <div className="mt-auto flex items-center gap-4">
+                        <div className="mt-auto flex items-center gap-3 md:gap-4">
                           {inlineLogo && (
                             <span
-                              className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden"
-                              style={{ width: "56px", height: "56px", padding: "5px" }}
+                              className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden w-[48px] h-[48px] md:w-[56px] md:h-[56px] p-1 md:p-[5px]"
                             >
                               <img
                                 src={inlineLogo}
