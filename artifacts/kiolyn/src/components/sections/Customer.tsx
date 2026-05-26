@@ -160,9 +160,87 @@ export function Customer() {
       <div className="relative container mx-auto px-6 md:px-12 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-20 items-center">
           {/* Left: testimonials carousel */}
-          <div ref={wrapperRef} className="relative w-full flex gap-3 md:gap-5 order-2 lg:order-1">
+          <div
+            ref={wrapperRef}
+            className="relative w-full order-2 lg:order-1 flex flex-col lg:flex-row lg:gap-5"
+          >
+            {/* Mobile/tablet: single visible card, auto height */}
+            <div className="lg:hidden w-full">
+              {(() => {
+                const t = testimonials[start];
+                const inlineLogo = inlineAuthorLogos[t.author];
+                return (
+                  <div
+                    key={`m-${start}`}
+                    className="relative bg-white border border-slate-200/80 rounded-2xl px-5 py-6 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] min-h-[260px] flex flex-col"
+                  >
+                    <p className="text-[15px] leading-[1.6] text-slate-700 font-normal mb-5">
+                      {t.quote}
+                    </p>
+                    <div className="mt-auto flex items-center gap-3">
+                      {inlineLogo && (
+                        <span className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden w-[52px] h-[52px] p-1">
+                          <img
+                            src={inlineLogo}
+                            alt={`${t.author} brand logo`}
+                            loading="lazy"
+                            className="block w-full h-full object-contain opacity-95"
+                          />
+                        </span>
+                      )}
+                      <div className="flex flex-col min-w-0">
+                        <p className="text-[14px] font-bold text-slate-900 leading-tight">
+                          {t.author}
+                        </p>
+                        {t.role && (
+                          <p className="text-[12px] text-slate-500 font-normal mt-0.5 leading-[1.35]">
+                            {t.role}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Horizontal controls below card on mobile */}
+              <div className="mt-5 flex items-center justify-center gap-4">
+                <button
+                  onClick={prev}
+                  aria-label="Previous testimonial"
+                  className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-[#018B8F] hover:border-[#018B8F]/40 active:scale-95 transition-all duration-200"
+                >
+                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                    <path d="M11 4L6 9L11 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                <div className="flex items-center gap-1.5">
+                  {testimonials.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => setStart(i)}
+                      aria-label={`Go to testimonial ${i + 1}`}
+                      className={`rounded-full transition-all duration-300 ${
+                        i === start ? "w-5 h-1.5 bg-[#018B8F]" : "w-1.5 h-1.5 bg-slate-300 hover:bg-slate-400"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  onClick={next}
+                  aria-label="Next testimonial"
+                  className="w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-500 hover:text-[#018B8F] hover:border-[#018B8F]/40 active:scale-95 transition-all duration-200"
+                >
+                  <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                    <path d="M7 4L12 9L7 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop: vertical sliding carousel */}
             <div
-              className="relative flex-1 overflow-hidden"
+              className="relative flex-1 overflow-hidden hidden lg:block"
               style={{ height: containerHeight }}
             >
               <div
@@ -185,17 +263,18 @@ export function Customer() {
                       }}
                       aria-hidden={!inView}
                       style={cardHeight ? { minHeight: cardHeight } : undefined}
-                      className="relative bg-white border border-slate-200/80 rounded-2xl px-5 py-6 md:px-9 md:pt-7 md:pb-6 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
+                      className="relative bg-white border border-slate-200/80 rounded-2xl px-9 pt-7 pb-6 shadow-[0_10px_40px_-18px_rgba(15,23,42,0.18)] hover:shadow-[0_18px_50px_-18px_rgba(1,139,143,0.22)] transition-shadow duration-300"
                     >
                       <div className="flex flex-col h-full">
-                        <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-slate-700 font-normal mb-4">
+                        <p className="text-[15px] leading-[1.65] text-slate-700 font-normal mb-4">
                           {t.quote}
                         </p>
 
-                        <div className="mt-auto flex items-center gap-3 md:gap-4">
+                        <div className="mt-auto flex items-center gap-4">
                           {inlineLogo && (
                             <span
-                              className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden w-[48px] h-[48px] md:w-[56px] md:h-[56px] p-1 md:p-[5px]"
+                              className="shrink-0 inline-flex items-center justify-center bg-white rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.08)] ring-1 ring-black/[0.04] overflow-hidden"
+                              style={{ width: "56px", height: "56px", padding: "5px" }}
                             >
                               <img
                                 src={inlineLogo}
@@ -223,8 +302,8 @@ export function Customer() {
               </div>
             </div>
 
-            {/* Vertical controls */}
-            <div className="flex flex-col items-center justify-center gap-2 shrink-0">
+            {/* Desktop vertical controls */}
+            <div className="hidden lg:flex flex-col items-center justify-center gap-2 shrink-0">
               <button
                 onClick={prev}
                 aria-label="Previous testimonials"
