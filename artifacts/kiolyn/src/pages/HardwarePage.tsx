@@ -9,10 +9,10 @@ import {
   Layers,
   Headphones,
 } from "lucide-react";
-import posTerminalImg from "@assets/hw_pos_terminal.png";
-import receiptPrinterImg from "@assets/hw_receipt_printer.png";
-import cashDrawerImg from "@assets/hw_cash_drawer.png";
-import barcodeScannerImg from "@assets/hw_barcode_scanner.png";
+import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
+import receiptPrinterImg from "@assets/hw_receipt_printer_nb.png";
+import cashDrawerImg from "@assets/hw_cash_drawer_nb.png";
+import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
