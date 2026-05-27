@@ -227,12 +227,22 @@ export default function HardwarePage() {
                 className="group relative bg-white rounded-3xl border border-slate-200/80 p-6 shadow-[0_10px_40px_-20px_rgba(15,23,42,0.18)] hover:shadow-[0_20px_50px_-20px_rgba(1,139,143,0.28)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
               >
                 <div className={`absolute inset-x-0 top-0 h-48 rounded-t-3xl bg-gradient-to-b ${p.tint} pointer-events-none`} />
-                <div className="relative h-44 flex items-center justify-center mb-5 overflow-hidden">
+                <div className="relative w-full h-[180px] flex items-center justify-center mb-6">
                   <img
                     src={p.img}
                     alt={p.title}
                     loading="lazy"
-                    className="block mx-auto max-h-40 max-w-[80%] w-auto object-contain drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)] group-hover:scale-[1.04] transition-transform duration-300"
+                    style={{
+                      display: "block",
+                      maxWidth: "82%",
+                      maxHeight: "150px",
+                      width: "auto",
+                      height: "auto",
+                      objectFit: "contain",
+                      objectPosition: "center center",
+                      margin: "0 auto",
+                    }}
+                    className="drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)]"
                   />
                 </div>
                 <div className="relative mt-auto">
