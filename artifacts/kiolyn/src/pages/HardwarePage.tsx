@@ -3,16 +3,16 @@ import { Footer } from "@/components/layout/Footer";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Monitor,
-  Printer,
-  Archive,
-  ScanLine,
   Smartphone,
   ShieldCheck,
   Plug,
   Layers,
   Headphones,
 } from "lucide-react";
+import posTerminalImg from "@assets/hw_pos_terminal.png";
+import receiptPrinterImg from "@assets/hw_receipt_printer.png";
+import cashDrawerImg from "@assets/hw_cash_drawer.png";
+import barcodeScannerImg from "@assets/hw_barcode_scanner.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -27,33 +27,29 @@ const products = [
   {
     title: "POS Terminals",
     desc: "High-performance terminals built for speed and reliability.",
-    Icon: Monitor,
+    img: posTerminalImg,
     tint: "from-[#018B8F]/10 to-[#018B8F]/0",
-    iconBg: "bg-[#018B8F]/10 text-[#018B8F]",
     accent: "text-[#018B8F]",
   },
   {
     title: "Receipt Printers",
     desc: "Fast, quiet, and compatible with all major POS systems.",
-    Icon: Printer,
+    img: receiptPrinterImg,
     tint: "from-orange-100 to-orange-50/0",
-    iconBg: "bg-orange-100 text-orange-600",
     accent: "text-orange-600",
   },
   {
     title: "Cash Drawers",
     desc: "Durable, secure, and built to handle every transaction.",
-    Icon: Archive,
+    img: cashDrawerImg,
     tint: "from-purple-100 to-purple-50/0",
-    iconBg: "bg-purple-100 text-purple-600",
     accent: "text-purple-600",
   },
   {
     title: "Barcode Scanners",
     desc: "Accurate scanning for faster checkouts and better inventory.",
-    Icon: ScanLine,
+    img: barcodeScannerImg,
     tint: "from-blue-100 to-blue-50/0",
-    iconBg: "bg-blue-100 text-blue-600",
     accent: "text-blue-600",
   },
 ];
@@ -220,39 +216,39 @@ export default function HardwarePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((p, i) => {
-              const Icon = p.Icon;
-              return (
-                <motion.div
-                  key={p.title}
-                  custom={i}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-60px" }}
-                  variants={fadeUp}
-                  className="group relative bg-white rounded-3xl border border-slate-200/80 p-6 shadow-[0_10px_40px_-20px_rgba(15,23,42,0.18)] hover:shadow-[0_20px_50px_-20px_rgba(1,139,143,0.28)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
-                >
-                  <div className={`absolute inset-x-0 top-0 h-44 rounded-t-3xl bg-gradient-to-b ${p.tint} pointer-events-none`} />
-                  <div className="relative h-40 flex items-center justify-center mb-5">
-                    <div className={`w-24 h-24 rounded-2xl ${p.iconBg} flex items-center justify-center group-hover:scale-105 transition-transform duration-300`}>
-                      <Icon size={44} strokeWidth={1.6} />
-                    </div>
-                  </div>
-                  <div className="relative mt-auto">
-                    <h3 className={`text-lg font-bold ${p.accent}`} style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                      {p.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{p.desc}</p>
-                    <a
-                      href="/#contact"
-                      className={`inline-flex items-center gap-1 mt-3 text-xs font-semibold ${p.accent} hover:gap-1.5 transition-all`}
-                    >
-                      View details <ArrowRight size={12} />
-                    </a>
-                  </div>
-                </motion.div>
-              );
-            })}
+            {products.map((p, i) => (
+              <motion.div
+                key={p.title}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+                variants={fadeUp}
+                className="group relative bg-white rounded-3xl border border-slate-200/80 p-6 shadow-[0_10px_40px_-20px_rgba(15,23,42,0.18)] hover:shadow-[0_20px_50px_-20px_rgba(1,139,143,0.28)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
+              >
+                <div className={`absolute inset-x-0 top-0 h-48 rounded-t-3xl bg-gradient-to-b ${p.tint} pointer-events-none`} />
+                <div className="relative h-44 flex items-center justify-center mb-5">
+                  <img
+                    src={p.img}
+                    alt={p.title}
+                    loading="lazy"
+                    className="max-h-40 w-auto object-contain drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)] group-hover:scale-[1.04] transition-transform duration-300"
+                  />
+                </div>
+                <div className="relative mt-auto">
+                  <h3 className={`text-lg font-bold ${p.accent}`} style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    {p.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{p.desc}</p>
+                  <a
+                    href="/#contact"
+                    className={`inline-flex items-center gap-1 mt-3 text-xs font-semibold ${p.accent} hover:gap-1.5 transition-all`}
+                  >
+                    View details <ArrowRight size={12} />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
           {/* Bottom benefits strip */}
