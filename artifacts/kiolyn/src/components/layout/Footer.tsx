@@ -12,7 +12,7 @@ export function Footer() {
               />
             </div>
             <p className="text-sm font-light leading-relaxed max-w-xs">
-              The next generation of business management. Built for those who care about craft.
+              YOUR PARTNER IN DAILY OPERATIONS
             </p>
           </div>
 
