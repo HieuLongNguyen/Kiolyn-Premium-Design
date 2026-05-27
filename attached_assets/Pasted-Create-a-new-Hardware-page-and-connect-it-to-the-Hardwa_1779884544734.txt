@@ -1,0 +1,144 @@
+Create a new Hardware page and connect it to the “Hardware” item in the header navigation.
+
+Goal:
+When users click “Hardware” in the header, route them to a dedicated Hardware page that looks like the provided design reference.
+
+Route:
+- Add route: /hardware
+- Header “Hardware” nav item should link to /hardware
+- Keep the same site header/logo/Request a Demo button
+
+Page design goal:
+Create a premium SaaS hardware showcase page with a light, clean, modern style.
+
+---
+
+Page layout:
+
+1. Hero section
+
+Background:
+- Very light blue/white gradient
+- Subtle decorative dotted patterns
+- Soft abstract wave lines on the left
+- Premium clean spacing
+
+Top center badge:
+Text:
+HARDWARE
+
+Badge style:
+- small pill
+- light teal background
+- teal uppercase text
+- letter spacing
+
+Main headline:
+Powerful Hardware.
+Seamless Experiences.
+
+Style:
+- Large bold heading
+- “Seamless Experiences.” should have “Experiences.” in teal
+- Center aligned
+- Similar scale and typography to the reference
+
+Subheading:
+Reliable, modern, and purpose-built devices that elevate every transaction.
+
+Style:
+- Center aligned
+- Medium gray text
+- Max-width around 540px
+
+Right hero visual:
+- Add large POS handheld terminal device image
+- Place it on the right side of hero
+- Use soft teal circular glow/blob behind it
+- Add subtle shadow under the device
+
+Floating product card next to device:
+Title:
+Kiolyn A920Pro
+
+Subtitle:
+Smart Android POS
+All-in-one performance for any business.
+
+Link:
+View details →
+
+Card style:
+- White rounded card
+- Soft shadow
+- Thin border
+- Positioned beside the hardware device
+
+---
+
+2. Product cards grid
+
+Below hero, create 4 hardware category cards in one row on desktop.
+
+Cards:
+
+Card 1:
+Title:
+POS Terminals
+Description:
+High-performance terminals built for speed and reliability.
+Link:
+View details →
+Image:
+POS monitor/terminal image
+
+Card 2:
+Title:
+Receipt Printers
+Description:
+Fast, quiet, and compatible with all major POS systems.
+Link:
+View details →
+Image:
+Receipt printer image
+
+Card 3:
+Title:
+Cash Drawers
+Description:
+Durable, secure, and built to handle every transaction.
+Link:
+View details →
+Image:
+Cash drawer image
+
+Card 4:
+Title:
+Barcode Scanners
+Description:
+Accurate scanning for faster checkouts and better inventory.
+Link:
+View details →
+Image:
+Barcode scanner image
+
+Card style:
+- Large white / very light tinted cards
+- Rounded corners: 24px
+- Soft shadow
+- Each card has a subtle tinted gradient background:
+  - POS terminals: teal tint
+  - Receipt printers: warm orange tint
+  - Cash drawers: purple tint
+  - Barcode scanners: blue tint
+- Product image on top
+- Text and link near bottom-left
+- Teal or matching accent color for title/link
+
+Desktop:
+```css
+.hardware-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 
 const navItems: { label: string; id: string; hasDropdown: boolean; href: string }[] = [
-  { label: "Hardware", id: "hardware", hasDropdown: false, href: "" },
+  { label: "Hardware", id: "hardware", hasDropdown: false, href: "/hardware" },
 ];
 
 export function Navbar() {
