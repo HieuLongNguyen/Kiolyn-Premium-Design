@@ -660,12 +660,6 @@ function ProductCard({
           ))}
         </ul>
       </div>
-      <a
-        href="/#contact"
-        className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold ${accent} hover:gap-1.5 transition-all`}
-      >
-        View details <ArrowRight size={12} />
-      </a>
     </div>
   );
 }
