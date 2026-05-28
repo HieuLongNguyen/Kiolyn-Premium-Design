@@ -22,6 +22,9 @@ import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import receiptPrinterImg from "@assets/hw_receipt_printer_nb.png";
 import cashDrawerImg from "@assets/hw_cash_drawer_nb.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
+import paxA920Img from "@assets/pax_a920_nb.png";
+import paxM11Img from "@assets/pax_m11_nb.png";
+import paxE600Img from "@assets/pax_e600_nb.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -92,10 +95,7 @@ const paymentDevices = [
       "Long-lasting Battery",
       "Contactless Payments",
     ],
-    deviceBg: "from-slate-100 to-white",
-    deviceLabel: "Sale",
-    deviceAmount: "$68.50",
-    deviceTone: "light" as const,
+    image: paxA920Img,
   },
   {
     badge: "COMING SOON",
@@ -108,10 +108,7 @@ const paymentDevices = [
       "Built-in Printer",
       "Powerful & Portable",
     ],
-    deviceBg: "from-slate-900 to-slate-800",
-    deviceLabel: "TOTAL",
-    deviceAmount: "$34.00",
-    deviceTone: "dark" as const,
+    image: paxM11Img,
   },
   {
     badge: "MOBILE ORDERING",
@@ -124,10 +121,7 @@ const paymentDevices = [
       "Customer-facing Display",
       "Lightweight & Compact",
     ],
-    deviceBg: "from-slate-50 to-white",
-    deviceLabel: "Order",
-    deviceAmount: "$4.50",
-    deviceTone: "light" as const,
+    image: paxE600Img,
   },
 ];
 
@@ -206,50 +200,6 @@ const collapsedImages: Partial<Record<TabKey, string>> = {
   drawers: cashDrawerImg,
   scanners: barcodeScannerImg,
 };
-
-function PaymentDeviceMock({
-  tone,
-  label,
-  amount,
-}: {
-  tone: "light" | "dark";
-  label: string;
-  amount: string;
-}) {
-  if (tone === "dark") {
-    return (
-      <div className="w-[150px] h-[210px] rounded-[18px] bg-gradient-to-br from-slate-900 to-slate-800 shadow-[0_14px_28px_-10px_rgba(15,23,42,0.4)] p-3 flex flex-col">
-        <div className="w-full flex-1 rounded-[12px] bg-slate-700/60 p-3 flex flex-col">
-          <div className="text-[9px] uppercase tracking-[0.18em] text-white/60">Kiolyn</div>
-          <div className="text-xl font-bold text-white mt-0.5" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-            {amount}
-          </div>
-          <div className="mt-auto grid grid-cols-2 gap-1">
-            <div className="h-6 rounded bg-white/15" />
-            <div className="h-6 rounded bg-[#018B8F]" />
-          </div>
-        </div>
-        <div className="text-center text-[9px] tracking-[0.2em] text-white/50 mt-2">{label}</div>
-      </div>
-    );
-  }
-  return (
-    <div className="w-[130px] h-[200px] rounded-[18px] bg-white border border-slate-200 shadow-[0_14px_28px_-10px_rgba(15,23,42,0.18)] p-2.5 flex flex-col">
-      <div className="w-full flex-1 rounded-[12px] bg-gradient-to-br from-slate-50 to-white border border-slate-100 p-2.5 flex flex-col items-center justify-center">
-        <div className="text-[10px] font-bold text-[#018B8F]">kiolyn</div>
-        <div className="text-[10px] uppercase tracking-wider text-slate-400 mt-1">{label}</div>
-        <div className="text-lg font-bold text-slate-900" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-          {amount}
-        </div>
-        <div className="mt-2 flex gap-1">
-          <div className="w-5 h-3 rounded-sm bg-blue-500/80" />
-          <div className="w-5 h-3 rounded-sm bg-orange-400/80" />
-        </div>
-      </div>
-      <div className="h-1 rounded-full bg-slate-200 mx-auto w-8 mt-2" />
-    </div>
-  );
-}
 
 export default function HardwarePage() {
   const [activeTab, setActiveTab] = useState<TabKey>("payment");
@@ -548,8 +498,12 @@ export default function HardwarePage() {
                     transition={{ duration: 0.35 }}
                     className="bg-white rounded-[22px] border border-slate-200/80 shadow-[0_16px_44px_-22px_rgba(15,23,42,0.18)] p-6 grid grid-cols-[0.9fr_1.1fr] gap-5"
                   >
-                    <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-2xl">
-                      <PaymentDeviceMock tone={d.deviceTone} label={d.deviceLabel} amount={d.deviceAmount} />
+                    <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-2xl p-3 min-h-[230px]">
+                      <img
+                        src={d.image}
+                        alt={d.name}
+                        className="max-w-full max-h-[210px] object-contain drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)]"
+                      />
                     </div>
                     <div className="flex flex-col">
                       <span className={`self-start inline-block px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider ${d.badgeColor}`}>
