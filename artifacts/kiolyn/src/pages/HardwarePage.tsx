@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Smartphone,
@@ -83,49 +83,7 @@ const lineupTabs: { key: TabKey; label: string; Icon: typeof CreditCard }[] = [
   { key: "scanners", label: "Barcode Scanners", Icon: ScanLine },
 ];
 
-const paymentDevices = [
-  {
-    badge: "POPULAR",
-    badgeColor: "bg-[#018B8F]/10 text-[#018B8F]",
-    name: "PAX A920",
-    features: [
-      "Android POS",
-      '5.5" Touchscreen',
-      "4G / Wi-Fi / Bluetooth",
-      "Long-lasting Battery",
-      "Contactless Payments",
-    ],
-    image: paxA920Img,
-  },
-  {
-    badge: "COMING SOON",
-    badgeColor: "bg-orange-100 text-orange-600",
-    name: "PAX M11",
-    features: [
-      "Android OS",
-      "Large Touchscreen",
-      "4G / Wi-Fi / Bluetooth",
-      "Built-in Printer",
-      "Powerful & Portable",
-    ],
-    image: paxM11Img,
-  },
-  {
-    badge: "MOBILE ORDERING",
-    badgeColor: "bg-purple-100 text-purple-600",
-    name: "PAX E600 Mini",
-    features: [
-      "Android App",
-      "Accept payments on phone",
-      "QR / Tap / Card",
-      "Customer-facing Display",
-      "Lightweight & Compact",
-    ],
-    image: paxE600Img,
-  },
-];
-
-const collapsedRows: {
+type CategoryMeta = {
   key: TabKey;
   title: string;
   desc: string;
@@ -134,7 +92,21 @@ const collapsedRows: {
   Icon: typeof Monitor;
   accent: string;
   accentBg: string;
-}[] = [
+  checkColor: string;
+};
+
+const categories: CategoryMeta[] = [
+  {
+    key: "payment",
+    title: "Payment Devices",
+    desc: "Accept payments anywhere, anytime.",
+    features: ["Android POS", "Tap / Chip / Swipe", "Portable & Reliable"],
+    cta: "View compatible models",
+    Icon: CreditCard,
+    accent: "text-[#018B8F]",
+    accentBg: "bg-[#018B8F]/10 text-[#018B8F]",
+    checkColor: "text-[#018B8F]",
+  },
   {
     key: "pos",
     title: "POS Terminals",
@@ -148,6 +120,7 @@ const collapsedRows: {
     Icon: Monitor,
     accent: "text-emerald-600",
     accentBg: "bg-emerald-100 text-emerald-600",
+    checkColor: "text-emerald-500",
   },
   {
     key: "printers",
@@ -163,6 +136,7 @@ const collapsedRows: {
     Icon: Printer,
     accent: "text-orange-600",
     accentBg: "bg-orange-100 text-orange-600",
+    checkColor: "text-orange-500",
   },
   {
     key: "drawers",
@@ -177,6 +151,7 @@ const collapsedRows: {
     Icon: Archive,
     accent: "text-purple-600",
     accentBg: "bg-purple-100 text-purple-600",
+    checkColor: "text-purple-500",
   },
   {
     key: "scanners",
@@ -191,14 +166,103 @@ const collapsedRows: {
     Icon: ScanLine,
     accent: "text-blue-600",
     accentBg: "bg-blue-100 text-blue-600",
+    checkColor: "text-blue-500",
   },
 ];
 
-const collapsedImages: Partial<Record<TabKey, string>> = {
-  pos: posTerminalImg,
-  printers: receiptPrinterImg,
-  drawers: cashDrawerImg,
-  scanners: barcodeScannerImg,
+type Product = { name: string; image: string; features: string[] };
+
+const categoryProducts: Record<TabKey, Product[]> = {
+  payment: [
+    {
+      name: "PAX A920",
+      image: paxA920Img,
+      features: ["Android POS", '5.5" Touchscreen', "4G / Wi-Fi / Bluetooth", "Contactless Payments"],
+    },
+    {
+      name: "PAX M11",
+      image: paxM11Img,
+      features: ["Android OS", "Large Touchscreen", "4G / Wi-Fi / BT", "Built-in Printer"],
+    },
+    {
+      name: "PAX E600 Mini",
+      image: paxE600Img,
+      features: ["Android App", "QR / Tap / Card", "Customer-facing Display", "Lightweight"],
+    },
+  ],
+  pos: [
+    {
+      name: 'Standard POS 15"',
+      image: posTerminalImg,
+      features: ["Windows 11 Ready", "Intel Processor", "Capacitive Touchscreen", "Multiple Ports"],
+    },
+    {
+      name: 'Compact POS 12"',
+      image: posTerminalImg,
+      features: ["Windows 11 Ready", "Space-saving Design", "Fast Performance", "Plug & Play"],
+    },
+    {
+      name: 'Pro POS 17"',
+      image: posTerminalImg,
+      features: ["Windows 11 Ready", "High-end Specs", "Large Touchscreen", "Built for Volume"],
+    },
+  ],
+  printers: [
+    {
+      name: "PRP 300L",
+      image: receiptPrinterImg,
+      features: ["80mm Thermal Printer", "Up to 300mm/s Print Speed", "Auto Cutter", "ESC/POS Compatible"],
+    },
+    {
+      name: "PRP 500",
+      image: receiptPrinterImg,
+      features: ["80mm Thermal Printer", "Up to 250mm/s Print Speed", "Auto Cutter", "ESC/POS Compatible"],
+    },
+    {
+      name: "Star SP700",
+      image: receiptPrinterImg,
+      features: ["9-pin Impact Printer", "Up to 8.9 lines/sec", "Kitchen & Bar Ready", "USB / Ethernet / Bluetooth"],
+    },
+    {
+      name: "Epson TM-U220",
+      image: receiptPrinterImg,
+      features: ["9-pin Impact Printer", "Multi-part Receipt Support", "Reliable Kitchen Printing", "ESC/POS Compatible"],
+    },
+  ],
+  drawers: [
+    {
+      name: "Standard Cash Drawer",
+      image: cashDrawerImg,
+      features: ["5 Bill / 8 Coin Slots", "Heavy-duty Steel", "Plug to Printer", "Manual Key Lock"],
+    },
+    {
+      name: "Compact Cash Drawer",
+      image: cashDrawerImg,
+      features: ["4 Bill / 5 Coin Slots", "Space-saving", "Plug to Printer", "Manual Key Lock"],
+    },
+    {
+      name: "Heavy Duty Drawer",
+      image: cashDrawerImg,
+      features: ["High-Volume Use", "Reinforced Build", "Plug to Printer", "Multi-level Security"],
+    },
+  ],
+  scanners: [
+    {
+      name: "Wired 1D Scanner",
+      image: barcodeScannerImg,
+      features: ["1D Barcode Support", "USB Plug & Play", "Fast Scan Rate", "Keystroke Output"],
+    },
+    {
+      name: "Wired 2D Scanner",
+      image: barcodeScannerImg,
+      features: ["1D / 2D / QR Support", "USB Plug & Play", "Omnidirectional", "Keystroke Output"],
+    },
+    {
+      name: "Hands-free Scanner",
+      image: barcodeScannerImg,
+      features: ["1D / 2D Support", "Stand Included", "Auto-trigger", "Keystroke Output"],
+    },
+  ],
 };
 
 export default function HardwarePage() {
@@ -478,104 +542,25 @@ export default function HardwarePage() {
             </div>
           </div>
 
-          {/* Expanded panel (active category) */}
-          {activeTab === "payment" ? (
-            <ExpandedPanel
-              title="Payment Devices"
-              desc="Accept payments anywhere, anytime."
-              features={["Android POS", "Tap / Chip / Swipe", "Portable & Reliable"]}
-              Icon={CreditCard}
-              accent="text-[#018B8F]"
-              accentBg="bg-[#018B8F]/10 text-[#018B8F]"
-              cta="View compatible models"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
-                {paymentDevices.map((d) => (
-                  <motion.div
-                    key={d.name}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="bg-white rounded-[22px] border border-slate-200/80 shadow-[0_16px_44px_-22px_rgba(15,23,42,0.18)] p-6 grid grid-cols-[0.9fr_1.1fr] gap-5"
-                  >
-                    <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-2xl p-3 min-h-[230px]">
-                      <img
-                        src={d.image}
-                        alt={d.name}
-                        className="max-w-full max-h-[210px] object-contain drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)]"
-                      />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className={`self-start inline-block px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider ${d.badgeColor}`}>
-                        {d.badge}
-                      </span>
-                      <h4
-                        className="mt-2 text-xl font-bold text-[#1a1a2e]"
-                        style={{ fontFamily: "'DM Sans', sans-serif" }}
-                      >
-                        {d.name}
-                      </h4>
-                      <ul className="mt-2.5 space-y-1.5">
-                        {d.features.map((f) => (
-                          <li key={f} className="flex items-start gap-1.5 text-[12.5px] text-slate-600">
-                            <Check size={13} className="text-[#018B8F] mt-0.5 shrink-0" strokeWidth={2.6} />
-                            <span>{f}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <a
-                        href="/#contact"
-                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#018B8F] hover:gap-1.5 transition-all"
-                      >
-                        View details <ArrowRight size={12} />
-                      </a>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </ExpandedPanel>
-          ) : (
-            (() => {
-              const row = collapsedRows.find((r) => r.key === activeTab)!;
-              const img = collapsedImages[row.key];
+          {/* Stacked accordion: all categories in order, active expands inline */}
+          <div className="bg-white rounded-[22px] border border-slate-200/80 shadow-[0_14px_44px_-22px_rgba(15,23,42,0.10)] divide-y divide-slate-100 overflow-hidden">
+            {categories.map((cat) => {
+              const Icon = cat.Icon;
+              const isActive = activeTab === cat.key;
+              const products = categoryProducts[cat.key];
+              const colsClass =
+                products.length >= 4
+                  ? "md:grid-cols-2 lg:grid-cols-4"
+                  : "md:grid-cols-2 lg:grid-cols-3";
               return (
-                <ExpandedPanel
-                  title={row.title}
-                  desc={row.desc}
-                  features={row.features.slice(0, 3)}
-                  Icon={row.Icon}
-                  accent={row.accent}
-                  accentBg={row.accentBg}
-                  cta={row.cta}
-                >
-                  {img && (
-                    <div className="mt-6 flex justify-center">
-                      <img
-                        src={img}
-                        alt={row.title}
-                        className="max-h-[240px] w-auto object-contain drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)]"
-                      />
-                    </div>
-                  )}
-                </ExpandedPanel>
-              );
-            })()
-          )}
-
-          {/* Collapsed rows for non-active categories */}
-          <div className="mt-4 bg-white rounded-[22px] border border-slate-200/80 shadow-[0_14px_44px_-22px_rgba(15,23,42,0.10)] divide-y divide-slate-100 overflow-hidden">
-            {collapsedRows
-              .filter((r) => r.key !== activeTab)
-              .map((row) => {
-                const Icon = row.Icon;
-                return (
+                <div key={cat.key}>
+                  {/* Row header (always visible, click to toggle/expand) */}
                   <button
-                    key={row.key}
-                    onClick={() => setActiveTab(row.key)}
+                    onClick={() => setActiveTab(cat.key)}
                     className="w-full text-left grid grid-cols-1 md:grid-cols-[1.1fr_2fr_1fr_auto] items-center gap-4 md:gap-6 px-5 md:px-7 py-5 hover:bg-slate-50/60 transition-colors"
                   >
                     <div className="flex items-start gap-3">
-                      <div className={`shrink-0 w-10 h-10 rounded-xl ${row.accentBg} flex items-center justify-center`}>
+                      <div className={`shrink-0 w-10 h-10 rounded-xl ${cat.accentBg} flex items-center justify-center`}>
                         <Icon size={20} strokeWidth={1.8} />
                       </div>
                       <div className="min-w-0">
@@ -583,26 +568,51 @@ export default function HardwarePage() {
                           className="text-[15px] font-bold text-[#1a1a2e]"
                           style={{ fontFamily: "'DM Sans', sans-serif" }}
                         >
-                          {row.title}
+                          {cat.title}
                         </div>
-                        <p className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">{row.desc}</p>
+                        <p className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">{cat.desc}</p>
                       </div>
                     </div>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5">
-                      {row.features.map((f) => (
+                      {cat.features.map((f) => (
                         <li key={f} className="flex items-start gap-1.5 text-[12.5px] text-slate-600">
-                          <Check size={13} className="text-emerald-500 mt-0.5 shrink-0" strokeWidth={2.6} />
+                          <Check size={13} className={`${cat.checkColor} mt-0.5 shrink-0`} strokeWidth={2.6} />
                           <span>{f}</span>
                         </li>
                       ))}
                     </ul>
-                    <span className={`hidden md:inline-flex items-center gap-1 text-xs font-semibold ${row.accent}`}>
-                      {row.cta} <ArrowRight size={12} />
+                    <span className={`hidden md:inline-flex items-center gap-1 text-xs font-semibold ${cat.accent}`}>
+                      {cat.cta} <ArrowRight size={12} />
                     </span>
-                    <ChevronDown size={18} className={`justify-self-end ${row.accent}`} />
+                    {isActive ? (
+                      <ChevronUp size={18} className={`justify-self-end ${cat.accent}`} />
+                    ) : (
+                      <ChevronDown size={18} className={`justify-self-end ${cat.accent}`} />
+                    )}
                   </button>
-                );
-              })}
+
+                  {/* Expanded product cards */}
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        key="content"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden bg-slate-50/40"
+                      >
+                        <div className={`px-5 md:px-7 py-6 grid grid-cols-1 sm:grid-cols-2 ${colsClass} gap-4 md:gap-5`}>
+                          {products.map((p) => (
+                            <ProductCard key={p.name} product={p} accent={cat.accent} checkColor={cat.checkColor} />
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -612,61 +622,46 @@ export default function HardwarePage() {
   );
 }
 
-function ExpandedPanel({
-  title,
-  desc,
-  features,
-  Icon,
+function ProductCard({
+  product,
   accent,
-  accentBg,
-  cta,
-  children,
+  checkColor,
 }: {
-  title: string;
-  desc: string;
-  features: string[];
-  Icon: typeof Monitor;
+  product: Product;
   accent: string;
-  accentBg: string;
-  cta: string;
-  children?: React.ReactNode;
+  checkColor: string;
 }) {
   return (
-    <div className="bg-white rounded-[22px] border border-slate-200/80 shadow-[0_16px_44px_-22px_rgba(15,23,42,0.10)] p-6 md:p-7">
-      <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1.4fr_auto] gap-5 md:gap-6 items-center">
-        <div className="flex items-start gap-3">
-          <div className={`shrink-0 w-11 h-11 rounded-xl ${accentBg} flex items-center justify-center`}>
-            <Icon size={22} strokeWidth={1.8} />
-          </div>
-          <div className="min-w-0">
-            <div
-              className="text-[16px] font-bold text-[#1a1a2e]"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
-            >
-              {title}
-            </div>
-            <p className="text-[13px] text-slate-500 mt-0.5 leading-snug">{desc}</p>
-          </div>
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 flex flex-col">
+      <div
+        className="text-center text-[15px] font-bold text-[#1a1a2e]"
+        style={{ fontFamily: "'DM Sans', sans-serif" }}
+      >
+        {product.name}
+      </div>
+      <div className="mt-3 grid grid-cols-[1fr_1.1fr] gap-3 items-center flex-1">
+        <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-2 min-h-[120px]">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="max-w-full max-h-[110px] object-contain"
+          />
         </div>
-        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-1.5">
-          {features.map((f) => (
-            <li key={f} className="flex items-start gap-1.5 text-[13px] text-slate-700">
-              <Check size={13} className="text-[#018B8F] mt-0.5 shrink-0" strokeWidth={2.6} />
+        <ul className="space-y-1.5">
+          {product.features.map((f) => (
+            <li key={f} className="flex items-start gap-1.5 text-[11.5px] text-slate-600 leading-snug">
+              <Check size={12} className={`${checkColor} mt-0.5 shrink-0`} strokeWidth={2.6} />
               <span>{f}</span>
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3 md:justify-end">
-          <a
-            href="/#contact"
-            className={`inline-flex items-center gap-1 text-sm font-semibold ${accent} hover:gap-1.5 transition-all`}
-          >
-            {cta} <ArrowRight size={14} />
-          </a>
-          <ChevronUp size={18} className={accent} />
-        </div>
       </div>
-      {children}
+      <a
+        href="/#contact"
+        className={`mt-3 inline-flex items-center gap-1 text-xs font-semibold ${accent} hover:gap-1.5 transition-all`}
+      >
+        View details <ArrowRight size={12} />
+      </a>
     </div>
   );
 }
