@@ -1,0 +1,254 @@
+Add a new section directly below the current Hardware overview/cards section.
+
+Section name:
+Hardware Details / Explore Our Hardware Lineup
+
+Goal:
+Create a detailed hardware lineup section that matches the provided reference image as closely as possible.
+
+---
+
+## 1. Section placement
+
+Place this new section immediately below the existing hardware product cards and benefits strip.
+
+Do not remove the current hardware section.
+
+---
+
+## 2. Header
+
+Top center badge:
+HARDWARE DETAILS
+
+Main heading:
+Explore Our Hardware Lineup
+
+Subtitle:
+Find the right devices for your business needs.
+
+Style:
+- Center aligned
+- Large bold heading
+- Light teal pill badge above
+- Clean premium SaaS style
+
+---
+
+## 3. Category tabs
+
+Below heading, add a horizontal tab bar with 5 categories:
+
+1. Payment Devices
+2. POS Terminals
+3. Receipt Printers
+4. Cash Drawers
+5. Barcode Scanners
+
+Each tab should include:
+- line icon
+- label
+- active underline
+- active tab in teal
+
+Style:
+- White rounded container
+- Soft shadow
+- Even spacing across full width
+- Active tab has teal icon/text and teal underline
+
+---
+
+## 4. Expanded Payment Devices panel
+
+Default active tab:
+Payment Devices
+
+Create a large white rounded panel.
+
+Top row of the panel:
+Left:
+- Icon badge
+- Title: Payment Devices
+- Description: Accept payments anywhere, anytime.
+
+Middle:
+Feature checklist:
+- Android POS
+- Tap / Chip / Swipe
+- Portable & Reliable
+
+Right:
+CTA:
+View compatible models →
+
+Accordion arrow icon on far right.
+
+---
+
+## 5. Product cards inside Payment Devices
+
+Inside the expanded Payment Devices panel, show 3 product cards in one row.
+
+Card 1:
+Badge:
+POPULAR
+
+Product:
+PAX A920
+
+Features:
+- Android POS
+- 5.5" Touchscreen
+- 4G / Wi-Fi / Bluetooth
+- Long-lasting Battery
+- Contactless Payments
+
+CTA:
+View details →
+
+Image:
+White PAX A920 payment terminal
+
+---
+
+Card 2:
+Badge:
+COMING SOON
+
+Product:
+PAX M11
+
+Features:
+- Android OS
+- Large Touchscreen
+- 4G / Wi-Fi / Bluetooth
+- Built-in Printer
+- Powerful & Portable
+
+CTA:
+View details →
+
+Image:
+Black payment terminal / handheld device
+
+---
+
+Card 3:
+Badge:
+MOBILE ORDERING
+
+Product:
+PAX E600 Mini
+
+Features:
+- Android App
+- Accept payments on phone
+- QR / Tap / Card
+- Customer-facing Display
+- Lightweight & Compact
+
+CTA:
+View details →
+
+Image:
+White mobile ordering device
+
+---
+
+## 6. Collapsed category rows
+
+Below the expanded Payment Devices panel, add collapsed rows for:
+
+### POS Terminals
+Description:
+Reliable terminals for every business environment.
+
+Feature bullets:
+- Compatible with Windows 11
+- Multiple screen sizes available
+- Powerful performance for retail & hospitality
+
+CTA:
+View compatible models →
+
+Accent color:
+Green
+
+---
+
+### Receipt Printers
+Description:
+Fast, reliable printing for every transaction.
+
+Feature bullets:
+- ESC/POS compatible
+- Fast, high-quality printing
+- Recommended: PRP xxx
+
+CTA:
+View all printer models →
+
+Accent color:
+Orange
+
+---
+
+### Cash Drawers
+Description:
+Keep your cash secure and organized.
+
+Feature bullets:
+- Works with any cash drawer
+- Multiple sizes available
+- Easy to connect (plug to printer)
+
+CTA:
+View sizes & models →
+
+Accent color:
+Purple
+
+---
+
+### Barcode Scanners
+Description:
+Accurate scanning for faster checkout and inventory.
+
+Feature bullets:
+- Generate keystrokes
+- 1D / 2D scanning
+- USB / Wired connection
+
+CTA:
+View scanner models →
+
+Accent color:
+Blue
+
+---
+
+## 7. Layout and visual style
+
+Use:
+- Light blue/white page background
+- White cards
+- Rounded corners 22–28px
+- Subtle borders
+- Soft shadows
+- Teal accent color
+- Check icons for feature lists
+- Large product images
+- Clean spacing
+
+Suggested section container:
+```css
+.hardware-lineup-section {
+  padding: 96px 64px;
+  background: linear-gradient(180deg, #f7fbfb 0%, #ffffff 100%);
+}
+
+.hardware-lineup-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+}
