@@ -346,25 +346,6 @@ export default function HardwarePage() {
               >
                 Reliable, modern, and purpose-built devices that elevate every transaction.
               </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.25 }}
-                className="mt-7 flex flex-wrap justify-center lg:justify-start gap-3"
-              >
-                <a
-                  href="#products"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#018B8F] text-white text-sm font-medium hover:bg-[#017a7d] transition-colors"
-                >
-                  Explore Hardware <ArrowRight size={16} />
-                </a>
-                <a
-                  href="/#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1a1a2e] text-sm font-medium border border-slate-200 hover:border-[#018B8F]/40 transition-colors"
-                >
-                  Request a Demo
-                </a>
-              </motion.div>
             </div>
 
             {/* Right: hero visual */}
