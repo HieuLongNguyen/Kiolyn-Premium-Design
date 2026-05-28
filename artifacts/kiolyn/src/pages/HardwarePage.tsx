@@ -174,7 +174,13 @@ const categories: CategoryMeta[] = [
   },
 ];
 
-type Product = { name: string; image: string; features: string[] };
+type Product = {
+  name: string;
+  image: string;
+  features: string[];
+  subtitle?: string;
+  specs?: { label: string; value: string }[];
+};
 
 const categoryProducts: Record<TabKey, Product[]> = {
   payment: [
@@ -235,19 +241,32 @@ const categoryProducts: Record<TabKey, Product[]> = {
   ],
   drawers: [
     {
-      name: "Standard Cash Drawer",
+      name: "PCD-428",
+      subtitle: "Slide Open Cash Drawer",
       image: cashDrawerImg,
-      features: ["5 Bill / 8 Coin Slots", "Heavy-duty Steel", "Plug to Printer", "Manual Key Lock"],
-    },
-    {
-      name: "Compact Cash Drawer",
-      image: cashDrawerImg,
-      features: ["4 Bill / 5 Coin Slots", "Space-saving", "Plug to Printer", "Manual Key Lock"],
-    },
-    {
-      name: "Heavy Duty Drawer",
-      image: cashDrawerImg,
-      features: ["High-Volume Use", "Reinforced Build", "Plug to Printer", "Multi-level Security"],
+      features: [
+        "4 or 5 Bill, 8 Coin Compartments",
+        "1 Media Slot",
+        "Electronic Open, Manual Lock / Unlock",
+        "Open / Lock Status",
+        "RJ-12 Interface",
+        "RS-232 DB9 / USB Type-A by Converter (optional)",
+        "Steel Body, ABS Tray",
+      ],
+      specs: [
+        { label: "Opening Type", value: "Slide Open" },
+        { label: "Bill / Coin Compartments", value: "4 or 5 Bill, 8 Coin" },
+        { label: "Media Slot", value: "1" },
+        { label: "Lock", value: "Electronic Open, Manual Lock / Unlock" },
+        { label: "Key Lock", value: "Open / Lock" },
+        { label: "Status Detection", value: "Yes" },
+        { label: "Interface", value: "RJ-12" },
+        { label: "Optional Interface", value: "RS-232 DB9 / USB Type-A by Converter" },
+        { label: "Material", value: "Body: Steel, Tray: ABS" },
+        { label: "Net Weight", value: "8.3 kg" },
+        { label: "Gross Weight", value: "7.2 kg" },
+        { label: "Dimensions (W x D x H)", value: "410 x 420 x 100 mm" },
+      ],
     },
   ],
   scanners: [
@@ -635,6 +654,57 @@ function ProductCard({
   accent: string;
   checkColor: string;
 }) {
+  void accent;
+  if (product.specs && product.specs.length > 0) {
+    return (
+      <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr_1.2fr] gap-5 md:gap-7 items-start">
+          {/* Image */}
+          <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-4 min-h-[220px]">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="max-w-full max-h-[280px] object-contain"
+            />
+          </div>
+          {/* Name + subtitle + features */}
+          <div>
+            <div
+              className="text-[20px] font-bold text-[#1a1a2e]"
+              style={{ fontFamily: "'DM Sans', sans-serif" }}
+            >
+              {product.name}
+            </div>
+            {product.subtitle && (
+              <p className="text-[13px] text-slate-500 mt-1">{product.subtitle}</p>
+            )}
+            <ul className="mt-4 space-y-2">
+              {product.features.map((f) => (
+                <li key={f} className="flex items-start gap-2 text-[13px] text-slate-700 leading-snug">
+                  <Check size={14} className={`${checkColor} mt-0.5 shrink-0`} strokeWidth={2.6} />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Spec table */}
+          <div className="rounded-xl border border-slate-200 overflow-hidden">
+            <table className="w-full text-[12.5px]">
+              <tbody>
+                {product.specs.map((s, i) => (
+                  <tr key={s.label} className={i % 2 === 0 ? "bg-slate-50" : "bg-white"}>
+                    <td className="px-3 py-2 text-slate-500 align-top w-[45%]">{s.label}</td>
+                    <td className="px-3 py-2 text-slate-800">{s.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 flex flex-col">
       <div
