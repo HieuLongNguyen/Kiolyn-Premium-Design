@@ -638,12 +638,12 @@ export default function HardwarePage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-7 py-7 flex-1">
                   {kit.items.map((it) => (
                     <div key={it.label} className="flex flex-col items-center text-center">
-                      <div className="h-[120px] w-full flex items-center justify-center">
+                      <div className="h-[130px] w-full flex items-center justify-center">
                         <img
                           src={it.img}
                           alt={it.label}
                           loading="lazy"
-                          className="max-h-[110px] max-w-full object-contain"
+                          className="h-full w-full object-contain scale-[1.15]"
                         />
                       </div>
                       <div
