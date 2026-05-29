@@ -221,17 +221,17 @@ const categoryProducts: Record<TabKey, Product[]> = {
     {
       name: "PRP 300L",
       image: printerPrp300lImg,
-      features: ["80mm Thermal Printer", "300mm/s Print Speed", "Auto Cutter", "ESC/POS Compatible"],
+      features: ["80mm", "300mm/s", "Auto Cutter", "ESC/POS Compatible"],
     },
     {
       name: "PRP 500",
       image: printerPrp500Img,
-      features: ["80mm Thermal Printer", "250mm/s Print Speed", "Auto Cutter", "ESC/POS Compatible"],
+      features: ["80mm", "250mm/s", "Auto Cutter", "ESC/POS Compatible"],
     },
     {
       name: "Star SP700",
       image: printerStarSp700Img,
-      features: ["8.9 lines/sec", "Kitchen & Bar Ready", "USB / Ethernet / Bluetooth"],
+      features: ["8.9 lines/sec", "Kitchen & Bar Ready", "USB, Ethernet, Bluetooth"],
     },
     {
       name: "Epson TM-U220",
