@@ -579,7 +579,7 @@ export default function HardwarePage() {
               className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1a1a2e] uppercase"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
-              Complete POS Hardware Kits
+              POS Hardware Kits
             </h2>
             <p className="mt-3 text-slate-600 max-w-xl mx-auto">
               Everything you need to run your business, right out of the box.
