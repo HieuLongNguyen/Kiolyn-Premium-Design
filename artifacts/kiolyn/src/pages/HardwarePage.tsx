@@ -694,12 +694,12 @@ function ProductCard({
       >
         {product.name}
       </div>
-      <div className="mt-3 grid grid-cols-[1fr_1.1fr] gap-3 items-center flex-1">
-        <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-2 min-h-[120px]">
+      <div className="mt-3 grid grid-cols-[1.3fr_1fr] gap-3 items-center flex-1">
+        <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-2 min-h-[160px]">
           <img
             src={product.image}
             alt={product.name}
-            className="max-w-full max-h-[110px] object-contain"
+            className="max-w-full max-h-[150px] object-contain"
           />
         </div>
         <ul className="space-y-1.5">
