@@ -324,7 +324,7 @@ export default function HardwarePage() {
           </svg>
         </div>
 
-        <div className="relative container mx-auto px-6 md:px-12">
+        <div className="relative w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left: heading */}
             <div className="text-center lg:text-left order-2 lg:order-1">
