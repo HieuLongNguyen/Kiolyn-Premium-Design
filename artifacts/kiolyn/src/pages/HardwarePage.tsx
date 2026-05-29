@@ -4,7 +4,6 @@ import { Footer } from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  Smartphone,
   ShieldCheck,
   Plug,
   Layers,
@@ -39,6 +38,7 @@ import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
 import kitMiniPcImg from "@assets/kit_mini_pc_nb.png";
 import kitCustomerDisplayImg from "@assets/kit_customer_display_nb.png";
 import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
+import heroPaxImg from "@assets/image_1780051826225.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -364,56 +364,11 @@ export default function HardwarePage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="relative order-1 lg:order-2 flex justify-center lg:justify-end"
             >
-              {/* Teal glow */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-[320px] h-[320px] md:w-[420px] md:h-[420px] rounded-full bg-[#018B8F]/15 blur-3xl" />
-              </div>
-
-              {/* Device illustration */}
-              <div className="relative">
-                <div className="w-[230px] h-[360px] md:w-[270px] md:h-[420px] rounded-[36px] bg-gradient-to-br from-[#1a1a2e] to-[#0f1424] shadow-[0_30px_60px_-20px_rgba(1,139,143,0.45)] p-3">
-                  <div className="w-full h-full rounded-[28px] bg-gradient-to-br from-[#018B8F] via-[#02a0a4] to-[#017a7d] flex flex-col items-center justify-center text-white p-6">
-                    <Smartphone size={48} className="mb-4 opacity-90" />
-                    <div className="text-[11px] uppercase tracking-[0.2em] opacity-80 mb-1">Kiolyn</div>
-                    <div className="text-2xl font-bold mb-6" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                      A920Pro
-                    </div>
-                    <div className="w-full bg-white/15 rounded-xl p-3 backdrop-blur-sm">
-                      <div className="text-[10px] uppercase tracking-wider opacity-75">Total</div>
-                      <div className="text-xl font-semibold">$248.50</div>
-                    </div>
-                    <div className="mt-3 grid grid-cols-3 gap-1.5 w-full">
-                      {Array.from({ length: 9 }).map((_, i) => (
-                        <div key={i} className="aspect-square bg-white/12 rounded-md" />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating product card */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="hidden sm:block absolute -left-10 md:-left-20 bottom-10 w-[230px] bg-white rounded-2xl border border-slate-200/80 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.25)] p-4"
-                >
-                  <div className="text-sm font-bold text-[#1a1a2e]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                    Kiolyn A920Pro
-                  </div>
-                  <div className="text-[11px] text-[#018B8F] font-semibold uppercase tracking-wider mt-0.5">
-                    Smart Android POS
-                  </div>
-                  <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                    All-in-one performance for any business.
-                  </p>
-                  <a
-                    href="#products"
-                    className="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[#018B8F] hover:gap-1.5 transition-all"
-                  >
-                    View details <ArrowRight size={12} />
-                  </a>
-                </motion.div>
-              </div>
+              <img
+                src={heroPaxImg}
+                alt="Kiolyn PAX A920 Smart Android POS"
+                className="relative w-full max-w-[560px] h-auto object-contain"
+              />
             </motion.div>
           </div>
         </div>
