@@ -460,12 +460,6 @@ export default function HardwarePage() {
                     {p.title}
                   </h3>
                   <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{p.desc}</p>
-                  <a
-                    href="/#contact"
-                    className={`inline-flex items-center gap-1 mt-3 text-xs font-semibold ${p.accent} hover:gap-1.5 transition-all`}
-                  >
-                    View details <ArrowRight size={12} />
-                  </a>
                 </div>
               </motion.div>
             ))}
