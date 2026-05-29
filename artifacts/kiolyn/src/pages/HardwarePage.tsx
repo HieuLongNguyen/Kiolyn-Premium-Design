@@ -280,16 +280,6 @@ const categoryProducts: Record<TabKey, Product[]> = {
   ],
   scanners: [
     {
-      name: "Wired 1D Scanner",
-      image: barcodeScannerImg,
-      features: ["1D Barcode Support", "USB Plug & Play", "Fast Scan Rate", "Keystroke Output"],
-    },
-    {
-      name: "Wired 2D Scanner",
-      image: barcodeScannerImg,
-      features: ["1D / 2D / QR Support", "USB Plug & Play", "Omnidirectional", "Keystroke Output"],
-    },
-    {
       name: "Hands-free Scanner",
       image: barcodeScannerImg,
       features: ["1D / 2D Support", "Stand Included", "Auto-trigger", "Keystroke Output"],
