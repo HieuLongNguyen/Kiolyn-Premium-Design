@@ -496,9 +496,13 @@ export default function HardwarePage() {
             </div>
           </div>
 
-          {/* Stacked accordion: all categories in order, active expands inline */}
+          {/* Stacked accordion: active category surfaces to the top, then the rest */}
           <div className="bg-white rounded-[22px] border border-slate-200/80 shadow-[0_14px_44px_-22px_rgba(15,23,42,0.10)] divide-y divide-slate-100 overflow-hidden">
-            {categories.map((cat) => {
+            {[...categories].sort((a, b) => {
+              if (a.key === activeTab) return -1;
+              if (b.key === activeTab) return 1;
+              return 0;
+            }).map((cat) => {
               const Icon = cat.Icon;
               const isActive = activeTab === cat.key;
               const products = categoryProducts[cat.key];
