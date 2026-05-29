@@ -699,7 +699,7 @@ const kits = [
     tag: "KIT 2",
     name: "ADVANCED KIT",
     subtitle: "High Performance for Growing Businesses",
-    pill: "PREMIUM CHOICE",
+    pill: "PREMIUM",
     PillIcon: Crown,
     badgeColor: "#2563eb",
     accentText: "#2563eb",
