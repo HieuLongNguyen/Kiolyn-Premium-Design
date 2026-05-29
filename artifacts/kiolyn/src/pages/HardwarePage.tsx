@@ -364,10 +364,12 @@ export default function HardwarePage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="relative order-1 lg:order-2 flex justify-center lg:justify-end"
             >
-              <img
+              <motion.img
                 src={heroPaxImg}
                 alt="Kiolyn PAX A920 Smart Android POS"
-                className="relative w-full max-w-[560px] h-auto object-contain"
+                animate={{ y: [0, -18, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="relative w-full max-w-[680px] lg:max-w-[760px] h-auto object-contain drop-shadow-[0_45px_60px_rgba(1,139,143,0.28)]"
               />
             </motion.div>
           </div>
