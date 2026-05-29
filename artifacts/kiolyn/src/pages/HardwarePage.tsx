@@ -163,7 +163,6 @@ const categories: CategoryMeta[] = [
     title: "Barcode Scanners",
     desc: "Accurate scanning for faster checkout and inventory.",
     features: [
-      "Generate keystrokes",
       "1D / 2D scanning",
       "USB / Wired connection",
     ],
