@@ -21,6 +21,7 @@ import {
 import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import receiptPrinterImg from "@assets/hw_receipt_printer_nb.png";
 import cashDrawerImg from "@assets/hw_cash_drawer_nb.png";
+import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 import paxA920Img from "@assets/pax_a920_nb.png";
 import paxM11Img from "@assets/pax_m11_nb.png";
@@ -243,7 +244,7 @@ const categoryProducts: Record<TabKey, Product[]> = {
     {
       name: "PCD-428",
       subtitle: "Slide Open Cash Drawer",
-      image: cashDrawerImg,
+      image: pcd428Img,
       features: [
         "4 or 5 Bill, 8 Coin Compartments",
         "1 Media Slot",
@@ -641,7 +642,7 @@ function ProductCard({
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr_1.2fr] gap-5 md:gap-7 items-start">
           {/* Image */}
-          <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-4 min-h-[220px]">
+          <div className="lg:self-center flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-4 min-h-[220px]">
             <img
               src={product.image}
               alt={product.name}
