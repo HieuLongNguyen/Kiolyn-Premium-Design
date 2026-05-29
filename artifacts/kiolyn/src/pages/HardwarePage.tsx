@@ -38,7 +38,7 @@ import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
 import kitMiniPcImg from "@assets/kit_mini_pc_nb.png";
 import kitCustomerDisplayImg from "@assets/kit_customer_display_nb.png";
 import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
-import heroPaxImg from "@assets/image_1780051826225.png";
+import heroPaxImg from "@assets/hero_pax_a920_nobg.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
