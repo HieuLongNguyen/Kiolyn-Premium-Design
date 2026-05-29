@@ -642,7 +642,7 @@ function ProductCard({
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr_1.2fr] gap-5 md:gap-7 items-start">
           {/* Image */}
-          <div className="lg:self-center flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-4 min-h-[220px]">
+          <div className="flex items-center justify-center bg-gradient-to-b from-slate-50 to-white rounded-xl p-4 min-h-[220px]">
             <img
               src={product.image}
               alt={product.name}
