@@ -720,7 +720,6 @@ const kits = [
       { img: pcd428Img, label: "Cash Drawer", sub: "PCD-428" },
       { img: barcodeScannerImg, label: "Barcode Scanner", sub: "BS-2100" },
       { img: kitCustomerDisplayImg, label: "Customer Display", sub: "VFD-220" },
-      { img: kitMiniPcImg, label: "Mini PC", sub: "POS Box" },
       { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
     ],
     benefits: [
