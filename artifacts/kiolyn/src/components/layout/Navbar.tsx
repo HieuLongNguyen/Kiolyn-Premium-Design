@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 
 const navItems: { label: string; id: string; hasDropdown: boolean; href: string }[] = [
   { label: "Hardware", id: "hardware", hasDropdown: false, href: "/hardware" },
+  { label: "Blog", id: "blog", hasDropdown: false, href: "/blog" },
 ];
 
 export function Navbar() {

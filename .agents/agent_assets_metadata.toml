@@ -48,3 +48,27 @@ id = "JH7qPKNyZf1MEnuQX7ofz"
 uri = "file://attached_assets/kit_buzzer_nb.png"
 type = "image"
 title = "restaurant buzzer pager"
+
+[[generated]]
+id = "4IaqHxKJIx1Y39c9s7Bmn"
+uri = "file://attached_assets/blog/blog_pos_cafe.png"
+type = "image"
+title = "pos cafe counter"
+
+[[generated]]
+id = "OYoy5p2c_tv0QecUtJ_SS"
+uri = "file://attached_assets/blog/blog_owners_tablet.png"
+type = "image"
+title = "business owners tablet"
+
+[[generated]]
+id = "MHYM8qkjuRrFgUI4j_p9_"
+uri = "file://attached_assets/blog/blog_dashboard_phone.png"
+type = "image"
+title = "phone analytics dashboard"
+
+[[generated]]
+id = "PZJVYeVdErBXxKlCer4A5"
+uri = "file://attached_assets/blog/blog_hero_card.png"
+type = "image"
+title = "owner using pos hero"
