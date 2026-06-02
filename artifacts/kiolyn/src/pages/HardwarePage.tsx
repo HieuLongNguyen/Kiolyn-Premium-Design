@@ -275,7 +275,7 @@ export default function HardwarePage() {
                 transition={{ duration: 0.5, delay: 0.15 }}
                 className="mt-5 text-base md:text-lg text-slate-600 max-w-[540px] mx-auto lg:mx-0"
               >
-                Reliable, modern, and purpose-built devices that elevate every transaction.
+                Providing complete hardware solutions tailored to the way you do business.
               </motion.p>
             </div>
 
