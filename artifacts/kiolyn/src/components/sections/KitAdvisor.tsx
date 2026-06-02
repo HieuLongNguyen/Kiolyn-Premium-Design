@@ -12,6 +12,8 @@ import {
   Clock,
   Lock,
   UserCheck,
+  X,
+  Plus,
 } from "lucide-react";
 import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
@@ -21,6 +23,33 @@ import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 import kitCustomerDisplayImg from "@assets/kit_customer_display_nb.png";
+import paxA920Img from "@assets/pax_a920_nb.png";
+import paxM11Img from "@assets/pax_m11_nb.png";
+import paxE600Img from "@assets/pax_e600_nb.png";
+import printerPrp500Img from "@assets/printer_prp500_nb.png";
+import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
+
+type Item = { id: string; img: string; label: string; sub: string };
+
+const CATALOG: Item[] = [
+  { id: "pos-terminal", img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
+  { id: "pax-a920", img: paxA920Img, label: "PAX A920", sub: "Smart Terminal" },
+  { id: "pax-m11", img: paxM11Img, label: "PAX M11", sub: "Android POS Tablet" },
+  { id: "pax-e600", img: paxE600Img, label: "PAX E600 Mini", sub: "Mobile POS" },
+  { id: "printer-prp300l", img: printerPrp300lImg, label: "Receipt Printer", sub: "PRP 300L" },
+  { id: "printer-prp500", img: printerPrp500Img, label: "Receipt Printer", sub: "PRP 500" },
+  { id: "printer-star-sp700", img: printerStarSp700Img, label: "Receipt Printer", sub: "Star SP700" },
+  { id: "printer-epson", img: printerEpsonTmu220Img, label: "Kitchen Printer", sub: "Epson TM-U220" },
+  { id: "cash-drawer", img: pcd428Img, label: "Cash Drawer", sub: "PCD-428" },
+  { id: "barcode-scanner", img: barcodeScannerImg, label: "Barcode Scanner", sub: "BS-2100" },
+  { id: "customer-display", img: kitCustomerDisplayImg, label: "Customer Display", sub: "VFD-220" },
+  { id: "buzzer", img: kitBuzzerImg, label: "Buzzer", sub: "Guest Pager" },
+  { id: "paper-roll", img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
+];
+
+const CATALOG_BY_ID: Record<string, Item> = Object.fromEntries(
+  CATALOG.map((it) => [it.id, it])
+);
 
 type KitId = "standard" | "advanced";
 
@@ -29,7 +58,7 @@ type KitInfo = {
   name: string;
   tagline: string;
   why: string[];
-  items: { img: string; label: string; sub: string }[];
+  items: string[];
 };
 
 const KITS: Record<KitId, KitInfo> = {
@@ -44,12 +73,7 @@ const KITS: Record<KitId, KitInfo> = {
       "Cost-effective and easy to set up",
       "Includes everything you need to get started",
     ],
-    items: [
-      { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
-      { img: printerPrp300lImg, label: "Receipt Printer", sub: "PRP 300L" },
-      { img: kitBuzzerImg, label: "Buzzer", sub: "Guest Pager" },
-      { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
-    ],
+    items: ["pos-terminal", "printer-prp300l", "buzzer", "paper-roll"],
   },
   advanced: {
     id: "advanced",
@@ -63,12 +87,12 @@ const KITS: Record<KitId, KitInfo> = {
       "Scalable foundation as your business grows",
     ],
     items: [
-      { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
-      { img: printerStarSp700Img, label: "Receipt Printer", sub: "Star SP700" },
-      { img: pcd428Img, label: "Cash Drawer", sub: "PCD-428" },
-      { img: barcodeScannerImg, label: "Barcode Scanner", sub: "BS-2100" },
-      { img: kitCustomerDisplayImg, label: "Customer Display", sub: "VFD-220" },
-      { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
+      "pos-terminal",
+      "printer-star-sp700",
+      "cash-drawer",
+      "barcode-scanner",
+      "customer-display",
+      "paper-roll",
     ],
   },
 };
@@ -168,12 +192,29 @@ type Answer = { label: string; score: number };
 export function KitAdvisor() {
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [input, setInput] = useState("");
+  const [customIds, setCustomIds] = useState<string[] | null>(null);
+  const [customizing, setCustomizing] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const step = answers.length;
   const completed = step >= QUESTIONS.length;
   const score = answers.reduce((sum, a) => sum + a.score, 0);
   const recommended: KitInfo = score >= ADVANCED_THRESHOLD ? KITS.advanced : KITS.standard;
+
+  const displayedIds = customIds ?? recommended.items;
+  const displayedItems = displayedIds
+    .map((id) => CATALOG_BY_ID[id])
+    .filter((it): it is Item => Boolean(it));
+
+  const toggleCustomize = () => setCustomizing((c) => !c);
+  const resetToRecommended = () => setCustomIds(null);
+  const removeItem = (id: string) =>
+    setCustomIds((prev) => (prev ?? recommended.items).filter((x) => x !== id));
+  const toggleItem = (id: string) =>
+    setCustomIds((prev) => {
+      const base = prev ?? recommended.items;
+      return base.includes(id) ? base.filter((x) => x !== id) : [...base, id];
+    });
 
   const progress = Math.round((Math.min(step, QUESTIONS.length) / QUESTIONS.length) * 100);
 
@@ -217,6 +258,8 @@ export function KitAdvisor() {
   const handleReset = () => {
     setAnswers([]);
     setInput("");
+    setCustomIds(null);
+    setCustomizing(false);
   };
 
   const currentQuestion = completed ? null : QUESTIONS[step];
@@ -380,9 +423,9 @@ export function KitAdvisor() {
                 </span>
               </div>
               <div className="hidden sm:flex items-center gap-1 shrink-0 pt-1">
-                {recommended.items.slice(0, 4).map((it) => (
+                {displayedItems.slice(0, 4).map((it) => (
                   <img
-                    key={it.label}
+                    key={it.id}
                     src={it.img}
                     alt={it.label}
                     className="h-16 w-16 object-contain"
@@ -417,25 +460,104 @@ export function KitAdvisor() {
                   className="text-[13px] font-bold text-[#1a1a2e]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  Included Hardware
+                  {customizing ? "Customize Your Hardware" : "Included Hardware"}
                 </span>
                 <span className="text-[11px] font-semibold text-slate-400">
-                  {recommended.items.length} Items
+                  {displayedItems.length} Items
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-4">
-                {recommended.items.map((it) => (
-                  <div key={it.label} className="flex flex-col items-center text-center">
-                    <div className="h-[72px] w-full flex items-center justify-center">
-                      <img src={it.img} alt={it.label} className="h-full w-full object-contain scale-[1.1]" />
+
+              {displayedItems.length > 0 ? (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-4">
+                  {displayedItems.map((it) => (
+                    <div key={it.id} className="relative flex flex-col items-center text-center">
+                      {customizing && (
+                        <button
+                          onClick={() => removeItem(it.id)}
+                          aria-label={`Remove ${it.label}`}
+                          className="absolute -top-1.5 -right-1 z-10 w-5 h-5 rounded-full bg-white border border-slate-200 text-slate-400 shadow-sm flex items-center justify-center hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
+                        >
+                          <X size={11} strokeWidth={3} />
+                        </button>
+                      )}
+                      <div className="h-[72px] w-full flex items-center justify-center">
+                        <img src={it.img} alt={it.label} className="h-full w-full object-contain scale-[1.1]" />
+                      </div>
+                      <div className="mt-1.5 text-[11.5px] font-bold text-[#1a1a2e] leading-tight">
+                        {it.label}
+                      </div>
+                      <div className="text-[10.5px] font-semibold text-[#018B8F]">{it.sub}</div>
                     </div>
-                    <div className="mt-1.5 text-[11.5px] font-bold text-[#1a1a2e] leading-tight">
-                      {it.label}
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[12.5px] text-slate-400 text-center py-6">
+                  No devices selected — add hardware from the list below.
+                </p>
+              )}
+
+              {/* Add from full catalog */}
+              <AnimatePresence initial={false}>
+                {customizing && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-4 pt-4 border-t border-slate-100">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="text-[11px] font-bold text-[#018B8F] uppercase tracking-wide">
+                          All Kiolyn Devices — tap to add or remove
+                        </div>
+                        {customIds && (
+                          <button
+                            onClick={resetToRecommended}
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-[#018B8F] transition-colors shrink-0"
+                          >
+                            <RotateCcw size={12} /> Use recommended
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {CATALOG.map((it) => {
+                          const selected = displayedIds.includes(it.id);
+                          return (
+                            <button
+                              key={it.id}
+                              onClick={() => toggleItem(it.id)}
+                              aria-pressed={selected}
+                              className={`flex items-center gap-2 rounded-xl border p-2 text-left transition-all ${
+                                selected
+                                  ? "border-[#018B8F] bg-[#018B8F]/[0.06]"
+                                  : "border-slate-200 bg-white hover:border-[#018B8F]/60"
+                              }`}
+                            >
+                              <div className="shrink-0 w-9 h-9 flex items-center justify-center">
+                                <img src={it.img} alt={it.label} className="max-w-full max-h-full object-contain" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[11px] font-bold text-[#1a1a2e] leading-tight truncate">
+                                  {it.label}
+                                </div>
+                                <div className="text-[10px] text-slate-500 truncate">{it.sub}</div>
+                              </div>
+                              <span
+                                className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center ${
+                                  selected ? "bg-[#018B8F] text-white" : "bg-slate-100 text-slate-400"
+                                }`}
+                              >
+                                {selected ? <Check size={11} strokeWidth={3} /> : <Plus size={11} strokeWidth={3} />}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                    <div className="text-[10.5px] font-semibold text-[#018B8F]">{it.sub}</div>
-                  </div>
-                ))}
-              </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* CTA buttons */}
@@ -446,12 +568,24 @@ export function KitAdvisor() {
               >
                 Request This Setup <ArrowRight size={15} />
               </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:border-[#018B8F] hover:text-[#018B8F] transition-colors"
+              <button
+                onClick={toggleCustomize}
+                className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border text-sm font-bold transition-colors ${
+                  customizing
+                    ? "border-[#018B8F] bg-[#018B8F]/[0.06] text-[#018B8F]"
+                    : "border-slate-200 text-slate-600 hover:border-[#018B8F] hover:text-[#018B8F]"
+                }`}
               >
-                <Settings2 size={15} /> Customize
-              </a>
+                {customizing ? (
+                  <>
+                    <Check size={15} /> Done
+                  </>
+                ) : (
+                  <>
+                    <Settings2 size={15} /> Customize
+                  </>
+                )}
+              </button>
               <a
                 href="#contact"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:border-[#018B8F] hover:text-[#018B8F] transition-colors"
