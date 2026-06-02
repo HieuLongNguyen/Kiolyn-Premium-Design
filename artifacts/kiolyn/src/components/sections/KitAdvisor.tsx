@@ -167,6 +167,7 @@ type Answer = { label: string; score: number };
 
 export function KitAdvisor() {
   const [answers, setAnswers] = useState<Answer[]>([]);
+  const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const step = answers.length;
@@ -201,7 +202,22 @@ export function KitAdvisor() {
     setAnswers((prev) => (prev.length >= QUESTIONS.length ? prev : [...prev, opt]));
   };
 
-  const handleReset = () => setAnswers([]);
+  const handleSubmitText = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = input.trim();
+    if (!text || completed || !currentQuestion) return;
+    const lower = text.toLowerCase();
+    const matched = currentQuestion.options.find(
+      (o) => o.label.toLowerCase() === lower || o.label.toLowerCase().includes(lower) || lower.includes(o.label.toLowerCase())
+    );
+    handleAnswer({ label: text, score: matched ? matched.score : 0 });
+    setInput("");
+  };
+
+  const handleReset = () => {
+    setAnswers([]);
+    setInput("");
+  };
 
   const currentQuestion = completed ? null : QUESTIONS[step];
 
@@ -318,17 +334,27 @@ export function KitAdvisor() {
                   />
                 </div>
               </div>
-              <div
-                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5"
-                aria-hidden="true"
+              <form
+                onSubmit={handleSubmitText}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 focus-within:border-[#018B8F] focus-within:bg-white transition-colors"
               >
-                <span className="flex-1 text-[13px] text-slate-400 select-none">
-                  {completed ? "All done — see your match!" : "Tap an option above to answer..."}
-                </span>
-                <span className="shrink-0 w-8 h-8 rounded-lg bg-[#018B8F]/15 text-[#018B8F] flex items-center justify-center">
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  disabled={completed}
+                  aria-label="Type your answer"
+                  placeholder={completed ? "All done — see your match!" : "Type your answer..."}
+                  className="flex-1 bg-transparent text-[13px] text-slate-700 placeholder:text-slate-400 outline-none disabled:cursor-not-allowed"
+                />
+                <button
+                  type="submit"
+                  disabled={completed || !input.trim()}
+                  aria-label="Send answer"
+                  className="shrink-0 w-8 h-8 rounded-lg bg-[#018B8F] text-white flex items-center justify-center transition-opacity hover:bg-[#017074] disabled:opacity-40 disabled:cursor-not-allowed"
+                >
                   <Send size={15} />
-                </span>
-              </div>
+                </button>
+              </form>
             </div>
           </div>
 
