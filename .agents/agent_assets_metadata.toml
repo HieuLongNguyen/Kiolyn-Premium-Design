@@ -2,12 +2,6 @@ uploads = []
 outputs = []
 
 [[generated]]
-id = "hbZ8NxD5f83OJpAmDIuol"
-uri = "file://artifacts/kiolyn/public/images/hero-bg.png"
-type = "image"
-title = "POS system hero background"
-
-[[generated]]
 id = "ugGHswwJxDOVxkMv2v1T4"
 uri = "file://artifacts/kiolyn/public/images/biz-food.png"
 type = "image"

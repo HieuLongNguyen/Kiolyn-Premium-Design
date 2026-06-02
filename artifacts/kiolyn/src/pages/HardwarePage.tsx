@@ -5,8 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ShieldCheck,
-  Plug,
-  Layers,
   Headphones,
   CreditCard,
   Monitor,
@@ -24,8 +22,6 @@ import {
   Crown,
 } from "lucide-react";
 import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
-import receiptPrinterImg from "@assets/hw_receipt_printer_nb.png";
-import cashDrawerImg from "@assets/hw_cash_drawer_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 import paxA920Img from "@assets/pax_a920_nb.png";
@@ -48,44 +44,6 @@ const fadeUp = {
     transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" as const },
   }),
 };
-
-const products = [
-  {
-    title: "POS Terminals",
-    desc: "High-performance terminals built for speed and reliability.",
-    img: posTerminalImg,
-    tint: "from-[#018B8F]/10 to-[#018B8F]/0",
-    accent: "text-[#018B8F]",
-  },
-  {
-    title: "Receipt Printers",
-    desc: "Fast, quiet, and compatible with all major POS systems.",
-    img: receiptPrinterImg,
-    tint: "from-orange-100 to-orange-50/0",
-    accent: "text-orange-600",
-  },
-  {
-    title: "Cash Drawers",
-    desc: "Durable, secure, and built to handle every transaction.",
-    img: cashDrawerImg,
-    tint: "from-purple-100 to-purple-50/0",
-    accent: "text-purple-600",
-  },
-  {
-    title: "Barcode Scanners",
-    desc: "Accurate scanning for faster checkouts and better inventory.",
-    img: barcodeScannerImg,
-    tint: "from-blue-100 to-blue-50/0",
-    accent: "text-blue-600",
-  },
-];
-
-const benefits = [
-  { Icon: ShieldCheck, title: "Enterprise Grade", desc: "Built for reliability and long-term use." },
-  { Icon: Plug, title: "Plug & Play", desc: "Easy to set up and ready to use." },
-  { Icon: Layers, title: "Wide Compatibility", desc: "Works seamlessly with Kiolyn POS." },
-  { Icon: Headphones, title: "Local Support", desc: "Dedicated support when you need it." },
-];
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
 
@@ -362,93 +320,6 @@ export default function HardwarePage() {
                 className="relative w-full max-w-[680px] lg:max-w-[760px] h-auto object-contain drop-shadow-[0_45px_60px_rgba(1,139,143,0.28)]"
               />
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Product cards grid */}
-      <section id="products" className="py-16 md:py-24 bg-white">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="text-center mb-12 md:mb-16">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#1a1a2e]"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
-            >
-              Built for every counter.
-            </h2>
-            <p className="mt-3 text-slate-600 max-w-xl mx-auto">
-              A complete ecosystem of devices engineered to work flawlessly together.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((p, i) => (
-              <motion.div
-                key={p.title}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-60px" }}
-                variants={fadeUp}
-                className="group relative bg-white rounded-3xl border border-slate-200/80 p-6 shadow-[0_10px_40px_-20px_rgba(15,23,42,0.18)] hover:shadow-[0_20px_50px_-20px_rgba(1,139,143,0.28)] hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
-              >
-                <div className={`absolute inset-x-0 top-0 h-48 rounded-t-3xl bg-gradient-to-b ${p.tint} pointer-events-none`} />
-                <div className="relative w-full h-[180px] flex items-center justify-center mb-6">
-                  <img
-                    src={p.img}
-                    alt={p.title}
-                    loading="lazy"
-                    style={{
-                      display: "block",
-                      maxWidth: "82%",
-                      maxHeight: "150px",
-                      width: "auto",
-                      height: "auto",
-                      objectFit: "contain",
-                      objectPosition: "center center",
-                      margin: "0 auto",
-                    }}
-                    className="drop-shadow-[0_14px_18px_rgba(15,23,42,0.18)]"
-                  />
-                </div>
-                <div className="relative mt-auto">
-                  <h3 className={`text-lg font-bold ${p.accent}`} style={{ fontFamily: "'DM Sans', sans-serif" }}>
-                    {p.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{p.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Bottom benefits strip */}
-          <div className="mt-12 md:mt-16">
-            <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_14px_44px_-22px_rgba(15,23,42,0.18)] p-6 md:p-8">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-slate-200/70">
-                {benefits.map((b) => {
-                  const Icon = b.Icon;
-                  return (
-                    <div
-                      key={b.title}
-                      className="flex items-start gap-4 md:px-6 first:md:pl-0 last:md:pr-0"
-                    >
-                      <div className="shrink-0 w-11 h-11 rounded-full bg-[#018B8F]/10 text-[#018B8F] flex items-center justify-center">
-                        <Icon size={20} strokeWidth={1.8} />
-                      </div>
-                      <div className="min-w-0">
-                        <div
-                          className="text-[15px] font-bold text-[#1a1a2e]"
-                          style={{ fontFamily: "'DM Sans', sans-serif" }}
-                        >
-                          {b.title}
-                        </div>
-                        <p className="text-[13px] text-slate-500 mt-0.5 leading-snug">{b.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         </div>
       </section>
