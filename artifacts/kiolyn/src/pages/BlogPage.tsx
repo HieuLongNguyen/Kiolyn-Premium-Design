@@ -99,10 +99,10 @@ export default function BlogPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-32 md:pt-40 pb-20 md:pb-24 overflow-hidden bg-gradient-to-b from-[#f3faf9] to-white">
-        <div className="absolute top-24 right-[8%] w-72 h-72 rounded-full bg-[#018B8F]/[0.06] blur-3xl" />
+      <section className="relative pt-28 md:pt-32 pb-10 md:pb-12 overflow-hidden bg-gradient-to-b from-[#f3faf9] to-white">
+        <div className="absolute top-20 right-[8%] w-64 h-64 rounded-full bg-[#018B8F]/[0.06] blur-3xl" />
         <div className="relative w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center lg:items-start">
             <div className="text-center lg:text-left">
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
@@ -141,13 +141,13 @@ export default function BlogPage() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="relative hidden lg:block h-[420px]"
+              className="relative hidden lg:block h-[280px]"
             >
               {/* Stats card */}
               <motion.div
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-0 top-10 w-52 bg-white rounded-2xl border border-slate-100 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] p-5"
+                className="absolute left-0 top-8 w-52 bg-white rounded-2xl border border-slate-100 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] p-5"
               >
                 <div className="text-[11px] font-semibold text-slate-400">
                   Sales Growth
@@ -177,7 +177,7 @@ export default function BlogPage() {
                 <img
                   src={blogHeroCardImg}
                   alt="Featured article"
-                  className="w-full h-40 object-cover"
+                  className="w-full h-32 object-cover"
                 />
                 <div className="p-5">
                   <h3 className="text-[15px] font-bold text-[#1a1a2e] leading-snug">
@@ -196,7 +196,7 @@ export default function BlogPage() {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute right-0 bottom-4 w-48 bg-white rounded-2xl border border-slate-100 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] p-4"
+                className="absolute left-6 bottom-0 w-48 bg-white rounded-2xl border border-slate-100 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] p-4"
               >
                 <div className="text-[11px] font-semibold text-slate-400">
                   New Features
