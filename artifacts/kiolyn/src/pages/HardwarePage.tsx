@@ -3,7 +3,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
   CreditCard,
   Monitor,
   Printer,
@@ -41,7 +40,6 @@ type CategoryMeta = {
   title: string;
   desc: string;
   features: string[];
-  cta: string;
   Icon: typeof Monitor;
   accent: string;
   accentBg: string;
@@ -54,7 +52,6 @@ const categories: CategoryMeta[] = [
     title: "Payment Devices",
     desc: "Accept payments anywhere, anytime.",
     features: ["Android POS", "Tap / Chip / Swipe", "Portable & Reliable"],
-    cta: "View compatible models",
     Icon: CreditCard,
     accent: "text-[#018B8F]",
     accentBg: "bg-[#018B8F]/10 text-[#018B8F]",
@@ -69,7 +66,6 @@ const categories: CategoryMeta[] = [
       "Multiple screen sizes available",
       "Powerful performance for retail & hospitality",
     ],
-    cta: "View compatible models",
     Icon: Monitor,
     accent: "text-emerald-600",
     accentBg: "bg-emerald-100 text-emerald-600",
@@ -85,7 +81,6 @@ const categories: CategoryMeta[] = [
       "Print speed: fast, acceptable",
       "Recommended: PRP xxx",
     ],
-    cta: "View all printer models",
     Icon: Printer,
     accent: "text-orange-600",
     accentBg: "bg-orange-100 text-orange-600",
@@ -100,7 +95,6 @@ const categories: CategoryMeta[] = [
       "Multiple sizes available",
       "Easy to connect (plug to printer)",
     ],
-    cta: "View sizes & models",
     Icon: Archive,
     accent: "text-purple-600",
     accentBg: "bg-purple-100 text-purple-600",
@@ -114,7 +108,6 @@ const categories: CategoryMeta[] = [
       "1D / 2D scanning",
       "USB / Wired connection",
     ],
-    cta: "View scanner models",
     Icon: ScanLine,
     accent: "text-blue-600",
     accentBg: "bg-blue-100 text-blue-600",
@@ -391,9 +384,7 @@ export default function HardwarePage() {
                         </li>
                       ))}
                     </ul>
-                    <span className={`hidden md:inline-flex items-center gap-1 text-xs font-semibold ${cat.accent}`}>
-                      {cat.cta} <ArrowRight size={12} />
-                    </span>
+                    <span aria-hidden className="hidden md:block" />
                     {isActive ? (
                       <ChevronUp size={18} className={`justify-self-end ${cat.accent}`} />
                     ) : (
