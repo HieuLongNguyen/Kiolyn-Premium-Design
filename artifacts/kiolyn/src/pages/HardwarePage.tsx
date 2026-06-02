@@ -22,7 +22,7 @@ import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import printerPrp500Img from "@assets/printer_prp500_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
-import heroPaxImg from "@assets/image_1780396991461.png";
+import heroPaxImg from "@assets/hardware_hero_nobg.png";
 import { KitAdvisor } from "@/components/sections/KitAdvisor";
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
@@ -286,12 +286,22 @@ export default function HardwarePage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="relative order-1 lg:order-2 flex justify-center lg:justify-end"
             >
+              {/* Radial glow behind the product */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,139,143,0.22),rgba(1,139,143,0)_70%)] blur-2xl"
+              />
               <motion.img
                 src={heroPaxImg}
                 alt="Kiolyn POS station with terminal, cash drawer, receipt printer, and PAX A920"
                 animate={{ y: [0, -18, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-full max-w-[680px] lg:max-w-[760px] h-auto object-contain drop-shadow-[0_45px_60px_rgba(1,139,143,0.28)]"
+                className="relative w-full max-w-[680px] lg:max-w-[820px] h-auto object-contain drop-shadow-[0_38px_45px_rgba(15,23,42,0.28)]"
+              />
+              {/* Soft ground reflection */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-[60%] h-6 rounded-[50%] bg-black/15 blur-xl"
               />
             </motion.div>
           </div>
