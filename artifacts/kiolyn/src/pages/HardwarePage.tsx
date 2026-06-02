@@ -22,7 +22,7 @@ import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import printerPrp500Img from "@assets/printer_prp500_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
-import heroPaxImg from "@assets/hero_pax_a920_nobg.png";
+import heroPaxImg from "@assets/image_1780396991461.png";
 import { KitAdvisor } from "@/components/sections/KitAdvisor";
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
@@ -288,7 +288,7 @@ export default function HardwarePage() {
             >
               <motion.img
                 src={heroPaxImg}
-                alt="Kiolyn PAX A920 Smart Android POS"
+                alt="Kiolyn POS station with terminal, cash drawer, receipt printer, and PAX A920"
                 animate={{ y: [0, -18, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 className="relative w-full max-w-[680px] lg:max-w-[760px] h-auto object-contain drop-shadow-[0_45px_60px_rgba(1,139,143,0.28)]"
