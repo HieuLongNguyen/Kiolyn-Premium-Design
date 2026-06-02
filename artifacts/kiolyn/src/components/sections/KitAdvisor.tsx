@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
-import kitMiniPcImg from "@assets/kit_mini_pc_nb.png";
+import kitBuzzerImg from "@assets/kit_buzzer_nb.png";
 import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
@@ -47,7 +47,7 @@ const KITS: Record<KitId, KitInfo> = {
     items: [
       { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
       { img: printerPrp300lImg, label: "Receipt Printer", sub: "PRP 300L" },
-      { img: kitMiniPcImg, label: "Mini PC", sub: "POS Box" },
+      { img: kitBuzzerImg, label: "Buzzer", sub: "Guest Pager" },
       { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
     ],
   },

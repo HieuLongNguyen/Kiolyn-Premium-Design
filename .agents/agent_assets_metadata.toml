@@ -42,3 +42,9 @@ id = "7EjHZib8a1hz9VDVcLfH7"
 uri = "file://attached_assets/kit_paper_roll_nb.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "JH7qPKNyZf1MEnuQX7ofz"
+uri = "file://attached_assets/kit_buzzer_nb.png"
+type = "image"
+title = "restaurant buzzer pager"
