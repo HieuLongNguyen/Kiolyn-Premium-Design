@@ -1,0 +1,466 @@
+import { useMemo, useRef, useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Sparkles,
+  RotateCcw,
+  Check,
+  Send,
+  ArrowRight,
+  Settings2,
+  Headphones,
+  ShieldCheck,
+  Clock,
+  Lock,
+  UserCheck,
+} from "lucide-react";
+import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
+import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
+import kitMiniPcImg from "@assets/kit_mini_pc_nb.png";
+import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
+import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
+import pcd428Img from "@assets/image_1780035004317.png";
+import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
+import kitCustomerDisplayImg from "@assets/kit_customer_display_nb.png";
+
+type KitId = "standard" | "advanced";
+
+type KitInfo = {
+  id: KitId;
+  name: string;
+  tagline: string;
+  why: string[];
+  items: { img: string; label: string; sub: string }[];
+};
+
+const KITS: Record<KitId, KitInfo> = {
+  standard: {
+    id: "standard",
+    name: "Standard Kit",
+    tagline:
+      "Perfect for small businesses looking for a reliable and cost-effective POS solution.",
+    why: [
+      "Ideal for 1–2 checkout stations",
+      "Supports dine-in, pickup & delivery",
+      "Cost-effective and easy to set up",
+      "Includes everything you need to get started",
+    ],
+    items: [
+      { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
+      { img: printerPrp300lImg, label: "Receipt Printer", sub: "PRP 300L" },
+      { img: kitMiniPcImg, label: "Mini PC", sub: "POS Box" },
+      { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
+    ],
+  },
+  advanced: {
+    id: "advanced",
+    name: "Advanced Kit",
+    tagline:
+      "Built for busy, growing businesses that need speed, scale and a complete checkout setup.",
+    why: [
+      "Handles 3+ high-volume checkout stations",
+      "Customer display & barcode scanning included",
+      "Fast, stable performance under heavy load",
+      "Scalable foundation as your business grows",
+    ],
+    items: [
+      { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
+      { img: printerStarSp700Img, label: "Receipt Printer", sub: "Star SP700" },
+      { img: pcd428Img, label: "Cash Drawer", sub: "PCD-428" },
+      { img: barcodeScannerImg, label: "Barcode Scanner", sub: "BS-2100" },
+      { img: kitCustomerDisplayImg, label: "Customer Display", sub: "VFD-220" },
+      { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
+    ],
+  },
+};
+
+type Question = {
+  id: string;
+  prompt: string;
+  options: { label: string; score: number }[];
+};
+
+const QUESTIONS: Question[] = [
+  {
+    id: "type",
+    prompt: "Hi! Let's find the perfect POS hardware kit for your business. To start, what type of business do you run?",
+    options: [
+      { label: "Retail Store", score: 1 },
+      { label: "Restaurant / Café", score: 1 },
+      { label: "Services", score: 0 },
+      { label: "Other", score: 1 },
+    ],
+  },
+  {
+    id: "stations",
+    prompt: "Great! How many checkout stations do you need?",
+    options: [
+      { label: "1", score: 0 },
+      { label: "2", score: 1 },
+      { label: "3 – 5", score: 2 },
+      { label: "6+", score: 3 },
+    ],
+  },
+  {
+    id: "volume",
+    prompt: "Roughly how many transactions do you handle per day?",
+    options: [
+      { label: "Under 50", score: 0 },
+      { label: "50 – 200", score: 1 },
+      { label: "200 – 500", score: 2 },
+      { label: "500+", score: 3 },
+    ],
+  },
+  {
+    id: "display",
+    prompt: "Do you need a customer-facing display at checkout?",
+    options: [
+      { label: "Yes", score: 2 },
+      { label: "Not sure", score: 1 },
+      { label: "No", score: 0 },
+    ],
+  },
+  {
+    id: "barcode",
+    prompt: "Will you be scanning barcodes for products or inventory?",
+    options: [
+      { label: "Yes, often", score: 2 },
+      { label: "Sometimes", score: 1 },
+      { label: "No", score: 0 },
+    ],
+  },
+  {
+    id: "cash",
+    prompt: "Do you accept cash and need a cash drawer?",
+    options: [
+      { label: "Yes", score: 1 },
+      { label: "Rarely", score: 0 },
+      { label: "Card only", score: 0 },
+    ],
+  },
+  {
+    id: "growth",
+    prompt: "Are you planning to add more locations or stations soon?",
+    options: [
+      { label: "Yes, growing fast", score: 2 },
+      { label: "Maybe later", score: 1 },
+      { label: "No, staying small", score: 0 },
+    ],
+  },
+  {
+    id: "priority",
+    prompt: "Last one — what matters most for your setup?",
+    options: [
+      { label: "Lowest cost", score: 0 },
+      { label: "Balanced", score: 1 },
+      { label: "Max performance", score: 2 },
+    ],
+  },
+];
+
+const ADVANCED_THRESHOLD = 8;
+
+type ChatItem =
+  | { role: "bot"; text: string }
+  | { role: "user"; text: string };
+
+type Answer = { label: string; score: number };
+
+export function KitAdvisor() {
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const step = answers.length;
+  const completed = step >= QUESTIONS.length;
+  const score = answers.reduce((sum, a) => sum + a.score, 0);
+  const recommended: KitInfo = score >= ADVANCED_THRESHOLD ? KITS.advanced : KITS.standard;
+
+  const progress = Math.round((Math.min(step, QUESTIONS.length) / QUESTIONS.length) * 100);
+
+  const history = useMemo<ChatItem[]>(() => {
+    const items: ChatItem[] = [{ role: "bot", text: QUESTIONS[0].prompt }];
+    answers.forEach((a, i) => {
+      items.push({ role: "user", text: a.label });
+      const nextStep = i + 1;
+      items.push({
+        role: "bot",
+        text:
+          nextStep < QUESTIONS.length
+            ? QUESTIONS[nextStep].prompt
+            : "Perfect — I've found the ideal kit for you. Take a look at your match on the right! 👉",
+      });
+    });
+    return items;
+  }, [answers]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [history]);
+
+  const handleAnswer = (opt: Answer) => {
+    setAnswers((prev) => (prev.length >= QUESTIONS.length ? prev : [...prev, opt]));
+  };
+
+  const handleReset = () => setAnswers([]);
+
+  const currentQuestion = completed ? null : QUESTIONS[step];
+
+  return (
+    <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#f7fbfb]">
+      <div className="container mx-auto px-6 md:px-12 max-w-[1320px]">
+        {/* Heading */}
+        <div className="text-center mb-10 md:mb-14">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[11px] font-semibold tracking-[0.18em] uppercase mb-4">
+            <Sparkles size={13} /> AI Hardware Kit Advisor
+          </span>
+          <h2
+            className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#1a1a2e]"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Not sure which kit fits your business?
+          </h2>
+          <p className="mt-3 text-slate-600 max-w-2xl mx-auto">
+            Answer a few quick questions and let{" "}
+            <span className="text-[#018B8F] font-semibold">Kiolyn</span> recommend the right hardware
+            setup for you.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
+          {/* LEFT — AI chat */}
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_18px_50px_-26px_rgba(15,23,42,0.22)] p-5 md:p-6 flex flex-col">
+            {/* Chat header */}
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#018B8F] text-white flex items-center justify-center shadow-sm">
+                  <Sparkles size={18} />
+                </div>
+                <div>
+                  <div
+                    className="text-[15px] font-bold text-[#1a1a2e]"
+                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    Kiolyn AI Advisor
+                  </div>
+                  <p className="text-[12px] text-slate-500">
+                    I'll help you find the perfect POS hardware kit for your business.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-400 hover:text-[#018B8F] transition-colors shrink-0"
+              >
+                <RotateCcw size={13} /> Reset
+              </button>
+            </div>
+
+            {/* Messages */}
+            <div
+              ref={scrollRef}
+              className="flex-1 min-h-[300px] max-h-[420px] overflow-y-auto py-5 space-y-4 pr-1"
+            >
+              {history.map((m, idx) =>
+                m.role === "bot" ? (
+                  <div key={idx} className="flex items-start gap-2.5">
+                    <div className="shrink-0 w-7 h-7 rounded-lg bg-[#018B8F]/10 text-[#018B8F] flex items-center justify-center mt-0.5">
+                      <Sparkles size={14} />
+                    </div>
+                    <div className="max-w-[80%] rounded-2xl rounded-tl-sm bg-slate-50 border border-slate-100 px-3.5 py-2.5 text-[13.5px] text-slate-700 leading-relaxed">
+                      {m.text}
+                    </div>
+                  </div>
+                ) : (
+                  <div key={idx} className="flex justify-end">
+                    <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-[#018B8F] text-white px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed shadow-sm">
+                      {m.text}
+                    </div>
+                  </div>
+                )
+              )}
+
+              {/* Current question options */}
+              <AnimatePresence mode="wait">
+                {currentQuestion && (
+                  <motion.div
+                    key={currentQuestion.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex flex-wrap gap-2 pl-9"
+                  >
+                    {currentQuestion.options.map((opt) => (
+                      <button
+                        key={opt.label}
+                        onClick={() => handleAnswer(opt)}
+                        className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-semibold text-slate-600 hover:border-[#018B8F] hover:text-[#018B8F] hover:bg-[#018B8F]/[0.04] transition-all"
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Progress + input */}
+            <div className="pt-3 border-t border-slate-100">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="text-[11px] font-semibold text-slate-400 whitespace-nowrap">
+                  Step {Math.min(step + 1, QUESTIONS.length)} of {QUESTIONS.length}
+                </span>
+                <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full bg-[#018B8F]"
+                    animate={{ width: `${progress}%` }}
+                    transition={{ duration: 0.4 }}
+                  />
+                </div>
+              </div>
+              <div
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5"
+                aria-hidden="true"
+              >
+                <span className="flex-1 text-[13px] text-slate-400 select-none">
+                  {completed ? "All done — see your match!" : "Tap an option above to answer..."}
+                </span>
+                <span className="shrink-0 w-8 h-8 rounded-lg bg-[#018B8F]/15 text-[#018B8F] flex items-center justify-center">
+                  <Send size={15} />
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT — Recommendation */}
+          <div className="rounded-3xl border border-[#018B8F]/25 bg-gradient-to-b from-[#f4fbfb] to-white shadow-[0_18px_50px_-26px_rgba(1,139,143,0.30)] p-5 md:p-7 flex flex-col">
+            <div className="flex items-center gap-2 text-[#018B8F] text-[11px] font-bold tracking-[0.16em] uppercase">
+              <span className="w-5 h-5 rounded-full bg-[#018B8F] text-white flex items-center justify-center">
+                <Check size={12} strokeWidth={3} />
+              </span>
+              Recommended for you
+            </div>
+
+            <div className="flex items-start justify-between gap-4 mt-3">
+              <div>
+                <h3
+                  className="text-2xl md:text-[28px] font-extrabold text-[#1a1a2e]"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  {recommended.name}
+                </h3>
+                <span className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-[#018B8F] text-white text-[11px] font-bold tracking-wide">
+                  <Sparkles size={12} /> {completed ? "BEST MATCH" : "TOP PICK SO FAR"}
+                </span>
+              </div>
+              <div className="hidden sm:flex items-center gap-1 shrink-0 pt-1">
+                {recommended.items.slice(0, 4).map((it) => (
+                  <img
+                    key={it.label}
+                    src={it.img}
+                    alt={it.label}
+                    className="h-16 w-16 object-contain"
+                  />
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-3 text-[13.5px] text-slate-600 leading-relaxed max-w-md">
+              {recommended.tagline}
+            </p>
+
+            {/* Why this kit */}
+            <div className="mt-5">
+              <div className="text-[12px] font-bold text-[#018B8F] uppercase tracking-wide mb-2.5">
+                Why this kit?
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2">
+                {recommended.why.map((w) => (
+                  <li key={w} className="flex items-start gap-2 text-[13px] text-slate-700 leading-snug">
+                    <Check size={14} className="text-[#018B8F] mt-0.5 shrink-0" strokeWidth={2.8} />
+                    <span>{w}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Included hardware */}
+            <div className="mt-5 rounded-2xl border border-slate-200/80 bg-white p-4">
+              <div className="flex items-center justify-between mb-3">
+                <span
+                  className="text-[13px] font-bold text-[#1a1a2e]"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Included Hardware
+                </span>
+                <span className="text-[11px] font-semibold text-slate-400">
+                  {recommended.items.length} Items
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-4">
+                {recommended.items.map((it) => (
+                  <div key={it.label} className="flex flex-col items-center text-center">
+                    <div className="h-[72px] w-full flex items-center justify-center">
+                      <img src={it.img} alt={it.label} className="h-full w-full object-contain scale-[1.1]" />
+                    </div>
+                    <div className="mt-1.5 text-[11.5px] font-bold text-[#1a1a2e] leading-tight">
+                      {it.label}
+                    </div>
+                    <div className="text-[10.5px] font-semibold text-[#018B8F]">{it.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA buttons */}
+            <div className="mt-5 flex flex-col sm:flex-row gap-3">
+              <a
+                href="#contact"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#018B8F] text-white text-sm font-bold hover:bg-[#017074] transition-colors"
+              >
+                Request This Setup <ArrowRight size={15} />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:border-[#018B8F] hover:text-[#018B8F] transition-colors"
+              >
+                <Settings2 size={15} /> Customize
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:border-[#018B8F] hover:text-[#018B8F] transition-colors"
+              >
+                <Headphones size={15} /> Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom feature strip */}
+        <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            { Icon: UserCheck, title: "Personalized Recommendation", desc: "Get the right kit for your business" },
+            { Icon: Clock, title: "Save Time", desc: "Quick questions, smart results" },
+            { Icon: ShieldCheck, title: "Expert Support", desc: "We're here to help you succeed" },
+            { Icon: Lock, title: "100% Secure", desc: "Your privacy is our priority" },
+          ].map(({ Icon, title, desc }) => (
+            <div key={title} className="flex items-start gap-3">
+              <div className="shrink-0 w-11 h-11 rounded-full bg-[#018B8F]/10 text-[#018B8F] flex items-center justify-center">
+                <Icon size={20} strokeWidth={1.8} />
+              </div>
+              <div className="min-w-0">
+                <div
+                  className="text-[14px] font-bold text-[#1a1a2e]"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  {title}
+                </div>
+                <p className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

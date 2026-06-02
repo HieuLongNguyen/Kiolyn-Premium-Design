@@ -4,8 +4,6 @@ import { Footer } from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  ShieldCheck,
-  Headphones,
   CreditCard,
   Monitor,
   Printer,
@@ -14,12 +12,6 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Wrench,
-  Settings,
-  Award,
-  Gauge,
-  Star,
-  Crown,
 } from "lucide-react";
 import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
@@ -31,19 +23,8 @@ import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import printerPrp500Img from "@assets/printer_prp500_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
-import kitMiniPcImg from "@assets/kit_mini_pc_nb.png";
-import kitCustomerDisplayImg from "@assets/kit_customer_display_nb.png";
-import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
 import heroPaxImg from "@assets/hero_pax_a920_nobg.png";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
+import { KitAdvisor } from "@/components/sections/KitAdvisor";
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
 
@@ -446,155 +427,12 @@ export default function HardwarePage() {
         </div>
       </section>
 
-      {/* Complete POS Hardware Kits */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto px-6 md:px-12 max-w-[1480px]">
-          <div className="text-center mb-12 md:mb-16">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1a1a2e] uppercase"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
-            >
-              POS Hardware Kits
-            </h2>
-            <p className="mt-3 text-slate-600 max-w-xl mx-auto">
-              Everything you need to run your business, right out of the box.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-            {kits.map((kit, i) => (
-              <motion.div
-                key={kit.name}
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-60px" }}
-                variants={fadeUp}
-                className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_14px_44px_-22px_rgba(15,23,42,0.16)] p-6 md:p-8 flex flex-col"
-              >
-                {/* Kit header */}
-                <div className="flex items-center justify-between gap-3 pb-6 border-b border-slate-100">
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="shrink-0 px-4 py-2.5 rounded-xl text-white font-extrabold text-base shadow-sm"
-                      style={{ background: kit.badgeColor, fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {kit.tag}
-                    </div>
-                    <div>
-                      <div
-                        className="text-lg md:text-xl font-bold text-[#1a1a2e]"
-                        style={{ fontFamily: "'DM Sans', sans-serif" }}
-                      >
-                        {kit.name}
-                      </div>
-                      <p className="text-[12.5px] text-slate-500 mt-0.5">{kit.subtitle}</p>
-                    </div>
-                  </div>
-                  <span
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-white text-[11px] font-bold tracking-wide whitespace-nowrap"
-                    style={{ background: kit.badgeColor }}
-                  >
-                    <kit.PillIcon size={13} /> {kit.pill}
-                  </span>
-                </div>
-
-                {/* Items grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-7 py-7 flex-1">
-                  {kit.items.map((it) => (
-                    <div key={it.label} className="flex flex-col items-center text-center">
-                      <div className="h-[130px] w-full flex items-center justify-center">
-                        <img
-                          src={it.img}
-                          alt={it.label}
-                          loading="lazy"
-                          className="h-full w-full object-contain scale-[1.15]"
-                        />
-                      </div>
-                      <div
-                        className="mt-3 text-[13px] font-bold text-[#1a1a2e]"
-                        style={{ fontFamily: "'DM Sans', sans-serif" }}
-                      >
-                        {it.label}
-                      </div>
-                      <div className="mt-0.5 text-[11.5px] font-semibold" style={{ color: kit.accentText }}>
-                        {it.sub}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Benefits strip */}
-                <div
-                  className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-2xl p-5 mt-auto"
-                  style={{ background: kit.stripBg }}
-                >
-                  {kit.benefits.map((b) => (
-                    <div key={b.label} className="flex items-center gap-2.5">
-                      <b.Icon size={20} strokeWidth={1.8} style={{ color: kit.accentText }} className="shrink-0" />
-                      <span className="text-[12px] text-slate-600 leading-tight">{b.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <KitAdvisor />
 
       <Footer />
     </div>
   );
 }
-
-const kits = [
-  {
-    tag: "KIT 1",
-    name: "STANDARD KIT",
-    subtitle: "Reliable & Cost-effective for Small Businesses",
-    pill: "STANDARD",
-    PillIcon: Star,
-    badgeColor: "#018B8F",
-    accentText: "#018B8F",
-    stripBg: "#f1f7f7",
-    items: [
-      { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
-      { img: printerPrp300lImg, label: "Receipt Printer", sub: "PRP 300L" },
-      { img: kitMiniPcImg, label: "Mini PC", sub: "POS Box" },
-      { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
-    ],
-    benefits: [
-      { Icon: ShieldCheck, label: "Reliable Performance" },
-      { Icon: Wrench, label: "Easy to Set Up" },
-      { Icon: Settings, label: "All-in-One Solution" },
-      { Icon: Award, label: "1 Year Warranty" },
-    ],
-  },
-  {
-    tag: "KIT 2",
-    name: "ADVANCED KIT",
-    subtitle: "High Performance for Growing Businesses",
-    pill: "PREMIUM",
-    PillIcon: Crown,
-    badgeColor: "#2563eb",
-    accentText: "#2563eb",
-    stripBg: "#eff5ff",
-    items: [
-      { img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
-      { img: printerStarSp700Img, label: "Receipt Printer", sub: "Star SP700" },
-      { img: pcd428Img, label: "Cash Drawer", sub: "PCD-428" },
-      { img: barcodeScannerImg, label: "Barcode Scanner", sub: "BS-2100" },
-      { img: kitCustomerDisplayImg, label: "Customer Display", sub: "VFD-220" },
-      { img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
-    ],
-    benefits: [
-      { Icon: Gauge, label: "High Speed Performance" },
-      { Icon: ShieldCheck, label: "Stable & Secure" },
-      { Icon: Settings, label: "Scalable Solution" },
-      { Icon: Headphones, label: "1 Year Warranty" },
-    ],
-  },
-];
 
 function ProductCard({
   product,
