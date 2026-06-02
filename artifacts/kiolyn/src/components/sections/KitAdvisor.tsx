@@ -230,8 +230,8 @@ export function KitAdvisor() {
             <Sparkles size={13} /> AI Hardware Kit Advisor
           </span>
           <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#1a1a2e]"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
+            className="text-4xl md:text-5xl lg:text-6xl uppercase tracking-[0.01em] text-[#1a1a2e]"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
           >
             Not sure which kit fits your business?
           </h2>
