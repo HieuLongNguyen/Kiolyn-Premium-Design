@@ -193,8 +193,26 @@ export default function BlogPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-28 md:pt-32 pb-12 md:pb-16 overflow-hidden bg-gradient-to-b from-[#f3faf9] to-white">
-        <div className="absolute top-24 right-[6%] w-72 h-72 rounded-full bg-[#018B8F]/[0.06] blur-3xl" />
+      <section className="relative pt-28 md:pt-32 pb-12 md:pb-16 overflow-hidden bg-gradient-to-br from-[#eef9f8] via-[#f5fbfa] to-white">
+        {/* Dotted grid texture */}
+        <div
+          className="absolute inset-0 opacity-[0.5] pointer-events-none"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, rgba(1,139,143,0.12) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+            maskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 75%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 75%)",
+          }}
+        />
+        {/* Color accents */}
+        <div className="absolute -top-10 right-[4%] w-80 h-80 rounded-full bg-[#018B8F]/[0.12] blur-3xl" />
+        <div className="absolute top-1/2 -left-16 w-72 h-72 rounded-full bg-[#018B8F]/[0.08] blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-amber-300/20 blur-3xl" />
+        {/* Bottom hairline */}
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#018B8F]/30 to-transparent" />
         <div className="relative w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
           <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.4fr] gap-10 lg:gap-12 items-center">
             {/* Left: copy */}
