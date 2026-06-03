@@ -10,11 +10,14 @@ import {
   Package,
   PieChart,
   Users,
-  Lightbulb,
   Quote,
   Star,
   Play,
   Sparkles,
+  BookOpen,
+  Search,
+  Gift,
+  BarChart3,
 } from "lucide-react";
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
 import blogOwnersTabletImg from "@assets/blog/blog_owners_tablet.png";
@@ -182,120 +185,196 @@ const productUpdates: Update[] = [
 
 export default function BlogPage() {
   const [activeTopic, setActiveTopic] = useState<TopicKey>("all");
+  const [search, setSearch] = useState("");
 
-  const filteredArticles =
-    activeTopic === "all"
-      ? articles
-      : articles.filter((a) => a.topic === activeTopic);
+  const q = search.trim().toLowerCase();
+  const filteredArticles = articles.filter((a) => {
+    const matchTopic = activeTopic === "all" || a.topic === activeTopic;
+    const matchQuery =
+      !q ||
+      a.title.toLowerCase().includes(q) ||
+      a.excerpt.toLowerCase().includes(q) ||
+      a.topicLabel.toLowerCase().includes(q);
+    return matchTopic && matchQuery;
+  });
 
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-28 md:pt-32 pb-10 md:pb-12 overflow-hidden bg-gradient-to-b from-[#f3faf9] to-white">
-        <div className="absolute top-20 right-[8%] w-64 h-64 rounded-full bg-[#018B8F]/[0.06] blur-3xl" />
+      <section className="relative pt-28 md:pt-32 pb-12 md:pb-16 overflow-hidden bg-gradient-to-b from-[#f3faf9] to-white">
+        <div className="absolute top-24 right-[6%] w-72 h-72 rounded-full bg-[#018B8F]/[0.06] blur-3xl" />
         <div className="relative w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center lg:items-start">
-            <div className="text-center lg:text-left">
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-5xl md:text-6xl lg:text-[4.4rem] leading-[0.95] uppercase tracking-[0.01em] text-[#1a1a2e]"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-              >
-                Ideas. <span className="text-[#018B8F]">Insights.</span>
-                <br />
-                Impact.
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="mt-5 text-base md:text-lg text-slate-600 max-w-[480px] mx-auto lg:mx-0"
-              >
-                Practical perspectives and expert tips to help you run a smarter,
-                more profitable business.
-              </motion.p>
-            </div>
-
-            {/* Right: floating preview cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.4fr] gap-10 lg:gap-12 items-center">
+            {/* Left: copy + search */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="text-center lg:text-left"
+            >
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[12px] font-semibold">
+                <BookOpen size={14} /> Kiolyn Blog / Resource Hub
+              </span>
+              <h1
+                className="mt-5 text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.05] font-extrabold text-[#1a1a2e]"
+                style={{ fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Practical POS insights{" "}
+                <span className="text-[#018B8F]">
+                  for restaurants, retail, and service businesses
+                </span>
+              </h1>
+              <p className="mt-5 text-base text-slate-600 max-w-[520px] mx-auto lg:mx-0 leading-relaxed">
+                Guides, customer stories, product updates, and operational advice
+                on payments, staffing, online ordering, reporting, hardware, and
+                growth.
+              </p>
+
+              {/* Search bar */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById("articles")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="mt-7 flex items-center gap-2 p-1.5 rounded-full border border-slate-200 bg-white shadow-[0_14px_40px_-26px_rgba(15,23,42,0.25)] max-w-[520px] mx-auto lg:mx-0"
+              >
+                <Search size={18} className="text-slate-400 ml-3 shrink-0" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search articles, guides, updates…"
+                  aria-label="Search articles"
+                  className="flex-1 min-w-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 outline-none py-2"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#018B8F] text-white text-sm font-semibold hover:bg-[#017074] transition-colors shrink-0"
+                >
+                  Explore Articles <ArrowRight size={15} />
+                </button>
+              </form>
+
+              {/* Video demos languages */}
+              <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-[13px]">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#1a1a2e]">
+                  <span className="w-5 h-5 rounded-full bg-[#018B8F] flex items-center justify-center">
+                    <Play size={9} className="text-white fill-white ml-0.5" />
+                  </span>
+                  Video demos:
+                </span>
+                <div className="flex items-center gap-3 text-slate-500">
+                  {["日本語", "中文", "ไทย", "Tiếng Việt"].map((lang) => (
+                    <a
+                      key={lang}
+                      href="#articles"
+                      className="hover:text-[#018B8F] transition-colors"
+                    >
+                      {lang}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right: featured guide + side cards */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="relative hidden lg:block h-[280px]"
+              className="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-4"
             >
-              {/* Stats card */}
-              <motion.div
-                animate={{ y: [0, -12, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-0 top-8 w-52 bg-white rounded-2xl border border-slate-100 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] p-5"
+              {/* Featured guide card */}
+              <a
+                href="#articles"
+                className="group relative rounded-3xl overflow-hidden border border-slate-200/80 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] flex flex-col"
               >
-                <div className="text-[11px] font-semibold text-slate-400">
-                  Sales Growth
-                </div>
-                <div className="mt-1 flex items-center gap-1 text-2xl font-bold text-emerald-600">
-                  <TrendingUp size={18} />
-                  32.4%
-                </div>
-                <svg viewBox="0 0 120 40" className="mt-3 w-full h-10">
-                  <polyline
-                    points="0,32 20,28 40,30 60,18 80,20 100,8 120,4"
-                    fill="none"
-                    stroke="#10b981"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                <div className="relative h-44 overflow-hidden">
+                  <img
+                    src={blogHeroCardImg}
+                    alt="Featured guide"
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
-                </svg>
-              </motion.div>
-
-              {/* Main article card */}
-              <motion.div
-                animate={{ y: [0, -18, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute right-4 top-0 w-72 bg-white rounded-2xl border border-slate-100 shadow-[0_30px_60px_-28px_rgba(1,139,143,0.4)] overflow-hidden"
-              >
-                <img
-                  src={blogHeroCardImg}
-                  alt="Featured article"
-                  className="w-full h-32 object-cover"
-                />
-                <div className="p-5">
-                  <h3 className="text-[15px] font-bold text-[#1a1a2e] leading-snug">
-                    How to Increase Retail Sales with Smarter Checkout
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#018B8F] text-white text-[10px] font-bold uppercase tracking-wide">
+                    Featured Guide
+                  </span>
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="text-lg font-bold text-[#1a1a2e] leading-snug group-hover:text-[#018B8F] transition-colors">
+                    Increase Table Turnover Without Adding Staff
                   </h3>
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
-                    <span className="font-semibold text-[#018B8F]">
-                      Business Growth
+                  <p className="mt-2 text-[13px] text-slate-500 leading-relaxed flex-1">
+                    Proven strategies to streamline service, speed up orders, and
+                    delight more customers.
+                  </p>
+                  <div className="mt-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-[12px]">
+                      <span className="px-2.5 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] font-semibold">
+                        Business Growth
+                      </span>
+                      <span className="text-slate-400">7 min read</span>
+                    </div>
+                    <span className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-[#018B8F] group-hover:bg-[#018B8F] group-hover:text-white group-hover:border-[#018B8F] transition-colors">
+                      <ArrowRight size={16} />
                     </span>
-                    <span>5 min read</span>
                   </div>
                 </div>
-              </motion.div>
+              </a>
 
-              {/* New features card */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-6 bottom-0 w-48 bg-white rounded-2xl border border-slate-100 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] p-4"
-              >
-                <div className="text-[11px] font-semibold text-slate-400">
-                  New Features
+              {/* Side cards */}
+              <div className="flex flex-col gap-4">
+                {/* Product update */}
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)] flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      Product Update
+                    </span>
+                    <span className="w-8 h-8 rounded-xl bg-[#018B8F]/10 flex items-center justify-center">
+                      <Gift size={16} className="text-[#018B8F]" />
+                    </span>
+                  </div>
+                  <h4 className="mt-3 text-[15px] font-bold text-[#1a1a2e] leading-snug">
+                    Kiolyn POS v2.5 is here!
+                  </h4>
+                  <p className="mt-1.5 text-[12.5px] text-slate-500 leading-relaxed flex-1">
+                    Performance, reporting, and usability updates you'll love.
+                  </p>
+                  <a
+                    href="#articles"
+                    className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                  >
+                    See what's new <ArrowRight size={14} />
+                  </a>
                 </div>
-                <p className="mt-1 text-[13px] font-semibold text-[#1a1a2e] leading-snug">
-                  Kiolyn POS v2.5 is here!
-                </p>
-                <div className="mt-3 w-8 h-8 rounded-full bg-[#018B8F] flex items-center justify-center">
-                  <ArrowRight size={15} className="text-white" />
-                </div>
-              </motion.div>
 
-              {/* Idea bubble */}
-              <div className="absolute right-6 top-[-10px] w-14 h-14 rounded-full bg-white border border-slate-100 shadow-lg flex items-center justify-center">
-                <Lightbulb size={22} className="text-[#018B8F]" />
+                {/* Industry insight */}
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)] flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      Industry Insight
+                    </span>
+                    <span className="w-8 h-8 rounded-xl bg-[#018B8F]/10 flex items-center justify-center">
+                      <BarChart3 size={16} className="text-[#018B8F]" />
+                    </span>
+                  </div>
+                  <div className="mt-2 text-3xl font-extrabold text-[#018B8F]">
+                    23%
+                  </div>
+                  <p className="mt-1 text-[12.5px] text-slate-500 leading-relaxed flex-1">
+                    Average sales lift reported by multi-location businesses using
+                    Kiolyn reporting.
+                  </p>
+                  <a
+                    href="#articles"
+                    className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                  >
+                    View the data <ArrowRight size={14} />
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -347,7 +426,9 @@ export default function BlogPage() {
               <ArticleCard key={a.title} article={a} />
             ))}
             {filteredArticles.length === 0 && (
-              <p className="text-slate-500">No articles in this topic yet.</p>
+              <p className="text-slate-500">
+                {q ? "No articles match your search." : "No articles in this topic yet."}
+              </p>
             )}
           </div>
         </div>
