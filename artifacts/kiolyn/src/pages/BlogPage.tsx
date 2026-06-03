@@ -10,11 +10,7 @@ import {
   Package,
   PieChart,
   Users,
-  Send,
   Lightbulb,
-  Rocket,
-  Flame,
-  ShieldCheck,
   Quote,
   Star,
   Play,
@@ -129,52 +125,11 @@ const articles: Article[] = [
   },
 ];
 
-type Resource = {
-  tag: string;
-  title: string;
-  desc: string;
-  cta: string;
-  Icon: typeof Rocket;
-  accent: string;
-  iconBg: string;
-};
-
-const featuredResources: Resource[] = [
-  {
-    tag: "Start here",
-    title: "New to Kiolyn?",
-    desc: "Essential guides to help you get set up, run smoother, and grow faster.",
-    cta: "Start reading",
-    Icon: Rocket,
-    accent: "text-[#018B8F]",
-    iconBg: "bg-[#018B8F]/10",
-  },
-  {
-    tag: "Most popular",
-    title: "What operators are reading",
-    desc: "Top articles helping businesses improve operations and boost profits.",
-    cta: "Explore popular articles",
-    Icon: Flame,
-    accent: "text-amber-600",
-    iconBg: "bg-amber-500/10",
-  },
-  {
-    tag: "Migration & setup",
-    title: "Make the switch with confidence",
-    desc: "Step-by-step resources for a smooth migration and successful launch.",
-    cta: "View migration guides",
-    Icon: ShieldCheck,
-    accent: "text-emerald-600",
-    iconBg: "bg-emerald-500/10",
-  },
-];
-
 type Story = {
   quote: string;
   name: string;
   role: string;
   image: string;
-  metric: string;
 };
 
 const customerStories: Story[] = [
@@ -184,7 +139,6 @@ const customerStories: Story[] = [
     name: "Sushi Kai",
     role: "Japanese Restaurant · 3 locations",
     image: blogOwnersTabletImg,
-    metric: "32% fewer errors",
   },
   {
     quote:
@@ -192,7 +146,6 @@ const customerStories: Story[] = [
     name: "Pepper & Co.",
     role: "Retail Store · 6 locations",
     image: blogPosCafeImg,
-    metric: "+18% repeat sales",
   },
   {
     quote:
@@ -200,7 +153,6 @@ const customerStories: Story[] = [
     name: "Glow Salon",
     role: "Beauty & Wellness · 2 locations",
     image: blogDashboardPhoneImg,
-    metric: "40% fewer no-shows",
   },
 ];
 
@@ -400,55 +352,6 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* Featured Resources */}
-      <section className="py-14 md:py-20 bg-gradient-to-b from-white to-[#f7fbfb]">
-        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
-          <div className="flex items-end justify-between mb-8">
-            <h2 className="text-xl font-bold text-[#1a1a2e]">
-              Featured resources
-            </h2>
-            <a
-              href="#articles"
-              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
-            >
-              View all <ArrowRight size={14} />
-            </a>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {featuredResources.map((r) => {
-              const Icon = r.Icon;
-              return (
-                <a
-                  key={r.title}
-                  href="#articles"
-                  className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.18)] p-6 hover:shadow-[0_20px_44px_-22px_rgba(15,23,42,0.22)] hover:-translate-y-0.5 transition-all"
-                >
-                  <div
-                    className={`w-12 h-12 rounded-xl ${r.iconBg} flex items-center justify-center mb-4`}
-                  >
-                    <Icon size={22} className={r.accent} strokeWidth={1.8} />
-                  </div>
-                  <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-400">
-                    {r.tag}
-                  </div>
-                  <h3 className="mt-1.5 text-lg font-bold text-[#1a1a2e]">
-                    {r.title}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] text-slate-500 leading-relaxed">
-                    {r.desc}
-                  </p>
-                  <span
-                    className={`mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold ${r.accent} group-hover:gap-2.5 transition-all`}
-                  >
-                    {r.cta} <ArrowRight size={14} />
-                  </span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* Latest Articles */}
       <section id="articles" className="py-14 md:py-20 bg-white">
         <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
@@ -462,42 +365,6 @@ export default function BlogPage() {
             {filteredArticles.length === 0 && (
               <p className="text-slate-500">No articles in this topic yet.</p>
             )}
-
-            {/* Newsletter */}
-            <div className="bg-[#f3faf9] rounded-2xl border border-slate-100 p-6 flex flex-col">
-              <div className="w-11 h-11 rounded-full bg-[#018B8F]/10 flex items-center justify-center mb-4">
-                <Send size={18} className="text-[#018B8F]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#1a1a2e]">Stay inspired</h3>
-              <p className="mt-2 text-[13px] text-slate-500 leading-relaxed">
-                Get the latest tips, insights, and product updates straight to
-                your inbox.
-              </p>
-              <form
-                className="mt-5 space-y-3"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <label htmlFor="newsletter-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  placeholder="Enter your email"
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-[#018B8F]"
-                />
-                <button
-                  type="submit"
-                  className="w-full px-4 py-2.5 rounded-lg bg-[#1a1a2e] text-white text-sm font-semibold hover:bg-[#018B8F] transition-colors"
-                >
-                  Subscribe
-                </button>
-              </form>
-              <p className="mt-3 text-[11px] text-slate-400">
-                No spam. Unsubscribe anytime.
-              </p>
-            </div>
           </div>
         </div>
       </section>
