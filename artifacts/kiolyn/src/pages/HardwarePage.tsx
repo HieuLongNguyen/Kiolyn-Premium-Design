@@ -120,6 +120,7 @@ type Product = {
   image: string;
   features: string[];
   subtitle?: string;
+  badge?: string;
   specs?: { label: string; value: string }[];
 };
 
@@ -128,16 +129,19 @@ const categoryProducts: Record<TabKey, Product[]> = {
     {
       name: "PAX A920",
       image: paxA920Img,
+      badge: "Popular",
       features: ["Android POS", '5.5" Touchscreen', "4G / Wi-Fi / Bluetooth", "Contactless Payments"],
     },
     {
       name: "PAX M11",
       image: paxM11Img,
+      badge: "Coming Soon",
       features: ["Android OS", "Large Touchscreen", "4G / Wi-Fi / BT", "Built-in Printer"],
     },
     {
       name: "PAX E600 Mini",
       image: paxE600Img,
+      badge: "Mobile Ordering",
       features: ["Android App", "QR / Tap / Card", "Customer-facing Display", "Lightweight"],
     },
   ],
@@ -457,6 +461,11 @@ function ProductCard({
           </div>
           {/* Name + subtitle + features */}
           <div>
+            {product.badge && (
+              <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2">
+                {product.badge}
+              </span>
+            )}
             <div
               className="text-[20px] font-bold text-[#1a1a2e]"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
@@ -495,6 +504,13 @@ function ProductCard({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 flex flex-col">
+      {product.badge && (
+        <div className="flex justify-center mb-2">
+          <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1">
+            {product.badge}
+          </span>
+        </div>
+      )}
       <div
         className="text-center text-[15px] font-bold text-[#1a1a2e]"
         style={{ fontFamily: "'DM Sans', sans-serif" }}
