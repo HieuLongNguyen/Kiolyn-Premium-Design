@@ -16,7 +16,7 @@ import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 import paxA920Img from "@assets/pax_a920_nb.png";
-import paxM11Img from "@assets/pax_m11_nb.png";
+import paxM11Img from "@assets/image_1780472040357.png";
 import paxE600Img from "@assets/pax_e600_nb.png";
 import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import printerPrp500Img from "@assets/printer_prp500_nb.png";
