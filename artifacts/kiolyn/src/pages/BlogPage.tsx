@@ -218,16 +218,6 @@ export default function BlogPage() {
                 Practical perspectives and expert tips to help you run a smarter,
                 more profitable business.
               </motion.p>
-              <motion.a
-                href="#articles"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1a1a2e] text-white text-sm font-semibold hover:bg-[#018B8F] transition-colors"
-              >
-                Explore Articles
-                <ArrowRight size={16} />
-              </motion.a>
             </div>
 
             {/* Right: floating preview cards */}
