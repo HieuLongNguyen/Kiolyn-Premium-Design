@@ -17,7 +17,7 @@ import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 import paxA920Img from "@assets/image_1780472132856.png";
 import paxM11Img from "@assets/image_1780472040357.png";
-import paxE600Img from "@assets/pax_e600_nb.png";
+import paxE600Img from "@assets/image_1780472218523.png";
 import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import printerPrp500Img from "@assets/printer_prp500_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
