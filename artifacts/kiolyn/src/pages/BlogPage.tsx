@@ -211,15 +211,14 @@ export default function BlogPage() {
                 className="mt-5 text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.05] font-extrabold text-[#1a1a2e]"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                Practical POS insights{" "}
+                The Playbook for{" "}
                 <span className="text-[#018B8F]">
-                  for restaurants, retail, and service businesses
+                  Modern Business Operations
                 </span>
               </h1>
               <p className="mt-5 text-base text-slate-600 max-w-[520px] mx-auto lg:mx-0 leading-relaxed">
-                Guides, customer stories, product updates, and operational advice
-                on payments, staffing, online ordering, reporting, hardware, and
-                growth.
+                Learn how successful merchants improve service, simplify
+                workflows, increase sales, and stay in control with Kiolyn.
               </p>
 
             </motion.div>
