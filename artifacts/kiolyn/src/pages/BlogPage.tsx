@@ -12,6 +12,13 @@ import {
   Users,
   Send,
   Lightbulb,
+  Rocket,
+  Flame,
+  ShieldCheck,
+  Quote,
+  Star,
+  Play,
+  Sparkles,
 } from "lucide-react";
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
 import blogOwnersTabletImg from "@assets/blog/blog_owners_tablet.png";
@@ -83,6 +90,141 @@ const articles: Article[] = [
     readTime: "4 min read",
     author: "Kiolyn Team",
     date: "Apr 16, 2024",
+  },
+  {
+    title: "How Owners Monitor Sales Remotely Without Being On-Site",
+    excerpt:
+      "Use real-time dashboards and mobile reports to make smarter decisions from anywhere, anytime.",
+    image: blogDashboardPhoneImg,
+    topic: "industry-insights",
+    topicLabel: "Industry Insights",
+    topicColor: "bg-amber-500",
+    readTime: "5 min read",
+    author: "Kiolyn Team",
+    date: "Apr 8, 2024",
+  },
+  {
+    title: "POS Hardware Setup Checklist for Opening Week",
+    excerpt:
+      "A step-by-step checklist to get your POS hardware ready for a smooth, stress-free opening.",
+    image: blogPosCafeImg,
+    topic: "pos-tips",
+    topicLabel: "POS Tips",
+    topicColor: "bg-[#018B8F]",
+    readTime: "6 min read",
+    author: "Kiolyn Team",
+    date: "Mar 30, 2024",
+  },
+  {
+    title: "Sushi Kai Reduced Order Errors by 32% with Kiolyn",
+    excerpt:
+      "See how a busy restaurant cut mistakes and served more customers during peak hours.",
+    image: blogOwnersTabletImg,
+    topic: "success-stories",
+    topicLabel: "Success Stories",
+    topicColor: "bg-rose-500",
+    readTime: "4 min read",
+    author: "Kiolyn Team",
+    date: "Mar 18, 2024",
+  },
+];
+
+type Resource = {
+  tag: string;
+  title: string;
+  desc: string;
+  cta: string;
+  Icon: typeof Rocket;
+  accent: string;
+  iconBg: string;
+};
+
+const featuredResources: Resource[] = [
+  {
+    tag: "Start here",
+    title: "New to Kiolyn?",
+    desc: "Essential guides to help you get set up, run smoother, and grow faster.",
+    cta: "Start reading",
+    Icon: Rocket,
+    accent: "text-[#018B8F]",
+    iconBg: "bg-[#018B8F]/10",
+  },
+  {
+    tag: "Most popular",
+    title: "What operators are reading",
+    desc: "Top articles helping businesses improve operations and boost profits.",
+    cta: "Explore popular articles",
+    Icon: Flame,
+    accent: "text-amber-600",
+    iconBg: "bg-amber-500/10",
+  },
+  {
+    tag: "Migration & setup",
+    title: "Make the switch with confidence",
+    desc: "Step-by-step resources for a smooth migration and successful launch.",
+    cta: "View migration guides",
+    Icon: ShieldCheck,
+    accent: "text-emerald-600",
+    iconBg: "bg-emerald-500/10",
+  },
+];
+
+type Story = {
+  quote: string;
+  name: string;
+  role: string;
+  image: string;
+  metric: string;
+};
+
+const customerStories: Story[] = [
+  {
+    quote:
+      "Kiolyn helped us reduce order errors by 32% and serve more customers during peak hours.",
+    name: "Sushi Kai",
+    role: "Japanese Restaurant · 3 locations",
+    image: blogOwnersTabletImg,
+    metric: "32% fewer errors",
+  },
+  {
+    quote:
+      "We increased repeat sales by 18% with online ordering and built-in loyalty tools.",
+    name: "Pepper & Co.",
+    role: "Retail Store · 6 locations",
+    image: blogPosCafeImg,
+    metric: "+18% repeat sales",
+  },
+  {
+    quote:
+      "Scheduling and no-shows dropped by 40% once our whole team moved onto Kiolyn.",
+    name: "Glow Salon",
+    role: "Beauty & Wellness · 2 locations",
+    image: blogDashboardPhoneImg,
+    metric: "40% fewer no-shows",
+  },
+];
+
+type Update = {
+  version: string;
+  date: string;
+  desc: string;
+};
+
+const productUpdates: Update[] = [
+  {
+    version: "Kiolyn POS v2.6",
+    date: "Apr 29, 2024",
+    desc: "Smoother performance, new reporting widgets, and UI improvements.",
+  },
+  {
+    version: "New PAX A920 Pro integration",
+    date: "Apr 20, 2024",
+    desc: "Faster payments, better connectivity, and an extended device support.",
+  },
+  {
+    version: "Online Ordering v3 update",
+    date: "Apr 10, 2024",
+    desc: "Menu groups, modifiers, and a refreshed customer experience.",
   },
 ];
 
@@ -258,6 +400,55 @@ export default function BlogPage() {
         </div>
       </section>
 
+      {/* Featured Resources */}
+      <section className="py-14 md:py-20 bg-gradient-to-b from-white to-[#f7fbfb]">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="flex items-end justify-between mb-8">
+            <h2 className="text-xl font-bold text-[#1a1a2e]">
+              Featured resources
+            </h2>
+            <a
+              href="#articles"
+              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+            >
+              View all <ArrowRight size={14} />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {featuredResources.map((r) => {
+              const Icon = r.Icon;
+              return (
+                <a
+                  key={r.title}
+                  href="#articles"
+                  className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.18)] p-6 hover:shadow-[0_20px_44px_-22px_rgba(15,23,42,0.22)] hover:-translate-y-0.5 transition-all"
+                >
+                  <div
+                    className={`w-12 h-12 rounded-xl ${r.iconBg} flex items-center justify-center mb-4`}
+                  >
+                    <Icon size={22} className={r.accent} strokeWidth={1.8} />
+                  </div>
+                  <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-400">
+                    {r.tag}
+                  </div>
+                  <h3 className="mt-1.5 text-lg font-bold text-[#1a1a2e]">
+                    {r.title}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] text-slate-500 leading-relaxed">
+                    {r.desc}
+                  </p>
+                  <span
+                    className={`mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold ${r.accent} group-hover:gap-2.5 transition-all`}
+                  >
+                    {r.cta} <ArrowRight size={14} />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Latest Articles */}
       <section id="articles" className="py-14 md:py-20 bg-white">
         <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
@@ -306,6 +497,160 @@ export default function BlogPage() {
               <p className="mt-3 text-[11px] text-slate-400">
                 No spam. Unsubscribe anytime.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Stories */}
+      <section className="py-14 md:py-20 bg-gradient-to-b from-[#f7fbfb] to-white">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[11px] font-semibold tracking-[0.16em] uppercase mb-3">
+                Customer Stories
+              </span>
+              <h2 className="text-xl font-bold text-[#1a1a2e]">
+                Loved by businesses like yours
+              </h2>
+            </div>
+            <a
+              href="#articles"
+              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+            >
+              View all stories <ArrowRight size={14} />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {customerStories.map((s) => (
+              <article
+                key={s.name}
+                className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.18)] overflow-hidden hover:shadow-[0_20px_44px_-22px_rgba(15,23,42,0.22)] transition-shadow flex flex-col"
+              >
+                <div className="relative h-40 overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt={s.name}
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white/90 text-[#018B8F] backdrop-blur">
+                    {s.metric}
+                  </span>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <Quote size={22} className="text-[#018B8F]/30" />
+                  <p className="mt-2 text-[14px] text-slate-700 leading-relaxed flex-1">
+                    "{s.quote}"
+                  </p>
+                  <div className="mt-4 pt-4 border-t border-slate-100">
+                    <div className="flex items-center gap-0.5 mb-1.5">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          size={13}
+                          className="fill-amber-400 text-amber-400"
+                        />
+                      ))}
+                    </div>
+                    <div className="text-[13px] font-bold text-[#1a1a2e]">
+                      {s.name}
+                    </div>
+                    <div className="text-[12px] text-slate-400">{s.role}</div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Walkthroughs + Product Updates */}
+      <section className="py-14 md:py-20 bg-white">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Video walkthroughs */}
+            <div className="relative overflow-hidden rounded-[22px] bg-[#1a1a2e] p-8 md:p-10 flex flex-col justify-between">
+              <div className="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-[#018B8F]/30 blur-3xl" />
+              <div className="relative">
+                <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white/80 text-[11px] font-semibold tracking-[0.16em] uppercase mb-4">
+                  Video & Tutorials
+                </span>
+                <h2
+                  className="text-3xl md:text-4xl uppercase tracking-[0.01em] text-white"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                >
+                  Need product walkthroughs?
+                </h2>
+                <p className="mt-3 text-[14px] text-white/70 leading-relaxed max-w-md">
+                  Step-by-step videos to help you master Kiolyn POS, from setup
+                  to advanced features.
+                </p>
+              </div>
+              <div className="relative mt-8 flex items-center gap-5">
+                <a
+                  href="#articles"
+                  aria-label="Play Kiolyn tutorial video"
+                  className="w-14 h-14 rounded-full bg-[#018B8F] flex items-center justify-center shrink-0 hover:scale-105 transition-transform shadow-lg shadow-[#018B8F]/30"
+                >
+                  <Play
+                    size={22}
+                    className="text-white fill-white ml-0.5"
+                    aria-hidden
+                  />
+                </a>
+                <a
+                  href="#articles"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1a1a2e] text-sm font-semibold hover:bg-[#018B8F] hover:text-white transition-colors"
+                >
+                  Browse Tutorials <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+
+            {/* Latest product updates */}
+            <div className="rounded-[22px] border border-slate-200/80 shadow-[0_14px_44px_-24px_rgba(15,23,42,0.12)] p-8 md:p-10">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold text-[#1a1a2e]">
+                  Latest product updates
+                </h2>
+                <a
+                  href="#articles"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                >
+                  View all <ArrowRight size={14} />
+                </a>
+              </div>
+              <ul className="divide-y divide-slate-100">
+                {productUpdates.map((u) => (
+                  <li key={u.version}>
+                    <a
+                      href="#articles"
+                      className="group flex items-start gap-4 py-4 hover:bg-slate-50/60 -mx-3 px-3 rounded-xl transition-colors"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-[#018B8F]/10 flex items-center justify-center shrink-0">
+                        <Sparkles size={18} className="text-[#018B8F]" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="text-[14px] font-bold text-[#1a1a2e] group-hover:text-[#018B8F] transition-colors">
+                            {u.version}
+                          </div>
+                          <span className="text-[11px] text-slate-400 shrink-0">
+                            {u.date}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[12.5px] text-slate-500 leading-snug">
+                          {u.desc}
+                        </p>
+                      </div>
+                      <ArrowRight
+                        size={16}
+                        className="text-slate-300 group-hover:text-[#018B8F] mt-1 shrink-0 transition-colors"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
