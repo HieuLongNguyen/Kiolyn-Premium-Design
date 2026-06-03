@@ -15,7 +15,7 @@ import {
   Play,
   Sparkles,
   BookOpen,
-  Gift,
+  Settings,
   BarChart3,
 } from "lucide-react";
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
@@ -286,7 +286,7 @@ export default function BlogPage() {
                       Product Update
                     </span>
                     <span className="w-8 h-8 rounded-xl bg-[#018B8F]/10 flex items-center justify-center">
-                      <Gift size={16} className="text-[#018B8F]" />
+                      <Settings size={16} className="text-[#018B8F]" />
                     </span>
                   </div>
                   <h4 className="mt-3 text-[15px] font-bold text-[#1a1a2e] leading-snug">
