@@ -317,12 +317,6 @@ export default function BlogPage() {
         <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-lg font-bold text-[#1a1a2e]">Browse by Topic</h2>
-            <a
-              href="#articles"
-              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
-            >
-              View all topics <ArrowRight size={14} />
-            </a>
           </div>
           <div
             role="group"
