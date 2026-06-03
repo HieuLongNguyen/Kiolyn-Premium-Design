@@ -15,7 +15,6 @@ import {
   Play,
   Sparkles,
   BookOpen,
-  Search,
   Gift,
   BarChart3,
 } from "lucide-react";
@@ -184,18 +183,10 @@ const productUpdates: Update[] = [
 
 export default function BlogPage() {
   const [activeTopic, setActiveTopic] = useState<TopicKey>("all");
-  const [search, setSearch] = useState("");
 
-  const q = search.trim().toLowerCase();
-  const filteredArticles = articles.filter((a) => {
-    const matchTopic = activeTopic === "all" || a.topic === activeTopic;
-    const matchQuery =
-      !q ||
-      a.title.toLowerCase().includes(q) ||
-      a.excerpt.toLowerCase().includes(q) ||
-      a.topicLabel.toLowerCase().includes(q);
-    return matchTopic && matchQuery;
-  });
+  const filteredArticles = articles.filter(
+    (a) => activeTopic === "all" || a.topic === activeTopic,
+  );
 
   return (
     <div className="min-h-screen bg-white">
@@ -206,7 +197,7 @@ export default function BlogPage() {
         <div className="absolute top-24 right-[6%] w-72 h-72 rounded-full bg-[#018B8F]/[0.06] blur-3xl" />
         <div className="relative w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
           <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.4fr] gap-10 lg:gap-12 items-center">
-            {/* Left: copy + search */}
+            {/* Left: copy */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -231,53 +222,6 @@ export default function BlogPage() {
                 growth.
               </p>
 
-              {/* Search bar */}
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  document
-                    .getElementById("articles")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="mt-7 flex items-center gap-2 p-1.5 rounded-full border border-slate-200 bg-white shadow-[0_14px_40px_-26px_rgba(15,23,42,0.25)] max-w-[520px] mx-auto lg:mx-0"
-              >
-                <Search size={18} className="text-slate-400 ml-3 shrink-0" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search articles, guides, updates…"
-                  aria-label="Search articles"
-                  className="flex-1 min-w-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 outline-none py-2"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#018B8F] text-white text-sm font-semibold hover:bg-[#017074] transition-colors shrink-0"
-                >
-                  Explore Articles <ArrowRight size={15} />
-                </button>
-              </form>
-
-              {/* Video demos languages */}
-              <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-[13px]">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#1a1a2e]">
-                  <span className="w-5 h-5 rounded-full bg-[#018B8F] flex items-center justify-center">
-                    <Play size={9} className="text-white fill-white ml-0.5" />
-                  </span>
-                  Video demos:
-                </span>
-                <div className="flex items-center gap-3 text-slate-500">
-                  {["日本語", "中文", "ไทย", "Tiếng Việt"].map((lang) => (
-                    <a
-                      key={lang}
-                      href="#articles"
-                      className="hover:text-[#018B8F] transition-colors"
-                    >
-                      {lang}
-                    </a>
-                  ))}
-                </div>
-              </div>
             </motion.div>
 
             {/* Right: featured guide + side cards */}
@@ -418,7 +362,7 @@ export default function BlogPage() {
             ))}
             {filteredArticles.length === 0 && (
               <p className="text-slate-500">
-                {q ? "No articles match your search." : "No articles in this topic yet."}
+                No articles in this topic yet.
               </p>
             )}
           </div>
