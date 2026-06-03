@@ -533,9 +533,6 @@ export default function BlogPage() {
                     alt={s.name}
                     className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide bg-white/90 text-[#018B8F] backdrop-blur">
-                    {s.metric}
-                  </span>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <Quote size={22} className="text-[#018B8F]/30" />
