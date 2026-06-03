@@ -8,10 +8,6 @@ import {
   ArrowRight,
   Settings2,
   Headphones,
-  ShieldCheck,
-  Clock,
-  Lock,
-  UserCheck,
   X,
   Plus,
 } from "lucide-react";
@@ -594,31 +590,6 @@ export function KitAdvisor() {
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Bottom feature strip */}
-        <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { Icon: UserCheck, title: "Personalized Recommendation", desc: "Get the right kit for your business" },
-            { Icon: Clock, title: "Save Time", desc: "Quick questions, smart results" },
-            { Icon: ShieldCheck, title: "Expert Support", desc: "We're here to help you succeed" },
-            { Icon: Lock, title: "100% Secure", desc: "Your privacy is our priority" },
-          ].map(({ Icon, title, desc }) => (
-            <div key={title} className="flex items-start gap-3">
-              <div className="shrink-0 w-11 h-11 rounded-full bg-[#018B8F]/10 text-[#018B8F] flex items-center justify-center">
-                <Icon size={20} strokeWidth={1.8} />
-              </div>
-              <div className="min-w-0">
-                <div
-                  className="text-[14px] font-bold text-[#1a1a2e]"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  {title}
-                </div>
-                <p className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">{desc}</p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
