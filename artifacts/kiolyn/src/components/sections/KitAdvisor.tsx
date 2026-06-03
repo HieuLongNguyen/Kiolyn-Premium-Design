@@ -7,7 +7,6 @@ import {
   Send,
   ArrowRight,
   Settings2,
-  Headphones,
   X,
   Plus,
 } from "lucide-react";
@@ -582,12 +581,6 @@ export function KitAdvisor() {
                   </>
                 )}
               </button>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:border-[#018B8F] hover:text-[#018B8F] transition-colors"
-              >
-                <Headphones size={15} /> Demo
-              </a>
             </div>
           </div>
         </div>
