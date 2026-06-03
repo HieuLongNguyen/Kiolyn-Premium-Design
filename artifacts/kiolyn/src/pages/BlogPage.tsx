@@ -22,7 +22,6 @@ import {
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
 import blogOwnersTabletImg from "@assets/blog/blog_owners_tablet.png";
 import blogDashboardPhoneImg from "@assets/blog/blog_dashboard_phone.png";
-import blogHeroCardImg from "@assets/blog/blog_hero_card.png";
 
 type TopicKey =
   | "all"
@@ -295,33 +294,25 @@ export default function BlogPage() {
               >
                 <div className="relative h-44 overflow-hidden">
                   <img
-                    src={blogHeroCardImg}
-                    alt="Featured guide"
+                    src={blogPosCafeImg}
+                    alt="10 Ways a Modern POS System Can Grow Your Business"
                     className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
                   <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#018B8F] text-white text-[10px] font-bold uppercase tracking-wide">
-                    Featured Guide
+                    POS Tips
+                  </span>
+                  <span className="absolute bottom-3 left-3 px-2 py-1 rounded-full text-[10px] font-semibold bg-white/90 text-slate-600 backdrop-blur">
+                    6 min read
                   </span>
                 </div>
                 <div className="p-5 flex flex-col flex-1">
                   <h3 className="text-lg font-bold text-[#1a1a2e] leading-snug group-hover:text-[#018B8F] transition-colors">
-                    Increase Table Turnover Without Adding Staff
+                    10 Ways a Modern POS System Can Grow Your Business
                   </h3>
                   <p className="mt-2 text-[13px] text-slate-500 leading-relaxed flex-1">
-                    Proven strategies to streamline service, speed up orders, and
-                    delight more customers.
+                    Discover how the right POS system can streamline operations,
+                    improve customer experience, and boost your bottom line.
                   </p>
-                  <div className="mt-4 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-[12px]">
-                      <span className="px-2.5 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] font-semibold">
-                        Business Growth
-                      </span>
-                      <span className="text-slate-400">7 min read</span>
-                    </div>
-                    <span className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-[#018B8F] group-hover:bg-[#018B8F] group-hover:text-white group-hover:border-[#018B8F] transition-colors">
-                      <ArrowRight size={16} />
-                    </span>
-                  </div>
                 </div>
               </a>
 
