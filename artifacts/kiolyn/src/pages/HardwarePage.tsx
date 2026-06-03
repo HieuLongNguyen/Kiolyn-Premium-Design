@@ -294,7 +294,7 @@ export default function HardwarePage() {
               <img
                 src={heroPaxImg}
                 alt="Kiolyn POS station with terminal, cash drawer, receipt printer, and PAX A920"
-                className="relative w-full max-w-[860px] lg:max-w-none lg:w-[125%] xl:w-[135%] h-auto object-contain drop-shadow-[0_38px_45px_rgba(15,23,42,0.28)]"
+                className="relative w-full max-w-[640px] lg:max-w-[720px] xl:max-w-[780px] h-auto object-contain drop-shadow-[0_38px_45px_rgba(15,23,42,0.28)]"
               />
               {/* Soft ground reflection */}
               <div
