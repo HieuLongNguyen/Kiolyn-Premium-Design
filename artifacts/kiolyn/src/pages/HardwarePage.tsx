@@ -214,7 +214,7 @@ const categoryProducts: Record<TabKey, Product[]> = {
     {
       name: "Hands-free Scanner",
       image: barcodeScannerImg,
-      features: ["1D / 2D Support", "Stand Included", "Auto-trigger", "Keystroke Output"],
+      features: ["1D / 2D Support", "Stand Included", "Auto-trigger"],
     },
   ],
 };
