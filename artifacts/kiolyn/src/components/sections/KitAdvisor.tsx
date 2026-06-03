@@ -9,7 +9,13 @@ import {
   Settings2,
   X,
   Plus,
+  Store,
+  LayoutGrid,
+  CreditCard,
+  Loader2,
+  Lightbulb,
 } from "lucide-react";
+import hardwareHeroImg from "@assets/hardware_hero_nobg.png";
 import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import kitBuzzerImg from "@assets/kit_buzzer_nb.png";
@@ -213,6 +219,14 @@ export function KitAdvisor() {
 
   const progress = Math.round((Math.min(step, QUESTIONS.length) / QUESTIONS.length) * 100);
 
+  const planSteps = [
+    { Icon: Store, title: "Business Type", desc: "What type of business do you run?" },
+    { Icon: LayoutGrid, title: "Store Size", desc: "How many locations or counters?" },
+    { Icon: CreditCard, title: "Payment Needs", desc: "What payment methods do you accept?" },
+    { Icon: Settings2, title: "Hardware Requirements", desc: "Any specific hardware needs?" },
+  ];
+  const perStep = QUESTIONS.length / planSteps.length;
+
   const history = useMemo<ChatItem[]>(() => {
     const items: ChatItem[] = [{ role: "bot", text: QUESTIONS[0].prompt }];
     answers.forEach((a, i) => {
@@ -396,8 +410,10 @@ export function KitAdvisor() {
             </div>
           </div>
 
-          {/* RIGHT — Recommendation */}
-          <div className="rounded-3xl border border-[#018B8F]/25 bg-gradient-to-b from-[#f4fbfb] to-white shadow-[0_18px_50px_-26px_rgba(1,139,143,0.30)] p-5 md:p-7 flex flex-col">
+          {/* RIGHT — Recommendation / Building state */}
+          <div className="rounded-3xl border border-[#018B8F]/25 bg-gradient-to-b from-[#f4fbfb] to-white shadow-[0_18px_50px_-26px_rgba(1,139,143,0.30)] p-5 md:p-7 flex flex-col relative overflow-hidden">
+            {completed ? (
+            <>
             <div className="flex items-center gap-2 text-[#018B8F] text-[11px] font-bold tracking-[0.16em] uppercase">
               <span className="w-5 h-5 rounded-full bg-[#018B8F] text-white flex items-center justify-center">
                 <Check size={12} strokeWidth={3} />
@@ -582,6 +598,107 @@ export function KitAdvisor() {
                 )}
               </button>
             </div>
+            </>
+            ) : (
+            <div className="flex flex-col">
+              {/* Powered by */}
+              <div className="flex justify-end">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#018B8F]">
+                  <Sparkles size={12} /> Powered by Kiolyn AI
+                </span>
+              </div>
+
+              {/* Floating product hero */}
+              <div className="relative mt-1 flex items-center justify-center h-[200px]">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[60%] rounded-[50%] border border-dashed border-[#018B8F]/25"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[72%] h-[56%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,139,143,0.18),rgba(1,139,143,0)_70%)] blur-2xl"
+                />
+                <Sparkles aria-hidden size={14} className="absolute left-[14%] top-[18%] text-[#018B8F]/50" />
+                <Sparkles aria-hidden size={11} className="absolute right-[16%] top-[26%] text-[#018B8F]/40" />
+                <Sparkles aria-hidden size={12} className="absolute left-[22%] bottom-[16%] text-[#018B8F]/40" />
+                <Sparkles aria-hidden size={13} className="absolute right-[18%] bottom-[20%] text-[#018B8F]/50" />
+                <motion.img
+                  src={hardwareHeroImg}
+                  alt="Kiolyn POS hardware kit"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative max-h-[185px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(15,23,42,0.20)]"
+                />
+              </div>
+
+              {/* Heading */}
+              <h3
+                className="mt-1 text-center text-2xl md:text-[28px] font-extrabold text-[#1a1a2e]"
+                style={{ fontFamily: "'DM Sans', sans-serif" }}
+              >
+                Building your <span className="text-[#018B8F]">perfect setup…</span>
+              </h3>
+              <p className="mt-2 text-center text-[13px] text-slate-600 leading-relaxed max-w-md mx-auto">
+                Answer a few quick questions and our AI will recommend the best hardware kit tailored for your business.
+              </p>
+
+              {/* Step checklist */}
+              <div className="mt-5 rounded-2xl border border-slate-200/80 bg-white p-2 space-y-1">
+                {planSteps.map((s, i) => {
+                  const Icon = s.Icon;
+                  const done = step >= (i + 1) * perStep;
+                  const active = !done && step >= i * perStep;
+                  return (
+                    <div
+                      key={s.title}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                        active ? "bg-[#018B8F]/[0.05]" : ""
+                      }`}
+                    >
+                      <div
+                        className={`shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${
+                          done ? "bg-[#018B8F] text-white" : "bg-[#018B8F]/10 text-[#018B8F]"
+                        }`}
+                      >
+                        <Icon size={17} strokeWidth={1.9} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13px] font-bold text-[#1a1a2e] leading-tight">
+                          {s.title}
+                        </div>
+                        <p className="text-[11.5px] text-slate-500 leading-snug truncate">
+                          {s.desc}
+                        </p>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold">
+                        {done ? (
+                          <span className="inline-flex items-center gap-1 text-[#018B8F]">
+                            <Check size={13} strokeWidth={3} /> Done
+                          </span>
+                        ) : active ? (
+                          <span className="inline-flex items-center gap-1 text-[#018B8F]">
+                            <Loader2 size={13} className="animate-spin" /> In progress
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-slate-400">
+                            Pending <Loader2 size={12} className="opacity-50" />
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Tip */}
+              <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#018B8F]/[0.06] px-4 py-3 text-[12.5px] text-slate-600">
+                <Lightbulb size={15} className="text-[#018B8F] mt-0.5 shrink-0" />
+                <span>
+                  <span className="font-semibold">Tip:</span> The more details you provide, the more accurate our recommendation.
+                </span>
+              </div>
+            </div>
+            )}
           </div>
         </div>
       </div>
