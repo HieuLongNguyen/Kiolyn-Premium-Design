@@ -291,12 +291,10 @@ export default function HardwarePage() {
                 aria-hidden
                 className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(1,139,143,0.22),rgba(1,139,143,0)_70%)] blur-2xl"
               />
-              <motion.img
+              <img
                 src={heroPaxImg}
                 alt="Kiolyn POS station with terminal, cash drawer, receipt printer, and PAX A920"
-                animate={{ y: [0, -18, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="relative w-full max-w-[680px] lg:max-w-[820px] h-auto object-contain drop-shadow-[0_38px_45px_rgba(15,23,42,0.28)]"
+                className="relative w-full max-w-[860px] lg:max-w-none lg:w-[125%] xl:w-[135%] h-auto object-contain drop-shadow-[0_38px_45px_rgba(15,23,42,0.28)]"
               />
               {/* Soft ground reflection */}
               <div
