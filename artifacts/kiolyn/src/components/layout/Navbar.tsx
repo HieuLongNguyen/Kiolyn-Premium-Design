@@ -11,7 +11,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [lang, setLang] = useState<"EN" | "VI">("EN");
+  const [lang, setLang] = useState<"EN" | "VI" | "ZH" | "KO" | "JA">("EN");
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -170,6 +170,9 @@ export function Navbar() {
                   {([
                     { code: "EN", label: "English" },
                     { code: "VI", label: "Tiếng Việt" },
+                    { code: "ZH", label: "中文" },
+                    { code: "KO", label: "한국어" },
+                    { code: "JA", label: "日本語" },
                   ] as const).map((l) => (
                     <button
                       key={l.code}
