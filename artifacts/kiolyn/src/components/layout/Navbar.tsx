@@ -11,6 +11,9 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [lang, setLang] = useState<"EN" | "VI">("EN");
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const isHome = location === "/" || location === "";
@@ -29,6 +32,17 @@ export function Navbar() {
     }
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const handleClick = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [langOpen]);
 
   const openDropdown = () => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
@@ -128,6 +142,53 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <div className="hidden sm:block relative" ref={langRef}>
+              <button
+                onClick={() => setLangOpen((prev) => !prev)}
+                className="px-3.5 py-2 text-[13px] font-medium tracking-wide rounded-full transition-all duration-200 inline-flex items-center gap-1.5 nav-link"
+                aria-label="Select language"
+                data-testid="btn-language"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                {lang}
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 10 10"
+                  fill="none"
+                  className={`transition-transform duration-300 ${langOpen ? "rotate-180" : ""}`}
+                >
+                  <path d="M2.5 3.75L5 6.25L7.5 3.75" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {langOpen && (
+                <div className="absolute right-0 mt-2 w-32 rounded-xl bg-white shadow-lg border border-black/[0.06] overflow-hidden py-1">
+                  {([
+                    { code: "EN", label: "English" },
+                    { code: "VI", label: "Tiếng Việt" },
+                  ] as const).map((l) => (
+                    <button
+                      key={l.code}
+                      onClick={() => {
+                        setLang(l.code);
+                        setLangOpen(false);
+                      }}
+                      className={`w-full text-left px-4 py-2 text-[13px] transition-colors hover:bg-black/[0.04] ${
+                        lang === l.code ? "text-[#018B8F] font-semibold" : "text-[#1a1a2e]"
+                      }`}
+                      data-testid={`lang-option-${l.code}`}
+                    >
+                      {l.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <a
               href="#contact"
               className="hidden sm:block px-5 py-2 text-[13px] font-medium bg-white text-[#1a1a2e] rounded-full hover:bg-white/90 transition-colors nav-cta"
