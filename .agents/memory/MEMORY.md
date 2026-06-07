@@ -1,0 +1,2 @@
+- [Kiolyn pre-existing typecheck errors](kiolyn-typecheck.md) — framer-motion `ease: string` errors in Hero.tsx/ProductsPage.tsx are pre-existing, not from new work.
+- [Kiolyn i18n](kiolyn-i18n.md) — how translation works: I18nProvider/useI18n, which strings are localized vs intentionally English-only.

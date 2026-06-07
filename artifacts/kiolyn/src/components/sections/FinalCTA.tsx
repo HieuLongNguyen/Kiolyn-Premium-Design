@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { ChevronDown, Globe } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { useI18n } from "@/lib/i18n";
 
 const demoLanguages = ["English", "日本語", "中文", "ไทย", "Tiếng Việt"];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function FinalCTA() {
+  const { t } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -141,7 +143,7 @@ export function FinalCTA() {
           <FadeIn>
             <span className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-white/70 backdrop-blur-sm border border-[#018B8F]/25 text-xs font-medium tracking-[0.18em] uppercase text-[#018B8F] shadow-[0_4px_14px_-6px_rgba(1,139,143,0.25)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#018B8F]" />
-              Get started
+              {t("cta.badge")}
             </span>
           </FadeIn>
 
@@ -150,8 +152,7 @@ export function FinalCTA() {
               className="text-6xl md:text-8xl leading-[1.02] tracking-[0.01em] mb-8"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              <span className="text-[#1a1a2e]">Elevate </span>
-              <span className="text-[#018B8F]">your standard.</span>
+              <span className="text-[#018B8F]">{t("cta.title")}</span>
             </h2>
           </FadeIn>
 
@@ -160,8 +161,7 @@ export function FinalCTA() {
               className="text-lg md:text-xl text-slate-600 font-light leading-relaxed mb-12 max-w-2xl"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              Join the vanguard of businesses that demand more from their software.
-              Experience Kiolyn today.
+              {t("cta.description")}
             </p>
           </FadeIn>
 
@@ -217,14 +217,14 @@ export function FinalCTA() {
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
                   <label className="sr-only" htmlFor="cta-name">
-                    Name
+                    {t("cta.name")}
                   </label>
                   <input
                     id="cta-name"
                     name="name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Name"
+                    placeholder={t("cta.name")}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -235,14 +235,14 @@ export function FinalCTA() {
                   />
 
                   <label className="sr-only" htmlFor="cta-email">
-                    Email
+                    {t("cta.email")}
                   </label>
                   <input
                     id="cta-email"
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="Email"
+                    placeholder={t("cta.email")}
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -257,7 +257,7 @@ export function FinalCTA() {
                     data-testid="cta-language-group"
                   >
                     <span className="text-[13px] text-slate-600">
-                      Prefered language
+                      {t("cta.language")}
                     </span>
                     <div className="relative">
                       <Globe
@@ -291,7 +291,7 @@ export function FinalCTA() {
                     data-testid="button-cta-submit"
                     className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#018B8F] px-9 py-3.5 text-[15px] font-medium tracking-wide text-white shadow-[0_14px_36px_-12px_rgba(1,139,143,0.55)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#017174] hover:shadow-[0_20px_44px_-12px_rgba(1,139,143,0.7)]"
                   >
-                    Request a Demo
+                    {t("cta.button")}
                     <svg
                       width="16"
                       height="16"
@@ -326,7 +326,7 @@ export function FinalCTA() {
 
           <FadeIn delay={400}>
             <p className="mt-8 text-xs tracking-wider uppercase text-slate-500">
-              No credit card required · Setup in minutes
+              {t("cta.note")}
             </p>
           </FadeIn>
         </div>

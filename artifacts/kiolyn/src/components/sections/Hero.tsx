@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero() {
+  const { t } = useI18n();
   const stagger = {
     hidden: {},
     visible: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
@@ -54,19 +56,19 @@ export function Hero() {
               className="text-[2rem] leading-[1.05] md:text-[2.8rem] lg:text-[3.2rem] xl:text-[3.6rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-4"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              More than a POS
+              {t("hero.title1")}
             </p>
             <h1
               className="text-[3rem] leading-[1.02] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              your <span className="text-primary">partner</span> in daily operations
+              {t("hero.title2")}
             </h1>
           </motion.div>
 
           <motion.div variants={fadeUp} className="mb-8 md:mb-10">
             <p className="text-[17px] md:text-[19px] leading-[1.55] text-black/70 font-medium max-w-[540px]" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by <span style={{ color: "#01898e" }} className="font-semibold">reliable support</span>.
+              {t("hero.description")}
             </p>
           </motion.div>
 
@@ -81,7 +83,7 @@ export function Hero() {
               className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14.5px] font-bold text-white shadow-[0_8px_20px_-6px_rgba(1,139,143,0.45)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-8px_rgba(1,139,143,0.45)]"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              Request a Demo
+              {t("hero.button")}
               <ArrowRight
                 size={16}
                 strokeWidth={2.5}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
+import { useI18n } from "@/lib/i18n";
 
 const navItems: { label: string; id: string; hasDropdown: boolean; href: string }[] = [
   { label: "Hardware", id: "hardware", hasDropdown: false, href: "/hardware" },
@@ -11,7 +12,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [lang, setLang] = useState<"EN" | "VI" | "ZH" | "JA">("EN");
+  const { lang, setLang, t } = useI18n();
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -104,7 +105,7 @@ export function Navbar() {
                     }`}
                     data-testid={`link-${item.id}`}
                   >
-                    {item.label}
+                    {t(`nav.${item.id}`)}
                     <svg
                       width="10"
                       height="10"
@@ -125,7 +126,7 @@ export function Navbar() {
                   }`}
                   data-testid={`link-${item.id}`}
                 >
-                  {item.label}
+                  {t(`nav.${item.id}`)}
                 </Link>
               ) : (
                 <a
@@ -135,7 +136,7 @@ export function Navbar() {
                   className="px-4 py-2 text-[13px] font-medium tracking-wide rounded-full transition-all duration-200 nav-link"
                   data-testid={`link-${item.id}`}
                 >
-                  {item.label}
+                  {t(`nav.${item.id}`)}
                 </a>
               )
             )}
@@ -196,7 +197,7 @@ export function Navbar() {
               className="hidden sm:block px-5 py-2 text-[13px] font-medium bg-white text-[#1a1a2e] rounded-full hover:bg-white/90 transition-colors nav-cta"
               data-testid="btn-get-started"
             >
-              Request a Demo
+              {t("nav.requestDemo")}
             </a>
 
             <button
@@ -240,7 +241,7 @@ export function Navbar() {
                 style={{ transitionDelay: mobileOpen ? `${150 + i * 60}ms` : "0ms" }}
                 data-testid={`mobile-link-${item.id}`}
               >
-                {item.label}
+                {t(`nav.${item.id}`)}
               </Link>
             ) : (
               <a
@@ -253,7 +254,7 @@ export function Navbar() {
                 style={{ transitionDelay: mobileOpen ? `${150 + i * 60}ms` : "0ms" }}
                 data-testid={`mobile-link-${item.id}`}
               >
-                {item.label}
+                {t(`nav.${item.id}`)}
               </a>
             )
           )}
@@ -267,7 +268,7 @@ export function Navbar() {
               }`}
               style={{ transitionDelay: mobileOpen ? `${150 + navItems.length * 60}ms` : "0ms" }}
             >
-              Request a Demo
+              {t("nav.requestDemo")}
             </a>
           </div>
         </nav>

@@ -11,6 +11,7 @@ import KioskHowItWorksPage from "@/pages/KioskHowItWorksPage";
 import HardwarePage from "@/pages/HardwarePage";
 import BlogPage from "@/pages/BlogPage";
 import { FloatingPhone } from "@/components/layout/FloatingPhone";
+import { I18nProvider } from "@/lib/i18n";
 
 const queryClient = new QueryClient();
 
@@ -32,13 +33,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <FloatingPhone />
-        <Toaster />
-      </TooltipProvider>
+      <I18nProvider>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <FloatingPhone />
+          <Toaster />
+        </TooltipProvider>
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

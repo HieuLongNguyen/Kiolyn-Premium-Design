@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ShieldCheck, Store, Users } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import sarahLogo from "@assets/image_1777357229574.png";
 import marcusLogo from "@assets/image_1777357898232.png";
 import sayokoLogo from "@assets/image_1777358096599.png";
@@ -59,12 +60,13 @@ const testimonials = [
 const VISIBLE = 2;
 
 const stats = [
-  { icon: Store, value: "500+", label: "Restaurants" },
-  { icon: ShieldCheck, value: "99.9%", label: "System Uptime" },
-  { icon: Users, value: "4.6/5", label: "Customer Rating" },
+  { icon: Store, value: "500+", labelKey: "trusted.restaurants" },
+  { icon: ShieldCheck, value: "99.9%", labelKey: "trusted.uptime" },
+  { icon: Users, value: "4.6/5", labelKey: "trusted.rating" },
 ];
 
 export function Customer() {
+  const { t } = useI18n();
   const [start, setStart] = useState(0);
   const [cardHeight, setCardHeight] = useState(0);
   const [visibleCount, setVisibleCount] = useState(VISIBLE);
@@ -345,14 +347,12 @@ export function Customer() {
               className="text-5xl md:text-6xl lg:text-[5rem] leading-[1.02] tracking-[0.01em] text-[#1a1a2e]"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              <span className="text-[#018B8F]">Trusted</span> by businesses <br className="hidden md:block" />
-              and customers.
+              {t("trusted.title")}
             </h2>
             <div className="mt-4 mb-7 h-[3px] w-20 rounded-full bg-[#018B8F]" />
 
             <p className="text-[16px] md:text-[17px] text-slate-600 leading-[1.65] max-w-xl mb-10">
-              Thousands of businesses trust Kiolyn to power their operations and
-              deliver exceptional experiences.
+              {t("trusted.description")}
             </p>
 
             <div className="grid grid-cols-3 gap-3 md:gap-4 max-w-xl">
@@ -360,7 +360,7 @@ export function Customer() {
                 const Icon = s.icon;
                 return (
                   <div
-                    key={s.label}
+                    key={s.labelKey}
                     className="bg-white border border-slate-200/80 rounded-2xl px-3 py-5 text-center shadow-[0_8px_28px_-16px_rgba(15,23,42,0.18)] hover:shadow-[0_14px_36px_-14px_rgba(1,139,143,0.25)] hover:border-[#018B8F]/30 transition-all duration-300"
                   >
                     <div className="mx-auto w-11 h-11 rounded-full bg-[#018B8F]/10 flex items-center justify-center mb-3">
@@ -370,7 +370,7 @@ export function Customer() {
                       {s.value}
                     </div>
                     <div className="text-[12.5px] text-slate-500 mt-2 font-medium">
-                      {s.label}
+                      {t(s.labelKey)}
                     </div>
                   </div>
                 );

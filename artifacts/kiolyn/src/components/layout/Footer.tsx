@@ -1,4 +1,7 @@
+import { useI18n } from "@/lib/i18n";
+
 export function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="bg-foreground text-white/60 py-20 border-t border-white/10">
       <div className="container mx-auto px-6 md:px-12">
@@ -12,12 +15,12 @@ export function Footer() {
               />
             </div>
             <p className="text-sm font-light leading-relaxed max-w-xs">
-              YOUR PARTNER IN DAILY OPERATIONS
+              {t("footer.tagline")}
             </p>
           </div>
 
           <div className="lg:col-span-6">
-            <h4 className="text-white font-medium mb-6 uppercase tracking-wider text-xs">Contact</h4>
+            <h4 className="text-white font-medium mb-6 uppercase tracking-wider text-xs">{t("footer.contact")}</h4>
             <ul className="space-y-3 text-sm font-light text-white/55">
               <li>Hayward, CA 94541</li>
               <li>
@@ -70,8 +73,8 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-light">
-          <p>© {new Date().getFullYear()} Chacha POS Inc. All rights reserved.</p>
-          <p className="text-white/40">Crafted with care in California.</p>
+          <p>{t("footer.rights", { year: new Date().getFullYear() })}</p>
+          <p className="text-white/40">{t("footer.location")}</p>
         </div>
       </div>
     </footer>
