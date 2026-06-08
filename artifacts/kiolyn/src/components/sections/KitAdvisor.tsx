@@ -182,6 +182,17 @@ const QUESTIONS: Question[] = [
   },
 ];
 
+const STARTERS: Record<string, string[]> = {
+  type: ["I run a retail store", "I own a restaurant / café", "I provide services"],
+  stations: ["I just need 1 station", "Around 3 – 5 stations", "6+ stations"],
+  volume: ["Under 50 a day", "About 50 – 200 daily", "Over 500+ a day"],
+  display: ["Yes, I'd like a display", "I'm not sure yet", "No display needed"],
+  barcode: ["Yes, often", "Just sometimes", "No, never"],
+  cash: ["Yes, I take cash", "Card only"],
+  growth: ["Yes, growing fast", "Maybe later", "Staying small for now"],
+  priority: ["Keep it low cost", "A balanced setup", "Max performance"],
+};
+
 const ADVANCED_THRESHOLD = 8;
 
 type ChatItem =
@@ -196,6 +207,7 @@ export function KitAdvisor() {
   const [customIds, setCustomIds] = useState<string[] | null>(null);
   const [customizing, setCustomizing] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const step = answers.length;
   const completed = step >= QUESTIONS.length;
@@ -326,7 +338,7 @@ export function KitAdvisor() {
             {/* Messages */}
             <div
               ref={scrollRef}
-              className="flex-1 min-h-[300px] max-h-[420px] overflow-y-auto py-5 space-y-4 pr-1"
+              className="flex-1 min-h-[360px] max-h-[480px] overflow-y-auto px-1 py-6 space-y-4"
             >
               {history.map((m, idx) =>
                 m.role === "bot" ? (
@@ -334,13 +346,13 @@ export function KitAdvisor() {
                     <div className="shrink-0 w-7 h-7 rounded-lg bg-[#018B8F]/10 text-[#018B8F] flex items-center justify-center mt-0.5">
                       <Sparkles size={14} />
                     </div>
-                    <div className="max-w-[80%] rounded-2xl rounded-tl-sm bg-slate-50 border border-slate-100 px-3.5 py-2.5 text-[13.5px] text-slate-700 leading-relaxed">
+                    <div className="max-w-[88%] rounded-2xl rounded-tl-sm bg-slate-50 border border-slate-100 px-4 py-3 text-[13.5px] text-slate-700 leading-relaxed">
                       {m.text}
                     </div>
                   </div>
                 ) : (
                   <div key={idx} className="flex justify-end">
-                    <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-[#018B8F] text-white px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed shadow-sm">
+                    <div className="max-w-[88%] rounded-2xl rounded-tr-sm bg-[#018B8F] text-white px-4 py-3 text-[13.5px] font-medium leading-relaxed shadow-sm">
                       {m.text}
                     </div>
                   </div>
@@ -386,11 +398,35 @@ export function KitAdvisor() {
                   />
                 </div>
               </div>
+              {!completed && currentQuestion && STARTERS[currentQuestion.id] && (
+                <div className="mb-3">
+                  <div className="flex items-center gap-1.5 mb-2 text-[11px] font-semibold text-slate-400">
+                    <Lightbulb size={12} className="text-[#018B8F]" />
+                    Not sure what to say? Try one of these
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {STARTERS[currentQuestion.id].map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        onClick={() => {
+                          setInput(s);
+                          inputRef.current?.focus();
+                        }}
+                        className="px-3 py-1.5 rounded-full border border-[#018B8F]/20 bg-[#018B8F]/[0.04] text-[12px] font-medium text-[#0a6c70] hover:bg-[#018B8F]/[0.1] hover:border-[#018B8F]/40 transition-colors"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <form
                 onSubmit={handleSubmitText}
                 className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 focus-within:border-[#018B8F] focus-within:bg-white transition-colors"
               >
                 <input
+                  ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={completed}
