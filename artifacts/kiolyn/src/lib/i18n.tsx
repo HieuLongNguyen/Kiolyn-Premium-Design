@@ -173,31 +173,116 @@ const vi = {
     title1: "KHÔNG CHỈ LÀ POS",
     title2: "{{ĐỐI TÁC}} ĐỒNG HÀNH TRONG VẬN HÀNH HÀNG NGÀY",
     description:
-      "Vận hành doanh nghiệp hiệu quả với hệ thống POS thông minh, dễ sử dụng, triển khai nhanh và luôn được hỗ trợ tận tâm.",
+      "Vận hành doanh nghiệp dễ dàng với hệ thống POS thông minh, dễ sử dụng, triển khai nhanh và luôn được hỗ trợ đáng tin cậy.",
     button: "Yêu cầu Demo",
+  },
+  industry: {
+    heading: "KHÁM PHÁ CÁCH POS THÚC ĐẨY DOANH NGHIỆP CỦA BẠN",
+    benefits: {
+      ui: "Giao diện trực quan",
+      offline: "Hoạt động ngoại tuyến",
+      support: "Hỗ trợ chuyên gia 24/7",
+    },
+    tabs: {
+      food: {
+        label: "Nhà Hàng & F&B",
+        content:
+          "Bộ công cụ linh hoạt cho đặt món, thanh toán, vận hành bếp và quản lý giao hàng dành cho nhà hàng hiện đại. Đồng bộ đơn hàng tự động giữa các kênh trực tuyến, khu vực phục vụ và nhà bếp trong một hệ thống thống nhất.",
+        bullets: [
+          "Thanh toán trên nhiều kênh",
+          "Đặt hàng trực tuyến và tại cửa hàng",
+          "Hệ thống quản lý và vận hành bếp tập trung",
+        ],
+      },
+      beauty: {
+        label: "Làm Đẹp & Chăm Sóc Sức Khỏe",
+      },
+      retail: {
+        label: "Bán Lẻ",
+      },
+    },
+  },
+  integrations: {
+    heading: "TÍCH HỢP GIÚP VẬN HÀNH MƯỢT MÀ HƠN",
+    subtitle:
+      "Kết nối POS với các đối tác và công cụ đáng tin cậy để tự động hóa vận hành, xử lý thanh toán, quản lý đơn hàng và phát triển doanh nghiệp.",
+    items: {
+      creditCard: {
+        title: "Thanh Toán Thẻ",
+        description: "Tích hợp thanh toán an toàn và đáng tin cậy với PAX.",
+      },
+      automate: {
+        title: "Tự Động Hóa Quy Trình",
+        description: "Tối ưu vận hành và giao hàng với DoorDash.",
+      },
+      marketplace: {
+        title: "Tích Hợp Marketplace",
+        description: "Deliverect đồng bộ đơn hàng từ các nền tảng giao đồ ăn vào POS.",
+      },
+      onlinePayments: {
+        title: "Thanh Toán Trực Tuyến",
+        description: "Chấp nhận thanh toán trực tuyến qua NMI với nhiều phương thức khác nhau.",
+      },
+      printer: {
+        title: "Tích Hợp Máy In",
+        description: "Kết nối với các dòng máy in hóa đơn và bếp hàng đầu.",
+      },
+    },
+  },
+  workflow: {
+    heading: "MỌI THỨ HOẠT ĐỘNG CÙNG NHAU NHƯ THẾ NÀO",
+    hub: {
+      centralHub: "Trung Tâm Điều Hành",
+    },
+    cards: {
+      marketplace: {
+        title: "Tích Hợp Marketplace",
+        description: "Đơn hàng từ các nền tảng giao đồ ăn được đồng bộ vào POS.",
+      },
+      nmi: {
+        title: "Thanh Toán Trực Tuyến",
+        description: "Hỗ trợ nhiều phương thức thanh toán trực tuyến.",
+      },
+      onlineOrdering: {
+        title: "Đặt Hàng Trực Tuyến",
+        description: "Nền tảng đặt hàng trực tuyến dành cho khách hàng.",
+      },
+      pax: {
+        title: "Thiết Bị Thanh Toán",
+        description: "Xử lý thanh toán thẻ trực tiếp an toàn tại cửa hàng.",
+      },
+      kiosk: {
+        title: "Kiosk",
+        description: "Kiosk tự phục vụ giúp khách hàng đặt món nhanh chóng tại cửa hàng.",
+      },
+      printer: {
+        title: "Máy In",
+        description: "Tự động gửi đơn hàng đến máy in hóa đơn và bếp.",
+      },
+    },
   },
   trusted: {
     title: "ĐƯỢC DOANH NGHIỆP VÀ KHÁCH HÀNG TIN TƯỞNG",
     description:
-      "Hàng nghìn doanh nghiệp tin tưởng Kiolyn để tối ưu vận hành và mang lại trải nghiệm vượt trội.",
-    restaurants: "Nhà hàng",
-    uptime: "Độ ổn định hệ thống",
-    rating: "Đánh giá khách hàng",
+      "Hàng nghìn doanh nghiệp tin tưởng Kiolyn để tối ưu vận hành và mang lại trải nghiệm vượt trội cho khách hàng.",
+    restaurants: "Nhà Hàng",
+    uptime: "Độ Ổn Định Hệ Thống",
+    rating: "Đánh Giá Khách Hàng",
   },
   cta: {
     badge: "BẮT ĐẦU NGAY",
     title: "NÂNG TẦM TIÊU CHUẨN CỦA BẠN.",
     description:
-      "Gia nhập cộng đồng doanh nghiệp luôn đòi hỏi nhiều hơn từ phần mềm quản lý.",
-    name: "Họ và tên",
+      "Gia nhập cộng đồng doanh nghiệp luôn đòi hỏi nhiều hơn từ phần mềm quản lý. Trải nghiệm Kiolyn ngay hôm nay.",
+    name: "Họ và Tên",
     email: "Email",
-    language: "Ngôn ngữ ưu tiên",
-    button: "Yêu cầu Demo",
+    language: "Ngôn Ngữ Ưu Tiên",
+    button: "Yêu Cầu Demo",
     note: "KHÔNG CẦN THẺ TÍN DỤNG • THIẾT LẬP TRONG VÀI PHÚT",
   },
   footer: {
-    tagline: "Đối tác đồng hành trong vận hành hàng ngày",
-    contact: "Liên hệ",
+    tagline: "ĐỐI TÁC ĐỒNG HÀNH TRONG VẬN HÀNH HÀNG NGÀY",
+    contact: "LIÊN HỆ",
     rights: "© {year} Chacha POS Inc. Bảo lưu mọi quyền.",
     location: "Được phát triển tận tâm tại California.",
   },

@@ -1,0 +1,122 @@
+{
+  "nav": {
+    "hardware": "Phần cứng",
+    "blog": "Blog",
+    "requestDemo": "Yêu cầu Demo"
+  },
+
+  "hero": {
+    "badge": "KHÔNG CHỈ LÀ POS",
+    "title": "ĐỐI TÁC ĐỒNG HÀNH TRONG VẬN HÀNH HÀNG NGÀY",
+    "description": "Vận hành doanh nghiệp dễ dàng với hệ thống POS thông minh, dễ sử dụng, triển khai nhanh và luôn được hỗ trợ đáng tin cậy.",
+    "button": "Yêu cầu Demo"
+  },
+
+  "industries": {
+    "title": "KHÁM PHÁ CÁCH POS THÚC ĐẨY DOANH NGHIỆP CỦA BẠN",
+
+    "food": "Nhà Hàng & F&B",
+    "beauty": "Làm Đẹp & Chăm Sóc Sức Khỏe",
+    "retail": "Bán Lẻ",
+
+    "heading": "Nhà Hàng & F&B",
+
+    "description": "Bộ công cụ linh hoạt cho đặt món, thanh toán, vận hành bếp và quản lý giao hàng dành cho nhà hàng hiện đại. Đồng bộ đơn hàng tự động giữa các kênh trực tuyến, khu vực phục vụ và nhà bếp trong một hệ thống thống nhất.",
+
+    "feature1": "Thanh toán trên nhiều kênh",
+    "feature2": "Đặt hàng trực tuyến và tại cửa hàng",
+    "feature3": "Hệ thống quản lý và vận hành bếp tập trung",
+
+    "benefit1": "Giao diện trực quan",
+    "benefit2": "Hoạt động ngoại tuyến",
+    "benefit3": "Hỗ trợ chuyên gia 24/7"
+  },
+
+  "integrations": {
+    "title": "TÍCH HỢP GIÚP VẬN HÀNH MƯỢT MÀ HƠN",
+
+    "subtitle": "Kết nối POS với các đối tác và công cụ đáng tin cậy để tự động hóa vận hành, xử lý thanh toán, quản lý đơn hàng và phát triển doanh nghiệp.",
+
+    "automateTitle": "Tự Động Hóa Quy Trình",
+    "automateDesc": "Tối ưu vận hành và giao hàng với DoorDash.",
+
+    "marketplaceTitle": "Tích Hợp Marketplace",
+    "marketplaceDesc": "Deliverect đồng bộ đơn hàng từ các nền tảng giao đồ ăn vào POS.",
+
+    "paymentTitle": "Thanh Toán Thẻ",
+    "paymentDesc": "Tích hợp thanh toán an toàn và đáng tin cậy với PAX.",
+
+    "printerTitle": "Tích Hợp Máy In",
+    "printerDesc": "Kết nối với các dòng máy in hóa đơn và bếp hàng đầu.",
+
+    "onlineTitle": "Thanh Toán Trực Tuyến",
+    "onlineDesc": "Chấp nhận thanh toán trực tuyến qua NMI với nhiều phương thức khác nhau."
+  },
+
+  "workflow": {
+    "title": "MỌI THỨ HOẠT ĐỘNG CÙNG NHAU NHƯ THẾ NÀO",
+
+    "kioskTitle": "Kiosk",
+    "kioskDesc": "Kiosk tự phục vụ giúp khách hàng đặt món nhanh chóng tại cửa hàng.",
+
+    "marketplaceTitle": "Tích Hợp Marketplace",
+    "marketplaceDesc": "Đơn hàng từ các nền tảng giao đồ ăn được đồng bộ vào POS.",
+
+    "paymentTitle": "Thanh Toán Trực Tuyến",
+    "paymentDesc": "Hỗ trợ nhiều phương thức thanh toán trực tuyến.",
+
+    "orderingTitle": "Đặt Hàng Trực Tuyến",
+    "orderingDesc": "Nền tảng đặt hàng trực tuyến dành cho khách hàng.",
+
+    "terminalTitle": "Thiết Bị Thanh Toán",
+    "terminalDesc": "Xử lý thanh toán thẻ trực tiếp an toàn tại cửa hàng.",
+
+    "printerTitle": "Máy In",
+    "printerDesc": "Tự động gửi đơn hàng đến máy in hóa đơn và bếp.",
+
+    "hub": "Trung Tâm Điều Hành POS"
+  },
+
+  "trusted": {
+    "title": "ĐƯỢC DOANH NGHIỆP VÀ KHÁCH HÀNG TIN TƯỞNG",
+
+    "description": "Hàng nghìn doanh nghiệp tin tưởng Kiolyn để tối ưu vận hành và mang lại trải nghiệm vượt trội cho khách hàng.",
+
+    "restaurants": "Nhà Hàng",
+    "uptime": "Độ Ổn Định Hệ Thống",
+    "rating": "Đánh Giá Khách Hàng"
+  },
+
+  "testimonials": {
+    "quote1": "Việc chuyển sang Kiolyn là quá trình triển khai phần mềm mượt mà nhất mà chúng tôi từng trải nghiệm. Đội ngũ hỗ trợ đã xử lý mọi thứ và nhân viên của chúng tôi có thể sử dụng hệ thống ngay trong ngày.",
+
+    "quote2": "Lượng đặt lịch trực tuyến của chúng tôi đã tăng gấp đôi chỉ trong ba tháng. Tính năng tích hợp lịch hẹn và thanh toán thực sự tạo nên sự khác biệt."
+  },
+
+  "cta": {
+    "badge": "BẮT ĐẦU NGAY",
+
+    "title": "NÂNG TẦM TIÊU CHUẨN CỦA BẠN.",
+
+    "description": "Gia nhập cộng đồng doanh nghiệp luôn đòi hỏi nhiều hơn từ phần mềm quản lý. Trải nghiệm Kiolyn ngay hôm nay.",
+
+    "name": "Họ và Tên",
+    "email": "Email",
+
+    "language": "Ngôn Ngữ Ưu Tiên",
+
+    "button": "Yêu Cầu Demo",
+
+    "note": "KHÔNG CẦN THẺ TÍN DỤNG • THIẾT LẬP TRONG VÀI PHÚT"
+  },
+
+  "footer": {
+    "tagline": "ĐỐI TÁC ĐỒNG HÀNH TRONG VẬN HÀNH HÀNG NGÀY",
+
+    "contact": "LIÊN HỆ",
+
+    "rights": "© 2026 Kiolyn POS Inc. Bảo lưu mọi quyền.",
+
+    "location": "Được phát triển tận tâm tại California."
+  }
+}
