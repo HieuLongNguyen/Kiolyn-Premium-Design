@@ -20,7 +20,7 @@ const en = {
   },
   hero: {
     title1: "More than a POS",
-    title2: "Your Partner in Daily Operations",
+    title2: "Your {{Partner}} in Daily Operations",
     description:
       "Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by reliable support.",
     button: "Request a Demo",
@@ -60,7 +60,7 @@ const vi = {
   },
   hero: {
     title1: "KHÔNG CHỈ LÀ POS",
-    title2: "ĐỐI TÁC ĐỒNG HÀNH TRONG VẬN HÀNH HÀNG NGÀY",
+    title2: "{{ĐỐI TÁC}} ĐỒNG HÀNH TRONG VẬN HÀNH HÀNG NGÀY",
     description:
       "Vận hành doanh nghiệp hiệu quả với hệ thống POS thông minh, dễ sử dụng, triển khai nhanh và luôn được hỗ trợ tận tâm.",
     button: "Yêu cầu Demo",

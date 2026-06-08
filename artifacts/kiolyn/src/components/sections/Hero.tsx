@@ -62,7 +62,17 @@ export function Hero() {
               className="text-[3rem] leading-[1.02] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
               style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              {t("hero.title2")}
+              {t("hero.title2")
+                .split(/\{\{(.+?)\}\}/)
+                .map((part, i) =>
+                  i % 2 === 1 ? (
+                    <span key={i} className="text-primary">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
             </h1>
           </motion.div>
 
