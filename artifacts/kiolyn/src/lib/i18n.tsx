@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-export type Lang = "EN" | "VI" | "ZH" | "JA";
+export type Lang = "EN" | "VI" | "ZH" | "JA" | "TH";
 
 type Dict = Record<string, unknown>;
 
@@ -389,11 +389,117 @@ const ja = {
   },
 } satisfies Dict;
 
+const th = {
+  nav: {
+    hardware: "ฮาร์ดแวร์",
+    blog: "บล็อก",
+    requestDemo: "ขอเดโม",
+  },
+  hero: {
+    title1: "มากกว่าแค่ POS",
+    title2: "{{พาร์ทเนอร์}}สำหรับการดำเนินงานประจำวันของคุณ",
+    description:
+      "บริหารธุรกิจได้อย่างราบรื่นด้วยระบบ POS อัจฉริยะที่ใช้งานง่าย ติดตั้งรวดเร็ว และมีทีมสนับสนุนที่เชื่อถือได้เสมอ",
+    button: "ขอเดโม",
+  },
+  industry: {
+    heading: "ค้นพบว่า POS ของเราช่วยขับเคลื่อนธุรกิจของคุณได้อย่างไร",
+    benefits: {
+      ui: "ใช้งานง่าย",
+      offline: "ทำงานแบบออฟไลน์ได้",
+      support: "ทีมสนับสนุน 24/7",
+    },
+    tabs: {
+      food: {
+        label: "ร้านอาหารและเครื่องดื่ม",
+        content:
+          "เครื่องมือที่ยืดหยุ่นสำหรับการสั่งอาหาร การชำระเงิน การจัดการครัว และการจัดส่งสำหรับร้านอาหารยุคใหม่ เชื่อมต่อคำสั่งซื้อจากทุกช่องทางเข้าสู่ระบบเดียวอย่างไร้รอยต่อ",
+        bullets: [
+          "รองรับการชำระเงินหลายช่องทาง",
+          "สั่งซื้อออนไลน์และหน้าร้าน",
+          "ระบบจัดการครัวแบบรวมศูนย์",
+        ],
+      },
+      beauty: {
+        label: "ความงามและสุขภาพ",
+      },
+      retail: {
+        label: "ค้าปลีก",
+      },
+    },
+  },
+  integrations: {
+    heading: "การเชื่อมต่อที่ช่วยให้การดำเนินงานราบรื่นยิ่งขึ้น",
+    subtitle:
+      "เชื่อมต่อ POS ของคุณกับพาร์ทเนอร์และเครื่องมือที่เชื่อถือได้ เพื่อทำให้การดำเนินงาน การชำระเงิน และการจัดการคำสั่งซื้อเป็นระบบอัตโนมัติ",
+    items: {
+      creditCard: {
+        title: "ชำระเงินด้วยบัตร",
+        description: "เชื่อมต่อระบบชำระเงินที่ปลอดภัยผ่าน PAX",
+      },
+      automate: {
+        title: "ระบบอัตโนมัติ",
+        description: "เพิ่มประสิทธิภาพการจัดส่งและการดำเนินงานด้วย DoorDash",
+      },
+      marketplace: {
+        title: "เชื่อมต่อ Marketplace",
+        description: "Deliverect รวมคำสั่งซื้อจากทุกแพลตฟอร์มเข้าสู่ POS",
+      },
+      onlinePayments: {
+        title: "ชำระเงินออนไลน์",
+        description: "รับชำระเงินออนไลน์ผ่าน NMI ด้วยหลากหลายช่องทาง",
+      },
+      printer: {
+        title: "เชื่อมต่อเครื่องพิมพ์",
+        description: "รองรับเครื่องพิมพ์ใบเสร็จและครัวชั้นนำ",
+      },
+    },
+  },
+  workflow: {
+    heading: "ทุกระบบทำงานร่วมกันอย่างไร",
+    hub: {
+      centralHub: "ศูนย์กลาง",
+    },
+    cards: {
+      marketplace: { title: "Marketplace", description: "รวมคำสั่งซื้อจากแพลตฟอร์มเข้าสู่ POS" },
+      nmi: { title: "ชำระเงินออนไลน์", description: "รองรับการชำระเงินผ่าน NMI" },
+      onlineOrdering: { title: "สั่งซื้อออนไลน์", description: "แพลตฟอร์มสั่งซื้อออนไลน์สำหรับลูกค้า" },
+      pax: { title: "เครื่องชำระเงิน", description: "ประมวลผลการชำระเงินด้วยบัตรอย่างปลอดภัย" },
+      kiosk: { title: "คีออสก์", description: "คีออสก์บริการตนเองสำหรับการสั่งซื้อที่รวดเร็ว" },
+      printer: { title: "เครื่องพิมพ์", description: "ส่งคำสั่งซื้อไปยังเครื่องพิมพ์ใบเสร็จและครัว" },
+    },
+  },
+  trusted: {
+    title: "ได้รับความไว้วางใจจากธุรกิจและลูกค้า",
+    description:
+      "ธุรกิจหลายพันแห่งไว้วางใจ Kiolyn เพื่อเพิ่มประสิทธิภาพการดำเนินงานและมอบประสบการณ์ที่ยอดเยี่ยมให้กับลูกค้า",
+    restaurants: "ร้านอาหาร",
+    uptime: "ความเสถียรของระบบ",
+    rating: "คะแนนจากลูกค้า",
+  },
+  cta: {
+    badge: "เริ่มต้นใช้งาน",
+    title: "ยกระดับมาตรฐานของคุณ",
+    description: "เข้าร่วมกับธุรกิจที่ต้องการมากกว่าซอฟต์แวร์บริหารจัดการทั่วไป",
+    name: "ชื่อ",
+    email: "อีเมล",
+    language: "ภาษาที่ต้องการ",
+    button: "ขอเดโม",
+    note: "ไม่ต้องใช้บัตรเครดิต • ตั้งค่าเสร็จภายในไม่กี่นาที",
+  },
+  footer: {
+    tagline: "พาร์ทเนอร์สำหรับการดำเนินงานประจำวัน",
+    contact: "ติดต่อเรา",
+    location: "พัฒนาอย่างพิถีพิถันในแคลิฟอร์เนีย",
+  },
+} satisfies Dict;
+
 const dictionaries: Record<Lang, Dict> = {
   EN: en,
   VI: vi,
   ZH: zh,
   JA: ja,
+  TH: th,
 };
 
 const STORAGE_KEY = "kiolyn-lang";
@@ -427,7 +533,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     if (typeof window === "undefined") return "EN";
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "VI" || stored === "ZH" || stored === "JA" ? stored : "EN";
+    return stored === "VI" || stored === "ZH" || stored === "JA" || stored === "TH"
+      ? stored
+      : "EN";
   });
 
   const setLang = useCallback((next: Lang) => {

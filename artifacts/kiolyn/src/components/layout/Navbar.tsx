@@ -173,6 +173,7 @@ export function Navbar() {
                     { code: "VI", label: "Tiếng Việt" },
                     { code: "ZH", label: "中文" },
                     { code: "JA", label: "日本語" },
+                    { code: "TH", label: "ไทย" },
                   ] as const).map((l) => (
                     <button
                       key={l.code}
