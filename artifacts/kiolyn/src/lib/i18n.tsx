@@ -26,7 +26,7 @@ const en = {
     button: "Request a Demo",
   },
   industry: {
-    heading: "Discover how our POS powers your business",
+    heading: "{{Discover}} how our POS powers your business",
     benefits: {
       ui: "Intuitive UI/UX",
       offline: "Offline mode",
@@ -137,7 +137,7 @@ const en = {
     },
   },
   trusted: {
-    title: "Trusted by businesses and customers.",
+    title: "{{Trusted}} by businesses and customers.",
     description:
       "Thousands of businesses trust Kiolyn to power their operations and deliver exceptional experiences.",
     restaurants: "Restaurants",
@@ -177,7 +177,7 @@ const vi = {
     button: "Yêu cầu Demo",
   },
   industry: {
-    heading: "KHÁM PHÁ CÁCH POS THÚC ĐẨY DOANH NGHIỆP CỦA BẠN",
+    heading: "{{KHÁM PHÁ}} CÁCH POS THÚC ĐẨY DOANH NGHIỆP CỦA BẠN",
     benefits: {
       ui: "Giao diện trực quan",
       offline: "Hoạt động ngoại tuyến",
@@ -262,7 +262,7 @@ const vi = {
     },
   },
   trusted: {
-    title: "ĐƯỢC DOANH NGHIỆP VÀ KHÁCH HÀNG TIN TƯỞNG",
+    title: "ĐƯỢC DOANH NGHIỆP VÀ KHÁCH HÀNG {{TIN TƯỞNG}}",
     description:
       "Hàng nghìn doanh nghiệp tin tưởng Kiolyn để tối ưu vận hành và mang lại trải nghiệm vượt trội cho khách hàng.",
     restaurants: "Nhà Hàng",
@@ -300,7 +300,7 @@ const zh = {
     button: "申请演示",
   },
   industry: {
-    heading: "了解我们的 POS 如何助力您的业务增长",
+    heading: "{{了解}}我们的 POS 如何助力您的业务增长",
     benefits: {
       ui: "直观易用的界面",
       offline: "离线模式",
@@ -347,7 +347,7 @@ const zh = {
     },
   },
   trusted: {
-    title: "深受企业与客户信赖",
+    title: "深受企业与客户{{信赖}}",
     description: "数千家企业选择 Kiolyn 来提升运营效率并打造卓越客户体验。",
     restaurants: "餐厅",
     uptime: "系统稳定运行",
@@ -382,7 +382,7 @@ const ja = {
     button: "デモを申し込む",
   },
   industry: {
-    heading: "POSがビジネスをどのように支えるかをご覧ください",
+    heading: "POSがビジネスをどのように支えるかを{{ご覧ください}}",
     benefits: {
       ui: "直感的なUI/UX",
       offline: "オフライン対応",
@@ -449,7 +449,7 @@ const ja = {
     },
   },
   trusted: {
-    title: "企業と顧客から選ばれるPOS",
+    title: "企業と顧客から{{選ばれる}}POS",
     description:
       "多くの企業がKiolynを導入し、優れた運営効率と顧客体験を実現しています。",
     restaurants: "店舗",
@@ -488,7 +488,7 @@ const th = {
     button: "ขอเดโม",
   },
   industry: {
-    heading: "ค้นพบว่า POS ของเราช่วยขับเคลื่อนธุรกิจของคุณได้อย่างไร",
+    heading: "{{ค้นพบ}}ว่า POS ของเราช่วยขับเคลื่อนธุรกิจของคุณได้อย่างไร",
     benefits: {
       ui: "ใช้งานง่าย",
       offline: "ทำงานแบบออฟไลน์ได้",
@@ -555,7 +555,7 @@ const th = {
     },
   },
   trusted: {
-    title: "ได้รับความไว้วางใจจากธุรกิจและลูกค้า",
+    title: "{{ได้รับความไว้วางใจ}}จากธุรกิจและลูกค้า",
     description:
       "ธุรกิจหลายพันแห่งไว้วางใจ Kiolyn เพื่อเพิ่มประสิทธิภาพการดำเนินงานและมอบประสบการณ์ที่ยอดเยี่ยมให้กับลูกค้า",
     restaurants: "ร้านอาหาร",

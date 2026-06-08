@@ -347,7 +347,17 @@ export function Customer() {
               className="text-5xl md:text-6xl lg:text-[5rem] leading-[1.02] tracking-[0.01em] text-[#1a1a2e]"
               style={{ fontFamily: "var(--app-font-serif)" }}
             >
-              {t("trusted.title")}
+              {t("trusted.title")
+                .split(/\{\{(.+?)\}\}/)
+                .map((part, i) =>
+                  i % 2 === 1 ? (
+                    <span key={i} className="text-primary">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
             </h2>
             <div className="mt-4 mb-7 h-[3px] w-20 rounded-full bg-[#018B8F]" />
 

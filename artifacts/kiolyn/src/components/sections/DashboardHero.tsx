@@ -170,7 +170,17 @@ export function DashboardHero() {
               className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8"
               style={{ fontFamily: "var(--app-font-serif)" }}
             >
-              {t("industry.heading")}
+              {t("industry.heading")
+                .split(/\{\{(.+?)\}\}/)
+                .map((part, i) =>
+                  i % 2 === 1 ? (
+                    <span key={i} className="text-primary">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
             </h2>
 
             <div
