@@ -267,7 +267,7 @@ export default function HardwarePage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.05 }}
                 className="text-5xl md:text-6xl lg:text-[4.4rem] leading-[0.95] uppercase tracking-[0.01em] text-[#1a1a2e]"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--app-font-serif)" }}
               >
                 Powerful Hardware.
                 <br />
@@ -319,7 +319,7 @@ export default function HardwarePage() {
             </span>
             <h2
               className="text-4xl md:text-5xl lg:text-6xl uppercase tracking-[0.01em] text-[#1a1a2e]"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               Explore Our Hardware Lineup
             </h2>

@@ -54,13 +54,13 @@ export function Hero() {
           <motion.div variants={fadeUp} className="mb-6 md:mb-8">
             <p
               className="text-[2rem] leading-[1.05] md:text-[2.8rem] lg:text-[3.2rem] xl:text-[3.6rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-4"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               {t("hero.title1")}
             </p>
             <h1
               className="text-[3rem] leading-[1.02] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               {t("hero.title2")
                 .split(/\{\{(.+?)\}\}/)

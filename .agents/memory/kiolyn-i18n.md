@@ -12,3 +12,5 @@ Locales: EN and VI are fully populated. ZH and JA intentionally map to EN (no tr
 **Why:** The user supplied a specific JSON of strings to translate; company names and real testimonial content should not be machine-translated.
 
 **How to apply:** If asked to "finish" translations, the gap is the intentionally-English-only list above — add new keys for those rather than assuming the system is incomplete. Company name stays "Chacha POS Inc" across all locales.
+
+**Display-font / Vietnamese glyph gotcha:** The heading display font Bebas Neue has NO Vietnamese glyphs — diacritic letters fall back to the browser default and look broken. Fix in place: headings use `fontFamily: "var(--app-font-serif)"` (a CSS var, NOT a hardcoded `'Bebas Neue'` string), and `html[lang="vi"]` overrides `--app-font-serif` to `'Oswald'` (condensed, supports Vietnamese) in `src/index.css`. Any NEW heading must use `var(--app-font-serif)`, never a hardcoded font, or it will break in Vietnamese. The hero highlight uses a `{{...}}` marker in the i18n string, parsed in Hero.tsx into a teal `<span>`, so each locale picks its own highlighted word.

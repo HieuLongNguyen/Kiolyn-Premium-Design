@@ -150,7 +150,7 @@ export function FinalCTA() {
           <FadeIn delay={100}>
             <h2
               className="text-6xl md:text-8xl leading-[1.02] tracking-[0.01em] mb-8"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               <span className="text-[#018B8F]">{t("cta.title")}</span>
             </h2>

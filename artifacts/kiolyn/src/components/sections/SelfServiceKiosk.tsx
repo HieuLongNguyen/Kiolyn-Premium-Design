@@ -69,7 +69,7 @@ export function SelfServiceKiosk() {
               </span>
               <h2
                 className="text-[2.4rem] md:text-[2.9rem] lg:text-[3.2rem] xl:text-[3.4rem] leading-[1.05] tracking-[0.005em] text-foreground mb-5"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--app-font-serif)" }}
               >
                 Self-service kiosks built for faster operations
               </h2>

@@ -169,7 +169,7 @@ export function DashboardHero() {
           <div className="lg:pr-4 xl:pr-8">
             <h2
               className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               Discover how our POS powers your business
             </h2>

@@ -458,7 +458,7 @@ export default function BlogPage() {
                 </span>
                 <h2
                   className="text-3xl md:text-4xl uppercase tracking-[0.01em] text-white"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                  style={{ fontFamily: "var(--app-font-serif)" }}
                 >
                   Need product walkthroughs?
                 </h2>

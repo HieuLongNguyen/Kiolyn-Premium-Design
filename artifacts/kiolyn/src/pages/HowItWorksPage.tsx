@@ -23,7 +23,7 @@ export default function HowItWorksPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05 }}
               className="text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.05] text-foreground mb-6"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               How it works
             </motion.h1>

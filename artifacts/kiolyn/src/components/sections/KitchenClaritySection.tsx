@@ -341,7 +341,7 @@ function HowItWorksSummary() {
         <div data-testid="how-it-works-flow" className="min-w-0">
           <h3
             className="text-[1.25rem] md:text-[1.4rem] tracking-[0.02em] text-foreground leading-none"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--app-font-serif)" }}
           >
             HOW IT WORKS
           </h3>
@@ -393,7 +393,7 @@ function HowItWorksSummary() {
         <div data-testid="how-it-works-values" className="min-w-0">
           <h3
             className="text-[1.1rem] md:text-[1.2rem] tracking-[0.02em] text-foreground leading-[1.1]"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--app-font-serif)" }}
           >
             ONE SYSTEM. EVERY ORDER. <span className="text-primary">TOTAL CONTROL.</span>
           </h3>
@@ -452,7 +452,7 @@ function SlideKitchenClarity() {
         <h2
           data-testid="kitchen-clarity-headline"
           className="text-[2.4rem] md:text-[3rem] lg:text-[3.6rem] leading-[1.02] tracking-[0.005em] text-foreground"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--app-font-serif)" }}
         >
           ALL ORDERS.<br />
           ONE PLACE.<br />
@@ -506,7 +506,7 @@ function SlideKitchenClarity() {
         <p
           data-testid="kitchen-clarity-kiosk-label"
           className="mt-5 text-[12px] md:text-[13px] font-semibold uppercase text-primary"
-          style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: "0.2em" }}
+          style={{ fontFamily: "var(--app-font-serif)", letterSpacing: "0.2em" }}
         >
           Self-service Kiosk
         </p>
@@ -527,7 +527,7 @@ function SlideOrderSources() {
         </p>
         <h2
           className="text-[2rem] md:text-[2.6rem] lg:text-[3rem] leading-[1.02] tracking-[0.005em] text-foreground"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--app-font-serif)" }}
         >
           All order <span className="text-primary">sources</span>
         </h2>
@@ -596,7 +596,7 @@ function SlideOrderSources() {
             </span>
             <h3
               className="mt-3 text-[1.4rem] md:text-[1.6rem] tracking-[0.01em] text-foreground"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               ALL ORDERS SYNC
             </h3>
@@ -754,7 +754,7 @@ function SlideKitchenDisplay() {
         </p>
         <h2
           className="text-[2rem] md:text-[2.6rem] lg:text-[3rem] leading-[1.02] tracking-[0.005em] text-foreground"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--app-font-serif)" }}
         >
           Kitchen clarity, <span className="text-primary">on one screen</span>
         </h2>
@@ -809,7 +809,7 @@ function SlideKitchenDisplay() {
       <div className="flex flex-col items-center text-center">
         <h3
           className="text-[1.6rem] md:text-[1.9rem] tracking-[0.01em] text-primary"
-          style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          style={{ fontFamily: "var(--app-font-serif)" }}
         >
           KITCHEN DISPLAY (KDS)
         </h3>

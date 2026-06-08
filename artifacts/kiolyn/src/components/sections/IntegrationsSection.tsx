@@ -249,7 +249,7 @@ export function IntegrationsSection() {
           <div className="mb-12">
             <h2
               className="text-[3rem] md:text-[3.75rem] lg:text-[4rem] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e] whitespace-nowrap"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               Integrations for{" "}
               <span className="text-primary">Smoother Operations</span>
@@ -288,7 +288,7 @@ export function IntegrationsSection() {
             <div className="text-center mb-10 lg:mb-14 px-6">
               <h3
                 className="text-[30px] font-normal text-[#1a1a2e] tracking-[0.005em] leading-[0.95]"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                style={{ fontFamily: "var(--app-font-serif)" }}
               >
                 How It All Works Together
               </h3>

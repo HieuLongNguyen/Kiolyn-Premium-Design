@@ -345,7 +345,7 @@ export function Customer() {
           <FadeIn className="order-1 lg:order-2 text-left">
             <h2
               className="text-5xl md:text-6xl lg:text-[5rem] leading-[1.02] tracking-[0.01em] text-[#1a1a2e]"
-              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-serif)" }}
             >
               {t("trusted.title")}
             </h2>

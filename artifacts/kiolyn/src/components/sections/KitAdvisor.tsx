@@ -283,7 +283,7 @@ export function KitAdvisor() {
           </span>
           <h2
             className="text-4xl md:text-5xl lg:text-6xl uppercase tracking-[0.01em] text-[#1a1a2e]"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+            style={{ fontFamily: "var(--app-font-serif)" }}
           >
             Not sure which kit fits your business?
           </h2>
