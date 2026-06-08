@@ -285,11 +285,115 @@ const zh = {
   },
 } satisfies Dict;
 
+const ja = {
+  nav: {
+    requestDemo: "デモを申し込む",
+  },
+  hero: {
+    title1: "単なるPOSではありません",
+    title2: "日々の業務を支える{{パートナー}}",
+    description:
+      "使いやすく、導入もスピーディー。信頼できるサポート体制で、店舗運営をよりスムーズにします。",
+    button: "デモを申し込む",
+  },
+  industry: {
+    heading: "POSがビジネスをどのように支えるかをご覧ください",
+    benefits: {
+      ui: "直感的なUI/UX",
+      offline: "オフライン対応",
+      support: "24時間365日のサポート",
+    },
+    tabs: {
+      food: {
+        label: "飲食業",
+        content:
+          "注文管理、決済、キッチン運営、デリバリー管理を一元化。店舗とオンラインをつなぎ、業務効率を向上させます。",
+        bullets: [
+          "複数チャネルでの決済対応",
+          "オンライン注文・店頭注文対応",
+          "統合キッチン管理システム",
+        ],
+      },
+      beauty: {
+        label: "美容・ウェルネス",
+      },
+      retail: {
+        label: "小売業",
+      },
+    },
+  },
+  integrations: {
+    heading: "よりスムーズな運営を実現する連携機能",
+    subtitle:
+      "信頼できるパートナーやツールと連携し、業務の自動化、決済管理、注文管理を効率化します。",
+    items: {
+      creditCard: {
+        title: "クレジットカード決済",
+        description: "PAXとの安全で信頼性の高い決済連携。",
+      },
+      automate: {
+        title: "業務自動化",
+        description: "DoorDashとの連携で配送業務を効率化します。",
+      },
+      marketplace: {
+        title: "マーケットプレイス連携",
+        description: "Deliverectが各マーケットプレイスの注文をPOSへ集約します。",
+      },
+      onlinePayments: {
+        title: "オンライン決済",
+        description: "NMIを通じて様々なオンライン決済に対応。",
+      },
+      printer: {
+        title: "プリンター連携",
+        description: "レシートプリンターやキッチンプリンターと連携。",
+      },
+    },
+  },
+  workflow: {
+    heading: "すべてがどのように連携するのか",
+    hub: {
+      centralHub: "統合管理センター",
+    },
+    cards: {
+      marketplace: { description: "マーケットプレイス注文をPOSへ集約。" },
+      nmi: { description: "NMIを通じたオンライン決済。" },
+      onlineOrdering: { description: "顧客向けオンライン注文プラットフォーム。" },
+      pax: { description: "店舗でのカード決済を安全に処理。" },
+      kiosk: { title: "セルフ注文キオスク", description: "店舗での注文をより迅速に。" },
+      printer: { description: "注文をレシート・キッチンプリンターへ送信。" },
+    },
+  },
+  trusted: {
+    title: "企業と顧客から選ばれるPOS",
+    description:
+      "多くの企業がKiolynを導入し、優れた運営効率と顧客体験を実現しています。",
+    restaurants: "店舗",
+    uptime: "稼働率",
+    rating: "顧客評価",
+  },
+  cta: {
+    badge: "はじめましょう",
+    title: "より高い基準へ。",
+    description:
+      "より優れたソフトウェアを求める企業のために。今すぐKiolynをご体験ください。",
+    name: "お名前",
+    email: "メールアドレス",
+    language: "希望言語",
+    button: "デモを申し込む",
+    note: "クレジットカード不要 • 数分でセットアップ完了",
+  },
+  footer: {
+    tagline: "日々の業務を支えるパートナー",
+    contact: "お問い合わせ",
+    location: "カリフォルニアで丁寧に開発されています。",
+  },
+} satisfies Dict;
+
 const dictionaries: Record<Lang, Dict> = {
   EN: en,
   VI: vi,
   ZH: zh,
-  JA: en,
+  JA: ja,
 };
 
 const STORAGE_KEY = "kiolyn-lang";
