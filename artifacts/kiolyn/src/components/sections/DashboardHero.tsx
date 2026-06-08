@@ -12,6 +12,7 @@ import {
   Star,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "@/lib/i18n";
 import foodPosImage from "@assets/image_1778239887558.png";
 import foodKitchenImage from "@assets/image_1778240003684.png";
 import beautyCustomerListImage from "@assets/image_1778483860183.png";
@@ -42,15 +43,14 @@ const defaultMedia: FeatureMedia = {
 const features: Feature[] = [
   {
     key: "food",
-    label: "Food & Beverage",
+    label: "industry.tabs.food.label",
     icon: <Utensils size={18} />,
-    content:
-      "Flexible tools for ordering, payments, kitchen operations, and delivery management for modern restaurants. Keep orders flowing automatically between online channels and the kitchen in one connected system.",
+    content: "industry.tabs.food.content",
     closing: "Easily manage key functions like:",
     bullets: [
-      "Payments across multiple channels",
-      "Online and in-store ordering",
-      "Unified kitchen management and operation system",
+      "industry.tabs.food.bullets.0",
+      "industry.tabs.food.bullets.1",
+      "industry.tabs.food.bullets.2",
     ],
     media: {
       type: "imageSlider",
@@ -62,15 +62,14 @@ const features: Feature[] = [
   },
   {
     key: "beauty",
-    label: "Beauty & Wellness",
+    label: "industry.tabs.beauty.label",
     icon: <Sparkles size={18} />,
-    content:
-      "Let customers book services and appointments online with a simple and convenient experience. Stay on top of your salon's daily performance, staff activity, and service quality in one system.",
+    content: "industry.tabs.beauty.content",
     closing: "Access essential features such as:",
     bullets: [
-      "Real-time appointment booking and scheduling",
-      "Staff performance and service reporting",
-      "Automatic time tracking, payroll, and tip calculations",
+      "industry.tabs.beauty.bullets.0",
+      "industry.tabs.beauty.bullets.1",
+      "industry.tabs.beauty.bullets.2",
     ],
     media: {
       type: "imageSlider",
@@ -82,15 +81,14 @@ const features: Feature[] = [
   },
   {
     key: "retail",
-    label: "Retail",
+    label: "industry.tabs.retail.label",
     icon: <ShoppingBag size={18} />,
-    content:
-      "Support in-store sales, product inventory, and flexible payment options with tools built for modern retail businesses. Get real-time visibility into sales trends, stock levels, and everyday store activity.",
+    content: "industry.tabs.retail.content",
     closing: "Quickly access features such as:",
     bullets: [
-      "Accepting payments in-store and remotely",
-      "Managing inventory",
-      "Generating sales reports",
+      "industry.tabs.retail.bullets.0",
+      "industry.tabs.retail.bullets.1",
+      "industry.tabs.retail.bullets.2",
     ],
     media: {
       type: "imageSlider",
@@ -103,6 +101,7 @@ const features: Feature[] = [
 ];
 
 export function DashboardHero() {
+  const { t } = useI18n();
   const [activeKey, setActiveKey] = useState<string>("food");
   const [slideIndex, setSlideIndex] = useState(0);
   const active = features.find((f) => f.key === activeKey) ?? features[0];
@@ -171,7 +170,7 @@ export function DashboardHero() {
               className="text-[2.6rem] md:text-[3rem] lg:text-[3.2rem] xl:text-[3.5rem] leading-[1.05] tracking-[0.01em] text-foreground mb-8"
               style={{ fontFamily: "var(--app-font-serif)" }}
             >
-              Discover how our POS powers your business
+              {t("industry.heading")}
             </h2>
 
             <div
@@ -194,7 +193,7 @@ export function DashboardHero() {
                     }`}
                   >
                     <span className={isActive ? "text-white" : "text-primary"}>{item.icon}</span>
-                    {item.label}
+                    {t(item.label)}
                   </button>
                 );
               })}
@@ -211,10 +210,10 @@ export function DashboardHero() {
                   className="space-y-5"
                 >
                   <h3 className="text-[1.4rem] md:text-[1.55rem] font-semibold text-foreground tracking-[-0.01em]">
-                    {active.label}
+                    {t(active.label)}
                   </h3>
                   <p className="text-[15px] text-black/65 leading-[1.6] font-normal">
-                    {active.content}
+                    {t(active.content)}
                   </p>
                   {active.bullets && (
                     <ul className="text-[14.5px] text-black/65 leading-[1.6] font-normal space-y-2.5">
@@ -223,7 +222,7 @@ export function DashboardHero() {
                           <span className="mt-[5px] inline-flex shrink-0 items-center justify-center w-[18px] h-[18px] rounded-full bg-primary/10 text-primary">
                             <Check size={11} strokeWidth={3} />
                           </span>
-                          <span>{b}</span>
+                          <span>{t(b)}</span>
                         </li>
                       ))}
                     </ul>
@@ -235,9 +234,9 @@ export function DashboardHero() {
             {/* Icon-based benefit list */}
             <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               {[
-                { icon: MousePointer2, label: "Intuitive UI/UX" },
-                { icon: WifiOff, label: "Offline mode" },
-                { icon: Headphones, label: "24/7 expert support" },
+                { icon: MousePointer2, label: "industry.benefits.ui" },
+                { icon: WifiOff, label: "industry.benefits.offline" },
+                { icon: Headphones, label: "industry.benefits.support" },
               ].map(({ icon: Icon, label }) => (
                 <li
                   key={label}
@@ -246,7 +245,7 @@ export function DashboardHero() {
                   <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary/10 text-primary">
                     <Icon size={13} strokeWidth={2.2} />
                   </span>
-                  {label}
+                  {t(label)}
                 </li>
               ))}
             </ul>

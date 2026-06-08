@@ -13,6 +13,7 @@ import {
   Monitor,
 } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { useI18n } from "@/lib/i18n";
 import paxLogo from "@assets/image_1778415062443.png";
 import paxDeviceImg from "@assets/image_1778673384239.png";
 import kioskImg from "@assets/image_1779164104085.png";
@@ -162,24 +163,24 @@ const integrations: Integration[] = [
     icon: CreditCard,
     iconBg: "bg-blue-50",
     iconColor: "text-blue-600",
-    title: "Credit Card Payments",
-    description: "Secure and reliable payment integration with PAX.",
+    title: "integrations.items.creditCard.title",
+    description: "integrations.items.creditCard.description",
     brand: <LogoPax />,
   },
   {
     icon: Truck,
     iconBg: "bg-red-50",
     iconColor: "text-[#EB1700]",
-    title: "Automate Processes",
-    description: "Streamline delivery and operations with DoorDash.",
+    title: "integrations.items.automate.title",
+    description: "integrations.items.automate.description",
     brand: <LogoDoorDash />,
   },
   {
     icon: Store,
     iconBg: "bg-emerald-50",
     iconColor: "text-emerald-600",
-    title: "Marketplace Integration",
-    description: "Deliverect centralizes marketplace orders into your POS.",
+    title: "integrations.items.marketplace.title",
+    description: "integrations.items.marketplace.description",
     brand: (
       <div className="flex items-center gap-2">
         <img src={uberEatsLogo} alt="Uber Eats" className="h-7 w-7 rounded-md object-contain" loading="lazy" />
@@ -192,8 +193,8 @@ const integrations: Integration[] = [
     icon: Globe,
     iconBg: "bg-purple-50",
     iconColor: "text-purple-600",
-    title: "Online Payments",
-    description: "Accept online payments via NMI with multiple payment methods.",
+    title: "integrations.items.onlinePayments.title",
+    description: "integrations.items.onlinePayments.description",
     brand: (
       <div className="flex flex-col items-end gap-1.5">
         <LogoNMI />
@@ -210,8 +211,8 @@ const integrations: Integration[] = [
     icon: Printer,
     iconBg: "bg-orange-50",
     iconColor: "text-orange-500",
-    title: "Printer Integration",
-    description: "Connect with leading receipt and kitchen printers.",
+    title: "integrations.items.printer.title",
+    description: "integrations.items.printer.description",
     brand: (
       <div className="flex items-center gap-2">
         <LogoEpson />
@@ -225,11 +226,11 @@ const integrations: Integration[] = [
 ];
 
 const benefits = [
-  { icon: ShieldCheck, label: "Secure & Reliable Transactions" },
-  { icon: Workflow, label: "Automated Workflows" },
-  { icon: RefreshCw, label: "Real-time Sync" },
-  { icon: Gauge, label: "Operational Efficiency" },
-  { icon: Smile, label: "Better Customer Experience" },
+  { icon: ShieldCheck, label: "integrations.benefits.0" },
+  { icon: Workflow, label: "integrations.benefits.1" },
+  { icon: RefreshCw, label: "integrations.benefits.2" },
+  { icon: Gauge, label: "integrations.benefits.3" },
+  { icon: Smile, label: "integrations.benefits.4" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -237,6 +238,7 @@ const benefits = [
 /* -------------------------------------------------------------------------- */
 
 export function IntegrationsSection() {
+  const { t } = useI18n();
   const leftCards = [integrations[1], integrations[2]];
   const rightCards = [integrations[0], integrations[4]];
   const centerCard = integrations[3];
@@ -251,12 +253,20 @@ export function IntegrationsSection() {
               className="text-[3rem] md:text-[3.75rem] lg:text-[4rem] font-normal tracking-[0.005em] leading-[0.95] text-[#1a1a2e] whitespace-nowrap"
               style={{ fontFamily: "var(--app-font-serif)" }}
             >
-              Integrations for{" "}
-              <span className="text-primary">Smoother Operations</span>
+              {t("integrations.heading")
+                .split(/\{\{(.+?)\}\}/)
+                .map((part, i) =>
+                  i % 2 === 1 ? (
+                    <span key={i} className="text-primary">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
             </h2>
             <p className="mt-6 text-[17px] md:text-[18px] text-black/60 leading-[1.7] whitespace-nowrap">
-              Connect your POS with trusted partners and tools to automate
-              operations, accept payments, manage orders, and grow your business.
+              {t("integrations.subtitle")}
             </p>
           </div>
         </FadeIn>
@@ -290,7 +300,7 @@ export function IntegrationsSection() {
                 className="text-[30px] font-normal text-[#1a1a2e] tracking-[0.005em] leading-[0.95]"
                 style={{ fontFamily: "var(--app-font-serif)" }}
               >
-                How It All Works Together
+                {t("workflow.heading")}
               </h3>
             </div>
           </FadeIn>
@@ -332,7 +342,7 @@ export function IntegrationsSection() {
                       <Icon className="text-primary" size={18} strokeWidth={2} />
                     </div>
                     <span className="text-[13px] md:text-[14px] font-semibold text-slate-700 leading-[1.25] min-w-0">
-                      {b.label}
+                      {t(b.label)}
                     </span>
                   </div>
                 );
@@ -356,6 +366,7 @@ function IntegrationCard({
   it: Integration;
   delay: number;
 }) {
+  const { t } = useI18n();
   const Icon = it.icon;
   return (
     <FadeIn delay={delay} className="h-full">
@@ -367,10 +378,10 @@ function IntegrationCard({
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="text-[17px] font-semibold text-slate-900 mb-1 tracking-[-0.005em] leading-tight">
-            {it.title}
+            {t(it.title)}
           </h3>
           <p className="text-[13.5px] text-slate-500 leading-[1.5]">
-            {it.description}
+            {t(it.description)}
           </p>
         </div>
         <div className="flex-shrink-0 pl-1 [&_img]:max-h-9 [&_img]:max-w-[120px] [&_img]:object-contain">
@@ -403,8 +414,8 @@ type WorkflowCard = {
 const cardData: WorkflowCard[] = [
   {
     num: 1,
-    title: "DoorDash",
-    description: "Delivery orders flow automatically to POS.",
+    title: "workflow.cards.doordash.title",
+    description: "workflow.cards.doordash.description",
     icon: Truck,
     cardBg: "bg-[#fff4ef]",
     cardBorder: "border-[#f4b89d]/60",
@@ -415,8 +426,8 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 2,
-    title: "Marketplace Integration",
-    description: "Marketplace orders centralized into POS.",
+    title: "workflow.cards.marketplace.title",
+    description: "workflow.cards.marketplace.description",
     icon: Store,
     cardBg: "bg-emerald-50/60",
     cardBorder: "border-emerald-200/60",
@@ -433,8 +444,8 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 3,
-    title: "NMI",
-    description: "Online payments via NMI with multiple methods.",
+    title: "workflow.cards.nmi.title",
+    description: "workflow.cards.nmi.description",
     icon: Globe,
     cardBg: "bg-slate-50/80",
     cardBorder: "border-slate-200/80",
@@ -452,8 +463,8 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 4,
-    title: "Online Ordering",
-    description: "Online ordering platform for customers.",
+    title: "workflow.cards.onlineOrdering.title",
+    description: "workflow.cards.onlineOrdering.description",
     icon: ShoppingBag,
     cardBg: "bg-blue-50/60",
     cardBorder: "border-blue-200/60",
@@ -463,8 +474,8 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 5,
-    title: "PAX Terminal",
-    description: "In-person card payments processed securely.",
+    title: "workflow.cards.pax.title",
+    description: "workflow.cards.pax.description",
     icon: CreditCard,
     cardBg: "bg-violet-50/60",
     cardBorder: "border-violet-200/60",
@@ -475,8 +486,8 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 6,
-    title: "Kiosk",
-    description: "Self-service kiosks for fast in-store ordering.",
+    title: "workflow.cards.kiosk.title",
+    description: "workflow.cards.kiosk.description",
     icon: Monitor,
     cardBg: "bg-teal-50/60",
     cardBorder: "border-teal-200/60",
@@ -486,8 +497,8 @@ const cardData: WorkflowCard[] = [
   },
   {
     num: 7,
-    title: "Printer",
-    description: "Orders sent to receipt and kitchen printers.",
+    title: "workflow.cards.printer.title",
+    description: "workflow.cards.printer.description",
     icon: Printer,
     cardBg: "bg-orange-50/60",
     cardBorder: "border-orange-200/60",
@@ -766,6 +777,7 @@ function Dot({ cx, cy, fill }: { cx: number; cy: number; fill: string }) {
 }
 
 function BigCard({ cp }: { cp: CardPos }) {
+  const { t } = useI18n();
   const { card, bubbleBg, bubbleContent, borderColor } = cp;
   const isPax = cp.key === "pax";
 
@@ -780,10 +792,10 @@ function BigCard({ cp }: { cp: CardPos }) {
       </div>
       <div className="flex-1 min-w-0">
         <h4 className={`${isPax ? "text-[26px]" : "text-[22px]"} font-extrabold ${card.titleColor} leading-tight tracking-tight`}>
-          {card.title}
+          {t(card.title)}
         </h4>
         <p className={`${isPax ? "text-[16px] mt-2" : "text-[15px] mt-1.5"} text-slate-700 leading-[1.45]`}>
-          {card.description}
+          {t(card.description)}
         </p>
         {card.accessory && (
           <div className="mt-2 flex items-center [&_img]:max-h-7 [&_img]:max-w-[90px] [&_img]:object-contain">
@@ -796,6 +808,7 @@ function BigCard({ cp }: { cp: CardPos }) {
 }
 
 function PosHubCard() {
+  const { t } = useI18n();
   return (
     <div className="bg-white/90 backdrop-blur-md border border-blue-300/40 rounded-[28px] px-6 py-5 h-full shadow-[0_28px_70px_-24px_rgba(29,127,232,0.3),0_8px_24px_-12px_rgba(15,23,42,0.08)] flex flex-col items-center justify-center text-center">
       {/* Monitor */}
@@ -840,10 +853,10 @@ function PosHubCard() {
       </div>
       {/* Title */}
       <div className="text-[36px] font-extrabold text-[#1a1a2e] leading-none tracking-tight">
-        POS
+        {t("workflow.hub.pos")}
       </div>
       <div className="text-[13px] text-slate-600 mt-1 font-medium">
-        Central Hub
+        {t("workflow.hub.centralHub")}
       </div>
     </div>
   );
@@ -856,6 +869,7 @@ function PosHubCard() {
 const workflowCards = cardData;
 
 function WorkflowCardItem({ card }: { card: WorkflowCard }) {
+  const { t } = useI18n();
   const Icon = card.icon;
   return (
     <div className={`${card.cardBg} ${card.cardBorder} border rounded-2xl p-4`}>
@@ -865,10 +879,10 @@ function WorkflowCardItem({ card }: { card: WorkflowCard }) {
         </div>
         <div className="flex-1 min-w-0">
           <h4 className={`text-[15px] font-bold ${card.titleColor} leading-tight`}>
-            {card.title}
+            {t(card.title)}
           </h4>
           <p className="text-[12.5px] text-slate-600 leading-[1.5] mt-1">
-            {card.description}
+            {t(card.description)}
           </p>
           {card.accessory && (
             <div className="mt-1.5 flex items-center [&_img]:max-h-6 [&_img]:max-w-[90px] [&_img]:object-contain">

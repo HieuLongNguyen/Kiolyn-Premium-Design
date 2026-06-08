@@ -25,6 +25,117 @@ const en = {
       "Run your business smoothly with a smart POS system that is easy to use, fast to set up, and always backed by reliable support.",
     button: "Request a Demo",
   },
+  industry: {
+    heading: "Discover how our POS powers your business",
+    benefits: {
+      ui: "Intuitive UI/UX",
+      offline: "Offline mode",
+      support: "24/7 expert support",
+    },
+    tabs: {
+      food: {
+        label: "Food & Beverage",
+        content:
+          "Flexible tools for ordering, payments, kitchen operations, and delivery management for modern restaurants. Keep orders flowing automatically between online channels and the kitchen in one connected system.",
+        bullets: [
+          "Payments across multiple channels",
+          "Online and in-store ordering",
+          "Unified kitchen management and operation system",
+        ],
+      },
+      beauty: {
+        label: "Beauty & Wellness",
+        content:
+          "Let customers book services and appointments online with a simple and convenient experience. Stay on top of your salon's daily performance, staff activity, and service quality in one system.",
+        bullets: [
+          "Real-time appointment booking and scheduling",
+          "Staff performance and service reporting",
+          "Automatic time tracking, payroll, and tip calculations",
+        ],
+      },
+      retail: {
+        label: "Retail",
+        content:
+          "Support in-store sales, product inventory, and flexible payment options with tools built for modern retail businesses. Get real-time visibility into sales trends, stock levels, and everyday store activity.",
+        bullets: [
+          "Accepting payments in-store and remotely",
+          "Managing inventory",
+          "Generating sales reports",
+        ],
+      },
+    },
+  },
+  integrations: {
+    heading: "Integrations for {{Smoother Operations}}",
+    subtitle:
+      "Connect your POS with trusted partners and tools to automate operations, accept payments, manage orders, and grow your business.",
+    benefits: [
+      "Secure & Reliable Transactions",
+      "Automated Workflows",
+      "Real-time Sync",
+      "Operational Efficiency",
+      "Better Customer Experience",
+    ],
+    items: {
+      creditCard: {
+        title: "Credit Card Payments",
+        description: "Secure and reliable payment integration with PAX.",
+      },
+      automate: {
+        title: "Automate Processes",
+        description: "Streamline delivery and operations with DoorDash.",
+      },
+      marketplace: {
+        title: "Marketplace Integration",
+        description: "Deliverect centralizes marketplace orders into your POS.",
+      },
+      onlinePayments: {
+        title: "Online Payments",
+        description: "Accept online payments via NMI with multiple payment methods.",
+      },
+      printer: {
+        title: "Printer Integration",
+        description: "Connect with leading receipt and kitchen printers.",
+      },
+    },
+  },
+  workflow: {
+    heading: "How It All Works Together",
+    hub: {
+      pos: "POS",
+      centralHub: "Central Hub",
+    },
+    cards: {
+      doordash: {
+        title: "DoorDash",
+        description: "Delivery orders flow automatically to POS.",
+      },
+      marketplace: {
+        title: "Marketplace Integration",
+        description: "Marketplace orders centralized into POS.",
+      },
+      nmi: {
+        title: "NMI",
+        description: "Online payments via NMI with multiple methods.",
+      },
+      onlineOrdering: {
+        title: "Online Ordering",
+        description: "Online ordering platform for customers.",
+      },
+      pax: {
+        title: "PAX Terminal",
+        description: "In-person card payments processed securely.",
+      },
+      kiosk: {
+        title: "Kiosk",
+        description: "Self-service kiosks for fast in-store ordering.",
+      },
+      printer: {
+        title: "Printer",
+        description: "Orders sent to receipt and kitchen printers.",
+      },
+    },
+  },
   trusted: {
     title: "Trusted by businesses and customers.",
     description:
@@ -92,26 +203,118 @@ const vi = {
   },
 } satisfies Dict;
 
+const zh = {
+  nav: {
+    requestDemo: "申请演示",
+  },
+  hero: {
+    title1: "不仅仅是 POS",
+    title2: "您日常运营的可靠{{伙伴}}",
+    description:
+      "通过智能 POS 系统轻松管理业务，部署快速、操作简单，并获得持续可靠的支持。",
+    button: "申请演示",
+  },
+  industry: {
+    heading: "了解我们的 POS 如何助力您的业务增长",
+    benefits: {
+      ui: "直观易用的界面",
+      offline: "离线模式",
+      support: "7×24 小时专业支持",
+    },
+    tabs: {
+      food: {
+        label: "餐饮行业",
+        content:
+          "将点餐、支付、厨房运营和配送管理整合到一个平台中，实现线上线下业务无缝协同。",
+        bullets: ["支持多渠道支付", "支持线上与门店点单", "统一厨房运营管理系统"],
+      },
+      beauty: {
+        label: "美容与健康",
+      },
+      retail: {
+        label: "零售行业",
+      },
+    },
+  },
+  integrations: {
+    heading: "集成连接，让运营更高效",
+    subtitle: "连接值得信赖的合作伙伴和工具，实现自动化运营、支付管理与订单管理。",
+    items: {
+      creditCard: { title: "信用卡支付" },
+      automate: { title: "流程自动化" },
+      marketplace: { title: "外卖平台集成" },
+      onlinePayments: { title: "在线支付" },
+      printer: { title: "打印机集成" },
+    },
+  },
+  workflow: {
+    heading: "一切如何协同运作",
+    hub: {
+      centralHub: "中央管理中心",
+    },
+    cards: {
+      marketplace: { description: "将外卖平台订单统一同步到 POS。" },
+      nmi: { description: "通过 NMI 支持多种在线支付方式。" },
+      onlineOrdering: { description: "面向顾客的在线点餐平台。" },
+      pax: { description: "安全处理线下银行卡支付。" },
+      kiosk: { title: "自助点餐终端", description: "提升门店点餐效率。" },
+      printer: { description: "订单自动发送至小票打印机和厨房打印机。" },
+    },
+  },
+  trusted: {
+    title: "深受企业与客户信赖",
+    description: "数千家企业选择 Kiolyn 来提升运营效率并打造卓越客户体验。",
+    restaurants: "餐厅",
+    uptime: "系统稳定运行",
+    rating: "客户评分",
+  },
+  cta: {
+    badge: "立即开始",
+    title: "提升您的运营标准。",
+    description: "加入那些对管理软件有更高要求的企业。",
+    name: "姓名",
+    email: "邮箱",
+    language: "首选语言",
+    button: "申请演示",
+    note: "无需信用卡 • 几分钟即可完成设置",
+  },
+  footer: {
+    tagline: "您日常运营的可靠伙伴",
+    contact: "联系我们",
+    location: "用心打造于加利福尼亚。",
+  },
+} satisfies Dict;
+
 const dictionaries: Record<Lang, Dict> = {
   EN: en,
   VI: vi,
-  ZH: en,
+  ZH: zh,
   JA: en,
 };
 
 const STORAGE_KEY = "kiolyn-lang";
 
-function resolve(dict: Dict, path: string): string | undefined {
-  const value = path
+function resolveRaw(dict: Dict, path: string): unknown {
+  return path
     .split(".")
     .reduce<unknown>((acc, key) => (acc && typeof acc === "object" ? (acc as Dict)[key] : undefined), dict);
+}
+
+function resolve(dict: Dict, path: string): string | undefined {
+  const value = resolveRaw(dict, path);
   return typeof value === "string" ? value : undefined;
+}
+
+function resolveList(dict: Dict, path: string): string[] | undefined {
+  const value = resolveRaw(dict, path);
+  return Array.isArray(value) ? value.map(String) : undefined;
 }
 
 type I18nContextValue = {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
+  tList: (key: string) => string[];
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -147,7 +350,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [lang],
   );
 
-  const value = useMemo<I18nContextValue>(() => ({ lang, setLang, t }), [lang, setLang, t]);
+  const tList = useCallback(
+    (key: string) => resolveList(dictionaries[lang], key) ?? resolveList(en, key) ?? [],
+    [lang],
+  );
+
+  const value = useMemo<I18nContextValue>(
+    () => ({ lang, setLang, t, tList }),
+    [lang, setLang, t, tList],
+  );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
