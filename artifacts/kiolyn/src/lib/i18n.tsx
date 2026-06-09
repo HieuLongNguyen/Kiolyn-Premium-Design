@@ -242,6 +242,10 @@ const vi = {
       centralHub: "Trung Tâm Điều Hành",
     },
     cards: {
+      doordash: {
+        title: "DoorDash",
+        description: "Đơn giao hàng tự động chuyển vào POS.",
+      },
       marketplace: {
         title: "Tích Hợp Marketplace",
         description: "Đơn hàng từ các nền tảng giao đồ ăn được đồng bộ vào POS.",
@@ -352,7 +356,8 @@ const zh = {
       centralHub: "中央管理中心",
     },
     cards: {
-      marketplace: { description: "将外卖平台订单统一同步到 POS。" },
+      doordash: { description: "外卖订单自动同步到 POS。" },
+      marketplace: { title: "外卖平台集成", description: "将外卖平台订单统一同步到 POS。" },
       nmi: { description: "通过 NMI 支持多种在线支付方式。" },
       onlineOrdering: { description: "面向顾客的在线点餐平台。" },
       pax: { description: "安全处理线下银行卡支付。" },
@@ -461,7 +466,8 @@ const ja = {
       centralHub: "統合管理センター",
     },
     cards: {
-      marketplace: { description: "マーケットプレイス注文をPOSへ集約。" },
+      doordash: { description: "デリバリー注文が自動でPOSに反映。" },
+      marketplace: { title: "マーケットプレイス連携", description: "マーケットプレイス注文をPOSへ集約。" },
       nmi: { description: "NMIを通じたオンライン決済。" },
       onlineOrdering: { description: "顧客向けオンライン注文プラットフォーム。" },
       pax: { description: "店舗でのカード決済を安全に処理。" },
@@ -574,7 +580,8 @@ const th = {
       centralHub: "ศูนย์กลาง",
     },
     cards: {
-      marketplace: { title: "Marketplace", description: "รวมคำสั่งซื้อจากแพลตฟอร์มเข้าสู่ POS" },
+      doordash: { description: "คำสั่งซื้อเดลิเวอรีเข้าสู่ POS โดยอัตโนมัติ" },
+      marketplace: { title: "เชื่อมต่อ Marketplace", description: "รวมคำสั่งซื้อจากแพลตฟอร์มเข้าสู่ POS" },
       nmi: { title: "ชำระเงินออนไลน์", description: "รองรับการชำระเงินผ่าน NMI" },
       onlineOrdering: { title: "สั่งซื้อออนไลน์", description: "แพลตฟอร์มสั่งซื้อออนไลน์สำหรับลูกค้า" },
       pax: { title: "เครื่องชำระเงิน", description: "ประมวลผลการชำระเงินด้วยบัตรอย่างปลอดภัย" },
