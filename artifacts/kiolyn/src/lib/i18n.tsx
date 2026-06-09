@@ -206,6 +206,13 @@ const vi = {
     heading: "TÍCH HỢP GIÚP VẬN HÀNH MƯỢT MÀ HƠN",
     subtitle:
       "Kết nối POS với các đối tác và công cụ đáng tin cậy để tự động hóa vận hành, xử lý thanh toán, quản lý đơn hàng và phát triển doanh nghiệp.",
+    benefits: [
+      "Giao Dịch An Toàn & Đáng Tin Cậy",
+      "Tự Động Hóa Quy Trình",
+      "Đồng Bộ Thời Gian Thực",
+      "Hiệu Quả Vận Hành",
+      "Trải Nghiệm Khách Hàng Tốt Hơn",
+    ],
     items: {
       creditCard: {
         title: "Thanh Toán Thẻ",
@@ -324,6 +331,13 @@ const zh = {
   integrations: {
     heading: "集成连接，让运营更高效",
     subtitle: "连接值得信赖的合作伙伴和工具，实现自动化运营、支付管理与订单管理。",
+    benefits: [
+      "安全可靠的交易",
+      "自动化流程",
+      "实时同步",
+      "运营效率",
+      "更佳的客户体验",
+    ],
     items: {
       creditCard: { title: "信用卡支付" },
       automate: { title: "流程自动化" },
@@ -411,6 +425,13 @@ const ja = {
     heading: "よりスムーズな運営を実現する連携機能",
     subtitle:
       "信頼できるパートナーやツールと連携し、業務の自動化、決済管理、注文管理を効率化します。",
+    benefits: [
+      "安全で信頼性の高い取引",
+      "業務の自動化",
+      "リアルタイム同期",
+      "業務効率の向上",
+      "より良い顧客体験",
+    ],
     items: {
       creditCard: {
         title: "クレジットカード決済",
@@ -517,6 +538,13 @@ const th = {
     heading: "การเชื่อมต่อที่ช่วยให้การดำเนินงานราบรื่นยิ่งขึ้น",
     subtitle:
       "เชื่อมต่อ POS ของคุณกับพาร์ทเนอร์และเครื่องมือที่เชื่อถือได้ เพื่อทำให้การดำเนินงาน การชำระเงิน และการจัดการคำสั่งซื้อเป็นระบบอัตโนมัติ",
+    benefits: [
+      "ธุรกรรมที่ปลอดภัยและเชื่อถือได้",
+      "ระบบงานอัตโนมัติ",
+      "ซิงค์แบบเรียลไทม์",
+      "ประสิทธิภาพการดำเนินงาน",
+      "ประสบการณ์ลูกค้าที่ดีขึ้น",
+    ],
     items: {
       creditCard: {
         title: "ชำระเงินด้วยบัตร",
