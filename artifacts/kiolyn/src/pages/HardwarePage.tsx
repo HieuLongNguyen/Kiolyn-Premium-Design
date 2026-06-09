@@ -12,7 +12,6 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
 import paxA920Img from "@assets/pax_a920_white_nb.png";
@@ -23,6 +22,8 @@ import printerPrp500Img from "@assets/printer_prp500_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
 import heroPaxImg from "@assets/hardware_hero_nobg.png";
+import posTysoFrontImg from "@assets/pos_tyso_front_nb.png";
+import posTysoSideImg from "@assets/pos_tyso_side_nb.png";
 import { KitAdvisor } from "@/components/sections/KitAdvisor";
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
@@ -122,6 +123,7 @@ type Product = {
   subtitle?: string;
   badge?: string;
   specs?: { label: string; value: string }[];
+  gallery?: string[];
 };
 
 const categoryProducts: Record<TabKey, Product[]> = {
@@ -147,19 +149,10 @@ const categoryProducts: Record<TabKey, Product[]> = {
   ],
   pos: [
     {
-      name: 'Standard POS 15"',
-      image: posTerminalImg,
-      features: ["Windows 11 Ready", "Intel Processor", "Capacitive Touchscreen", "Multiple Ports"],
-    },
-    {
-      name: 'Compact POS 12"',
-      image: posTerminalImg,
-      features: ["Windows 11 Ready", "Space-saving Design", "Fast Performance", "Plug & Play"],
-    },
-    {
-      name: 'Pro POS 17"',
-      image: posTerminalImg,
-      features: ["Windows 11 Ready", "High-end Specs", "Large Touchscreen", "Built for Volume"],
+      name: "POS Terminal",
+      image: posTysoFrontImg,
+      gallery: [posTysoFrontImg, posTysoSideImg],
+      features: [],
     },
   ],
   printers: [
@@ -447,6 +440,26 @@ function ProductCard({
   checkColor: string;
 }) {
   void accent;
+  if (product.gallery && product.gallery.length > 0) {
+    return (
+      <div className="col-span-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-7">
+          {product.gallery.map((src, i) => (
+            <div
+              key={i}
+              className="flex items-center justify-center bg-white rounded-xl p-4 min-h-[260px]"
+            >
+              <img
+                src={src}
+                alt={`${product.name} view ${i + 1}`}
+                className="max-w-full max-h-[320px] object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (product.specs && product.specs.length > 0) {
     return (
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
