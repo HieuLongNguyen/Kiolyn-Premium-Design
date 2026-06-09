@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+SC:wght@500;600;700;900&family=Noto+Sans+JP:wght@500;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -9,6 +9,14 @@ html[lang="vi"] {
 
 html[lang="th"] {
   --app-font-serif: 'Kanit', sans-serif;
+}
+
+html[lang="zh"] {
+  --app-font-serif: 'Noto Sans SC', sans-serif;
+}
+
+html[lang="ja"] {
+  --app-font-serif: 'Noto Sans JP', sans-serif;
 }
 
 @custom-variant dark (&:is(.dark *));
