@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   LayoutGrid,
@@ -17,6 +17,10 @@ import {
   BookOpen,
   Settings,
   BarChart3,
+  X,
+  Clock,
+  Calendar,
+  CheckCircle2,
 } from "lucide-react";
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
 import blogOwnersTabletImg from "@assets/blog/blog_owners_tablet.png";
@@ -181,8 +185,48 @@ const productUpdates: Update[] = [
   },
 ];
 
+const featuredArticle: Article = {
+  title: "10 Ways a Modern POS System Can Grow Your Business",
+  excerpt:
+    "Discover how the right POS system can streamline operations, improve customer experience, and boost your bottom line.",
+  image: blogPosCafeImg,
+  topic: "pos-tips",
+  topicLabel: "POS Tips",
+  topicColor: "bg-[#018B8F]",
+  readTime: "6 min read",
+  author: "Kiolyn Team",
+  date: "May 12, 2024",
+};
+
+const whatsNewArticle: Article = {
+  title: "Kiolyn POS v2.5 is here!",
+  excerpt:
+    "Performance, reporting, and usability updates you'll love — designed to help you run a faster, smoother business.",
+  image: blogDashboardPhoneImg,
+  topic: "product-updates",
+  topicLabel: "Product Update",
+  topicColor: "bg-purple-600",
+  readTime: "3 min read",
+  author: "Kiolyn Team",
+  date: "Apr 29, 2024",
+};
+
+const viewDataArticle: Article = {
+  title: "Why Multi-Location Businesses See a 23% Sales Lift",
+  excerpt:
+    "Average sales lift reported by multi-location businesses using Kiolyn reporting — here's what's driving the numbers.",
+  image: blogOwnersTabletImg,
+  topic: "industry-insights",
+  topicLabel: "Industry Insight",
+  topicColor: "bg-amber-500",
+  readTime: "5 min read",
+  author: "Kiolyn Team",
+  date: "Apr 22, 2024",
+};
+
 export default function BlogPage() {
   const [activeTopic, setActiveTopic] = useState<TopicKey>("all");
+  const [selected, setSelected] = useState<Article | null>(null);
 
   const filteredArticles = articles.filter(
     (a) => activeTopic === "all" || a.topic === activeTopic,
@@ -249,9 +293,10 @@ export default function BlogPage() {
               className="grid grid-cols-1 sm:grid-cols-[1.5fr_1fr] gap-4"
             >
               {/* Featured guide card */}
-              <a
-                href="#articles"
-                className="group relative rounded-3xl overflow-hidden border border-slate-200/80 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] flex flex-col"
+              <button
+                type="button"
+                onClick={() => setSelected(featuredArticle)}
+                className="featured-article-card group relative rounded-3xl overflow-hidden border border-slate-200/80 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] flex flex-col text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#018B8F]/50"
               >
                 <div className="relative h-44 overflow-hidden">
                   <img
@@ -275,12 +320,22 @@ export default function BlogPage() {
                     improve customer experience, and boost your bottom line.
                   </p>
                 </div>
-              </a>
+              </button>
 
               {/* Side cards */}
               <div className="flex flex-col gap-4">
                 {/* Product update */}
-                <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)] flex flex-col">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelected(whatsNewArticle)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected(whatsNewArticle);
+                    }
+                  }}
+                  className="side-insight-card cursor-pointer rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)] flex flex-col hover:shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#018B8F]/50">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
                       Product Update
@@ -295,16 +350,30 @@ export default function BlogPage() {
                   <p className="mt-1.5 text-[12.5px] text-slate-500 leading-relaxed flex-1">
                     Performance, reporting, and usability updates you'll love.
                   </p>
-                  <a
-                    href="#articles"
-                    className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelected(whatsNewArticle);
+                    }}
+                    className="see-whats-new-link mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all cursor-pointer"
                   >
                     See what's new <ArrowRight size={14} />
-                  </a>
+                  </button>
                 </div>
 
                 {/* Industry insight */}
-                <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)] flex flex-col">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelected(viewDataArticle)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected(viewDataArticle);
+                    }
+                  }}
+                  className="side-insight-card cursor-pointer rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.25)] flex flex-col hover:shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#018B8F]/50">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
                       Industry Insight
@@ -320,12 +389,16 @@ export default function BlogPage() {
                     Average sales lift reported by multi-location businesses using
                     Kiolyn reporting.
                   </p>
-                  <a
-                    href="#articles"
-                    className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelected(viewDataArticle);
+                    }}
+                    className="view-data-link mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all cursor-pointer"
                   >
                     View the data <ArrowRight size={14} />
-                  </a>
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -375,7 +448,11 @@ export default function BlogPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredArticles.map((a) => (
-              <ArticleCard key={a.title} article={a} />
+              <ArticleCard
+                key={a.title}
+                article={a}
+                onOpen={() => setSelected(a)}
+              />
             ))}
             {filteredArticles.length === 0 && (
               <p className="text-slate-500">
@@ -538,13 +615,216 @@ export default function BlogPage() {
       </section>
 
       <Footer />
+
+      <ArticleModal
+        article={selected}
+        onClose={() => setSelected(null)}
+      />
     </div>
   );
 }
 
-function ArticleCard({ article }: { article: Article }) {
+function ArticleModal({
+  article,
+  onClose,
+}: {
+  article: Article | null;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    if (!article) return;
+    const trigger = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus?.();
+    };
+  }, [article, onClose]);
+
+  const keyPoints = [
+    "Faster service and shorter wait times during peak hours.",
+    "Real-time insight into sales, inventory, and staff performance.",
+    "Fewer order errors thanks to a streamlined, connected workflow.",
+    "A better experience that keeps customers coming back.",
+  ];
+
   return (
-    <article className="group bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.18)] overflow-hidden hover:shadow-[0_20px_44px_-22px_rgba(15,23,42,0.22)] transition-shadow flex flex-col">
+    <AnimatePresence>
+      {article && (
+        <motion.div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-[#0b1220]/55 backdrop-blur-md"
+            onClick={onClose}
+            aria-hidden
+          />
+
+          {/* Modal */}
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={article.title}
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 16 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-[760px] max-h-[86vh] bg-white rounded-3xl shadow-[0_40px_120px_-30px_rgba(15,23,42,0.6)] overflow-hidden flex flex-col"
+          >
+            {/* Close */}
+            <button
+              type="button"
+              autoFocus
+              onClick={onClose}
+              aria-label="Close article"
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-[#1a1a2e] hover:bg-white transition-colors shadow-sm"
+            >
+              <X size={18} />
+            </button>
+
+            {/* Scrollable content */}
+            <div className="overflow-y-auto">
+              {/* Cover */}
+              <div className="relative h-56 md:h-64 overflow-hidden">
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
+                <span
+                  className={`absolute top-4 left-5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide text-white ${article.topicColor}`}
+                >
+                  {article.topicLabel}
+                </span>
+              </div>
+
+              {/* Body */}
+              <div className="px-6 md:px-10 py-7 md:py-9">
+                <h2
+                  className="text-2xl md:text-[2rem] leading-[1.12] font-extrabold text-[#1a1a2e]"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  {article.title}
+                </h2>
+
+                {/* Meta */}
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-slate-500 pb-6 border-b border-slate-100">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-full bg-[#018B8F]/10 flex items-center justify-center text-[11px] font-bold text-[#018B8F]">
+                      K
+                    </span>
+                    <span className="font-semibold text-[#1a1a2e]">
+                      {article.author}
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar size={14} /> {article.date}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock size={14} /> {article.readTime}
+                  </span>
+                </div>
+
+                {/* Lead */}
+                <p className="mt-6 text-[16px] leading-relaxed text-slate-700 font-medium">
+                  {article.excerpt}
+                </p>
+
+                <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+                  For growing businesses, the point of sale is more than a
+                  checkout — it's the operational core that ties together
+                  payments, inventory, staff, and customer relationships. When
+                  every part of the business speaks the same language, owners
+                  spend less time firefighting and more time growing.
+                </p>
+
+                <h3 className="mt-8 text-lg font-bold text-[#1a1a2e]">
+                  What this means for your business
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+                  Modern teams expect tools that are fast, reliable, and
+                  intuitive. Kiolyn is built around that expectation, so your
+                  staff can focus on customers instead of fighting the system.
+                </p>
+
+                <ul className="mt-5 space-y-3">
+                  {keyPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <CheckCircle2
+                        size={18}
+                        className="text-[#018B8F] mt-0.5 shrink-0"
+                      />
+                      <span className="text-[14.5px] leading-relaxed text-slate-700">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-7 text-[15px] leading-relaxed text-slate-600">
+                  The businesses that win aren't always the biggest — they're
+                  the ones that run the smartest. With the right foundation in
+                  place, you can scale confidently, keep margins healthy, and
+                  deliver an experience customers remember.
+                </p>
+
+                {/* CTA */}
+                <div className="mt-9 rounded-2xl bg-gradient-to-br from-[#eef9f8] to-white border border-[#018B8F]/15 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div>
+                    <div className="text-[15px] font-bold text-[#1a1a2e]">
+                      Ready to see Kiolyn in action?
+                    </div>
+                    <p className="mt-1 text-[13px] text-slate-500">
+                      Book a quick demo and we'll tailor it to your business.
+                    </p>
+                  </div>
+                  <a
+                    href="/#contact"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#018B8F] text-white text-sm font-semibold hover:bg-[#017175] transition-colors shrink-0"
+                  >
+                    Get a demo <ArrowRight size={16} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function ArticleCard({
+  article,
+  onOpen,
+}: {
+  article: Article;
+  onOpen: () => void;
+}) {
+  return (
+    <article
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="latest-article-card cursor-pointer group bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.18)] overflow-hidden hover:shadow-[0_20px_44px_-22px_rgba(15,23,42,0.22)] transition-shadow flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#018B8F]/50">
       <div className="relative overflow-hidden">
         <img
           src={article.image}
