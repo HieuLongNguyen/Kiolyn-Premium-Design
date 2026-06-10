@@ -23,7 +23,6 @@ import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
 import heroPaxImg from "@assets/hardware_hero_nobg.png";
 import posTysoFrontImg from "@assets/pos_tyso_front_nb.png";
-import posTysoSideImg from "@assets/pos_tyso_side_nb.png";
 import { KitAdvisor } from "@/components/sections/KitAdvisor";
 import { useI18n } from "@/lib/i18n";
 
@@ -91,6 +90,7 @@ type Product = {
   badge?: string;
   specs?: { label: string; value: string }[];
   gallery?: string[];
+  detail?: boolean;
 };
 
 type RawProduct = {
@@ -114,9 +114,9 @@ const PRODUCT_IMAGES: Record<string, string> = {
   "barcode-scanner": barcodeScannerImg,
 };
 
-const PRODUCT_GALLERY: Record<string, string[]> = {
-  "pos-terminal": [posTysoFrontImg, posTysoSideImg],
-};
+const PRODUCT_GALLERY: Record<string, string[]> = {};
+
+const DETAIL_PRODUCTS = new Set<string>(["pos-terminal"]);
 
 export default function HardwarePage() {
   const { t, tList, tRaw } = useI18n();
@@ -131,6 +131,7 @@ export default function HardwarePage() {
       subtitle: r.subtitle,
       features: r.features ?? [],
       specs: r.specs,
+      detail: DETAIL_PRODUCTS.has(r.id),
     }));
 
   return (
@@ -402,6 +403,70 @@ function ProductCard({
               </ul>
             </div>
           )}
+        </div>
+      </div>
+    );
+  }
+  if (product.detail && product.specs && product.specs.length > 0) {
+    const mid = Math.ceil(product.features.length / 2);
+    const featureColumns = [product.features.slice(0, mid), product.features.slice(mid)];
+    return (
+      <div className="col-span-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.45fr] gap-6 md:gap-8 items-start">
+          {/* Image */}
+          <div className="flex items-center justify-center bg-white rounded-xl p-4 min-h-[260px]">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="max-w-full max-h-[330px] object-contain scale-110"
+            />
+          </div>
+          {/* Details */}
+          <div>
+            {product.badge && (
+              <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2">
+                {product.badge}
+              </span>
+            )}
+            <div
+              className="text-[22px] font-bold text-[#1a1a2e]"
+              style={{ fontFamily: "var(--app-font-display)" }}
+            >
+              {product.name}
+            </div>
+            {product.subtitle && (
+              <p className="text-[13px] text-slate-500 mt-1">{product.subtitle}</p>
+            )}
+            {/* Feature list — 2 columns */}
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3.5">
+              {featureColumns.map((col, ci) => (
+                <div key={ci} className="flex flex-col gap-3.5">
+                  {col.map((f) => (
+                    <div
+                      key={f}
+                      className="flex items-start gap-2.5 text-[14px] leading-[1.45] text-[#1f2a44]"
+                    >
+                      <Check size={15} className={`${checkColor} mt-0.5 shrink-0`} strokeWidth={2.6} />
+                      <span>{f}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+            {/* Spec table */}
+            <div className="mt-6 rounded-xl border border-slate-200 overflow-hidden">
+              <table className="w-full text-[12.5px]">
+                <tbody>
+                  {product.specs.map((s, i) => (
+                    <tr key={s.label} className={i % 2 === 0 ? "bg-slate-50" : "bg-white"}>
+                      <td className="px-3.5 py-2.5 text-slate-500 align-top w-[42%]">{s.label}</td>
+                      <td className="px-3.5 py-2.5 text-slate-800">{s.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     );

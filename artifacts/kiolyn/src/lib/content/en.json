@@ -82,12 +82,23 @@
           "id": "pos-terminal",
           "subtitle": "Touchscreen POS Terminal",
           "features": [
-            "Windows 11 Compatible",
-            "Available in 15.6\" and 17\" Touchscreen Models",
+            "15.6\" Touchscreen Model",
+            "17\" Touchscreen Model",
             "Fast SSD Performance",
-            "16GB Memory for Smooth Operations",
-            "Retail & Hospitality Ready",
-            "Multi-Screen Support Available"
+            "16GB RAM Configuration",
+            "Windows 11 Compatible",
+            "Customer Display Support",
+            "Built for High-Volume Operations",
+            "Multi-Screen Ready"
+          ],
+          "specs": [
+            { "label": "Display Options", "value": "15.6\" / 17\"" },
+            { "label": "Operating System", "value": "Windows 11 Compatible" },
+            { "label": "Memory", "value": "16GB RAM" },
+            { "label": "Storage", "value": "Fast SSD" },
+            { "label": "Use Case", "value": "Retail & Hospitality" },
+            { "label": "Display Support", "value": "Customer-Facing Display" },
+            { "label": "Configuration", "value": "Multi-Screen Ready" }
           ]
         }
       ],

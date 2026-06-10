@@ -82,12 +82,23 @@
           "id": "pos-terminal",
           "subtitle": "Máy POS màn hình cảm ứng",
           "features": [
-            "Tương thích Windows 11",
-            "Có sẵn model màn hình cảm ứng 15.6\" và 17\"",
+            "Mẫu màn hình cảm ứng 15.6\"",
+            "Mẫu màn hình cảm ứng 17\"",
             "Hiệu năng SSD nhanh",
-            "Bộ nhớ 16GB cho vận hành mượt mà",
-            "Sẵn sàng cho bán lẻ & nhà hàng",
-            "Hỗ trợ nhiều màn hình"
+            "Cấu hình RAM 16GB",
+            "Tương thích Windows 11",
+            "Hỗ trợ màn hình khách hàng",
+            "Thiết kế cho vận hành công suất cao",
+            "Sẵn sàng đa màn hình"
+          ],
+          "specs": [
+            { "label": "Tùy chọn màn hình", "value": "15.6\" / 17\"" },
+            { "label": "Hệ điều hành", "value": "Tương thích Windows 11" },
+            { "label": "Bộ nhớ", "value": "16GB RAM" },
+            { "label": "Lưu trữ", "value": "SSD nhanh" },
+            { "label": "Lĩnh vực sử dụng", "value": "Bán lẻ & Nhà hàng" },
+            { "label": "Hỗ trợ màn hình", "value": "Màn hình hướng khách hàng" },
+            { "label": "Cấu hình", "value": "Sẵn sàng đa màn hình" }
           ]
         }
       ],

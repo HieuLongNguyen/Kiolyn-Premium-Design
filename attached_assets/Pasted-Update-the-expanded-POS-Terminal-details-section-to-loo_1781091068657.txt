@@ -1,0 +1,162 @@
+Update the expanded **POS Terminal** details section to look more like the **Cash Drawer** layout: clean, structured, product-spec focused, and easy to scan.
+
+Current issue:
+The POS Terminal section currently shows feature bullets in a basic layout. I want it to feel more like a proper product details panel, similar to the Cash Drawer section.
+
+---
+
+## 1. Update POS Terminal title and subtitle
+
+Title:
+POS Terminal
+
+Subtitle:
+Touchscreen POS Terminal
+
+---
+
+## 2. Replace current bullet list with this exact content
+
+Use these feature bullets:
+
+* 15.6" Touchscreen Model
+* 17" Touchscreen Model
+* Fast SSD Performance
+* 16GB RAM Configuration
+* Windows 11 Compatible
+* Customer Display Support
+* Built for High-Volume Operations
+* Multi-Screen Ready
+
+---
+
+## 3. Arrange features in 2 columns
+
+Layout should be:
+
+Left column:
+
+* 15.6" Touchscreen Model
+* 17" Touchscreen Model
+* Fast SSD Performance
+* 16GB RAM Configuration
+
+Right column:
+
+* Windows 11 Compatible
+* Customer Display Support
+* Built for High-Volume Operations
+* Multi-Screen Ready
+
+Suggested structure:
+
+```html
+<div class="pos-terminal-features">
+  <div class="feature-column">
+    <div class="feature-item">✓ 15.6" Touchscreen Model</div>
+    <div class="feature-item">✓ 17" Touchscreen Model</div>
+    <div class="feature-item">✓ Fast SSD Performance</div>
+    <div class="feature-item">✓ 16GB RAM Configuration</div>
+  </div>
+
+  <div class="feature-column">
+    <div class="feature-item">✓ Windows 11 Compatible</div>
+    <div class="feature-item">✓ Customer Display Support</div>
+    <div class="feature-item">✓ Built for High-Volume Operations</div>
+    <div class="feature-item">✓ Multi-Screen Ready</div>
+  </div>
+</div>
+```
+
+---
+
+## 4. Style like a premium spec list
+
+```css
+.pos-terminal-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 48px;
+  margin-top: 22px;
+}
+
+.feature-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #1f2a44;
+}
+
+.feature-item::before {
+  content: "✓";
+  color: #009688;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+```
+
+---
+
+## 5. Add a spec table on the right, similar to Cash Drawer
+
+If there is enough space, add a clean specification table next to the feature list.
+
+Specification rows:
+
+Display Options | 15.6" / 17"
+Operating System | Windows 11 Compatible
+Memory | 16GB RAM
+Storage | Fast SSD
+Use Case | Retail & Hospitality
+Display Support | Customer-Facing Display
+Configuration | Multi-Screen Ready
+
+Table style:
+
+* Rounded card
+* Light border
+* Alternating subtle row background
+* Same style as Cash Drawer specs
+
+---
+
+## 6. Important
+
+Do not show internal PC diagnostic details such as:
+
+* Intel i5-8259U
+* Intel Iris Plus Graphics
+* Device ID
+* Product ID
+* Storage serials
+* System type
+
+Only show customer-friendly POS product information.
+
+---
+
+## 7. Responsive
+
+Desktop:
+
+* Image area on the left
+* POS Terminal details on the right
+* Feature list in 2 columns
+* Optional spec table below or beside features
+
+Mobile:
+
+* Stack image first, then details
+* Feature list becomes 1 column
+* Spec table remains readable full width
+
+Expected result:
+The POS Terminal section should feel like a polished hardware product detail page, not a raw computer spec sheet.
