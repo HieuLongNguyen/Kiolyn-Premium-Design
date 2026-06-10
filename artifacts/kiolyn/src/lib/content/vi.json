@@ -1,0 +1,479 @@
+{
+  "hardware": {
+    "hero": {
+      "badge": "Phần cứng",
+      "titleLine1": "Phần cứng mạnh mẽ.",
+      "titleLine2Prefix": "Trải nghiệm ",
+      "titleHighlight": "liền mạch.",
+      "subtitle": "Cung cấp giải pháp phần cứng hoàn chỉnh được thiết kế riêng theo cách bạn kinh doanh."
+    },
+    "lineup": {
+      "badge": "Chi tiết phần cứng",
+      "heading": "Khám phá dòng phần cứng của chúng tôi",
+      "subtitle": "Tìm thiết bị phù hợp với nhu cầu kinh doanh của bạn."
+    },
+    "tabs": {
+      "payment": "Thiết bị thanh toán",
+      "pos": "Máy POS",
+      "printers": "Máy in hóa đơn",
+      "drawers": "Ngăn kéo đựng tiền",
+      "scanners": "Máy quét mã vạch"
+    },
+    "categories": {
+      "payment": {
+        "title": "Thiết bị thanh toán",
+        "desc": "Chấp nhận thanh toán mọi lúc, mọi nơi.",
+        "features": ["POS Android", "Chạm / Chip / Quẹt", "Di động & Đáng tin cậy"]
+      },
+      "pos": {
+        "title": "Máy POS",
+        "desc": "Máy đáng tin cậy cho mọi môi trường kinh doanh.",
+        "features": [
+          "Tương thích với Windows 11",
+          "Có nhiều kích thước màn hình",
+          "Hiệu năng mạnh mẽ cho bán lẻ & dịch vụ ăn uống"
+        ]
+      },
+      "printers": {
+        "title": "Máy in hóa đơn",
+        "desc": "In nhanh, đáng tin cậy cho mọi giao dịch.",
+        "features": [
+          "Tương thích ESC/POS",
+          "In nhanh, chất lượng cao",
+          "Tốc độ in: nhanh, chấp nhận được",
+          "Khuyến nghị: PRP xxx"
+        ]
+      },
+      "drawers": {
+        "title": "Ngăn kéo đựng tiền",
+        "desc": "Giữ tiền của bạn an toàn và ngăn nắp.",
+        "features": [
+          "Hoạt động với mọi ngăn kéo đựng tiền",
+          "Có nhiều kích thước",
+          "Dễ kết nối (cắm vào máy in)"
+        ]
+      },
+      "scanners": {
+        "title": "Máy quét mã vạch",
+        "desc": "Quét chính xác để thanh toán và kiểm kho nhanh hơn.",
+        "features": ["Quét 1D / 2D", "Kết nối USB / Có dây"]
+      }
+    },
+    "products": {
+      "payment": [
+        {
+          "id": "pax-a920",
+          "badge": "Phổ biến",
+          "features": ["POS Android", "Màn hình cảm ứng 5.5\"", "4G / Wi-Fi / Bluetooth", "Thanh toán không tiếp xúc"]
+        },
+        {
+          "id": "pax-m11",
+          "badge": "Sắp ra mắt",
+          "features": ["Hệ điều hành Android", "Màn hình cảm ứng lớn", "4G / Wi-Fi / BT", "Máy in tích hợp"]
+        },
+        {
+          "id": "pax-e600",
+          "badge": "Đặt hàng di động",
+          "features": ["Ứng dụng Android", "QR / Chạm / Thẻ", "Màn hình hướng về khách hàng", "Nhẹ"]
+        }
+      ],
+      "pos": [
+        { "id": "pos-terminal", "features": [] }
+      ],
+      "printers": [
+        { "id": "prp-300l", "features": ["80mm", "300mm/s", "Tự động cắt giấy", "Tương thích ESC/POS"] },
+        { "id": "prp-500", "features": ["80mm", "250mm/s", "Tự động cắt giấy", "Tương thích ESC/POS"] },
+        { "id": "star-sp700", "features": ["8.9 dòng/giây", "Sẵn sàng cho bếp & quầy bar", "USB, Ethernet, Bluetooth"] },
+        { "id": "epson-tmu220", "features": ["Hỗ trợ hóa đơn nhiều liên", "In bếp đáng tin cậy", "Tương thích ESC/POS"] }
+      ],
+      "drawers": [
+        {
+          "id": "pcd-428",
+          "subtitle": "Ngăn kéo đựng tiền mở trượt",
+          "features": [
+            "4 hoặc 5 ngăn tiền giấy, 8 ngăn tiền xu",
+            "1 khe đựng giấy tờ",
+            "Mở điện tử, Khóa / Mở khóa thủ công",
+            "Trạng thái Mở / Khóa",
+            "Giao tiếp RJ-12",
+            "RS-232 DB9 / USB Type-A qua bộ chuyển đổi (tùy chọn)",
+            "Thân thép, Khay ABS"
+          ],
+          "specs": [
+            { "label": "Kiểu mở", "value": "Mở trượt" },
+            { "label": "Ngăn tiền giấy / tiền xu", "value": "4 hoặc 5 tiền giấy, 8 tiền xu" },
+            { "label": "Khe đựng giấy tờ", "value": "1" },
+            { "label": "Khóa", "value": "Mở điện tử, Khóa / Mở khóa thủ công" },
+            { "label": "Khóa chìa", "value": "Mở / Khóa" },
+            { "label": "Phát hiện trạng thái", "value": "Có" },
+            { "label": "Giao tiếp", "value": "RJ-12" },
+            { "label": "Giao tiếp tùy chọn", "value": "RS-232 DB9 / USB Type-A qua bộ chuyển đổi" },
+            { "label": "Chất liệu", "value": "Thân: Thép, Khay: ABS" },
+            { "label": "Trọng lượng tịnh", "value": "8.3 kg" },
+            { "label": "Trọng lượng tổng", "value": "7.2 kg" },
+            { "label": "Kích thước (R x S x C)", "value": "410 x 420 x 100 mm" }
+          ]
+        }
+      ],
+      "scanners": [
+        { "id": "barcode-scanner", "features": ["Hỗ trợ 1D / 2D", "Kèm chân đế", "Tự động kích hoạt"] }
+      ]
+    },
+    "productNames": {
+      "pax-a920": "PAX A920",
+      "pax-m11": "PAX M11",
+      "pax-e600": "PAX E600 Mini",
+      "pos-terminal": "Máy POS",
+      "prp-300l": "PRP 300L",
+      "prp-500": "PRP 500",
+      "star-sp700": "Star SP700",
+      "epson-tmu220": "Epson TM-U220",
+      "pcd-428": "PCD-428",
+      "barcode-scanner": "Máy quét rảnh tay"
+    }
+  },
+  "kitAdvisor": {
+    "badge": "Cố vấn bộ phần cứng AI",
+    "heading": "Không chắc bộ thiết bị nào phù hợp với doanh nghiệp của bạn?",
+    "subtitlePrefix": "Trả lời một vài câu hỏi nhanh và để",
+    "subtitleSuffix": "đề xuất cấu hình phần cứng phù hợp cho bạn.",
+    "chat": {
+      "name": "Cố vấn AI Kiolyn",
+      "tagline": "Tôi sẽ giúp bạn tìm bộ phần cứng POS hoàn hảo cho doanh nghiệp của bạn.",
+      "reset": "Đặt lại",
+      "starterHint": "Không chắc nên nói gì? Hãy thử một trong những gợi ý này",
+      "stepLabel": "Bước",
+      "stepOf": "trên",
+      "inputPlaceholder": "Nhập câu trả lời của bạn...",
+      "inputPlaceholderDone": "Hoàn tất — xem gợi ý phù hợp của bạn!",
+      "doneMessage": "Tuyệt vời — tôi đã tìm thấy bộ thiết bị lý tưởng cho bạn. Hãy xem gợi ý phù hợp ở bên phải! 👉"
+    },
+    "questions": {
+      "type": {
+        "prompt": "Xin chào! Hãy cùng tìm bộ phần cứng POS hoàn hảo cho doanh nghiệp của bạn. Để bắt đầu, bạn đang kinh doanh loại hình nào?",
+        "options": ["Cửa hàng bán lẻ", "Nhà hàng / Quán cà phê", "Dịch vụ", "Khác"],
+        "starters": ["Tôi điều hành một cửa hàng bán lẻ", "Tôi sở hữu một nhà hàng / quán cà phê", "Tôi cung cấp dịch vụ"]
+      },
+      "stations": {
+        "prompt": "Tuyệt! Bạn cần bao nhiêu điểm thanh toán?",
+        "options": ["1", "2", "3 – 5", "6+"],
+        "starters": ["Tôi chỉ cần 1 điểm", "Khoảng 3 – 5 điểm", "6+ điểm"]
+      },
+      "volume": {
+        "prompt": "Bạn xử lý khoảng bao nhiêu giao dịch mỗi ngày?",
+        "options": ["Dưới 50", "50 – 200", "200 – 500", "500+"],
+        "starters": ["Dưới 50 mỗi ngày", "Khoảng 50 – 200 mỗi ngày", "Hơn 500+ mỗi ngày"]
+      },
+      "display": {
+        "prompt": "Bạn có cần màn hình hướng về khách hàng tại quầy thanh toán không?",
+        "options": ["Có", "Không chắc", "Không"],
+        "starters": ["Có, tôi muốn có màn hình", "Tôi chưa chắc chắn", "Không cần màn hình"]
+      },
+      "barcode": {
+        "prompt": "Bạn có quét mã vạch cho sản phẩm hoặc hàng tồn kho không?",
+        "options": ["Có, thường xuyên", "Thỉnh thoảng", "Không"],
+        "starters": ["Có, thường xuyên", "Chỉ thỉnh thoảng", "Không, không bao giờ"]
+      },
+      "cash": {
+        "prompt": "Bạn có chấp nhận tiền mặt và cần ngăn kéo đựng tiền không?",
+        "options": ["Có", "Hiếm khi", "Chỉ thẻ"],
+        "starters": ["Có, tôi nhận tiền mặt", "Chỉ thẻ"]
+      },
+      "growth": {
+        "prompt": "Bạn có dự định mở thêm chi nhánh hoặc điểm bán trong thời gian tới không?",
+        "options": ["Có, đang phát triển nhanh", "Có thể sau này", "Không, giữ quy mô nhỏ"],
+        "starters": ["Có, đang phát triển nhanh", "Có thể sau này", "Tạm thời giữ quy mô nhỏ"]
+      },
+      "priority": {
+        "prompt": "Câu hỏi cuối cùng — điều gì quan trọng nhất đối với cấu hình của bạn?",
+        "options": ["Chi phí thấp nhất", "Cân bằng", "Hiệu năng tối đa"],
+        "starters": ["Giữ chi phí thấp", "Một cấu hình cân bằng", "Hiệu năng tối đa"]
+      }
+    },
+    "kits": {
+      "standard": {
+        "name": "Bộ tiêu chuẩn",
+        "tagline": "Hoàn hảo cho các doanh nghiệp nhỏ đang tìm kiếm giải pháp POS đáng tin cậy và tiết kiệm chi phí.",
+        "why": [
+          "Lý tưởng cho 1–2 điểm thanh toán",
+          "Hỗ trợ dùng tại chỗ, lấy mang đi & giao hàng",
+          "Tiết kiệm chi phí và dễ thiết lập",
+          "Bao gồm mọi thứ bạn cần để bắt đầu"
+        ]
+      },
+      "advanced": {
+        "name": "Bộ nâng cao",
+        "tagline": "Được xây dựng cho các doanh nghiệp bận rộn, đang phát triển cần tốc độ, khả năng mở rộng và một cấu hình thanh toán hoàn chỉnh.",
+        "why": [
+          "Xử lý 3+ điểm thanh toán có lưu lượng cao",
+          "Bao gồm màn hình khách hàng & quét mã vạch",
+          "Hiệu năng nhanh, ổn định dưới tải nặng",
+          "Nền tảng có thể mở rộng khi doanh nghiệp của bạn phát triển"
+        ]
+      }
+    },
+    "result": {
+      "recommendedForYou": "Được đề xuất cho bạn",
+      "bestMatch": "PHÙ HỢP NHẤT",
+      "topPick": "LỰA CHỌN HÀNG ĐẦU HIỆN TẠI",
+      "whyThisKit": "Tại sao chọn bộ này?",
+      "customizeTitle": "Tùy chỉnh phần cứng của bạn",
+      "includedTitle": "Phần cứng bao gồm",
+      "items": "Mục",
+      "emptyState": "Chưa chọn thiết bị nào — thêm phần cứng từ danh sách bên dưới.",
+      "allDevices": "Tất cả thiết bị Kiolyn — chạm để thêm hoặc bớt",
+      "useRecommended": "Dùng đề xuất",
+      "requestSetup": "Yêu cầu cấu hình này",
+      "done": "Xong",
+      "customize": "Tùy chỉnh"
+    },
+    "building": {
+      "poweredBy": "Được hỗ trợ bởi Kiolyn AI",
+      "titlePrefix": "Đang xây dựng ",
+      "titleHighlight": "cấu hình hoàn hảo cho bạn…",
+      "subtitle": "Trả lời một vài câu hỏi nhanh và AI của chúng tôi sẽ đề xuất bộ phần cứng tốt nhất phù hợp cho doanh nghiệp của bạn.",
+      "stepDone": "Xong",
+      "stepInProgress": "Đang thực hiện",
+      "stepPending": "Đang chờ",
+      "tipLabel": "Mẹo:",
+      "tip": "Bạn cung cấp càng nhiều chi tiết, đề xuất của chúng tôi càng chính xác.",
+      "steps": [
+        { "title": "Loại hình kinh doanh", "desc": "Bạn đang kinh doanh loại hình nào?" },
+        { "title": "Quy mô cửa hàng", "desc": "Bao nhiêu chi nhánh hoặc quầy?" },
+        { "title": "Nhu cầu thanh toán", "desc": "Bạn chấp nhận những phương thức thanh toán nào?" },
+        { "title": "Yêu cầu phần cứng", "desc": "Có nhu cầu phần cứng cụ thể nào không?" }
+      ]
+    },
+    "catalog": {
+      "pos-terminal": { "label": "Máy POS", "sub": "Màn hình cảm ứng 15.6\"" },
+      "pax-a920": { "label": "PAX A920", "sub": "Máy thông minh" },
+      "pax-m11": { "label": "PAX M11", "sub": "Máy tính bảng POS Android" },
+      "pax-e600": { "label": "PAX E600 Mini", "sub": "POS di động" },
+      "printer-prp300l": { "label": "Máy in hóa đơn", "sub": "PRP 300L" },
+      "printer-prp500": { "label": "Máy in hóa đơn", "sub": "PRP 500" },
+      "printer-star-sp700": { "label": "Máy in hóa đơn", "sub": "Star SP700" },
+      "printer-epson": { "label": "Máy in bếp", "sub": "Epson TM-U220" },
+      "cash-drawer": { "label": "Ngăn kéo đựng tiền", "sub": "PCD-428" },
+      "barcode-scanner": { "label": "Máy quét mã vạch", "sub": "BS-2100" },
+      "customer-display": { "label": "Màn hình khách hàng", "sub": "VFD-220" },
+      "buzzer": { "label": "Chuông gọi", "sub": "Máy nhắn khách" },
+      "paper-roll": { "label": "Cuộn giấy in nhiệt", "sub": "80mm x 80mm" }
+    }
+  },
+  "blog": {
+    "hero": {
+      "badge": "Blog Kiolyn / Trung tâm tài nguyên",
+      "titlePrefix": "Cẩm nang cho ",
+      "titleHighlight": "Vận hành doanh nghiệp hiện đại",
+      "subtitle": "Tìm hiểu cách các nhà bán hàng thành công cải thiện dịch vụ, đơn giản hóa quy trình, tăng doanh số và kiểm soát mọi thứ với Kiolyn."
+    },
+    "sideCards": {
+      "productUpdate": "Cập nhật sản phẩm",
+      "whatsNewTitle": "Kiolyn POS v2.5 đã ra mắt!",
+      "whatsNewDesc": "Những cập nhật về hiệu năng, báo cáo và khả năng sử dụng mà bạn sẽ yêu thích.",
+      "seeWhatsNew": "Xem điểm mới",
+      "industryInsight": "Góc nhìn ngành",
+      "salesLiftDesc": "Mức tăng doanh số trung bình được báo cáo bởi các doanh nghiệp nhiều chi nhánh sử dụng báo cáo của Kiolyn.",
+      "viewData": "Xem dữ liệu"
+    },
+    "browse": { "heading": "Duyệt theo chủ đề" },
+    "topics": {
+      "all": "Tất cả chủ đề",
+      "pos-tips": "Mẹo POS",
+      "business-growth": "Tăng trưởng kinh doanh",
+      "product-updates": "Cập nhật sản phẩm",
+      "industry-insights": "Góc nhìn ngành",
+      "success-stories": "Câu chuyện thành công"
+    },
+    "latest": { "heading": "Bài viết mới nhất", "empty": "Chưa có bài viết nào trong chủ đề này." },
+    "minRead": "phút đọc",
+    "stories": {
+      "badge": "Câu chuyện khách hàng",
+      "heading": "Được yêu thích bởi các doanh nghiệp như bạn",
+      "viewAll": "Xem tất cả câu chuyện",
+      "items": {
+        "sushiKai": {
+          "quote": "Kiolyn đã giúp chúng tôi giảm 32% lỗi đơn hàng và phục vụ nhiều khách hơn trong giờ cao điểm.",
+          "role": "Nhà hàng Nhật Bản · 3 chi nhánh"
+        },
+        "pepperCo": {
+          "quote": "Chúng tôi tăng 18% doanh số mua lại nhờ đặt hàng trực tuyến và công cụ khách hàng thân thiết tích hợp sẵn.",
+          "role": "Cửa hàng bán lẻ · 6 chi nhánh"
+        },
+        "glowSalon": {
+          "quote": "Tình trạng lịch hẹn và khách không đến giảm 40% sau khi cả đội ngũ của chúng tôi chuyển sang Kiolyn.",
+          "role": "Làm đẹp & Chăm sóc sức khỏe · 2 chi nhánh"
+        }
+      }
+    },
+    "walkthroughs": {
+      "badge": "Video & Hướng dẫn",
+      "heading": "Cần hướng dẫn sử dụng sản phẩm?",
+      "desc": "Các video hướng dẫn từng bước giúp bạn thành thạo Kiolyn POS, từ thiết lập đến các tính năng nâng cao.",
+      "browse": "Duyệt hướng dẫn"
+    },
+    "updates": {
+      "heading": "Cập nhật sản phẩm mới nhất",
+      "viewAll": "Xem tất cả",
+      "items": [
+        { "version": "Kiolyn POS v2.6", "desc": "Hiệu năng mượt mà hơn, các tiện ích báo cáo mới và cải tiến giao diện." },
+        { "version": "New PAX A920 Pro integration", "desc": "Thanh toán nhanh hơn, kết nối tốt hơn và mở rộng hỗ trợ thiết bị." },
+        { "version": "Online Ordering v3 update", "desc": "Nhóm thực đơn, tùy chọn bổ sung và trải nghiệm khách hàng được làm mới." }
+      ]
+    },
+    "articles": {
+      "tenWays": {
+        "title": "10 cách hệ thống POS hiện đại có thể giúp doanh nghiệp của bạn phát triển",
+        "excerpt": "Khám phá cách hệ thống POS phù hợp có thể tinh gọn vận hành, cải thiện trải nghiệm khách hàng và thúc đẩy lợi nhuận của bạn.",
+        "topicLabel": "Mẹo POS",
+        "readTime": "6 phút đọc"
+      },
+      "retailCheckout": {
+        "title": "Cách tăng doanh số bán lẻ với quy trình thanh toán thông minh hơn",
+        "excerpt": "Tìm hiểu các chiến lược đã được kiểm chứng để tối ưu quy trình thanh toán và biến nhiều khách mua hàng thành khách hàng trung thành.",
+        "topicLabel": "Tăng trưởng kinh doanh",
+        "readTime": "7 phút đọc"
+      },
+      "springUpdate": {
+        "title": "Điểm mới ở Kiolyn: Cập nhật sản phẩm Mùa xuân 2024",
+        "excerpt": "Khám phá các tính năng và cải tiến mới nhất được thiết kế để giúp bạn vận hành doanh nghiệp tốt hơn nữa.",
+        "topicLabel": "Cập nhật sản phẩm",
+        "readTime": "4 phút đọc"
+      },
+      "remoteMonitor": {
+        "title": "Cách các chủ doanh nghiệp theo dõi doanh số từ xa mà không cần có mặt tại chỗ",
+        "excerpt": "Sử dụng bảng điều khiển thời gian thực và báo cáo trên di động để đưa ra quyết định thông minh hơn từ mọi nơi, mọi lúc.",
+        "topicLabel": "Góc nhìn ngành",
+        "readTime": "5 phút đọc"
+      },
+      "hardwareChecklist": {
+        "title": "Danh sách kiểm tra thiết lập phần cứng POS cho tuần khai trương",
+        "excerpt": "Một danh sách kiểm tra từng bước để chuẩn bị phần cứng POS của bạn cho một buổi khai trương suôn sẻ, không căng thẳng.",
+        "topicLabel": "Mẹo POS",
+        "readTime": "6 phút đọc"
+      },
+      "sushiKai": {
+        "title": "Sushi Kai giảm 32% lỗi đơn hàng với Kiolyn",
+        "excerpt": "Xem cách một nhà hàng bận rộn giảm sai sót và phục vụ nhiều khách hơn trong giờ cao điểm.",
+        "topicLabel": "Câu chuyện thành công",
+        "readTime": "4 phút đọc"
+      },
+      "whatsNew": {
+        "title": "Kiolyn POS v2.5 đã ra mắt!",
+        "excerpt": "Những cập nhật về hiệu năng, báo cáo và khả năng sử dụng mà bạn sẽ yêu thích — được thiết kế để giúp bạn vận hành doanh nghiệp nhanh hơn, mượt mà hơn.",
+        "topicLabel": "Cập nhật sản phẩm",
+        "readTime": "3 phút đọc"
+      },
+      "viewData": {
+        "title": "Vì sao các doanh nghiệp nhiều chi nhánh tăng 23% doanh số",
+        "excerpt": "Mức tăng doanh số trung bình được báo cáo bởi các doanh nghiệp nhiều chi nhánh sử dụng báo cáo của Kiolyn — đây là điều thúc đẩy những con số này.",
+        "topicLabel": "Góc nhìn ngành",
+        "readTime": "5 phút đọc"
+      }
+    },
+    "modal": {
+      "cta": {
+        "title": "Sẵn sàng xem Kiolyn hoạt động?",
+        "desc": "Đặt một buổi demo nhanh và chúng tôi sẽ điều chỉnh nó phù hợp với doanh nghiệp của bạn.",
+        "button": "Nhận bản demo"
+      },
+      "genericBody": {
+        "p1": "Đối với các doanh nghiệp đang phát triển, điểm bán hàng không chỉ là nơi thanh toán — đó là trung tâm vận hành kết nối thanh toán, hàng tồn kho, nhân viên và quan hệ khách hàng. Khi mọi bộ phận của doanh nghiệp nói cùng một ngôn ngữ, chủ doanh nghiệp dành ít thời gian xử lý sự cố hơn và nhiều thời gian hơn để phát triển.",
+        "heading": "Điều này có ý nghĩa gì cho doanh nghiệp của bạn",
+        "p2": "Các đội ngũ hiện đại mong đợi những công cụ nhanh, đáng tin cậy và trực quan. Kiolyn được xây dựng quanh kỳ vọng đó, để nhân viên của bạn có thể tập trung vào khách hàng thay vì vật lộn với hệ thống.",
+        "keyPoints": [
+          "Phục vụ nhanh hơn và thời gian chờ ngắn hơn trong giờ cao điểm.",
+          "Cái nhìn thời gian thực về doanh số, hàng tồn kho và hiệu suất nhân viên.",
+          "Ít lỗi đơn hàng hơn nhờ quy trình tinh gọn, kết nối liền mạch.",
+          "Trải nghiệm tốt hơn giúp khách hàng quay lại."
+        ],
+        "closing": "Những doanh nghiệp chiến thắng không phải lúc nào cũng là doanh nghiệp lớn nhất — mà là những doanh nghiệp vận hành thông minh nhất. Với nền tảng phù hợp được thiết lập, bạn có thể mở rộng một cách tự tin, giữ biên lợi nhuận lành mạnh và mang đến trải nghiệm mà khách hàng ghi nhớ."
+      },
+      "tenWays": {
+        "intro": [
+          "Trong môi trường kinh doanh ngày càng cạnh tranh hiện nay, hệ thống POS hiện đại không còn chỉ là công cụ xử lý thanh toán. Nó đã trở thành một trung tâm vận hành giúp doanh nghiệp quản lý doanh số, tinh gọn quy trình, cải thiện trải nghiệm khách hàng và đưa ra quyết định thông minh hơn.",
+          "Với một giải pháp POS hiện đại như Kiolyn, doanh nghiệp có thể tiết kiệm thời gian, giảm sai sót và xây dựng nền tảng vững chắc cho sự tăng trưởng dài hạn. Dưới đây là 10 cách hệ thống POS hiện đại có thể giúp doanh nghiệp của bạn phát triển."
+        ],
+        "sections": [
+          {
+            "heading": "1. Tăng tốc quy trình thanh toán",
+            "paragraphs": [
+              "Khách hàng luôn mong đợi một trải nghiệm mua hàng nhanh và thuận tiện. Một hệ thống POS hiện đại giúp xử lý đơn hàng, áp dụng khuyến mãi, tách hóa đơn, in hóa đơn và chấp nhận thanh toán chỉ trong vài bước đơn giản.",
+              "Điều này đặc biệt quan trọng đối với nhà hàng, quán cà phê, cửa hàng bán lẻ và các doanh nghiệp có lượng khách cao trong giờ cao điểm. Khi thanh toán nhanh hơn, doanh nghiệp của bạn có thể phục vụ nhiều khách hơn và giảm thời gian chờ đợi."
+            ]
+          },
+          {
+            "heading": "2. Quản lý doanh thu chính xác hơn",
+            "paragraphs": [
+              "Thay vì tính toán doanh thu thủ công, hệ thống POS hiện đại tự động ghi nhận mọi giao dịch theo thời gian thực. Chủ doanh nghiệp có thể theo dõi doanh số theo ngày, tuần, tháng, nhân viên, chi nhánh hoặc từng sản phẩm.",
+              "Với dữ liệu chính xác, bạn có thể dễ dàng xác định sản phẩm bán chạy nhất, giờ kinh doanh cao điểm và chiến dịch nào đang mang lại kết quả tốt nhất."
+            ]
+          },
+          {
+            "heading": "3. Kiểm soát hàng tồn kho hiệu quả hơn",
+            "paragraphs": [
+              "Quản lý hàng tồn kho là một trong những yếu tố then chốt để duy trì lợi nhuận. Một hệ thống POS hiện đại có thể tự động cập nhật mức tồn kho sau mỗi giao dịch, giúp bạn biết khi nào cần nhập thêm hàng và khi nào một số sản phẩm đã nằm trong kho quá lâu.",
+              "Điều này giúp doanh nghiệp giảm tổn thất, tránh hết hàng ngoài ý muốn và giảm chi phí lưu kho không cần thiết."
+            ]
+          },
+          {
+            "heading": "4. Cải thiện trải nghiệm khách hàng",
+            "paragraphs": [
+              "Một hệ thống POS tốt giúp nhân viên phục vụ khách hàng nhanh hơn, chính xác hơn và chuyên nghiệp hơn. Đối với nhà hàng, nhân viên có thể gửi đơn hàng trực tiếp xuống bếp. Đối với doanh nghiệp bán lẻ, khách hàng có thể thanh toán linh hoạt bằng tiền mặt, thẻ, ví điện tử hoặc các phương thức thanh toán không tiếp xúc.",
+              "Một trải nghiệm mua hàng mượt mà khiến khách hàng hài lòng hơn, khuyến khích họ quay lại và tăng khả năng họ giới thiệu thương hiệu của bạn cho người khác."
+            ]
+          },
+          {
+            "heading": "5. Hỗ trợ chương trình khách hàng thân thiết",
+            "paragraphs": [
+              "Một hệ thống POS hiện đại có thể tích hợp chương trình khách hàng thân thiết, giảm giá cho thành viên, mã khuyến mãi và lịch sử mua hàng của khách. Điều này cho phép doanh nghiệp tạo ra các chiến dịch tương tác khách hàng được cá nhân hóa hơn.",
+              "Ví dụ, bạn có thể gửi ưu đãi đặc biệt cho khách hàng thường xuyên, khuyến mãi sinh nhật, hoặc gợi ý sản phẩm dựa trên lịch sử mua hàng. Đây là cách hiệu quả để tăng tỷ lệ giữ chân khách hàng và giá trị đơn hàng trung bình."
+            ]
+          },
+          {
+            "heading": "6. Giảm sai sót vận hành",
+            "paragraphs": [
+              "Khi đơn hàng và báo cáo được xử lý thủ công, sai sót có thể dễ dàng xảy ra. Một hệ thống POS hiện đại giúp tự động hóa nhiều bước, chẳng hạn như tính tổng, áp dụng thuế, cập nhật hàng tồn kho và ghi nhận doanh số.",
+              "Giảm sai sót không chỉ tiết kiệm thời gian mà còn bảo vệ biên lợi nhuận của bạn và tạo ấn tượng chuyên nghiệp hơn cho khách hàng."
+            ]
+          },
+          {
+            "heading": "7. Quản lý nhân viên dễ dàng hơn",
+            "paragraphs": [
+              "Một hệ thống POS hiện đại cho phép chủ doanh nghiệp theo dõi hiệu suất của từng nhân viên, bao gồm số lượng đơn hàng đã xử lý, doanh thu tạo ra, giờ làm việc và quyền truy cập hệ thống.",
+              "Nhờ đó, bạn có thể phân công công việc hiệu quả hơn, đánh giá hiệu suất minh bạch hơn và giảm thiểu rủi ro vận hành."
+            ]
+          },
+          {
+            "heading": "8. Hỗ trợ mở rộng nhiều chi nhánh",
+            "paragraphs": [
+              "Khi doanh nghiệp của bạn phát triển, việc quản lý nhiều địa điểm trở nên phức tạp hơn. Một hệ thống POS hiện đại cho phép bạn giám sát hoạt động của nhiều chi nhánh từ một nền tảng tập trung.",
+              "Bạn có thể xem doanh thu theo địa điểm, kiểm tra hàng tồn kho, đồng bộ thực đơn hoặc sản phẩm, và so sánh hiệu suất giữa các chi nhánh. Điều này tạo nền tảng quan trọng để mở rộng doanh nghiệp một cách bền vững."
+            ]
+          },
+          {
+            "heading": "9. Cung cấp báo cáo và phân tích thông minh",
+            "paragraphs": [
+              "Dữ liệu đóng vai trò thiết yếu trong việc giúp doanh nghiệp đưa ra quyết định tốt hơn. Một hệ thống POS hiện đại cung cấp báo cáo chi tiết về doanh thu, sản phẩm bán chạy nhất, lượng khách, hiệu suất nhân viên và xu hướng mua hàng.",
+              "Thay vì dựa vào phỏng đoán, bạn có thể sử dụng dữ liệu thực tế để điều chỉnh chiến lược giá, tối ưu thực đơn, lập kế hoạch tồn kho và xây dựng các chương trình khuyến mãi hiệu quả hơn."
+            ]
+          },
+          {
+            "heading": "10. Tích hợp linh hoạt với các công cụ khác",
+            "paragraphs": [
+              "Một hệ thống POS hiện đại có thể tích hợp với nhiều công cụ khác nhau như phần mềm kế toán, thanh toán trực tuyến, quản lý đơn hàng trực tuyến, nền tảng giao hàng, hệ thống CRM hoặc các nền tảng thương mại điện tử.",
+              "Điều này giúp doanh nghiệp của bạn vận hành mượt mà hơn, giảm việc nhập liệu thủ công và tạo nên một hệ sinh thái quản lý tập trung."
+            ]
+          },
+          {
+            "heading": "Kết luận",
+            "paragraphs": [
+              "Một hệ thống POS hiện đại không chỉ giúp doanh nghiệp bán hàng nhanh hơn. Nó còn hỗ trợ quản lý toàn diện trên doanh thu, hàng tồn kho, nhân viên và trải nghiệm khách hàng. Đầu tư vào giải pháp POS phù hợp là một bước quan trọng hướng tới sự tăng trưởng hiệu quả và bền vững.",
+              "Với Kiolyn, doanh nghiệp có thể tối ưu vận hành, nâng cao chất lượng dịch vụ và sử dụng dữ liệu kinh doanh một cách thông minh hơn. Dù bạn đang quản lý một cửa hàng nhỏ, nhà hàng, quán cà phê hay chuỗi nhiều chi nhánh, một hệ thống POS hiện đại có thể là công cụ mạnh mẽ giúp doanh nghiệp của bạn phát triển vững mạnh hơn trong thị trường cạnh tranh ngày nay."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

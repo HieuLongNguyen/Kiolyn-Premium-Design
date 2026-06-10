@@ -25,22 +25,20 @@ import heroPaxImg from "@assets/hardware_hero_nobg.png";
 import posTysoFrontImg from "@assets/pos_tyso_front_nb.png";
 import posTysoSideImg from "@assets/pos_tyso_side_nb.png";
 import { KitAdvisor } from "@/components/sections/KitAdvisor";
+import { useI18n } from "@/lib/i18n";
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
 
-const lineupTabs: { key: TabKey; label: string; Icon: typeof CreditCard }[] = [
-  { key: "payment", label: "Payment Devices", Icon: CreditCard },
-  { key: "pos", label: "POS Terminals", Icon: Monitor },
-  { key: "printers", label: "Receipt Printers", Icon: Printer },
-  { key: "drawers", label: "Cash Drawers", Icon: Archive },
-  { key: "scanners", label: "Barcode Scanners", Icon: ScanLine },
+const lineupTabs: { key: TabKey; Icon: typeof CreditCard }[] = [
+  { key: "payment", Icon: CreditCard },
+  { key: "pos", Icon: Monitor },
+  { key: "printers", Icon: Printer },
+  { key: "drawers", Icon: Archive },
+  { key: "scanners", Icon: ScanLine },
 ];
 
 type CategoryMeta = {
   key: TabKey;
-  title: string;
-  desc: string;
-  features: string[];
   Icon: typeof Monitor;
   accent: string;
   accentBg: string;
@@ -50,9 +48,6 @@ type CategoryMeta = {
 const categories: CategoryMeta[] = [
   {
     key: "payment",
-    title: "Payment Devices",
-    desc: "Accept payments anywhere, anytime.",
-    features: ["Android POS", "Tap / Chip / Swipe", "Portable & Reliable"],
     Icon: CreditCard,
     accent: "text-[#018B8F]",
     accentBg: "bg-[#018B8F]/10 text-[#018B8F]",
@@ -60,13 +55,6 @@ const categories: CategoryMeta[] = [
   },
   {
     key: "pos",
-    title: "POS Terminals",
-    desc: "Reliable terminals for every business environment.",
-    features: [
-      "Compatible with Windows 11",
-      "Multiple screen sizes available",
-      "Powerful performance for retail & hospitality",
-    ],
     Icon: Monitor,
     accent: "text-emerald-600",
     accentBg: "bg-emerald-100 text-emerald-600",
@@ -74,14 +62,6 @@ const categories: CategoryMeta[] = [
   },
   {
     key: "printers",
-    title: "Receipt Printers",
-    desc: "Fast, reliable printing for every transaction.",
-    features: [
-      "ESC/POS compatible",
-      "Fast, high-quality printing",
-      "Print speed: fast, acceptable",
-      "Recommended: PRP xxx",
-    ],
     Icon: Printer,
     accent: "text-orange-600",
     accentBg: "bg-orange-100 text-orange-600",
@@ -89,13 +69,6 @@ const categories: CategoryMeta[] = [
   },
   {
     key: "drawers",
-    title: "Cash Drawers",
-    desc: "Keep your cash secure and organized.",
-    features: [
-      "Works with any cash drawer",
-      "Multiple sizes available",
-      "Easy to connect (plug to printer)",
-    ],
     Icon: Archive,
     accent: "text-purple-600",
     accentBg: "bg-purple-100 text-purple-600",
@@ -103,12 +76,6 @@ const categories: CategoryMeta[] = [
   },
   {
     key: "scanners",
-    title: "Barcode Scanners",
-    desc: "Accurate scanning for faster checkout and inventory.",
-    features: [
-      "1D / 2D scanning",
-      "USB / Wired connection",
-    ],
     Icon: ScanLine,
     accent: "text-blue-600",
     accentBg: "bg-blue-100 text-blue-600",
@@ -126,98 +93,45 @@ type Product = {
   gallery?: string[];
 };
 
-const categoryProducts: Record<TabKey, Product[]> = {
-  payment: [
-    {
-      name: "PAX A920",
-      image: paxA920Img,
-      badge: "Popular",
-      features: ["Android POS", '5.5" Touchscreen', "4G / Wi-Fi / Bluetooth", "Contactless Payments"],
-    },
-    {
-      name: "PAX M11",
-      image: paxM11Img,
-      badge: "Coming Soon",
-      features: ["Android OS", "Large Touchscreen", "4G / Wi-Fi / BT", "Built-in Printer"],
-    },
-    {
-      name: "PAX E600 Mini",
-      image: paxE600Img,
-      badge: "Mobile Ordering",
-      features: ["Android App", "QR / Tap / Card", "Customer-facing Display", "Lightweight"],
-    },
-  ],
-  pos: [
-    {
-      name: "POS Terminal",
-      image: posTysoFrontImg,
-      gallery: [posTysoFrontImg, posTysoSideImg],
-      features: [],
-    },
-  ],
-  printers: [
-    {
-      name: "PRP 300L",
-      image: printerPrp300lImg,
-      features: ["80mm", "300mm/s", "Auto Cutter", "ESC/POS Compatible"],
-    },
-    {
-      name: "PRP 500",
-      image: printerPrp500Img,
-      features: ["80mm", "250mm/s", "Auto Cutter", "ESC/POS Compatible"],
-    },
-    {
-      name: "Star SP700",
-      image: printerStarSp700Img,
-      features: ["8.9 lines/sec", "Kitchen & Bar Ready", "USB, Ethernet, Bluetooth"],
-    },
-    {
-      name: "Epson TM-U220",
-      image: printerEpsonTmu220Img,
-      features: ["Multi-part Receipt Support", "Reliable Kitchen Printing", "ESC/POS Compatible"],
-    },
-  ],
-  drawers: [
-    {
-      name: "PCD-428",
-      subtitle: "Slide Open Cash Drawer",
-      image: pcd428Img,
-      features: [
-        "4 or 5 Bill, 8 Coin Compartments",
-        "1 Media Slot",
-        "Electronic Open, Manual Lock / Unlock",
-        "Open / Lock Status",
-        "RJ-12 Interface",
-        "RS-232 DB9 / USB Type-A by Converter (optional)",
-        "Steel Body, ABS Tray",
-      ],
-      specs: [
-        { label: "Opening Type", value: "Slide Open" },
-        { label: "Bill / Coin Compartments", value: "4 or 5 Bill, 8 Coin" },
-        { label: "Media Slot", value: "1" },
-        { label: "Lock", value: "Electronic Open, Manual Lock / Unlock" },
-        { label: "Key Lock", value: "Open / Lock" },
-        { label: "Status Detection", value: "Yes" },
-        { label: "Interface", value: "RJ-12" },
-        { label: "Optional Interface", value: "RS-232 DB9 / USB Type-A by Converter" },
-        { label: "Material", value: "Body: Steel, Tray: ABS" },
-        { label: "Net Weight", value: "8.3 kg" },
-        { label: "Gross Weight", value: "7.2 kg" },
-        { label: "Dimensions (W x D x H)", value: "410 x 420 x 100 mm" },
-      ],
-    },
-  ],
-  scanners: [
-    {
-      name: "Hands-free Scanner",
-      image: barcodeScannerImg,
-      features: ["1D / 2D Support", "Stand Included", "Auto-trigger"],
-    },
-  ],
+type RawProduct = {
+  id: string;
+  badge?: string;
+  subtitle?: string;
+  features?: string[];
+  specs?: { label: string; value: string }[];
+};
+
+const PRODUCT_IMAGES: Record<string, string> = {
+  "pax-a920": paxA920Img,
+  "pax-m11": paxM11Img,
+  "pax-e600": paxE600Img,
+  "pos-terminal": posTysoFrontImg,
+  "prp-300l": printerPrp300lImg,
+  "prp-500": printerPrp500Img,
+  "star-sp700": printerStarSp700Img,
+  "epson-tmu220": printerEpsonTmu220Img,
+  "pcd-428": pcd428Img,
+  "barcode-scanner": barcodeScannerImg,
+};
+
+const PRODUCT_GALLERY: Record<string, string[]> = {
+  "pos-terminal": [posTysoFrontImg, posTysoSideImg],
 };
 
 export default function HardwarePage() {
+  const { t, tList, tRaw } = useI18n();
   const [activeTab, setActiveTab] = useState<TabKey>("payment");
+
+  const buildProducts = (cat: TabKey): Product[] =>
+    (tRaw<RawProduct[]>(`hardware.products.${cat}`) ?? []).map((r) => ({
+      name: t(`hardware.productNames.${r.id}`),
+      image: PRODUCT_IMAGES[r.id],
+      gallery: PRODUCT_GALLERY[r.id],
+      badge: r.badge,
+      subtitle: r.subtitle,
+      features: r.features ?? [],
+      specs: r.specs,
+    }));
 
   return (
     <div
@@ -253,7 +167,7 @@ export default function HardwarePage() {
                 transition={{ duration: 0.4 }}
                 className="inline-block px-3 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[11px] font-semibold tracking-[0.18em] uppercase mb-5"
               >
-                Hardware
+                {t("hardware.hero.badge")}
               </motion.span>
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
@@ -262,9 +176,10 @@ export default function HardwarePage() {
                 className="text-5xl md:text-6xl lg:text-[4.4rem] leading-[0.95] uppercase tracking-[0.01em] text-[#1a1a2e]"
                 style={{ fontFamily: "var(--app-font-serif)" }}
               >
-                Powerful Hardware.
+                {t("hardware.hero.titleLine1")}
                 <br />
-                Seamless <span className="text-[#018B8F]">Experiences.</span>
+                {t("hardware.hero.titleLine2Prefix")}
+                <span className="text-[#018B8F]">{t("hardware.hero.titleHighlight")}</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -272,7 +187,7 @@ export default function HardwarePage() {
                 transition={{ duration: 0.5, delay: 0.15 }}
                 className="mt-5 text-base md:text-lg text-slate-600 max-w-[540px] mx-auto lg:mx-0"
               >
-                Providing complete hardware solutions tailored to the way you do business.
+                {t("hardware.hero.subtitle")}
               </motion.p>
             </div>
 
@@ -308,16 +223,16 @@ export default function HardwarePage() {
         <div className="container mx-auto px-6 md:px-12 max-w-[1480px]">
           <div className="text-center mb-10 md:mb-14">
             <span className="inline-block px-3 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[11px] font-semibold tracking-[0.18em] uppercase mb-4">
-              Hardware Details
+              {t("hardware.lineup.badge")}
             </span>
             <h2
               className="text-4xl md:text-5xl lg:text-6xl uppercase tracking-[0.01em] text-[#1a1a2e]"
               style={{ fontFamily: "var(--app-font-serif)" }}
             >
-              Explore Our Hardware Lineup
+              {t("hardware.lineup.heading")}
             </h2>
             <p className="mt-3 text-slate-600 max-w-xl mx-auto">
-              Find the right devices for your business needs.
+              {t("hardware.lineup.subtitle")}
             </p>
           </div>
 
@@ -336,7 +251,7 @@ export default function HardwarePage() {
                     }`}
                   >
                     <Icon size={18} strokeWidth={1.7} />
-                    <span>{tab.label}</span>
+                    <span>{t(`hardware.tabs.${tab.key}`)}</span>
                     {active && (
                       <span className="absolute left-4 right-4 -bottom-[1px] h-[3px] rounded-full bg-[#018B8F]" />
                     )}
@@ -355,7 +270,8 @@ export default function HardwarePage() {
             }).map((cat) => {
               const Icon = cat.Icon;
               const isActive = activeTab === cat.key;
-              const products = categoryProducts[cat.key];
+              const products = buildProducts(cat.key);
+              const catFeatures = tList(`hardware.categories.${cat.key}.features`);
               const colsClass =
                 products.length >= 4
                   ? "md:grid-cols-2 lg:grid-cols-4"
@@ -376,13 +292,13 @@ export default function HardwarePage() {
                           className="text-[15px] font-bold text-[#1a1a2e]"
                           style={{ fontFamily: "'DM Sans', sans-serif" }}
                         >
-                          {cat.title}
+                          {t(`hardware.categories.${cat.key}.title`)}
                         </div>
-                        <p className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">{cat.desc}</p>
+                        <p className="text-[12.5px] text-slate-500 mt-0.5 leading-snug">{t(`hardware.categories.${cat.key}.desc`)}</p>
                       </div>
                     </div>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5">
-                      {cat.features.map((f) => (
+                      {catFeatures.map((f) => (
                         <li key={f} className="flex items-start gap-1.5 text-[12.5px] text-slate-600">
                           <Check size={13} className={`${cat.checkColor} mt-0.5 shrink-0`} strokeWidth={2.6} />
                           <span>{f}</span>

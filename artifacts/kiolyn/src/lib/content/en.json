@@ -1,0 +1,479 @@
+{
+  "hardware": {
+    "hero": {
+      "badge": "Hardware",
+      "titleLine1": "Powerful Hardware.",
+      "titleLine2Prefix": "Seamless ",
+      "titleHighlight": "Experiences.",
+      "subtitle": "Providing complete hardware solutions tailored to the way you do business."
+    },
+    "lineup": {
+      "badge": "Hardware Details",
+      "heading": "Explore Our Hardware Lineup",
+      "subtitle": "Find the right devices for your business needs."
+    },
+    "tabs": {
+      "payment": "Payment Devices",
+      "pos": "POS Terminals",
+      "printers": "Receipt Printers",
+      "drawers": "Cash Drawers",
+      "scanners": "Barcode Scanners"
+    },
+    "categories": {
+      "payment": {
+        "title": "Payment Devices",
+        "desc": "Accept payments anywhere, anytime.",
+        "features": ["Android POS", "Tap / Chip / Swipe", "Portable & Reliable"]
+      },
+      "pos": {
+        "title": "POS Terminals",
+        "desc": "Reliable terminals for every business environment.",
+        "features": [
+          "Compatible with Windows 11",
+          "Multiple screen sizes available",
+          "Powerful performance for retail & hospitality"
+        ]
+      },
+      "printers": {
+        "title": "Receipt Printers",
+        "desc": "Fast, reliable printing for every transaction.",
+        "features": [
+          "ESC/POS compatible",
+          "Fast, high-quality printing",
+          "Print speed: fast, acceptable",
+          "Recommended: PRP xxx"
+        ]
+      },
+      "drawers": {
+        "title": "Cash Drawers",
+        "desc": "Keep your cash secure and organized.",
+        "features": [
+          "Works with any cash drawer",
+          "Multiple sizes available",
+          "Easy to connect (plug to printer)"
+        ]
+      },
+      "scanners": {
+        "title": "Barcode Scanners",
+        "desc": "Accurate scanning for faster checkout and inventory.",
+        "features": ["1D / 2D scanning", "USB / Wired connection"]
+      }
+    },
+    "products": {
+      "payment": [
+        {
+          "id": "pax-a920",
+          "badge": "Popular",
+          "features": ["Android POS", "5.5\" Touchscreen", "4G / Wi-Fi / Bluetooth", "Contactless Payments"]
+        },
+        {
+          "id": "pax-m11",
+          "badge": "Coming Soon",
+          "features": ["Android OS", "Large Touchscreen", "4G / Wi-Fi / BT", "Built-in Printer"]
+        },
+        {
+          "id": "pax-e600",
+          "badge": "Mobile Ordering",
+          "features": ["Android App", "QR / Tap / Card", "Customer-facing Display", "Lightweight"]
+        }
+      ],
+      "pos": [
+        { "id": "pos-terminal", "features": [] }
+      ],
+      "printers": [
+        { "id": "prp-300l", "features": ["80mm", "300mm/s", "Auto Cutter", "ESC/POS Compatible"] },
+        { "id": "prp-500", "features": ["80mm", "250mm/s", "Auto Cutter", "ESC/POS Compatible"] },
+        { "id": "star-sp700", "features": ["8.9 lines/sec", "Kitchen & Bar Ready", "USB, Ethernet, Bluetooth"] },
+        { "id": "epson-tmu220", "features": ["Multi-part Receipt Support", "Reliable Kitchen Printing", "ESC/POS Compatible"] }
+      ],
+      "drawers": [
+        {
+          "id": "pcd-428",
+          "subtitle": "Slide Open Cash Drawer",
+          "features": [
+            "4 or 5 Bill, 8 Coin Compartments",
+            "1 Media Slot",
+            "Electronic Open, Manual Lock / Unlock",
+            "Open / Lock Status",
+            "RJ-12 Interface",
+            "RS-232 DB9 / USB Type-A by Converter (optional)",
+            "Steel Body, ABS Tray"
+          ],
+          "specs": [
+            { "label": "Opening Type", "value": "Slide Open" },
+            { "label": "Bill / Coin Compartments", "value": "4 or 5 Bill, 8 Coin" },
+            { "label": "Media Slot", "value": "1" },
+            { "label": "Lock", "value": "Electronic Open, Manual Lock / Unlock" },
+            { "label": "Key Lock", "value": "Open / Lock" },
+            { "label": "Status Detection", "value": "Yes" },
+            { "label": "Interface", "value": "RJ-12" },
+            { "label": "Optional Interface", "value": "RS-232 DB9 / USB Type-A by Converter" },
+            { "label": "Material", "value": "Body: Steel, Tray: ABS" },
+            { "label": "Net Weight", "value": "8.3 kg" },
+            { "label": "Gross Weight", "value": "7.2 kg" },
+            { "label": "Dimensions (W x D x H)", "value": "410 x 420 x 100 mm" }
+          ]
+        }
+      ],
+      "scanners": [
+        { "id": "barcode-scanner", "features": ["1D / 2D Support", "Stand Included", "Auto-trigger"] }
+      ]
+    },
+    "productNames": {
+      "pax-a920": "PAX A920",
+      "pax-m11": "PAX M11",
+      "pax-e600": "PAX E600 Mini",
+      "pos-terminal": "POS Terminal",
+      "prp-300l": "PRP 300L",
+      "prp-500": "PRP 500",
+      "star-sp700": "Star SP700",
+      "epson-tmu220": "Epson TM-U220",
+      "pcd-428": "PCD-428",
+      "barcode-scanner": "Hands-free Scanner"
+    }
+  },
+  "kitAdvisor": {
+    "badge": "AI Hardware Kit Advisor",
+    "heading": "Not sure which kit fits your business?",
+    "subtitlePrefix": "Answer a few quick questions and let",
+    "subtitleSuffix": "recommend the right hardware setup for you.",
+    "chat": {
+      "name": "Kiolyn AI Advisor",
+      "tagline": "I'll help you find the perfect POS hardware kit for your business.",
+      "reset": "Reset",
+      "starterHint": "Not sure what to say? Try one of these",
+      "stepLabel": "Step",
+      "stepOf": "of",
+      "inputPlaceholder": "Type your answer...",
+      "inputPlaceholderDone": "All done — see your match!",
+      "doneMessage": "Perfect — I've found the ideal kit for you. Take a look at your match on the right! 👉"
+    },
+    "questions": {
+      "type": {
+        "prompt": "Hi! Let's find the perfect POS hardware kit for your business. To start, what type of business do you run?",
+        "options": ["Retail Store", "Restaurant / Café", "Services", "Other"],
+        "starters": ["I run a retail store", "I own a restaurant / café", "I provide services"]
+      },
+      "stations": {
+        "prompt": "Great! How many checkout stations do you need?",
+        "options": ["1", "2", "3 – 5", "6+"],
+        "starters": ["I just need 1 station", "Around 3 – 5 stations", "6+ stations"]
+      },
+      "volume": {
+        "prompt": "Roughly how many transactions do you handle per day?",
+        "options": ["Under 50", "50 – 200", "200 – 500", "500+"],
+        "starters": ["Under 50 a day", "About 50 – 200 daily", "Over 500+ a day"]
+      },
+      "display": {
+        "prompt": "Do you need a customer-facing display at checkout?",
+        "options": ["Yes", "Not sure", "No"],
+        "starters": ["Yes, I'd like a display", "I'm not sure yet", "No display needed"]
+      },
+      "barcode": {
+        "prompt": "Will you be scanning barcodes for products or inventory?",
+        "options": ["Yes, often", "Sometimes", "No"],
+        "starters": ["Yes, often", "Just sometimes", "No, never"]
+      },
+      "cash": {
+        "prompt": "Do you accept cash and need a cash drawer?",
+        "options": ["Yes", "Rarely", "Card only"],
+        "starters": ["Yes, I take cash", "Card only"]
+      },
+      "growth": {
+        "prompt": "Are you planning to add more locations or stations soon?",
+        "options": ["Yes, growing fast", "Maybe later", "No, staying small"],
+        "starters": ["Yes, growing fast", "Maybe later", "Staying small for now"]
+      },
+      "priority": {
+        "prompt": "Last one — what matters most for your setup?",
+        "options": ["Lowest cost", "Balanced", "Max performance"],
+        "starters": ["Keep it low cost", "A balanced setup", "Max performance"]
+      }
+    },
+    "kits": {
+      "standard": {
+        "name": "Standard Kit",
+        "tagline": "Perfect for small businesses looking for a reliable and cost-effective POS solution.",
+        "why": [
+          "Ideal for 1–2 checkout stations",
+          "Supports dine-in, pickup & delivery",
+          "Cost-effective and easy to set up",
+          "Includes everything you need to get started"
+        ]
+      },
+      "advanced": {
+        "name": "Advanced Kit",
+        "tagline": "Built for busy, growing businesses that need speed, scale and a complete checkout setup.",
+        "why": [
+          "Handles 3+ high-volume checkout stations",
+          "Customer display & barcode scanning included",
+          "Fast, stable performance under heavy load",
+          "Scalable foundation as your business grows"
+        ]
+      }
+    },
+    "result": {
+      "recommendedForYou": "Recommended for you",
+      "bestMatch": "BEST MATCH",
+      "topPick": "TOP PICK SO FAR",
+      "whyThisKit": "Why this kit?",
+      "customizeTitle": "Customize Your Hardware",
+      "includedTitle": "Included Hardware",
+      "items": "Items",
+      "emptyState": "No devices selected — add hardware from the list below.",
+      "allDevices": "All Kiolyn Devices — tap to add or remove",
+      "useRecommended": "Use recommended",
+      "requestSetup": "Request This Setup",
+      "done": "Done",
+      "customize": "Customize"
+    },
+    "building": {
+      "poweredBy": "Powered by Kiolyn AI",
+      "titlePrefix": "Building your ",
+      "titleHighlight": "perfect setup…",
+      "subtitle": "Answer a few quick questions and our AI will recommend the best hardware kit tailored for your business.",
+      "stepDone": "Done",
+      "stepInProgress": "In progress",
+      "stepPending": "Pending",
+      "tipLabel": "Tip:",
+      "tip": "The more details you provide, the more accurate our recommendation.",
+      "steps": [
+        { "title": "Business Type", "desc": "What type of business do you run?" },
+        { "title": "Store Size", "desc": "How many locations or counters?" },
+        { "title": "Payment Needs", "desc": "What payment methods do you accept?" },
+        { "title": "Hardware Requirements", "desc": "Any specific hardware needs?" }
+      ]
+    },
+    "catalog": {
+      "pos-terminal": { "label": "POS Terminal", "sub": "15.6\" Touch Screen" },
+      "pax-a920": { "label": "PAX A920", "sub": "Smart Terminal" },
+      "pax-m11": { "label": "PAX M11", "sub": "Android POS Tablet" },
+      "pax-e600": { "label": "PAX E600 Mini", "sub": "Mobile POS" },
+      "printer-prp300l": { "label": "Receipt Printer", "sub": "PRP 300L" },
+      "printer-prp500": { "label": "Receipt Printer", "sub": "PRP 500" },
+      "printer-star-sp700": { "label": "Receipt Printer", "sub": "Star SP700" },
+      "printer-epson": { "label": "Kitchen Printer", "sub": "Epson TM-U220" },
+      "cash-drawer": { "label": "Cash Drawer", "sub": "PCD-428" },
+      "barcode-scanner": { "label": "Barcode Scanner", "sub": "BS-2100" },
+      "customer-display": { "label": "Customer Display", "sub": "VFD-220" },
+      "buzzer": { "label": "Buzzer", "sub": "Guest Pager" },
+      "paper-roll": { "label": "Thermal Paper Roll", "sub": "80mm x 80mm" }
+    }
+  },
+  "blog": {
+    "hero": {
+      "badge": "Kiolyn Blog / Resource Hub",
+      "titlePrefix": "The Playbook for ",
+      "titleHighlight": "Modern Business Operations",
+      "subtitle": "Learn how successful merchants improve service, simplify workflows, increase sales, and stay in control with Kiolyn."
+    },
+    "sideCards": {
+      "productUpdate": "Product Update",
+      "whatsNewTitle": "Kiolyn POS v2.5 is here!",
+      "whatsNewDesc": "Performance, reporting, and usability updates you'll love.",
+      "seeWhatsNew": "See what's new",
+      "industryInsight": "Industry Insight",
+      "salesLiftDesc": "Average sales lift reported by multi-location businesses using Kiolyn reporting.",
+      "viewData": "View the data"
+    },
+    "browse": { "heading": "Browse by Topic" },
+    "topics": {
+      "all": "All Topics",
+      "pos-tips": "POS Tips",
+      "business-growth": "Business Growth",
+      "product-updates": "Product Updates",
+      "industry-insights": "Industry Insights",
+      "success-stories": "Success Stories"
+    },
+    "latest": { "heading": "Latest Articles", "empty": "No articles in this topic yet." },
+    "minRead": "min read",
+    "stories": {
+      "badge": "Customer Stories",
+      "heading": "Loved by businesses like yours",
+      "viewAll": "View all stories",
+      "items": {
+        "sushiKai": {
+          "quote": "Kiolyn helped us reduce order errors by 32% and serve more customers during peak hours.",
+          "role": "Japanese Restaurant · 3 locations"
+        },
+        "pepperCo": {
+          "quote": "We increased repeat sales by 18% with online ordering and built-in loyalty tools.",
+          "role": "Retail Store · 6 locations"
+        },
+        "glowSalon": {
+          "quote": "Scheduling and no-shows dropped by 40% once our whole team moved onto Kiolyn.",
+          "role": "Beauty & Wellness · 2 locations"
+        }
+      }
+    },
+    "walkthroughs": {
+      "badge": "Video & Tutorials",
+      "heading": "Need product walkthroughs?",
+      "desc": "Step-by-step videos to help you master Kiolyn POS, from setup to advanced features.",
+      "browse": "Browse Tutorials"
+    },
+    "updates": {
+      "heading": "Latest product updates",
+      "viewAll": "View all",
+      "items": [
+        { "version": "Kiolyn POS v2.6", "desc": "Smoother performance, new reporting widgets, and UI improvements." },
+        { "version": "New PAX A920 Pro integration", "desc": "Faster payments, better connectivity, and an extended device support." },
+        { "version": "Online Ordering v3 update", "desc": "Menu groups, modifiers, and a refreshed customer experience." }
+      ]
+    },
+    "articles": {
+      "tenWays": {
+        "title": "10 Ways a Modern POS System Can Grow Your Business",
+        "excerpt": "Discover how the right POS system can streamline operations, improve customer experience, and boost your bottom line.",
+        "topicLabel": "POS Tips",
+        "readTime": "6 min read"
+      },
+      "retailCheckout": {
+        "title": "How to Increase Retail Sales with Smarter Checkout",
+        "excerpt": "Learn proven strategies to optimize your checkout process and turn more shoppers into loyal customers.",
+        "topicLabel": "Business Growth",
+        "readTime": "7 min read"
+      },
+      "springUpdate": {
+        "title": "What's New in Kiolyn: Product Update Spring 2024",
+        "excerpt": "Explore the latest features and improvements designed to help you run your business even better.",
+        "topicLabel": "Product Updates",
+        "readTime": "4 min read"
+      },
+      "remoteMonitor": {
+        "title": "How Owners Monitor Sales Remotely Without Being On-Site",
+        "excerpt": "Use real-time dashboards and mobile reports to make smarter decisions from anywhere, anytime.",
+        "topicLabel": "Industry Insights",
+        "readTime": "5 min read"
+      },
+      "hardwareChecklist": {
+        "title": "POS Hardware Setup Checklist for Opening Week",
+        "excerpt": "A step-by-step checklist to get your POS hardware ready for a smooth, stress-free opening.",
+        "topicLabel": "POS Tips",
+        "readTime": "6 min read"
+      },
+      "sushiKai": {
+        "title": "Sushi Kai Reduced Order Errors by 32% with Kiolyn",
+        "excerpt": "See how a busy restaurant cut mistakes and served more customers during peak hours.",
+        "topicLabel": "Success Stories",
+        "readTime": "4 min read"
+      },
+      "whatsNew": {
+        "title": "Kiolyn POS v2.5 is here!",
+        "excerpt": "Performance, reporting, and usability updates you'll love — designed to help you run a faster, smoother business.",
+        "topicLabel": "Product Update",
+        "readTime": "3 min read"
+      },
+      "viewData": {
+        "title": "Why Multi-Location Businesses See a 23% Sales Lift",
+        "excerpt": "Average sales lift reported by multi-location businesses using Kiolyn reporting — here's what's driving the numbers.",
+        "topicLabel": "Industry Insight",
+        "readTime": "5 min read"
+      }
+    },
+    "modal": {
+      "cta": {
+        "title": "Ready to see Kiolyn in action?",
+        "desc": "Book a quick demo and we'll tailor it to your business.",
+        "button": "Get a demo"
+      },
+      "genericBody": {
+        "p1": "For growing businesses, the point of sale is more than a checkout — it's the operational core that ties together payments, inventory, staff, and customer relationships. When every part of the business speaks the same language, owners spend less time firefighting and more time growing.",
+        "heading": "What this means for your business",
+        "p2": "Modern teams expect tools that are fast, reliable, and intuitive. Kiolyn is built around that expectation, so your staff can focus on customers instead of fighting the system.",
+        "keyPoints": [
+          "Faster service and shorter wait times during peak hours.",
+          "Real-time insight into sales, inventory, and staff performance.",
+          "Fewer order errors thanks to a streamlined, connected workflow.",
+          "A better experience that keeps customers coming back."
+        ],
+        "closing": "The businesses that win aren't always the biggest — they're the ones that run the smartest. With the right foundation in place, you can scale confidently, keep margins healthy, and deliver an experience customers remember."
+      },
+      "tenWays": {
+        "intro": [
+          "In today's increasingly competitive business environment, a modern POS system is no longer just a tool for processing payments. It has become an operational hub that helps businesses manage sales, streamline workflows, improve the customer experience, and make smarter decisions.",
+          "With a modern POS solution like Kiolyn, businesses can save time, reduce errors, and build a strong foundation for long-term growth. Here are 10 ways a modern POS system can help grow your business."
+        ],
+        "sections": [
+          {
+            "heading": "1. Speed Up the Checkout Process",
+            "paragraphs": [
+              "Customers always expect a fast and convenient purchasing experience. A modern POS system helps process orders, apply promotions, split bills, print receipts, and accept payments in just a few simple steps.",
+              "This is especially important for restaurants, cafés, retail stores, and businesses that experience high customer traffic during peak hours. When checkout is faster, your business can serve more customers and reduce waiting times."
+            ]
+          },
+          {
+            "heading": "2. Manage Revenue More Accurately",
+            "paragraphs": [
+              "Instead of manually calculating revenue, a modern POS system automatically records every transaction in real time. Business owners can track sales by day, week, month, employee, branch, or individual product.",
+              "With accurate data, you can easily identify best-selling products, peak business hours, and which campaigns are delivering the best results."
+            ]
+          },
+          {
+            "heading": "3. Control Inventory More Effectively",
+            "paragraphs": [
+              "Inventory management is one of the key factors in maintaining profitability. A modern POS system can automatically update stock levels after every transaction, helping you know when to restock and when certain products have been sitting in inventory for too long.",
+              "This helps businesses reduce losses, avoid unexpected stockouts, and lower unnecessary storage costs."
+            ]
+          },
+          {
+            "heading": "4. Improve the Customer Experience",
+            "paragraphs": [
+              "A good POS system helps staff serve customers faster, more accurately, and more professionally. For restaurants, staff can send orders directly to the kitchen. For retail businesses, customers can pay flexibly using cash, cards, digital wallets, or contactless payment methods.",
+              "A smooth purchasing experience makes customers more satisfied, encourages repeat visits, and increases the likelihood that they will recommend your brand to others."
+            ]
+          },
+          {
+            "heading": "5. Support Customer Loyalty Programs",
+            "paragraphs": [
+              "A modern POS system can integrate loyalty programs, member discounts, promo codes, and customer purchase history. This allows businesses to create more personalized customer engagement campaigns.",
+              "For example, you can send special offers to frequent customers, birthday promotions, or product recommendations based on purchase history. This is an effective way to increase customer retention and average order value."
+            ]
+          },
+          {
+            "heading": "6. Reduce Operational Errors",
+            "paragraphs": [
+              "When orders and reports are handled manually, mistakes can easily happen. A modern POS system helps automate many steps, such as calculating totals, applying taxes, updating inventory, and recording sales.",
+              "Reducing errors not only saves time but also protects your profit margins and creates a more professional impression for customers."
+            ]
+          },
+          {
+            "heading": "7. Manage Employees More Easily",
+            "paragraphs": [
+              "A modern POS system allows business owners to track each employee's performance, including the number of orders processed, revenue generated, working hours, and system access permissions.",
+              "As a result, you can assign tasks more effectively, evaluate performance more transparently, and reduce operational risks."
+            ]
+          },
+          {
+            "heading": "8. Support Multi-Location Expansion",
+            "paragraphs": [
+              "As your business grows, managing multiple locations becomes more complex. A modern POS system allows you to monitor the operations of several branches from one centralized platform.",
+              "You can view revenue by location, check inventory, sync menus or products, and compare performance across branches. This creates an important foundation for scaling your business sustainably."
+            ]
+          },
+          {
+            "heading": "9. Provide Smart Reports and Analytics",
+            "paragraphs": [
+              "Data plays an essential role in helping businesses make better decisions. A modern POS system provides detailed reports on revenue, best-selling products, customer traffic, employee performance, and purchasing trends.",
+              "Instead of relying on guesswork, you can use real data to adjust pricing strategies, optimize menus, plan inventory, and build more effective promotions."
+            ]
+          },
+          {
+            "heading": "10. Integrate Flexibly with Other Tools",
+            "paragraphs": [
+              "A modern POS system can integrate with various tools such as accounting software, online payments, online order management, delivery platforms, CRM systems, or e-commerce platforms.",
+              "This helps your business operate more smoothly, reduces manual data entry, and creates a centralized management ecosystem."
+            ]
+          },
+          {
+            "heading": "Conclusion",
+            "paragraphs": [
+              "A modern POS system does more than help businesses sell faster. It also supports comprehensive management across revenue, inventory, employees, and customer experience. Investing in the right POS solution is an important step toward efficient and sustainable growth.",
+              "With Kiolyn, businesses can optimize operations, improve service quality, and make smarter use of business data. Whether you are managing a small store, restaurant, café, or multi-location chain, a modern POS system can be a powerful tool to help your business grow stronger in today's competitive market."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

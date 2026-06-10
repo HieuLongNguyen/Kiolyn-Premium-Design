@@ -7,6 +7,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import enPages from "./content/en.json";
+import viPages from "./content/vi.json";
+import zhPages from "./content/zh.json";
+import jaPages from "./content/ja.json";
+import thPages from "./content/th.json";
 
 export type Lang = "EN" | "VI" | "ZH" | "JA" | "TH";
 
@@ -615,11 +620,11 @@ const th = {
 } satisfies Dict;
 
 const dictionaries: Record<Lang, Dict> = {
-  EN: en,
-  VI: vi,
-  ZH: zh,
-  JA: ja,
-  TH: th,
+  EN: { ...en, ...enPages },
+  VI: { ...vi, ...viPages },
+  ZH: { ...zh, ...zhPages },
+  JA: { ...ja, ...jaPages },
+  TH: { ...th, ...thPages },
 };
 
 const STORAGE_KEY = "kiolyn-lang";
@@ -645,6 +650,7 @@ type I18nContextValue = {
   setLang: (lang: Lang) => void;
   t: (key: string, vars?: Record<string, string | number>) => string;
   tList: (key: string) => string[];
+  tRaw: <T = unknown>(key: string) => T | undefined;
 };
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -671,7 +677,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
-      let str = resolve(dictionaries[lang], key) ?? resolve(en, key) ?? key;
+      let str = resolve(dictionaries[lang], key) ?? resolve(dictionaries.EN, key) ?? key;
       if (vars) {
         for (const [k, v] of Object.entries(vars)) {
           str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
@@ -683,13 +689,21 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   );
 
   const tList = useCallback(
-    (key: string) => resolveList(dictionaries[lang], key) ?? resolveList(en, key) ?? [],
+    (key: string) => resolveList(dictionaries[lang], key) ?? resolveList(dictionaries.EN, key) ?? [],
+    [lang],
+  );
+
+  const tRaw = useCallback(
+    <T,>(key: string): T | undefined => {
+      const value = resolveRaw(dictionaries[lang], key);
+      return (value !== undefined ? value : resolveRaw(dictionaries.EN, key)) as T | undefined;
+    },
     [lang],
   );
 
   const value = useMemo<I18nContextValue>(
-    () => ({ lang, setLang, t, tList }),
-    [lang, setLang, t, tList],
+    () => ({ lang, setLang, t, tList, tRaw }),
+    [lang, setLang, t, tList, tRaw],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

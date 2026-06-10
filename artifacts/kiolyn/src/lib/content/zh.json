@@ -1,0 +1,479 @@
+{
+  "hardware": {
+    "hero": {
+      "badge": "硬件",
+      "titleLine1": "强大的硬件。",
+      "titleLine2Prefix": "顺畅的 ",
+      "titleHighlight": "体验。",
+      "subtitle": "提供量身定制的完整硬件解决方案，契合您的经营方式。"
+    },
+    "lineup": {
+      "badge": "硬件详情",
+      "heading": "探索我们的硬件产品系列",
+      "subtitle": "为您的业务需求找到合适的设备。"
+    },
+    "tabs": {
+      "payment": "支付设备",
+      "pos": "POS 终端",
+      "printers": "收据打印机",
+      "drawers": "钱箱",
+      "scanners": "条码扫描器"
+    },
+    "categories": {
+      "payment": {
+        "title": "支付设备",
+        "desc": "随时随地接受付款。",
+        "features": ["Android POS", "感应 / 插卡 / 刷卡", "便携可靠"]
+      },
+      "pos": {
+        "title": "POS 终端",
+        "desc": "适用于各种经营环境的可靠终端。",
+        "features": [
+          "兼容 Windows 11",
+          "提供多种屏幕尺寸",
+          "为零售与餐饮酒店提供强劲性能"
+        ]
+      },
+      "printers": {
+        "title": "收据打印机",
+        "desc": "为每笔交易提供快速、可靠的打印。",
+        "features": [
+          "兼容 ESC/POS",
+          "快速、高质量打印",
+          "打印速度：快速、令人满意",
+          "推荐：PRP xxx"
+        ]
+      },
+      "drawers": {
+        "title": "钱箱",
+        "desc": "让您的现金安全有序。",
+        "features": [
+          "兼容任何钱箱",
+          "提供多种尺寸",
+          "连接简便（接入打印机）"
+        ]
+      },
+      "scanners": {
+        "title": "条码扫描器",
+        "desc": "精准扫描，加快结账与库存管理。",
+        "features": ["1D / 2D 扫描", "USB / 有线连接"]
+      }
+    },
+    "products": {
+      "payment": [
+        {
+          "id": "pax-a920",
+          "badge": "热门",
+          "features": ["Android POS", "5.5\" 触摸屏", "4G / Wi-Fi / 蓝牙", "非接触式支付"]
+        },
+        {
+          "id": "pax-m11",
+          "badge": "即将推出",
+          "features": ["Android 系统", "大尺寸触摸屏", "4G / Wi-Fi / BT", "内置打印机"]
+        },
+        {
+          "id": "pax-e600",
+          "badge": "移动点单",
+          "features": ["Android 应用", "二维码 / 感应 / 刷卡", "面向顾客的显示屏", "轻巧"]
+        }
+      ],
+      "pos": [
+        { "id": "pos-terminal", "features": [] }
+      ],
+      "printers": [
+        { "id": "prp-300l", "features": ["80mm", "300mm/s", "自动切纸", "兼容 ESC/POS"] },
+        { "id": "prp-500", "features": ["80mm", "250mm/s", "自动切纸", "兼容 ESC/POS"] },
+        { "id": "star-sp700", "features": ["8.9 行/秒", "适用于厨房与吧台", "USB、以太网、蓝牙"] },
+        { "id": "epson-tmu220", "features": ["支持多联收据", "可靠的厨房打印", "兼容 ESC/POS"] }
+      ],
+      "drawers": [
+        {
+          "id": "pcd-428",
+          "subtitle": "滑动式钱箱",
+          "features": [
+            "4 或 5 个纸币格、8 个硬币格",
+            "1 个票据槽",
+            "电子开启，手动上锁 / 解锁",
+            "开启 / 上锁状态",
+            "RJ-12 接口",
+            "RS-232 DB9 / USB Type-A 转接（可选）",
+            "钢制外壳，ABS 托盘"
+          ],
+          "specs": [
+            { "label": "开启方式", "value": "滑动式开启" },
+            { "label": "纸币 / 硬币格", "value": "4 或 5 个纸币、8 个硬币" },
+            { "label": "票据槽", "value": "1" },
+            { "label": "锁", "value": "电子开启，手动上锁 / 解锁" },
+            { "label": "钥匙锁", "value": "开启 / 上锁" },
+            { "label": "状态检测", "value": "支持" },
+            { "label": "接口", "value": "RJ-12" },
+            { "label": "可选接口", "value": "RS-232 DB9 / USB Type-A 转接" },
+            { "label": "材质", "value": "外壳：钢，托盘：ABS" },
+            { "label": "净重", "value": "8.3 kg" },
+            { "label": "毛重", "value": "7.2 kg" },
+            { "label": "尺寸（宽 x 深 x 高）", "value": "410 x 420 x 100 mm" }
+          ]
+        }
+      ],
+      "scanners": [
+        { "id": "barcode-scanner", "features": ["支持 1D / 2D", "含支架", "自动触发"] }
+      ]
+    },
+    "productNames": {
+      "pax-a920": "PAX A920",
+      "pax-m11": "PAX M11",
+      "pax-e600": "PAX E600 Mini",
+      "pos-terminal": "POS 终端",
+      "prp-300l": "PRP 300L",
+      "prp-500": "PRP 500",
+      "star-sp700": "Star SP700",
+      "epson-tmu220": "Epson TM-U220",
+      "pcd-428": "PCD-428",
+      "barcode-scanner": "免手持扫描器"
+    }
+  },
+  "kitAdvisor": {
+    "badge": "AI 硬件套装顾问",
+    "heading": "不确定哪套套装适合您的业务？",
+    "subtitlePrefix": "回答几个简单的问题，让",
+    "subtitleSuffix": "为您推荐合适的硬件配置。",
+    "chat": {
+      "name": "Kiolyn AI 顾问",
+      "tagline": "我将帮助您为业务找到最合适的 POS 硬件套装。",
+      "reset": "重置",
+      "starterHint": "不知道说什么？试试以下选项",
+      "stepLabel": "步骤",
+      "stepOf": "之",
+      "inputPlaceholder": "输入您的回答……",
+      "inputPlaceholderDone": "全部完成 — 查看您的匹配结果！",
+      "doneMessage": "太好了 — 我已为您找到理想的套装。请查看右侧的匹配结果！👉"
+    },
+    "questions": {
+      "type": {
+        "prompt": "您好！让我们为您的业务找到最合适的 POS 硬件套装。首先，您经营的是哪种类型的业务？",
+        "options": ["零售店", "餐厅 / 咖啡馆", "服务业", "其他"],
+        "starters": ["我经营一家零售店", "我拥有一家餐厅 / 咖啡馆", "我提供服务"]
+      },
+      "stations": {
+        "prompt": "很好！您需要多少个结账站点？",
+        "options": ["1", "2", "3 – 5", "6+"],
+        "starters": ["我只需要 1 个站点", "大约 3 – 5 个站点", "6+ 个站点"]
+      },
+      "volume": {
+        "prompt": "您每天大约处理多少笔交易？",
+        "options": ["少于 50", "50 – 200", "200 – 500", "500+"],
+        "starters": ["每天少于 50 笔", "每天约 50 – 200 笔", "每天超过 500+ 笔"]
+      },
+      "display": {
+        "prompt": "您是否需要在结账时配备面向顾客的显示屏？",
+        "options": ["需要", "不确定", "不需要"],
+        "starters": ["是的，我想要一个显示屏", "我还不确定", "不需要显示屏"]
+      },
+      "barcode": {
+        "prompt": "您是否会为产品或库存扫描条码？",
+        "options": ["是的，经常", "有时", "不会"],
+        "starters": ["是的，经常", "只是偶尔", "不，从不"]
+      },
+      "cash": {
+        "prompt": "您是否接受现金并需要钱箱？",
+        "options": ["是的", "很少", "仅刷卡"],
+        "starters": ["是的，我收现金", "仅刷卡"]
+      },
+      "growth": {
+        "prompt": "您是否计划很快增加更多门店或站点？",
+        "options": ["是的，快速扩张", "也许以后", "不，保持小规模"],
+        "starters": ["是的，快速扩张", "也许以后", "目前保持小规模"]
+      },
+      "priority": {
+        "prompt": "最后一个 — 对您的配置来说最重要的是什么？",
+        "options": ["最低成本", "均衡", "最高性能"],
+        "starters": ["保持低成本", "均衡的配置", "最高性能"]
+      }
+    },
+    "kits": {
+      "standard": {
+        "name": "标准套装",
+        "tagline": "非常适合寻求可靠且经济实惠 POS 解决方案的小型企业。",
+        "why": [
+          "适合 1–2 个结账站点",
+          "支持堂食、自取与外送",
+          "经济实惠且易于设置",
+          "包含您入门所需的一切"
+        ]
+      },
+      "advanced": {
+        "name": "进阶套装",
+        "tagline": "专为繁忙、成长中的企业打造，满足对速度、规模和完整结账配置的需求。",
+        "why": [
+          "可应对 3 个以上高流量结账站点",
+          "包含顾客显示屏与条码扫描",
+          "在高负载下依然快速稳定",
+          "随业务成长可扩展的基础"
+        ]
+      }
+    },
+    "result": {
+      "recommendedForYou": "为您推荐",
+      "bestMatch": "最佳匹配",
+      "topPick": "目前首选",
+      "whyThisKit": "为什么选择这套套装？",
+      "customizeTitle": "自定义您的硬件",
+      "includedTitle": "包含的硬件",
+      "items": "件",
+      "emptyState": "未选择任何设备 — 请从下方列表添加硬件。",
+      "allDevices": "所有 Kiolyn 设备 — 点击添加或移除",
+      "useRecommended": "使用推荐配置",
+      "requestSetup": "申请此配置",
+      "done": "完成",
+      "customize": "自定义"
+    },
+    "building": {
+      "poweredBy": "由 Kiolyn AI 提供支持",
+      "titlePrefix": "正在搭建您的 ",
+      "titleHighlight": "完美配置……",
+      "subtitle": "回答几个简单的问题，我们的 AI 将为您的业务推荐最合适的硬件套装。",
+      "stepDone": "完成",
+      "stepInProgress": "进行中",
+      "stepPending": "待处理",
+      "tipLabel": "提示：",
+      "tip": "您提供的细节越多，我们的推荐就越精准。",
+      "steps": [
+        { "title": "业务类型", "desc": "您经营的是哪种类型的业务？" },
+        { "title": "门店规模", "desc": "有多少个门店或收银台？" },
+        { "title": "支付需求", "desc": "您接受哪些支付方式？" },
+        { "title": "硬件要求", "desc": "有任何特定的硬件需求吗？" }
+      ]
+    },
+    "catalog": {
+      "pos-terminal": { "label": "POS 终端", "sub": "15.6\" 触摸屏" },
+      "pax-a920": { "label": "PAX A920", "sub": "智能终端" },
+      "pax-m11": { "label": "PAX M11", "sub": "Android POS 平板" },
+      "pax-e600": { "label": "PAX E600 Mini", "sub": "移动 POS" },
+      "printer-prp300l": { "label": "收据打印机", "sub": "PRP 300L" },
+      "printer-prp500": { "label": "收据打印机", "sub": "PRP 500" },
+      "printer-star-sp700": { "label": "收据打印机", "sub": "Star SP700" },
+      "printer-epson": { "label": "厨房打印机", "sub": "Epson TM-U220" },
+      "cash-drawer": { "label": "钱箱", "sub": "PCD-428" },
+      "barcode-scanner": { "label": "条码扫描器", "sub": "BS-2100" },
+      "customer-display": { "label": "顾客显示屏", "sub": "VFD-220" },
+      "buzzer": { "label": "蜂鸣器", "sub": "顾客取餐器" },
+      "paper-roll": { "label": "热敏纸卷", "sub": "80mm x 80mm" }
+    }
+  },
+  "blog": {
+    "hero": {
+      "badge": "Kiolyn 博客 / 资源中心",
+      "titlePrefix": "现代商业运营的 ",
+      "titleHighlight": "实战指南",
+      "subtitle": "了解成功的商家如何借助 Kiolyn 提升服务、简化流程、增加销售并掌控全局。"
+    },
+    "sideCards": {
+      "productUpdate": "产品更新",
+      "whatsNewTitle": "Kiolyn POS v2.5 现已推出！",
+      "whatsNewDesc": "您会爱上的性能、报表和易用性更新。",
+      "seeWhatsNew": "查看新功能",
+      "industryInsight": "行业洞察",
+      "salesLiftDesc": "使用 Kiolyn 报表的多门店企业所报告的平均销售增长。",
+      "viewData": "查看数据"
+    },
+    "browse": { "heading": "按主题浏览" },
+    "topics": {
+      "all": "所有主题",
+      "pos-tips": "POS 技巧",
+      "business-growth": "业务增长",
+      "product-updates": "产品更新",
+      "industry-insights": "行业洞察",
+      "success-stories": "成功案例"
+    },
+    "latest": { "heading": "最新文章", "empty": "该主题暂无文章。" },
+    "minRead": "分钟阅读",
+    "stories": {
+      "badge": "客户故事",
+      "heading": "深受像您一样的企业喜爱",
+      "viewAll": "查看所有故事",
+      "items": {
+        "sushiKai": {
+          "quote": "Kiolyn 帮助我们将订单错误减少了 32%，并在高峰时段服务更多顾客。",
+          "role": "日本料理餐厅 · 3 家门店"
+        },
+        "pepperCo": {
+          "quote": "我们通过在线点单和内置的会员忠诚度工具，将复购销售提升了 18%。",
+          "role": "零售店 · 6 家门店"
+        },
+        "glowSalon": {
+          "quote": "当我们整个团队都使用 Kiolyn 后，预约爽约率下降了 40%。",
+          "role": "美容与健康 · 2 家门店"
+        }
+      }
+    },
+    "walkthroughs": {
+      "badge": "视频与教程",
+      "heading": "需要产品操作指南吗？",
+      "desc": "分步视频帮助您从设置到高级功能全面掌握 Kiolyn POS。",
+      "browse": "浏览教程"
+    },
+    "updates": {
+      "heading": "最新产品更新",
+      "viewAll": "查看全部",
+      "items": [
+        { "version": "Kiolyn POS v2.6", "desc": "性能更流畅，新增报表小组件，并改进了用户界面。" },
+        { "version": "New PAX A920 Pro integration", "desc": "支付更快，连接更佳，并扩展了设备支持。" },
+        { "version": "Online Ordering v3 update", "desc": "菜单分组、加料选项，以及焕然一新的顾客体验。" }
+      ]
+    },
+    "articles": {
+      "tenWays": {
+        "title": "现代 POS 系统助力业务增长的 10 种方式",
+        "excerpt": "了解合适的 POS 系统如何简化运营、改善顾客体验并提升您的利润。",
+        "topicLabel": "POS 技巧",
+        "readTime": "6 分钟阅读"
+      },
+      "retailCheckout": {
+        "title": "如何通过更智能的结账提升零售销售",
+        "excerpt": "学习经过验证的策略，优化结账流程，将更多顾客转化为忠实客户。",
+        "topicLabel": "业务增长",
+        "readTime": "7 分钟阅读"
+      },
+      "springUpdate": {
+        "title": "Kiolyn 新功能：2024 春季产品更新",
+        "excerpt": "探索旨在帮助您更好地经营业务的最新功能与改进。",
+        "topicLabel": "产品更新",
+        "readTime": "4 分钟阅读"
+      },
+      "remoteMonitor": {
+        "title": "店主如何无需在场即可远程监控销售",
+        "excerpt": "使用实时仪表板和移动报表，随时随地做出更明智的决策。",
+        "topicLabel": "行业洞察",
+        "readTime": "5 分钟阅读"
+      },
+      "hardwareChecklist": {
+        "title": "开业周 POS 硬件设置清单",
+        "excerpt": "一份分步清单，帮助您准备好 POS 硬件，实现顺利、无压力的开业。",
+        "topicLabel": "POS 技巧",
+        "readTime": "6 分钟阅读"
+      },
+      "sushiKai": {
+        "title": "Sushi Kai 借助 Kiolyn 将订单错误减少了 32%",
+        "excerpt": "了解一家繁忙的餐厅如何减少失误并在高峰时段服务更多顾客。",
+        "topicLabel": "成功案例",
+        "readTime": "4 分钟阅读"
+      },
+      "whatsNew": {
+        "title": "Kiolyn POS v2.5 现已推出！",
+        "excerpt": "您会爱上的性能、报表和易用性更新 — 旨在帮助您让业务运营更快速、更顺畅。",
+        "topicLabel": "产品更新",
+        "readTime": "3 分钟阅读"
+      },
+      "viewData": {
+        "title": "为何多门店企业的销售增长达 23%",
+        "excerpt": "使用 Kiolyn 报表的多门店企业所报告的平均销售增长 — 以下是推动这些数字的原因。",
+        "topicLabel": "行业洞察",
+        "readTime": "5 分钟阅读"
+      }
+    },
+    "modal": {
+      "cta": {
+        "title": "准备好亲眼见证 Kiolyn 的实力了吗？",
+        "desc": "预约一场快速演示，我们将为您的业务量身定制。",
+        "button": "获取演示"
+      },
+      "genericBody": {
+        "p1": "对于成长中的企业而言，销售点不仅仅是一个结账工具 — 它是将支付、库存、员工和客户关系连接在一起的运营核心。当业务的每个环节都使用同一种语言时，店主便能减少疲于应付的时间，将更多精力投入到业务增长上。",
+        "heading": "这对您的业务意味着什么",
+        "p2": "现代团队期待快速、可靠且直观的工具。Kiolyn 正是围绕这一期待而打造，让您的员工能够专注于顾客，而不是与系统抗争。",
+        "keyPoints": [
+          "在高峰时段提供更快的服务和更短的等待时间。",
+          "实时洞察销售、库存和员工绩效。",
+          "得益于精简、互联的工作流程，减少订单错误。",
+          "更好的体验让顾客不断回头。"
+        ],
+        "closing": "胜出的企业并不总是最大的 — 而是那些经营得最聪明的。有了正确的基础，您就能自信地扩展规模，保持健康的利润，并提供让顾客难忘的体验。"
+      },
+      "tenWays": {
+        "intro": [
+          "在如今竞争日益激烈的商业环境中，现代 POS 系统已不再只是处理付款的工具。它已成为帮助企业管理销售、简化工作流程、改善顾客体验并做出更明智决策的运营中枢。",
+          "借助像 Kiolyn 这样的现代 POS 解决方案，企业可以节省时间、减少错误，并为长期增长奠定坚实基础。以下是现代 POS 系统助力业务增长的 10 种方式。"
+        ],
+        "sections": [
+          {
+            "heading": "1. 加快结账流程",
+            "paragraphs": [
+              "顾客总是期待快速便捷的购买体验。现代 POS 系统只需几个简单步骤即可帮助处理订单、应用促销、拆分账单、打印收据并接受付款。",
+              "这对于餐厅、咖啡馆、零售店以及在高峰时段客流量大的企业尤为重要。当结账更快时，您的企业可以服务更多顾客并缩短等待时间。"
+            ]
+          },
+          {
+            "heading": "2. 更准确地管理营收",
+            "paragraphs": [
+              "现代 POS 系统不再需要手动计算营收，而是实时自动记录每一笔交易。企业主可以按天、周、月、员工、分店或单个产品跟踪销售情况。",
+              "有了准确的数据，您可以轻松识别最畅销的产品、营业高峰时段，以及哪些营销活动取得了最佳效果。"
+            ]
+          },
+          {
+            "heading": "3. 更有效地控制库存",
+            "paragraphs": [
+              "库存管理是维持盈利的关键因素之一。现代 POS 系统可以在每笔交易后自动更新库存水平，帮助您了解何时需要补货，以及哪些产品在库存中积压过久。",
+              "这有助于企业减少损失、避免意外缺货，并降低不必要的仓储成本。"
+            ]
+          },
+          {
+            "heading": "4. 改善顾客体验",
+            "paragraphs": [
+              "优质的 POS 系统能帮助员工更快、更准确、更专业地服务顾客。对于餐厅，员工可以将订单直接发送到厨房。对于零售企业，顾客可以使用现金、银行卡、数字钱包或非接触式支付方式灵活付款。",
+              "顺畅的购买体验让顾客更加满意，鼓励他们再次光顾，并提高他们向他人推荐您品牌的可能性。"
+            ]
+          },
+          {
+            "heading": "5. 支持顾客忠诚度计划",
+            "paragraphs": [
+              "现代 POS 系统可以整合忠诚度计划、会员折扣、促销码和顾客购买记录。这使企业能够打造更具个性化的顾客互动活动。",
+              "例如，您可以向常客发送特别优惠、生日促销，或基于购买记录的产品推荐。这是提高顾客留存率和平均订单价值的有效方式。"
+            ]
+          },
+          {
+            "heading": "6. 减少运营错误",
+            "paragraphs": [
+              "当订单和报表都靠人工处理时，很容易出错。现代 POS 系统有助于自动化许多步骤，例如计算总额、应用税费、更新库存和记录销售。",
+              "减少错误不仅能节省时间，还能保护您的利润率，并为顾客留下更专业的印象。"
+            ]
+          },
+          {
+            "heading": "7. 更轻松地管理员工",
+            "paragraphs": [
+              "现代 POS 系统让企业主能够跟踪每位员工的绩效，包括处理的订单数量、创造的营收、工作时长以及系统访问权限。",
+              "因此，您可以更有效地分配任务、更透明地评估绩效，并降低运营风险。"
+            ]
+          },
+          {
+            "heading": "8. 支持多门店扩张",
+            "paragraphs": [
+              "随着业务的增长，管理多个门店变得更加复杂。现代 POS 系统让您能够从一个集中式平台监控多家分店的运营。",
+              "您可以按门店查看营收、检查库存、同步菜单或产品，并比较各分店的绩效。这为可持续地扩展业务奠定了重要基础。"
+            ]
+          },
+          {
+            "heading": "9. 提供智能报表与分析",
+            "paragraphs": [
+              "数据在帮助企业做出更好决策方面起着至关重要的作用。现代 POS 系统提供有关营收、畅销产品、客流量、员工绩效和购买趋势的详细报表。",
+              "您无需再依赖猜测，而是可以利用真实数据来调整定价策略、优化菜单、规划库存，并制定更有效的促销活动。"
+            ]
+          },
+          {
+            "heading": "10. 与其他工具灵活集成",
+            "paragraphs": [
+              "现代 POS 系统可以与各种工具集成，例如会计软件、在线支付、在线订单管理、配送平台、CRM 系统或电商平台。",
+              "这有助于您的业务运营更顺畅，减少手动数据录入，并打造一个集中化的管理生态系统。"
+            ]
+          },
+          {
+            "heading": "结语",
+            "paragraphs": [
+              "现代 POS 系统的作用不仅仅是帮助企业更快地销售。它还支持对营收、库存、员工和顾客体验的全面管理。投资合适的 POS 解决方案是迈向高效与可持续增长的重要一步。",
+              "借助 Kiolyn，企业可以优化运营、提升服务质量，并更明智地利用业务数据。无论您经营的是小店、餐厅、咖啡馆还是多门店连锁，现代 POS 系统都能成为助力您的业务在当今竞争激烈的市场中更强大成长的有力工具。"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

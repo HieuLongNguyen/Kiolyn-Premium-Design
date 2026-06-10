@@ -30,27 +30,25 @@ import paxE600Img from "@assets/pax_e600_nb.png";
 import printerPrp500Img from "@assets/printer_prp500_nb.png";
 import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
 
+import { useI18n } from "@/lib/i18n";
+
 type Item = { id: string; img: string; label: string; sub: string };
 
-const CATALOG: Item[] = [
-  { id: "pos-terminal", img: posTerminalImg, label: "POS Terminal", sub: '15.6" Touch Screen' },
-  { id: "pax-a920", img: paxA920Img, label: "PAX A920", sub: "Smart Terminal" },
-  { id: "pax-m11", img: paxM11Img, label: "PAX M11", sub: "Android POS Tablet" },
-  { id: "pax-e600", img: paxE600Img, label: "PAX E600 Mini", sub: "Mobile POS" },
-  { id: "printer-prp300l", img: printerPrp300lImg, label: "Receipt Printer", sub: "PRP 300L" },
-  { id: "printer-prp500", img: printerPrp500Img, label: "Receipt Printer", sub: "PRP 500" },
-  { id: "printer-star-sp700", img: printerStarSp700Img, label: "Receipt Printer", sub: "Star SP700" },
-  { id: "printer-epson", img: printerEpsonTmu220Img, label: "Kitchen Printer", sub: "Epson TM-U220" },
-  { id: "cash-drawer", img: pcd428Img, label: "Cash Drawer", sub: "PCD-428" },
-  { id: "barcode-scanner", img: barcodeScannerImg, label: "Barcode Scanner", sub: "BS-2100" },
-  { id: "customer-display", img: kitCustomerDisplayImg, label: "Customer Display", sub: "VFD-220" },
-  { id: "buzzer", img: kitBuzzerImg, label: "Buzzer", sub: "Guest Pager" },
-  { id: "paper-roll", img: kitPaperRollImg, label: "Thermal Paper Roll", sub: "80mm x 80mm" },
+const CATALOG_ITEMS: { id: string; img: string }[] = [
+  { id: "pos-terminal", img: posTerminalImg },
+  { id: "pax-a920", img: paxA920Img },
+  { id: "pax-m11", img: paxM11Img },
+  { id: "pax-e600", img: paxE600Img },
+  { id: "printer-prp300l", img: printerPrp300lImg },
+  { id: "printer-prp500", img: printerPrp500Img },
+  { id: "printer-star-sp700", img: printerStarSp700Img },
+  { id: "printer-epson", img: printerEpsonTmu220Img },
+  { id: "cash-drawer", img: pcd428Img },
+  { id: "barcode-scanner", img: barcodeScannerImg },
+  { id: "customer-display", img: kitCustomerDisplayImg },
+  { id: "buzzer", img: kitBuzzerImg },
+  { id: "paper-roll", img: kitPaperRollImg },
 ];
-
-const CATALOG_BY_ID: Record<string, Item> = Object.fromEntries(
-  CATALOG.map((it) => [it.id, it])
-);
 
 type KitId = "standard" | "advanced";
 
@@ -62,31 +60,13 @@ type KitInfo = {
   items: string[];
 };
 
-const KITS: Record<KitId, KitInfo> = {
+const KIT_CONFIG: Record<KitId, { id: KitId; items: string[] }> = {
   standard: {
     id: "standard",
-    name: "Standard Kit",
-    tagline:
-      "Perfect for small businesses looking for a reliable and cost-effective POS solution.",
-    why: [
-      "Ideal for 1–2 checkout stations",
-      "Supports dine-in, pickup & delivery",
-      "Cost-effective and easy to set up",
-      "Includes everything you need to get started",
-    ],
     items: ["pos-terminal", "printer-prp300l", "buzzer", "paper-roll"],
   },
   advanced: {
     id: "advanced",
-    name: "Advanced Kit",
-    tagline:
-      "Built for busy, growing businesses that need speed, scale and a complete checkout setup.",
-    why: [
-      "Handles 3+ high-volume checkout stations",
-      "Customer display & barcode scanning included",
-      "Fast, stable performance under heavy load",
-      "Scalable foundation as your business grows",
-    ],
     items: [
       "pos-terminal",
       "printer-star-sp700",
@@ -104,94 +84,18 @@ type Question = {
   options: { label: string; score: number }[];
 };
 
-const QUESTIONS: Question[] = [
-  {
-    id: "type",
-    prompt: "Hi! Let's find the perfect POS hardware kit for your business. To start, what type of business do you run?",
-    options: [
-      { label: "Retail Store", score: 1 },
-      { label: "Restaurant / Café", score: 1 },
-      { label: "Services", score: 0 },
-      { label: "Other", score: 1 },
-    ],
-  },
-  {
-    id: "stations",
-    prompt: "Great! How many checkout stations do you need?",
-    options: [
-      { label: "1", score: 0 },
-      { label: "2", score: 1 },
-      { label: "3 – 5", score: 2 },
-      { label: "6+", score: 3 },
-    ],
-  },
-  {
-    id: "volume",
-    prompt: "Roughly how many transactions do you handle per day?",
-    options: [
-      { label: "Under 50", score: 0 },
-      { label: "50 – 200", score: 1 },
-      { label: "200 – 500", score: 2 },
-      { label: "500+", score: 3 },
-    ],
-  },
-  {
-    id: "display",
-    prompt: "Do you need a customer-facing display at checkout?",
-    options: [
-      { label: "Yes", score: 2 },
-      { label: "Not sure", score: 1 },
-      { label: "No", score: 0 },
-    ],
-  },
-  {
-    id: "barcode",
-    prompt: "Will you be scanning barcodes for products or inventory?",
-    options: [
-      { label: "Yes, often", score: 2 },
-      { label: "Sometimes", score: 1 },
-      { label: "No", score: 0 },
-    ],
-  },
-  {
-    id: "cash",
-    prompt: "Do you accept cash and need a cash drawer?",
-    options: [
-      { label: "Yes", score: 1 },
-      { label: "Rarely", score: 0 },
-      { label: "Card only", score: 0 },
-    ],
-  },
-  {
-    id: "growth",
-    prompt: "Are you planning to add more locations or stations soon?",
-    options: [
-      { label: "Yes, growing fast", score: 2 },
-      { label: "Maybe later", score: 1 },
-      { label: "No, staying small", score: 0 },
-    ],
-  },
-  {
-    id: "priority",
-    prompt: "Last one — what matters most for your setup?",
-    options: [
-      { label: "Lowest cost", score: 0 },
-      { label: "Balanced", score: 1 },
-      { label: "Max performance", score: 2 },
-    ],
-  },
+const QUESTION_CONFIG: { id: string; scores: number[] }[] = [
+  { id: "type", scores: [1, 1, 0, 1] },
+  { id: "stations", scores: [0, 1, 2, 3] },
+  { id: "volume", scores: [0, 1, 2, 3] },
+  { id: "display", scores: [2, 1, 0] },
+  { id: "barcode", scores: [2, 1, 0] },
+  { id: "cash", scores: [1, 0, 0] },
+  { id: "growth", scores: [2, 1, 0] },
+  { id: "priority", scores: [0, 1, 2] },
 ];
 
-const STARTERS: Record<string, string[]> = {
-  type: ["I run a retail store", "I own a restaurant / café", "I provide services"],
-  stations: ["I just need 1 station", "Around 3 – 5 stations", "6+ stations"],
-  volume: ["Under 50 a day", "About 50 – 200 daily", "Over 500+ a day"],
-  display: ["Yes, I'd like a display", "I'm not sure yet", "No display needed"],
-  barcode: ["Yes, often", "Just sometimes", "No, never"],
-  cash: ["Yes, I take cash", "Card only"],
-  growth: ["Yes, growing fast", "Maybe later", "Staying small for now"],
-  priority: ["Keep it low cost", "A balanced setup", "Max performance"],
-};
+const STEP_ICONS = [Store, LayoutGrid, CreditCard, Settings2];
 
 const ADVANCED_THRESHOLD = 8;
 
@@ -202,6 +106,7 @@ type ChatItem =
 type Answer = { label: string; score: number };
 
 export function KitAdvisor() {
+  const { t, tList, tRaw } = useI18n();
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [input, setInput] = useState("");
   const [customIds, setCustomIds] = useState<string[] | null>(null);
@@ -209,14 +114,51 @@ export function KitAdvisor() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const catalog: Item[] = CATALOG_ITEMS.map((it) => ({
+    ...it,
+    label: t(`kitAdvisor.catalog.${it.id}.label`),
+    sub: t(`kitAdvisor.catalog.${it.id}.sub`),
+  }));
+  const catalogById: Record<string, Item> = Object.fromEntries(
+    catalog.map((it) => [it.id, it])
+  );
+
+  const kits: Record<KitId, KitInfo> = {
+    standard: {
+      ...KIT_CONFIG.standard,
+      name: t("kitAdvisor.kits.standard.name"),
+      tagline: t("kitAdvisor.kits.standard.tagline"),
+      why: tList("kitAdvisor.kits.standard.why"),
+    },
+    advanced: {
+      ...KIT_CONFIG.advanced,
+      name: t("kitAdvisor.kits.advanced.name"),
+      tagline: t("kitAdvisor.kits.advanced.tagline"),
+      why: tList("kitAdvisor.kits.advanced.why"),
+    },
+  };
+
+  const questions: Question[] = QUESTION_CONFIG.map((q) => {
+    const labels = tList(`kitAdvisor.questions.${q.id}.options`);
+    return {
+      id: q.id,
+      prompt: t(`kitAdvisor.questions.${q.id}.prompt`),
+      options: q.scores.map((score, i) => ({ label: labels[i] ?? "", score })),
+    };
+  });
+
+  const starters: Record<string, string[]> = Object.fromEntries(
+    QUESTION_CONFIG.map((q) => [q.id, tList(`kitAdvisor.questions.${q.id}.starters`)])
+  );
+
   const step = answers.length;
-  const completed = step >= QUESTIONS.length;
+  const completed = step >= questions.length;
   const score = answers.reduce((sum, a) => sum + a.score, 0);
-  const recommended: KitInfo = score >= ADVANCED_THRESHOLD ? KITS.advanced : KITS.standard;
+  const recommended: KitInfo = score >= ADVANCED_THRESHOLD ? kits.advanced : kits.standard;
 
   const displayedIds = customIds ?? recommended.items;
   const displayedItems = displayedIds
-    .map((id) => CATALOG_BY_ID[id])
+    .map((id) => catalogById[id])
     .filter((it): it is Item => Boolean(it));
 
   const toggleCustomize = () => setCustomizing((c) => !c);
@@ -229,31 +171,27 @@ export function KitAdvisor() {
       return base.includes(id) ? base.filter((x) => x !== id) : [...base, id];
     });
 
-  const progress = Math.round((Math.min(step, QUESTIONS.length) / QUESTIONS.length) * 100);
+  const progress = Math.round((Math.min(step, questions.length) / questions.length) * 100);
 
-  const planSteps = [
-    { Icon: Store, title: "Business Type", desc: "What type of business do you run?" },
-    { Icon: LayoutGrid, title: "Store Size", desc: "How many locations or counters?" },
-    { Icon: CreditCard, title: "Payment Needs", desc: "What payment methods do you accept?" },
-    { Icon: Settings2, title: "Hardware Requirements", desc: "Any specific hardware needs?" },
-  ];
-  const perStep = QUESTIONS.length / planSteps.length;
+  const planSteps = (tRaw<{ title: string; desc: string }[]>("kitAdvisor.building.steps") ?? []).map(
+    (s, i) => ({ Icon: STEP_ICONS[i] ?? Settings2, title: s.title, desc: s.desc })
+  );
+  const perStep = questions.length / (planSteps.length || 1);
 
+  const doneMessage = t("kitAdvisor.chat.doneMessage");
   const history = useMemo<ChatItem[]>(() => {
-    const items: ChatItem[] = [{ role: "bot", text: QUESTIONS[0].prompt }];
+    const items: ChatItem[] = [{ role: "bot", text: questions[0].prompt }];
     answers.forEach((a, i) => {
       items.push({ role: "user", text: a.label });
       const nextStep = i + 1;
       items.push({
         role: "bot",
-        text:
-          nextStep < QUESTIONS.length
-            ? QUESTIONS[nextStep].prompt
-            : "Perfect — I've found the ideal kit for you. Take a look at your match on the right! 👉",
+        text: nextStep < questions.length ? questions[nextStep].prompt : doneMessage,
       });
     });
     return items;
-  }, [answers]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, questions, doneMessage]);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -261,7 +199,7 @@ export function KitAdvisor() {
   }, [history]);
 
   const handleAnswer = (opt: Answer) => {
-    setAnswers((prev) => (prev.length >= QUESTIONS.length ? prev : [...prev, opt]));
+    setAnswers((prev) => (prev.length >= questions.length ? prev : [...prev, opt]));
   };
 
   const handleSubmitText = (e: React.FormEvent) => {
@@ -283,7 +221,7 @@ export function KitAdvisor() {
     setCustomizing(false);
   };
 
-  const currentQuestion = completed ? null : QUESTIONS[step];
+  const currentQuestion = completed ? null : questions[step];
 
   return (
     <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#f7fbfb]">
@@ -291,18 +229,18 @@ export function KitAdvisor() {
         {/* Heading */}
         <div className="text-center mb-10 md:mb-14">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[11px] font-semibold tracking-[0.18em] uppercase mb-4">
-            <Sparkles size={13} /> AI Hardware Kit Advisor
+            <Sparkles size={13} /> {t("kitAdvisor.badge")}
           </span>
           <h2
             className="text-4xl md:text-5xl lg:text-6xl uppercase tracking-[0.01em] text-[#1a1a2e]"
             style={{ fontFamily: "var(--app-font-serif)" }}
           >
-            Not sure which kit fits your business?
+            {t("kitAdvisor.heading")}
           </h2>
           <p className="mt-3 text-slate-600 max-w-2xl mx-auto">
-            Answer a few quick questions and let{" "}
-            <span className="text-[#018B8F] font-semibold">Kiolyn</span> recommend the right hardware
-            setup for you.
+            {t("kitAdvisor.subtitlePrefix")}{" "}
+            <span className="text-[#018B8F] font-semibold">Kiolyn</span>{" "}
+            {t("kitAdvisor.subtitleSuffix")}
           </p>
         </div>
 
@@ -320,10 +258,10 @@ export function KitAdvisor() {
                     className="text-[15px] font-bold text-[#1a1a2e]"
                     style={{ fontFamily: "'DM Sans', sans-serif" }}
                   >
-                    Kiolyn AI Advisor
+                    {t("kitAdvisor.chat.name")}
                   </div>
                   <p className="text-[12px] text-slate-500">
-                    I'll help you find the perfect POS hardware kit for your business.
+                    {t("kitAdvisor.chat.tagline")}
                   </p>
                 </div>
               </div>
@@ -331,7 +269,7 @@ export function KitAdvisor() {
                 onClick={handleReset}
                 className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-400 hover:text-[#018B8F] transition-colors shrink-0"
               >
-                <RotateCcw size={13} /> Reset
+                <RotateCcw size={13} /> {t("kitAdvisor.chat.reset")}
               </button>
             </div>
 
@@ -388,7 +326,8 @@ export function KitAdvisor() {
             <div className="pt-3 border-t border-slate-100">
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-[11px] font-semibold text-slate-400 whitespace-nowrap">
-                  Step {Math.min(step + 1, QUESTIONS.length)} of {QUESTIONS.length}
+                  {t("kitAdvisor.chat.stepLabel")} {Math.min(step + 1, questions.length)}{" "}
+                  {t("kitAdvisor.chat.stepOf")} {questions.length}
                 </span>
                 <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
                   <motion.div
@@ -398,14 +337,14 @@ export function KitAdvisor() {
                   />
                 </div>
               </div>
-              {!completed && currentQuestion && STARTERS[currentQuestion.id] && (
+              {!completed && currentQuestion && starters[currentQuestion.id]?.length > 0 && (
                 <div className="mb-3">
                   <div className="flex items-center gap-1.5 mb-2 text-[11px] font-semibold text-slate-400">
                     <Lightbulb size={12} className="text-[#018B8F]" />
-                    Not sure what to say? Try one of these
+                    {t("kitAdvisor.chat.starterHint")}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    {STARTERS[currentQuestion.id].map((s) => (
+                    {starters[currentQuestion.id].map((s) => (
                       <button
                         key={s}
                         type="button"
@@ -431,7 +370,7 @@ export function KitAdvisor() {
                   onChange={(e) => setInput(e.target.value)}
                   disabled={completed}
                   aria-label="Type your answer"
-                  placeholder={completed ? "All done — see your match!" : "Type your answer..."}
+                  placeholder={completed ? t("kitAdvisor.chat.inputPlaceholderDone") : t("kitAdvisor.chat.inputPlaceholder")}
                   className="flex-1 bg-transparent text-[13px] text-slate-700 placeholder:text-slate-400 outline-none disabled:cursor-not-allowed"
                 />
                 <button
@@ -454,7 +393,7 @@ export function KitAdvisor() {
               <span className="w-5 h-5 rounded-full bg-[#018B8F] text-white flex items-center justify-center">
                 <Check size={12} strokeWidth={3} />
               </span>
-              Recommended for you
+              {t("kitAdvisor.result.recommendedForYou")}
             </div>
 
             <div className="flex items-start justify-between gap-4 mt-3">
@@ -466,7 +405,7 @@ export function KitAdvisor() {
                   {recommended.name}
                 </h3>
                 <span className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full bg-[#018B8F] text-white text-[11px] font-bold tracking-wide">
-                  <Sparkles size={12} /> {completed ? "BEST MATCH" : "TOP PICK SO FAR"}
+                  <Sparkles size={12} /> {completed ? t("kitAdvisor.result.bestMatch") : t("kitAdvisor.result.topPick")}
                 </span>
               </div>
               <div className="hidden sm:flex items-center gap-1 shrink-0 pt-1">
@@ -488,7 +427,7 @@ export function KitAdvisor() {
             {/* Why this kit */}
             <div className="mt-5">
               <div className="text-[12px] font-bold text-[#018B8F] uppercase tracking-wide mb-2.5">
-                Why this kit?
+                {t("kitAdvisor.result.whyThisKit")}
               </div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2">
                 {recommended.why.map((w) => (
@@ -507,10 +446,10 @@ export function KitAdvisor() {
                   className="text-[13px] font-bold text-[#1a1a2e]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
-                  {customizing ? "Customize Your Hardware" : "Included Hardware"}
+                  {customizing ? t("kitAdvisor.result.customizeTitle") : t("kitAdvisor.result.includedTitle")}
                 </span>
                 <span className="text-[11px] font-semibold text-slate-400">
-                  {displayedItems.length} Items
+                  {displayedItems.length} {t("kitAdvisor.result.items")}
                 </span>
               </div>
 
@@ -539,7 +478,7 @@ export function KitAdvisor() {
                 </div>
               ) : (
                 <p className="text-[12.5px] text-slate-400 text-center py-6">
-                  No devices selected — add hardware from the list below.
+                  {t("kitAdvisor.result.emptyState")}
                 </p>
               )}
 
@@ -556,19 +495,19 @@ export function KitAdvisor() {
                     <div className="mt-4 pt-4 border-t border-slate-100">
                       <div className="flex items-center justify-between mb-3">
                         <div className="text-[11px] font-bold text-[#018B8F] uppercase tracking-wide">
-                          All Kiolyn Devices — tap to add or remove
+                          {t("kitAdvisor.result.allDevices")}
                         </div>
                         {customIds && (
                           <button
                             onClick={resetToRecommended}
                             className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-[#018B8F] transition-colors shrink-0"
                           >
-                            <RotateCcw size={12} /> Use recommended
+                            <RotateCcw size={12} /> {t("kitAdvisor.result.useRecommended")}
                           </button>
                         )}
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        {CATALOG.map((it) => {
+                        {catalog.map((it) => {
                           const selected = displayedIds.includes(it.id);
                           return (
                             <button
@@ -613,7 +552,7 @@ export function KitAdvisor() {
                 href="#contact"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#018B8F] text-white text-sm font-bold hover:bg-[#017074] transition-colors"
               >
-                Request This Setup <ArrowRight size={15} />
+                {t("kitAdvisor.result.requestSetup")} <ArrowRight size={15} />
               </a>
               <button
                 onClick={toggleCustomize}
@@ -625,11 +564,11 @@ export function KitAdvisor() {
               >
                 {customizing ? (
                   <>
-                    <Check size={15} /> Done
+                    <Check size={15} /> {t("kitAdvisor.result.done")}
                   </>
                 ) : (
                   <>
-                    <Settings2 size={15} /> Customize
+                    <Settings2 size={15} /> {t("kitAdvisor.result.customize")}
                   </>
                 )}
               </button>
@@ -640,7 +579,7 @@ export function KitAdvisor() {
               {/* Powered by */}
               <div className="flex justify-end">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#018B8F]">
-                  <Sparkles size={12} /> Powered by Kiolyn AI
+                  <Sparkles size={12} /> {t("kitAdvisor.building.poweredBy")}
                 </span>
               </div>
 
@@ -672,10 +611,10 @@ export function KitAdvisor() {
                 className="mt-1 text-center text-2xl md:text-[28px] font-extrabold text-[#1a1a2e]"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                Building your <span className="text-[#018B8F]">perfect setup…</span>
+                {t("kitAdvisor.building.titlePrefix")}<span className="text-[#018B8F]">{t("kitAdvisor.building.titleHighlight")}</span>
               </h3>
               <p className="mt-2 text-center text-[13px] text-slate-600 leading-relaxed max-w-md mx-auto">
-                Answer a few quick questions and our AI will recommend the best hardware kit tailored for your business.
+                {t("kitAdvisor.building.subtitle")}
               </p>
 
               {/* Step checklist */}
@@ -709,15 +648,15 @@ export function KitAdvisor() {
                       <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold">
                         {done ? (
                           <span className="inline-flex items-center gap-1 text-[#018B8F]">
-                            <Check size={13} strokeWidth={3} /> Done
+                            <Check size={13} strokeWidth={3} /> {t("kitAdvisor.building.stepDone")}
                           </span>
                         ) : active ? (
                           <span className="inline-flex items-center gap-1 text-[#018B8F]">
-                            <Loader2 size={13} className="animate-spin" /> In progress
+                            <Loader2 size={13} className="animate-spin" /> {t("kitAdvisor.building.stepInProgress")}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-slate-400">
-                            Pending <Loader2 size={12} className="opacity-50" />
+                            {t("kitAdvisor.building.stepPending")} <Loader2 size={12} className="opacity-50" />
                           </span>
                         )}
                       </span>
@@ -730,7 +669,7 @@ export function KitAdvisor() {
               <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#018B8F]/[0.06] px-4 py-3 text-[12.5px] text-slate-600">
                 <Lightbulb size={15} className="text-[#018B8F] mt-0.5 shrink-0" />
                 <span>
-                  <span className="font-semibold">Tip:</span> The more details you provide, the more accurate our recommendation.
+                  <span className="font-semibold">{t("kitAdvisor.building.tipLabel")}</span> {t("kitAdvisor.building.tip")}
                 </span>
               </div>
             </div>
