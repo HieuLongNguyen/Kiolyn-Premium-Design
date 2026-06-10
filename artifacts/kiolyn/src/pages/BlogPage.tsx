@@ -228,7 +228,7 @@ export default function BlogPage() {
               </span>
               <h1
                 className="mt-5 text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.05] font-extrabold text-[#1a1a2e]"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
+                style={{ fontFamily: "var(--app-font-display)" }}
               >
                 {t("blog.hero.titlePrefix")}
                 <span className="text-[#018B8F]">
@@ -671,7 +671,7 @@ function ArticleModal({
               <div className="article-modal-content max-w-[1100px] mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-14">
                 <h2
                   className="text-3xl md:text-5xl lg:text-[48px] leading-[1.08] font-extrabold text-[#1a1a2e]"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  style={{ fontFamily: "var(--app-font-display)" }}
                 >
                   {article.title}
                 </h2>

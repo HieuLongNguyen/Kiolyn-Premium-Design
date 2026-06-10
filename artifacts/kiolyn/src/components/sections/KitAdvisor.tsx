@@ -256,7 +256,7 @@ export function KitAdvisor() {
                 <div>
                   <div
                     className="text-[15px] font-bold text-[#1a1a2e]"
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                    style={{ fontFamily: "var(--app-font-display)" }}
                   >
                     {t("kitAdvisor.chat.name")}
                   </div>
@@ -400,7 +400,7 @@ export function KitAdvisor() {
               <div>
                 <h3
                   className="text-2xl md:text-[28px] font-extrabold text-[#1a1a2e]"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  style={{ fontFamily: "var(--app-font-display)" }}
                 >
                   {recommended.name}
                 </h3>
@@ -444,7 +444,7 @@ export function KitAdvisor() {
               <div className="flex items-center justify-between mb-3">
                 <span
                   className="text-[13px] font-bold text-[#1a1a2e]"
-                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  style={{ fontFamily: "var(--app-font-display)" }}
                 >
                   {customizing ? t("kitAdvisor.result.customizeTitle") : t("kitAdvisor.result.includedTitle")}
                 </span>
@@ -609,7 +609,7 @@ export function KitAdvisor() {
               {/* Heading */}
               <h3
                 className="mt-1 text-center text-2xl md:text-[28px] font-extrabold text-[#1a1a2e]"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
+                style={{ fontFamily: "var(--app-font-display)" }}
               >
                 {t("kitAdvisor.building.titlePrefix")}<span className="text-[#018B8F]">{t("kitAdvisor.building.titleHighlight")}</span>
               </h3>

@@ -290,7 +290,7 @@ export default function HardwarePage() {
                       <div className="min-w-0">
                         <div
                           className="text-[15px] font-bold text-[#1a1a2e]"
-                          style={{ fontFamily: "'DM Sans', sans-serif" }}
+                          style={{ fontFamily: "var(--app-font-display)" }}
                         >
                           {t(`hardware.categories.${cat.key}.title`)}
                         </div>
@@ -397,7 +397,7 @@ function ProductCard({
             )}
             <div
               className="text-[20px] font-bold text-[#1a1a2e]"
-              style={{ fontFamily: "'DM Sans', sans-serif" }}
+              style={{ fontFamily: "var(--app-font-display)" }}
             >
               {product.name}
             </div>
@@ -442,7 +442,7 @@ function ProductCard({
       )}
       <div
         className="text-center text-[15px] font-bold text-[#1a1a2e]"
-        style={{ fontFamily: "'DM Sans', sans-serif" }}
+        style={{ fontFamily: "var(--app-font-display)" }}
       >
         {product.name}
       </div>
