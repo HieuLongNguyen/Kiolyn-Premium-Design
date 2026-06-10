@@ -1,0 +1,162 @@
+The article modal is working correctly, but it still feels too small on desktop and there is too much empty blurred space on both sides.
+
+Please update the article reader modal with the following changes:
+
+--------------------------------------------------
+1. MAKE THE ARTICLE MODAL MUCH WIDER
+--------------------------------------------------
+
+Current width is approximately 60–70% of viewport.
+
+Increase modal size so it occupies about 85–90% of the screen width on desktop.
+
+Target:
+
+.article-modal {
+  width: min(1600px, 88vw);
+  max-width: 1600px;
+  max-height: 90vh;
+}
+
+The modal should visually extend almost to the two red guide lines shown in the design reference.
+
+Goal:
+- Less empty blurred background
+- More reading space
+- Premium editorial experience
+- Similar to Medium, Notion, Linear documentation readers
+
+--------------------------------------------------
+2. INCREASE IMAGE WIDTH
+--------------------------------------------------
+
+Hero image at top should scale with the modal.
+
+Current image feels too narrow.
+
+Update:
+
+.article-modal-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+Desktop:
+height: 420–500px
+
+Tablet:
+height: 320px
+
+Mobile:
+height: 240px
+
+--------------------------------------------------
+3. WIDEN ARTICLE CONTENT AREA
+--------------------------------------------------
+
+Current content column is too constrained.
+
+Use:
+
+.article-modal-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 64px 64px;
+}
+
+Increase text line length slightly for easier reading.
+
+--------------------------------------------------
+4. HIDE FLOATING CALL BUTTON WHILE READING
+--------------------------------------------------
+
+When article modal is open:
+
+Hide:
+- Floating Call Now button
+- Floating Phone button
+- Floating Contact button
+- Any sticky contact widget
+
+Example:
+
+body.modal-open .floating-call-button,
+body.modal-open .phone-widget,
+body.modal-open .contact-fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+The reader should focus entirely on the article.
+
+--------------------------------------------------
+5. PREVENT VISUAL DISTRACTIONS
+--------------------------------------------------
+
+When modal is open:
+
+Hide:
+- Floating chat button
+- Floating phone button
+- Sticky CTA widgets
+- Any animated floating elements
+
+Keep only:
+- Article content
+- Close button
+
+--------------------------------------------------
+6. IMPROVE READING EXPERIENCE
+--------------------------------------------------
+
+Increase article typography:
+
+Article title:
+font-size: 48px
+font-weight: 800
+
+Lead paragraph:
+font-size: 22px
+line-height: 1.8
+
+Body paragraphs:
+font-size: 18px
+line-height: 1.9
+
+Section headings:
+font-size: 30px
+font-weight: 700
+
+--------------------------------------------------
+7. MODAL SHOULD FEEL LIKE A REAL ARTICLE PAGE
+--------------------------------------------------
+
+Desired effect:
+
+Instead of a small popup,
+the article should feel like a dedicated reading surface floating above the website.
+
+Think:
+- Medium article reader
+- Notion published page
+- Stripe documentation
+- Linear changelog article
+
+Large.
+Comfortable.
+Editorial.
+Minimal distractions.
+
+--------------------------------------------------
+8. MOBILE
+--------------------------------------------------
+
+Mobile should remain nearly full width:
+
+width: calc(100vw - 20px);
+
+Hide floating phone button completely while reading on mobile as well.
+
+Keep close button fixed in top-right corner.

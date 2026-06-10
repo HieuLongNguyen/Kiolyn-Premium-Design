@@ -8,7 +8,7 @@ export function FloatingPhone() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed right-5 bottom-5 md:right-7 md:bottom-7 z-[100] flex flex-col items-end gap-3">
+    <div className="floating-phone fixed right-5 bottom-5 md:right-7 md:bottom-7 z-[100] flex flex-col items-end gap-3">
       {open && (
         <div
           role="dialog"

@@ -640,9 +640,11 @@ function ArticleModal({
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      document.body.classList.remove("modal-open");
       trigger?.focus?.();
     };
   }, [article, onClose]);
@@ -658,7 +660,7 @@ function ArticleModal({
     <AnimatePresence>
       {article && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+          className="fixed inset-0 z-[110] flex items-center justify-center p-2.5 md:p-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -680,7 +682,7 @@ function ArticleModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-[760px] max-h-[86vh] bg-white rounded-3xl shadow-[0_40px_120px_-30px_rgba(15,23,42,0.6)] overflow-hidden flex flex-col"
+            className="article-modal relative w-[calc(100vw-20px)] md:w-[88vw] max-w-[1600px] max-h-[90vh] bg-white rounded-2xl md:rounded-3xl shadow-[0_40px_120px_-30px_rgba(15,23,42,0.6)] overflow-hidden flex flex-col"
           >
             {/* Close */}
             <button
@@ -696,31 +698,31 @@ function ArticleModal({
             {/* Scrollable content */}
             <div className="overflow-y-auto">
               {/* Cover */}
-              <div className="relative h-56 md:h-64 overflow-hidden">
+              <div className="relative h-[240px] md:h-[320px] lg:h-[460px] overflow-hidden">
                 <img
                   src={article.image}
                   alt={article.title}
-                  className="w-full h-full object-cover"
+                  className="article-modal-image w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
                 <span
-                  className={`absolute top-4 left-5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide text-white ${article.topicColor}`}
+                  className={`absolute top-5 left-6 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide text-white ${article.topicColor}`}
                 >
                   {article.topicLabel}
                 </span>
               </div>
 
               {/* Body */}
-              <div className="px-6 md:px-10 py-7 md:py-9">
+              <div className="article-modal-content max-w-[1100px] mx-auto px-6 md:px-12 lg:px-16 py-10 md:py-14">
                 <h2
-                  className="text-2xl md:text-[2rem] leading-[1.12] font-extrabold text-[#1a1a2e]"
+                  className="text-3xl md:text-5xl lg:text-[48px] leading-[1.08] font-extrabold text-[#1a1a2e]"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   {article.title}
                 </h2>
 
                 {/* Meta */}
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-slate-500 pb-6 border-b border-slate-100">
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-slate-500 pb-7 border-b border-slate-100">
                   <span className="inline-flex items-center gap-2">
                     <span className="w-7 h-7 rounded-full bg-[#018B8F]/10 flex items-center justify-center text-[11px] font-bold text-[#018B8F]">
                       K
@@ -738,11 +740,11 @@ function ArticleModal({
                 </div>
 
                 {/* Lead */}
-                <p className="mt-6 text-[16px] leading-relaxed text-slate-700 font-medium">
+                <p className="mt-8 text-[20px] md:text-[22px] leading-[1.8] text-slate-700 font-medium">
                   {article.excerpt}
                 </p>
 
-                <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
+                <p className="mt-6 text-[17px] md:text-[18px] leading-[1.9] text-slate-600">
                   For growing businesses, the point of sale is more than a
                   checkout — it's the operational core that ties together
                   payments, inventory, staff, and customer relationships. When
@@ -750,30 +752,30 @@ function ArticleModal({
                   spend less time firefighting and more time growing.
                 </p>
 
-                <h3 className="mt-8 text-lg font-bold text-[#1a1a2e]">
+                <h3 className="mt-12 text-2xl md:text-[30px] font-bold text-[#1a1a2e]">
                   What this means for your business
                 </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+                <p className="mt-4 text-[17px] md:text-[18px] leading-[1.9] text-slate-600">
                   Modern teams expect tools that are fast, reliable, and
                   intuitive. Kiolyn is built around that expectation, so your
                   staff can focus on customers instead of fighting the system.
                 </p>
 
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-7 space-y-4">
                   {keyPoints.map((point) => (
                     <li key={point} className="flex items-start gap-3">
                       <CheckCircle2
-                        size={18}
-                        className="text-[#018B8F] mt-0.5 shrink-0"
+                        size={22}
+                        className="text-[#018B8F] mt-1 shrink-0"
                       />
-                      <span className="text-[14.5px] leading-relaxed text-slate-700">
+                      <span className="text-[17px] md:text-[18px] leading-[1.8] text-slate-700">
                         {point}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="mt-7 text-[15px] leading-relaxed text-slate-600">
+                <p className="mt-9 text-[17px] md:text-[18px] leading-[1.9] text-slate-600">
                   The businesses that win aren't always the biggest — they're
                   the ones that run the smartest. With the right foundation in
                   place, you can scale confidently, keep margins healthy, and
