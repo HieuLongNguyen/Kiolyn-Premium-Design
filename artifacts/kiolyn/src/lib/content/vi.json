@@ -78,7 +78,18 @@
         }
       ],
       "pos": [
-        { "id": "pos-terminal", "features": [] }
+        {
+          "id": "pos-terminal",
+          "subtitle": "Máy POS màn hình cảm ứng",
+          "features": [
+            "Tương thích Windows 11",
+            "Có sẵn model màn hình cảm ứng 15.6\" và 17\"",
+            "Hiệu năng SSD nhanh",
+            "Bộ nhớ 16GB cho vận hành mượt mà",
+            "Sẵn sàng cho bán lẻ & nhà hàng",
+            "Hỗ trợ nhiều màn hình"
+          ]
+        }
       ],
       "printers": [
         { "id": "prp-300l", "features": ["80mm", "300mm/s", "Tự động cắt giấy", "Tương thích ESC/POS"] },

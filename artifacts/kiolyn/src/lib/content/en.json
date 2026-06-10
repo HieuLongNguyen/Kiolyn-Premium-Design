@@ -78,7 +78,18 @@
         }
       ],
       "pos": [
-        { "id": "pos-terminal", "features": [] }
+        {
+          "id": "pos-terminal",
+          "subtitle": "Touchscreen POS Terminal",
+          "features": [
+            "Windows 11 Compatible",
+            "Available in 15.6\" and 17\" Touchscreen Models",
+            "Fast SSD Performance",
+            "16GB Memory for Smooth Operations",
+            "Retail & Hospitality Ready",
+            "Multi-Screen Support Available"
+          ]
+        }
       ],
       "printers": [
         { "id": "prp-300l", "features": ["80mm", "300mm/s", "Auto Cutter", "ESC/POS Compatible"] },

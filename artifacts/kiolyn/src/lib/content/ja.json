@@ -78,7 +78,18 @@
         }
       ],
       "pos": [
-        { "id": "pos-terminal", "features": [] }
+        {
+          "id": "pos-terminal",
+          "subtitle": "タッチスクリーン POS 端末",
+          "features": [
+            "Windows 11 対応",
+            "15.6\" と 17\" のタッチスクリーンモデルをご用意",
+            "高速 SSD パフォーマンス",
+            "スムーズな操作のための 16GB メモリ",
+            "小売・飲食店に対応",
+            "マルチスクリーン対応"
+          ]
+        }
       ],
       "printers": [
         { "id": "prp-300l", "features": ["80mm", "300mm/s", "オートカッター", "ESC/POS対応"] },

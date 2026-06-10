@@ -78,7 +78,18 @@
         }
       ],
       "pos": [
-        { "id": "pos-terminal", "features": [] }
+        {
+          "id": "pos-terminal",
+          "subtitle": "触摸屏 POS 终端",
+          "features": [
+            "兼容 Windows 11",
+            "提供 15.6\" 和 17\" 触摸屏机型",
+            "快速 SSD 性能",
+            "16GB 内存，运行流畅",
+            "适用于零售与餐饮",
+            "支持多屏显示"
+          ]
+        }
       ],
       "printers": [
         { "id": "prp-300l", "features": ["80mm", "300mm/s", "自动切纸", "兼容 ESC/POS"] },

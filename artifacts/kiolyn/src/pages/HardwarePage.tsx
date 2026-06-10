@@ -173,7 +173,7 @@ export default function HardwarePage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.05 }}
-                className="text-5xl md:text-6xl lg:text-[4.4rem] leading-[0.95] uppercase tracking-[0.01em] text-[#1a1a2e]"
+                className="app-hero-heading text-5xl md:text-6xl lg:text-[4.4rem] leading-[0.95] uppercase tracking-[0.01em] text-[#1a1a2e]"
                 style={{ fontFamily: "var(--app-font-serif)" }}
               >
                 {t("hardware.hero.titleLine1")}
@@ -359,19 +359,49 @@ function ProductCard({
   if (product.gallery && product.gallery.length > 0) {
     return (
       <div className="col-span-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 md:p-7">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-7">
-          {product.gallery.map((src, i) => (
-            <div
-              key={i}
-              className="flex items-center justify-center bg-white rounded-xl p-4 min-h-[260px]"
-            >
-              <img
-                src={src}
-                alt={`${product.name} view ${i + 1}`}
-                className="max-w-full max-h-[320px] object-contain"
-              />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8 items-center">
+          {/* Images */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-7">
+            {product.gallery.map((src, i) => (
+              <div
+                key={i}
+                className="flex items-center justify-center bg-white rounded-xl p-4 min-h-[260px]"
+              >
+                <img
+                  src={src}
+                  alt={`${product.name} view ${i + 1}`}
+                  className="max-w-full max-h-[320px] object-contain"
+                />
+              </div>
+            ))}
+          </div>
+          {/* Info */}
+          {product.features.length > 0 && (
+            <div>
+              {product.badge && (
+                <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2">
+                  {product.badge}
+                </span>
+              )}
+              <div
+                className="text-[22px] font-bold text-[#1a1a2e]"
+                style={{ fontFamily: "var(--app-font-display)" }}
+              >
+                {product.name}
+              </div>
+              {product.subtitle && (
+                <p className="text-[13px] text-slate-500 mt-1">{product.subtitle}</p>
+              )}
+              <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5">
+                {product.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-[13.5px] text-slate-700 leading-snug">
+                    <Check size={15} className={`${checkColor} mt-0.5 shrink-0`} strokeWidth={2.6} />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
+          )}
         </div>
       </div>
     );

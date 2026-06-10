@@ -1,0 +1,101 @@
+The Vietnamese hero heading is now bold enough, but the typography spacing needs improvement.
+
+Current issues:
+- Letters feel cramped together.
+- Vietnamese diacritics almost touch adjacent letters.
+- The first and second lines are too close together.
+- The heading feels visually compressed.
+
+Please adjust the hero heading typography:
+
+--------------------------------------------------
+LETTER SPACING
+--------------------------------------------------
+
+Current tracking is too tight.
+
+Use:
+
+letter-spacing: 0.01em;
+
+or
+
+letter-spacing: 0.5px;
+
+Do NOT use negative letter spacing for Vietnamese.
+
+--------------------------------------------------
+LINE HEIGHT
+--------------------------------------------------
+
+Increase spacing between lines.
+
+Current line-height is too small.
+
+Use:
+
+line-height: 1.05;
+
+If still crowded:
+
+line-height: 1.1;
+
+Goal:
+The first line and second line should feel clearly separated.
+
+--------------------------------------------------
+MAX WIDTH
+--------------------------------------------------
+
+Allow the heading to breathe.
+
+max-width: 700px;
+
+--------------------------------------------------
+WORD SPACING
+--------------------------------------------------
+
+Increase slightly:
+
+word-spacing: 0.05em;
+
+--------------------------------------------------
+VIETNAMESE HEADING STYLE
+--------------------------------------------------
+
+Desired appearance:
+
+PHẦN CỨNG MẠNH MẼ.
+TRẢI NGHIỆM LIỀN MẠCH.
+
+The two lines should feel strong and premium,
+but never overlap or visually collide.
+
+--------------------------------------------------
+RESPONSIVE
+--------------------------------------------------
+
+Desktop:
+font-size: 84px
+line-height: 1.05
+
+Tablet:
+font-size: 64px
+line-height: 1.08
+
+Mobile:
+font-size: 44px
+line-height: 1.1
+
+--------------------------------------------------
+IMPORTANT
+--------------------------------------------------
+
+Prioritize readability of Vietnamese accents.
+
+If Anton continues to look cramped,
+switch the Vietnamese heading font to:
+
+"Archivo Black"
+
+which has better spacing while maintaining a bold premium appearance.
