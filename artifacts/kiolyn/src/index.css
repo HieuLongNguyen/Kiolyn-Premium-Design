@@ -18,25 +18,26 @@ html[lang="vi"] [style*="--app-font-display"] {
   text-transform: none !important;
 }
 
-/* Vietnamese hero heading: larger, airier, accent-safe */
+/* Vietnamese hero heading: sized to keep the two phrases on 2 lines.
+   Stacked full-width below lg → larger; 2-column desktop (lg+) → smaller to fit the half-width column. */
 html[lang="vi"] .app-hero-heading {
-  font-size: clamp(56px, 5.2vw, 86px) !important;
-  line-height: 1.12 !important;
+  font-size: clamp(26px, 7vw, 40px) !important;
+  line-height: 1.16 !important;
   letter-spacing: -0.02em !important;
-  word-spacing: 0.04em;
+  word-spacing: 0.03em;
   text-transform: none !important;
-  max-width: 780px;
+  max-width: 600px;
 }
-@media (max-width: 1024px) {
+@media (min-width: 640px) {
   html[lang="vi"] .app-hero-heading {
-    font-size: clamp(44px, 7vw, 64px) !important;
+    font-size: clamp(38px, 5.4vw, 54px) !important;
     line-height: 1.14 !important;
   }
 }
-@media (max-width: 768px) {
+@media (min-width: 1024px) {
   html[lang="vi"] .app-hero-heading {
-    font-size: 38px !important;
-    line-height: 1.18 !important;
+    font-size: clamp(30px, 2.7vw, 46px) !important;
+    line-height: 1.16 !important;
   }
 }
 
