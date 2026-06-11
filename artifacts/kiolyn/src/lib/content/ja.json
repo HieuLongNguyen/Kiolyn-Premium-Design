@@ -461,9 +461,13 @@
       ]
     },
     "catalog": {
-      "pos-terminal": {
+      "pos-terminal-156": {
         "label": "POSターミナル",
         "sub": "15.6インチタッチスクリーン"
+      },
+      "pos-terminal-17": {
+        "label": "POSターミナル",
+        "sub": "17インチタッチスクリーン"
       },
       "pax-a920": {
         "label": "PAX A920",

@@ -461,9 +461,13 @@
       ]
     },
     "catalog": {
-      "pos-terminal": {
+      "pos-terminal-156": {
         "label": "Máy POS",
         "sub": "Màn hình cảm ứng 15.6\""
+      },
+      "pos-terminal-17": {
+        "label": "Máy POS",
+        "sub": "Màn hình cảm ứng 17\""
       },
       "pax-a920": {
         "label": "PAX A920",

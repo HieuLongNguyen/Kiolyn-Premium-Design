@@ -16,7 +16,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 import hardwareHeroImg from "@assets/hardware_hero_nobg.png";
-import posTerminalImg from "@assets/hw_pos_terminal_nb.png";
+import posTysoFrontImg from "@assets/pos_tyso_front_nb.png";
 import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
 import kitBuzzerImg from "@assets/kit_buzzer_nb.png";
 import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
@@ -35,7 +35,8 @@ import { useI18n } from "@/lib/i18n";
 type Item = { id: string; img: string; label: string; sub: string };
 
 const CATALOG_ITEMS: { id: string; img: string }[] = [
-  { id: "pos-terminal", img: posTerminalImg },
+  { id: "pos-terminal-156", img: posTysoFrontImg },
+  { id: "pos-terminal-17", img: posTysoFrontImg },
   { id: "pax-a920", img: paxA920Img },
   { id: "pax-m11", img: paxM11Img },
   { id: "pax-e600", img: paxE600Img },
@@ -63,12 +64,12 @@ type KitInfo = {
 const KIT_CONFIG: Record<KitId, { id: KitId; items: string[] }> = {
   standard: {
     id: "standard",
-    items: ["pos-terminal", "printer-prp300l", "buzzer", "paper-roll"],
+    items: ["pos-terminal-156", "printer-prp300l", "buzzer", "paper-roll"],
   },
   advanced: {
     id: "advanced",
     items: [
-      "pos-terminal",
+      "pos-terminal-17",
       "printer-star-sp700",
       "cash-drawer",
       "barcode-scanner",

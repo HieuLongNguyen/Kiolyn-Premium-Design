@@ -461,9 +461,13 @@
       ]
     },
     "catalog": {
-      "pos-terminal": {
+      "pos-terminal-156": {
         "label": "POS 终端",
         "sub": "15.6\" 触摸屏"
+      },
+      "pos-terminal-17": {
+        "label": "POS 终端",
+        "sub": "17\" 触摸屏"
       },
       "pax-a920": {
         "label": "PAX A920",

@@ -461,9 +461,13 @@
       ]
     },
     "catalog": {
-      "pos-terminal": {
+      "pos-terminal-156": {
         "label": "POS Terminal",
         "sub": "หน้าจอสัมผัส 15.6\""
+      },
+      "pos-terminal-17": {
+        "label": "POS Terminal",
+        "sub": "หน้าจอสัมผัส 17\""
       },
       "pax-a920": {
         "label": "PAX A920",
