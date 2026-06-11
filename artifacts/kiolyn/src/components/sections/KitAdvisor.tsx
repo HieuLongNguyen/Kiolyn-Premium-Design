@@ -225,7 +225,7 @@ export function KitAdvisor() {
   const currentQuestion = completed ? null : questions[step];
 
   return (
-    <section className="py-20 md:py-28 bg-gradient-to-b from-white to-[#f7fbfb]">
+    <section className="pt-10 md:pt-14 pb-20 md:pb-28 bg-gradient-to-b from-white to-[#f7fbfb]">
       <div className="container mx-auto px-6 md:px-12 max-w-[1480px]">
         {/* Heading */}
         <div className="text-center mb-10 md:mb-14">
