@@ -23,7 +23,11 @@
       "payment": {
         "title": "Thiết bị thanh toán",
         "desc": "Chấp nhận thanh toán mọi lúc, mọi nơi.",
-        "features": ["POS Android", "Chạm / Chip / Quẹt", "Di động & Đáng tin cậy"]
+        "features": [
+          "POS Android",
+          "Chạm / Chip / Quẹt",
+          "Di động & Đáng tin cậy"
+        ]
       },
       "pos": {
         "title": "Máy POS",
@@ -56,7 +60,10 @@
       "scanners": {
         "title": "Máy quét mã vạch",
         "desc": "Quét chính xác để thanh toán và kiểm kho nhanh hơn.",
-        "features": ["Quét 1D / 2D", "Kết nối USB / Có dây"]
+        "features": [
+          "Quét 1D / 2D",
+          "Kết nối USB / Có dây"
+        ]
       }
     },
     "products": {
@@ -64,17 +71,32 @@
         {
           "id": "pax-a920",
           "badge": "Phổ biến",
-          "features": ["POS Android", "Màn hình cảm ứng 5.5\"", "4G / Wi-Fi / Bluetooth", "Thanh toán không tiếp xúc"]
+          "features": [
+            "POS Android",
+            "Màn hình cảm ứng 5.5\"",
+            "4G / Wi-Fi / Bluetooth",
+            "Thanh toán không tiếp xúc"
+          ]
         },
         {
           "id": "pax-m11",
           "badge": "Sắp ra mắt",
-          "features": ["Hệ điều hành Android", "Màn hình cảm ứng lớn", "4G / Wi-Fi / BT", "Máy in tích hợp"]
+          "features": [
+            "Hệ điều hành Android",
+            "Màn hình cảm ứng lớn",
+            "4G / Wi-Fi / BT",
+            "Máy in tích hợp"
+          ]
         },
         {
           "id": "pax-e600",
           "badge": "Đặt hàng di động",
-          "features": ["Ứng dụng Android", "QR / Chạm / Thẻ", "Màn hình hướng về khách hàng", "Nhẹ"]
+          "features": [
+            "Ứng dụng Android",
+            "QR / Chạm / Thẻ",
+            "Màn hình hướng về khách hàng",
+            "Nhẹ"
+          ]
         }
       ],
       "pos": [
@@ -92,21 +114,72 @@
             "Sẵn sàng đa màn hình"
           ],
           "specs": [
-            { "label": "Tùy chọn màn hình", "value": "15.6\" / 17\"" },
-            { "label": "Hệ điều hành", "value": "Tương thích Windows 11" },
-            { "label": "Bộ nhớ", "value": "16GB RAM" },
-            { "label": "Lưu trữ", "value": "SSD nhanh" },
-            { "label": "Lĩnh vực sử dụng", "value": "Bán lẻ & Nhà hàng" },
-            { "label": "Hỗ trợ màn hình", "value": "Màn hình hướng khách hàng" },
-            { "label": "Cấu hình", "value": "Sẵn sàng đa màn hình" }
+            {
+              "label": "Tùy chọn màn hình",
+              "value": "15.6\" / 17\""
+            },
+            {
+              "label": "Hệ điều hành",
+              "value": "Tương thích Windows 11"
+            },
+            {
+              "label": "Bộ nhớ",
+              "value": "16GB RAM"
+            },
+            {
+              "label": "Lưu trữ",
+              "value": "SSD nhanh"
+            },
+            {
+              "label": "Lĩnh vực sử dụng",
+              "value": "Bán lẻ & Nhà hàng"
+            },
+            {
+              "label": "Hỗ trợ màn hình",
+              "value": "Màn hình hướng khách hàng"
+            },
+            {
+              "label": "Cấu hình",
+              "value": "Sẵn sàng đa màn hình"
+            }
           ]
         }
       ],
       "printers": [
-        { "id": "prp-300l", "features": ["80mm", "300mm/s", "Tự động cắt giấy", "Tương thích ESC/POS"] },
-        { "id": "prp-500", "features": ["80mm", "250mm/s", "Tự động cắt giấy", "Tương thích ESC/POS"] },
-        { "id": "star-sp700", "features": ["8.9 dòng/giây", "Sẵn sàng cho bếp & quầy bar", "USB, Ethernet, Bluetooth"] },
-        { "id": "epson-tmu220", "features": ["Hỗ trợ hóa đơn nhiều liên", "In bếp đáng tin cậy", "Tương thích ESC/POS"] }
+        {
+          "id": "prp-300l",
+          "features": [
+            "80mm",
+            "300mm/s",
+            "Tự động cắt giấy",
+            "Tương thích ESC/POS"
+          ]
+        },
+        {
+          "id": "prp-500",
+          "features": [
+            "80mm",
+            "250mm/s",
+            "Tự động cắt giấy",
+            "Tương thích ESC/POS"
+          ]
+        },
+        {
+          "id": "star-sp700",
+          "features": [
+            "8.9 dòng/giây",
+            "Sẵn sàng cho bếp & quầy bar",
+            "USB, Ethernet, Bluetooth"
+          ]
+        },
+        {
+          "id": "epson-tmu220",
+          "features": [
+            "Hỗ trợ hóa đơn nhiều liên",
+            "In bếp đáng tin cậy",
+            "Tương thích ESC/POS"
+          ]
+        }
       ],
       "drawers": [
         {
@@ -122,23 +195,66 @@
             "Thân thép, Khay ABS"
           ],
           "specs": [
-            { "label": "Kiểu mở", "value": "Mở trượt" },
-            { "label": "Ngăn tiền giấy / tiền xu", "value": "4 hoặc 5 tiền giấy, 8 tiền xu" },
-            { "label": "Khe đựng giấy tờ", "value": "1" },
-            { "label": "Khóa", "value": "Mở điện tử, Khóa / Mở khóa thủ công" },
-            { "label": "Khóa chìa", "value": "Mở / Khóa" },
-            { "label": "Phát hiện trạng thái", "value": "Có" },
-            { "label": "Giao tiếp", "value": "RJ-12" },
-            { "label": "Giao tiếp tùy chọn", "value": "RS-232 DB9 / USB Type-A qua bộ chuyển đổi" },
-            { "label": "Chất liệu", "value": "Thân: Thép, Khay: ABS" },
-            { "label": "Trọng lượng tịnh", "value": "8.3 kg" },
-            { "label": "Trọng lượng tổng", "value": "7.2 kg" },
-            { "label": "Kích thước (R x S x C)", "value": "410 x 420 x 100 mm" }
+            {
+              "label": "Kiểu mở",
+              "value": "Mở trượt"
+            },
+            {
+              "label": "Ngăn tiền giấy / tiền xu",
+              "value": "4 hoặc 5 tiền giấy, 8 tiền xu"
+            },
+            {
+              "label": "Khe đựng giấy tờ",
+              "value": "1"
+            },
+            {
+              "label": "Khóa",
+              "value": "Mở điện tử, Khóa / Mở khóa thủ công"
+            },
+            {
+              "label": "Khóa chìa",
+              "value": "Mở / Khóa"
+            },
+            {
+              "label": "Phát hiện trạng thái",
+              "value": "Có"
+            },
+            {
+              "label": "Giao tiếp",
+              "value": "RJ-12"
+            },
+            {
+              "label": "Giao tiếp tùy chọn",
+              "value": "RS-232 DB9 / USB Type-A qua bộ chuyển đổi"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Thân: Thép, Khay: ABS"
+            },
+            {
+              "label": "Trọng lượng tịnh",
+              "value": "8.3 kg"
+            },
+            {
+              "label": "Trọng lượng tổng",
+              "value": "7.2 kg"
+            },
+            {
+              "label": "Kích thước (R x S x C)",
+              "value": "410 x 420 x 100 mm"
+            }
           ]
         }
       ],
       "scanners": [
-        { "id": "barcode-scanner", "features": ["Hỗ trợ 1D / 2D", "Kèm chân đế", "Tự động kích hoạt"] }
+        {
+          "id": "barcode-scanner",
+          "features": [
+            "Hỗ trợ 1D / 2D",
+            "Kèm chân đế",
+            "Tự động kích hoạt"
+          ]
+        }
       ]
     },
     "productNames": {
@@ -173,43 +289,109 @@
     "questions": {
       "type": {
         "prompt": "Xin chào! Hãy cùng tìm bộ phần cứng POS hoàn hảo cho doanh nghiệp của bạn. Để bắt đầu, bạn đang kinh doanh loại hình nào?",
-        "options": ["Cửa hàng bán lẻ", "Nhà hàng / Quán cà phê", "Dịch vụ", "Khác"],
-        "starters": ["Tôi điều hành một cửa hàng bán lẻ", "Tôi sở hữu một nhà hàng / quán cà phê", "Tôi cung cấp dịch vụ"]
+        "options": [
+          "Cửa hàng bán lẻ",
+          "Nhà hàng / Quán cà phê",
+          "Dịch vụ",
+          "Khác"
+        ],
+        "starters": [
+          "Tôi điều hành một cửa hàng bán lẻ",
+          "Tôi sở hữu một nhà hàng / quán cà phê",
+          "Tôi cung cấp dịch vụ"
+        ]
       },
       "stations": {
         "prompt": "Tuyệt! Bạn cần bao nhiêu điểm thanh toán?",
-        "options": ["1", "2", "3 – 5", "6+"],
-        "starters": ["Tôi chỉ cần 1 điểm", "Khoảng 3 – 5 điểm", "6+ điểm"]
+        "options": [
+          "1",
+          "2",
+          "3 – 5",
+          "6+"
+        ],
+        "starters": [
+          "Tôi chỉ cần 1 điểm",
+          "Khoảng 3 – 5 điểm",
+          "6+ điểm"
+        ]
       },
       "volume": {
         "prompt": "Bạn xử lý khoảng bao nhiêu giao dịch mỗi ngày?",
-        "options": ["Dưới 50", "50 – 200", "200 – 500", "500+"],
-        "starters": ["Dưới 50 mỗi ngày", "Khoảng 50 – 200 mỗi ngày", "Hơn 500+ mỗi ngày"]
+        "options": [
+          "Dưới 50",
+          "50 – 200",
+          "200 – 500",
+          "500+"
+        ],
+        "starters": [
+          "Dưới 50 mỗi ngày",
+          "Khoảng 50 – 200 mỗi ngày",
+          "Hơn 500+ mỗi ngày"
+        ]
       },
       "display": {
         "prompt": "Bạn có cần màn hình hướng về khách hàng tại quầy thanh toán không?",
-        "options": ["Có", "Không chắc", "Không"],
-        "starters": ["Có, tôi muốn có màn hình", "Tôi chưa chắc chắn", "Không cần màn hình"]
+        "options": [
+          "Có",
+          "Không chắc",
+          "Không"
+        ],
+        "starters": [
+          "Có, tôi muốn có màn hình",
+          "Tôi chưa chắc chắn",
+          "Không cần màn hình"
+        ]
       },
       "barcode": {
         "prompt": "Bạn có quét mã vạch cho sản phẩm hoặc hàng tồn kho không?",
-        "options": ["Có, thường xuyên", "Thỉnh thoảng", "Không"],
-        "starters": ["Có, thường xuyên", "Chỉ thỉnh thoảng", "Không, không bao giờ"]
+        "options": [
+          "Có, thường xuyên",
+          "Thỉnh thoảng",
+          "Không"
+        ],
+        "starters": [
+          "Có, thường xuyên",
+          "Chỉ thỉnh thoảng",
+          "Không, không bao giờ"
+        ]
       },
       "cash": {
         "prompt": "Bạn có chấp nhận tiền mặt và cần ngăn kéo đựng tiền không?",
-        "options": ["Có", "Hiếm khi", "Chỉ thẻ"],
-        "starters": ["Có, tôi nhận tiền mặt", "Chỉ thẻ"]
+        "options": [
+          "Có",
+          "Hiếm khi",
+          "Chỉ thẻ"
+        ],
+        "starters": [
+          "Có, tôi nhận tiền mặt",
+          "Chỉ thẻ"
+        ]
       },
       "growth": {
         "prompt": "Bạn có dự định mở thêm chi nhánh hoặc điểm bán trong thời gian tới không?",
-        "options": ["Có, đang phát triển nhanh", "Có thể sau này", "Không, giữ quy mô nhỏ"],
-        "starters": ["Có, đang phát triển nhanh", "Có thể sau này", "Tạm thời giữ quy mô nhỏ"]
+        "options": [
+          "Có, đang phát triển nhanh",
+          "Có thể sau này",
+          "Không, giữ quy mô nhỏ"
+        ],
+        "starters": [
+          "Có, đang phát triển nhanh",
+          "Có thể sau này",
+          "Tạm thời giữ quy mô nhỏ"
+        ]
       },
       "priority": {
         "prompt": "Câu hỏi cuối cùng — điều gì quan trọng nhất đối với cấu hình của bạn?",
-        "options": ["Chi phí thấp nhất", "Cân bằng", "Hiệu năng tối đa"],
-        "starters": ["Giữ chi phí thấp", "Một cấu hình cân bằng", "Hiệu năng tối đa"]
+        "options": [
+          "Chi phí thấp nhất",
+          "Cân bằng",
+          "Hiệu năng tối đa"
+        ],
+        "starters": [
+          "Giữ chi phí thấp",
+          "Một cấu hình cân bằng",
+          "Hiệu năng tối đa"
+        ]
       }
     },
     "kits": {
@@ -260,26 +442,77 @@
       "tipLabel": "Mẹo:",
       "tip": "Bạn cung cấp càng nhiều chi tiết, đề xuất của chúng tôi càng chính xác.",
       "steps": [
-        { "title": "Loại hình kinh doanh", "desc": "Bạn đang kinh doanh loại hình nào?" },
-        { "title": "Quy mô cửa hàng", "desc": "Bao nhiêu chi nhánh hoặc quầy?" },
-        { "title": "Nhu cầu thanh toán", "desc": "Bạn chấp nhận những phương thức thanh toán nào?" },
-        { "title": "Yêu cầu phần cứng", "desc": "Có nhu cầu phần cứng cụ thể nào không?" }
+        {
+          "title": "Loại hình kinh doanh",
+          "desc": "Bạn đang kinh doanh loại hình nào?"
+        },
+        {
+          "title": "Quy mô cửa hàng",
+          "desc": "Bao nhiêu chi nhánh hoặc quầy?"
+        },
+        {
+          "title": "Nhu cầu thanh toán",
+          "desc": "Bạn chấp nhận những phương thức thanh toán nào?"
+        },
+        {
+          "title": "Yêu cầu phần cứng",
+          "desc": "Có nhu cầu phần cứng cụ thể nào không?"
+        }
       ]
     },
     "catalog": {
-      "pos-terminal": { "label": "Máy POS", "sub": "Màn hình cảm ứng 15.6\"" },
-      "pax-a920": { "label": "PAX A920", "sub": "Máy thông minh" },
-      "pax-m11": { "label": "PAX M11", "sub": "Máy tính bảng POS Android" },
-      "pax-e600": { "label": "PAX E600 Mini", "sub": "POS di động" },
-      "printer-prp300l": { "label": "Máy in hóa đơn", "sub": "PRP 300L" },
-      "printer-prp500": { "label": "Máy in hóa đơn", "sub": "PRP 500" },
-      "printer-star-sp700": { "label": "Máy in hóa đơn", "sub": "Star SP700" },
-      "printer-epson": { "label": "Máy in bếp", "sub": "Epson TM-U220" },
-      "cash-drawer": { "label": "Ngăn kéo đựng tiền", "sub": "PCD-428" },
-      "barcode-scanner": { "label": "Máy quét mã vạch", "sub": "BS-2100" },
-      "customer-display": { "label": "Màn hình khách hàng", "sub": "VFD-220" },
-      "buzzer": { "label": "Chuông gọi", "sub": "Máy nhắn khách" },
-      "paper-roll": { "label": "Cuộn giấy in nhiệt", "sub": "80mm x 80mm" }
+      "pos-terminal": {
+        "label": "Máy POS",
+        "sub": "Màn hình cảm ứng 15.6\""
+      },
+      "pax-a920": {
+        "label": "PAX A920",
+        "sub": "Máy thông minh"
+      },
+      "pax-m11": {
+        "label": "PAX M11",
+        "sub": "Máy tính bảng POS Android"
+      },
+      "pax-e600": {
+        "label": "PAX E600 Mini",
+        "sub": "POS di động"
+      },
+      "printer-prp300l": {
+        "label": "Máy in hóa đơn",
+        "sub": "PRP 300L"
+      },
+      "printer-prp500": {
+        "label": "Máy in hóa đơn",
+        "sub": "PRP 500"
+      },
+      "printer-star-sp700": {
+        "label": "Máy in hóa đơn",
+        "sub": "Star SP700"
+      },
+      "printer-epson": {
+        "label": "Máy in bếp",
+        "sub": "Epson TM-U220"
+      },
+      "cash-drawer": {
+        "label": "Ngăn kéo đựng tiền",
+        "sub": "PCD-428"
+      },
+      "barcode-scanner": {
+        "label": "Máy quét mã vạch",
+        "sub": "BS-2100"
+      },
+      "customer-display": {
+        "label": "Màn hình khách hàng",
+        "sub": "VFD-220"
+      },
+      "buzzer": {
+        "label": "Chuông gọi",
+        "sub": "Máy nhắn khách"
+      },
+      "paper-roll": {
+        "label": "Cuộn giấy in nhiệt",
+        "sub": "80mm x 80mm"
+      }
     }
   },
   "blog": {
@@ -298,7 +531,9 @@
       "salesLiftDesc": "Mức tăng doanh số trung bình được báo cáo bởi các doanh nghiệp nhiều chi nhánh sử dụng báo cáo của Kiolyn.",
       "viewData": "Xem dữ liệu"
     },
-    "browse": { "heading": "Duyệt theo chủ đề" },
+    "browse": {
+      "heading": "Duyệt theo chủ đề"
+    },
     "topics": {
       "all": "Tất cả chủ đề",
       "pos-tips": "Mẹo POS",
@@ -307,7 +542,10 @@
       "industry-insights": "Góc nhìn ngành",
       "success-stories": "Câu chuyện thành công"
     },
-    "latest": { "heading": "Bài viết mới nhất", "empty": "Chưa có bài viết nào trong chủ đề này." },
+    "latest": {
+      "heading": "Bài viết mới nhất",
+      "empty": "Chưa có bài viết nào trong chủ đề này."
+    },
     "minRead": "phút đọc",
     "stories": {
       "badge": "Câu chuyện khách hàng",
@@ -338,9 +576,18 @@
       "heading": "Cập nhật sản phẩm mới nhất",
       "viewAll": "Xem tất cả",
       "items": [
-        { "version": "Kiolyn POS v2.6", "desc": "Hiệu năng mượt mà hơn, các tiện ích báo cáo mới và cải tiến giao diện." },
-        { "version": "New PAX A920 Pro integration", "desc": "Thanh toán nhanh hơn, kết nối tốt hơn và mở rộng hỗ trợ thiết bị." },
-        { "version": "Online Ordering v3 update", "desc": "Nhóm thực đơn, tùy chọn bổ sung và trải nghiệm khách hàng được làm mới." }
+        {
+          "version": "Kiolyn POS v2.6",
+          "desc": "Hiệu năng mượt mà hơn, các tiện ích báo cáo mới và cải tiến giao diện."
+        },
+        {
+          "version": "New PAX A920 Pro integration",
+          "desc": "Thanh toán nhanh hơn, kết nối tốt hơn và mở rộng hỗ trợ thiết bị."
+        },
+        {
+          "version": "Online Ordering v3 update",
+          "desc": "Nhóm thực đơn, tùy chọn bổ sung và trải nghiệm khách hàng được làm mới."
+        }
       ]
     },
     "articles": {
@@ -492,6 +739,91 @@
             "paragraphs": [
               "Một hệ thống POS hiện đại không chỉ giúp doanh nghiệp bán hàng nhanh hơn. Nó còn hỗ trợ quản lý toàn diện trên doanh thu, hàng tồn kho, nhân viên và trải nghiệm khách hàng. Đầu tư vào giải pháp POS phù hợp là một bước quan trọng hướng tới sự tăng trưởng hiệu quả và bền vững.",
               "Với Kiolyn, doanh nghiệp có thể tối ưu vận hành, nâng cao chất lượng dịch vụ và sử dụng dữ liệu kinh doanh một cách thông minh hơn. Dù bạn đang quản lý một cửa hàng nhỏ, nhà hàng, quán cà phê hay chuỗi nhiều chi nhánh, một hệ thống POS hiện đại có thể là công cụ mạnh mẽ giúp doanh nghiệp của bạn phát triển vững mạnh hơn trong thị trường cạnh tranh ngày nay."
+            ]
+          }
+        ]
+      },
+      "viewData": {
+        "intro": [
+          "Khi một doanh nghiệp bắt đầu mở rộng từ một cửa hàng lên nhiều chi nhánh, bài toán vận hành không còn đơn giản là “bán được nhiều hơn”. Chủ doanh nghiệp cần kiểm soát doanh thu, tồn kho, nhân viên, trải nghiệm khách hàng và hiệu suất từng địa điểm một cách chính xác.",
+          "Thực tế cho thấy, các doanh nghiệp nhiều chi nhánh có thể đạt mức tăng trưởng doanh số lên đến 23% khi họ biết cách chuẩn hóa quy trình, sử dụng dữ liệu hiệu quả và ứng dụng công nghệ phù hợp vào quản lý. Vậy đâu là những yếu tố giúp các mô hình nhiều chi nhánh tăng trưởng mạnh mẽ hơn?"
+        ],
+        "sections": [
+          {
+            "heading": "1. Quản lý tập trung giúp ra quyết định nhanh hơn",
+            "paragraphs": [
+              "Một trong những lợi thế lớn nhất của doanh nghiệp nhiều chi nhánh là khả năng nhìn thấy toàn cảnh hoạt động kinh doanh. Thay vì phải chờ báo cáo thủ công từ từng cửa hàng, chủ doanh nghiệp có thể theo dõi doanh thu, số lượng đơn hàng, tồn kho và hiệu suất nhân viên theo thời gian thực.",
+              "Khi dữ liệu được tập trung trên một hệ thống, việc ra quyết định trở nên nhanh chóng và chính xác hơn. Chủ doanh nghiệp có thể biết chi nhánh nào đang bán tốt, chi nhánh nào cần cải thiện, sản phẩm nào đang được ưa chuộng và thời điểm nào có doanh thu cao nhất."
+            ]
+          },
+          {
+            "heading": "2. Đồng bộ sản phẩm, giá bán và chương trình khuyến mãi",
+            "paragraphs": [
+              "Với mô hình nhiều chi nhánh, việc mỗi cửa hàng vận hành theo một cách khác nhau có thể gây ra sự thiếu nhất quán trong trải nghiệm khách hàng. Một hệ thống quản lý hiện đại giúp doanh nghiệp đồng bộ menu, sản phẩm, giá bán và chương trình khuyến mãi trên toàn bộ hệ thống.",
+              "Điều này không chỉ giúp thương hiệu chuyên nghiệp hơn mà còn hạn chế sai sót trong quá trình bán hàng. Khi mọi chi nhánh cùng áp dụng một chiến lược giá và ưu đãi thống nhất, doanh nghiệp dễ dàng đo lường hiệu quả kinh doanh và tối ưu chiến dịch bán hàng."
+            ]
+          },
+          {
+            "heading": "3. Tối ưu tồn kho giữa các chi nhánh",
+            "paragraphs": [
+              "Tồn kho là một trong những yếu tố ảnh hưởng trực tiếp đến doanh số. Nếu một chi nhánh hết hàng trong khi chi nhánh khác lại tồn quá nhiều, doanh nghiệp có thể mất cơ hội bán hàng và tăng chi phí lưu kho.",
+              "Các doanh nghiệp nhiều chi nhánh tăng trưởng tốt thường biết cách theo dõi tồn kho theo từng địa điểm, phân tích tốc độ bán hàng và điều chuyển hàng hóa hợp lý. Nhờ đó, họ có thể đảm bảo sản phẩm luôn sẵn sàng tại đúng nơi, đúng thời điểm."
+            ]
+          },
+          {
+            "heading": "4. Hiểu rõ hiệu suất từng chi nhánh",
+            "paragraphs": [
+              "Không phải chi nhánh nào cũng có cùng mức doanh thu, lượng khách hoặc hành vi mua hàng. Khi có dữ liệu rõ ràng, doanh nghiệp có thể so sánh hiệu suất giữa các địa điểm để tìm ra điểm mạnh và điểm yếu của từng chi nhánh.",
+              "Ví dụ, một chi nhánh có lượng khách cao nhưng giá trị đơn hàng thấp có thể cần cải thiện chiến lược upsell. Một chi nhánh có doanh thu thấp vào khung giờ nhất định có thể cần chương trình khuyến mãi phù hợp hơn. Việc hiểu rõ từng điểm bán giúp doanh nghiệp tối ưu doanh thu thay vì chỉ mở rộng một cách cảm tính."
+            ]
+          },
+          {
+            "heading": "5. Nâng cao chất lượng phục vụ khách hàng",
+            "paragraphs": [
+              "Khách hàng mong đợi trải nghiệm nhất quán dù họ ghé bất kỳ chi nhánh nào. Khi doanh nghiệp chuẩn hóa quy trình order, thanh toán, chăm sóc khách hàng và xử lý đơn hàng, trải nghiệm mua hàng sẽ trở nên mượt mà hơn.",
+              "Một trải nghiệm tốt giúp khách hàng quay lại nhiều hơn, tăng tần suất mua hàng và sẵn sàng giới thiệu thương hiệu cho người khác. Đây là yếu tố quan trọng góp phần thúc đẩy tăng trưởng doanh số bền vững."
+            ]
+          },
+          {
+            "heading": "6. Quản lý nhân viên hiệu quả hơn",
+            "paragraphs": [
+              "Khi có nhiều chi nhánh, việc theo dõi hiệu suất nhân viên bằng phương pháp thủ công trở nên khó khăn. Doanh nghiệp cần biết ai đang làm việc tốt, ai xử lý nhiều đơn hàng, ai tạo ra doanh thu cao và chi nhánh nào cần bổ sung nhân sự.",
+              "Hệ thống quản lý hiện đại giúp chủ doanh nghiệp theo dõi ca làm, doanh số theo nhân viên, quyền truy cập và hiệu suất làm việc. Nhờ đó, việc phân công nhân sự, đào tạo và đánh giá trở nên minh bạch hơn."
+            ]
+          },
+          {
+            "heading": "7. Tận dụng dữ liệu để tăng giá trị đơn hàng",
+            "paragraphs": [
+              "Doanh nghiệp nhiều chi nhánh có lợi thế lớn về dữ liệu khách hàng và hành vi mua hàng. Khi dữ liệu được thu thập và phân tích đúng cách, doanh nghiệp có thể biết sản phẩm nào thường được mua cùng nhau, nhóm khách hàng nào có giá trị cao và chương trình nào tạo ra nhiều doanh thu nhất.",
+              "Từ đó, doanh nghiệp có thể triển khai các chiến lược như combo sản phẩm, upsell, cross-sell, ưu đãi thành viên hoặc khuyến mãi theo từng khu vực. Đây là những cách hiệu quả để tăng giá trị trung bình trên mỗi đơn hàng."
+            ]
+          },
+          {
+            "heading": "8. Mở rộng quy mô mà không làm mất kiểm soát",
+            "paragraphs": [
+              "Nhiều doanh nghiệp gặp khó khăn khi mở thêm chi nhánh vì quy trình chưa được chuẩn hóa. Khi mỗi cửa hàng vận hành theo một cách riêng, việc mở rộng có thể dẫn đến sai sót, thất thoát và giảm chất lượng dịch vụ.",
+              "Ngược lại, các doanh nghiệp tăng trưởng tốt thường xây dựng hệ thống quản lý rõ ràng ngay từ đầu. Khi quy trình bán hàng, báo cáo, tồn kho và nhân sự được chuẩn hóa, việc mở thêm chi nhánh mới trở nên dễ dàng và ít rủi ro hơn."
+            ]
+          },
+          {
+            "heading": "9. Phản ứng nhanh với xu hướng thị trường",
+            "paragraphs": [
+              "Thị trường thay đổi liên tục, đặc biệt trong ngành F&B, bán lẻ và dịch vụ. Doanh nghiệp nhiều chi nhánh có khả năng tăng trưởng tốt thường là những doanh nghiệp biết theo dõi dữ liệu nhanh và điều chỉnh chiến lược kịp thời.",
+              "Nếu một sản phẩm đang bán chạy tại một khu vực, doanh nghiệp có thể nhanh chóng đẩy mạnh nguồn hàng hoặc chương trình quảng bá. Nếu một chiến dịch không hiệu quả, doanh nghiệp có thể điều chỉnh trước khi lãng phí thêm ngân sách."
+            ]
+          },
+          {
+            "heading": "10. Ứng dụng hệ thống POS hiện đại",
+            "paragraphs": [
+              "Một hệ thống POS hiện đại đóng vai trò quan trọng trong việc giúp doanh nghiệp nhiều chi nhánh tăng trưởng doanh số. POS không chỉ hỗ trợ thanh toán mà còn giúp quản lý bán hàng, tồn kho, nhân viên, báo cáo và dữ liệu khách hàng trên cùng một nền tảng.",
+              "Với giải pháp như Kiolyn, doanh nghiệp có thể kiểm soát nhiều chi nhánh dễ dàng hơn, theo dõi hoạt động kinh doanh theo thời gian thực và đưa ra quyết định dựa trên dữ liệu chính xác. Đây là nền tảng quan trọng để tăng doanh số và mở rộng quy mô bền vững."
+            ]
+          },
+          {
+            "heading": "Kết luận",
+            "paragraphs": [
+              "Doanh nghiệp nhiều chi nhánh có tiềm năng tăng trưởng mạnh mẽ, nhưng chỉ khi họ kiểm soát tốt quy trình vận hành và khai thác dữ liệu hiệu quả. Mức tăng doanh số 23% không đến từ việc mở thêm địa điểm đơn thuần, mà đến từ cách doanh nghiệp quản lý tập trung, tối ưu tồn kho, nâng cao trải nghiệm khách hàng và ra quyết định dựa trên dữ liệu.",
+              "Với một hệ thống POS hiện đại như Kiolyn, doanh nghiệp có thể biến dữ liệu từ từng chi nhánh thành lợi thế cạnh tranh, từ đó tăng doanh số, giảm chi phí vận hành và phát triển bền vững trong dài hạn."
             ]
           }
         ]

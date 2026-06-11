@@ -23,7 +23,11 @@
       "payment": {
         "title": "Payment Devices",
         "desc": "Accept payments anywhere, anytime.",
-        "features": ["Android POS", "Tap / Chip / Swipe", "Portable & Reliable"]
+        "features": [
+          "Android POS",
+          "Tap / Chip / Swipe",
+          "Portable & Reliable"
+        ]
       },
       "pos": {
         "title": "POS Terminals",
@@ -56,7 +60,10 @@
       "scanners": {
         "title": "Barcode Scanners",
         "desc": "Accurate scanning for faster checkout and inventory.",
-        "features": ["1D / 2D scanning", "USB / Wired connection"]
+        "features": [
+          "1D / 2D scanning",
+          "USB / Wired connection"
+        ]
       }
     },
     "products": {
@@ -64,17 +71,32 @@
         {
           "id": "pax-a920",
           "badge": "Popular",
-          "features": ["Android POS", "5.5\" Touchscreen", "4G / Wi-Fi / Bluetooth", "Contactless Payments"]
+          "features": [
+            "Android POS",
+            "5.5\" Touchscreen",
+            "4G / Wi-Fi / Bluetooth",
+            "Contactless Payments"
+          ]
         },
         {
           "id": "pax-m11",
           "badge": "Coming Soon",
-          "features": ["Android OS", "Large Touchscreen", "4G / Wi-Fi / BT", "Built-in Printer"]
+          "features": [
+            "Android OS",
+            "Large Touchscreen",
+            "4G / Wi-Fi / BT",
+            "Built-in Printer"
+          ]
         },
         {
           "id": "pax-e600",
           "badge": "Mobile Ordering",
-          "features": ["Android App", "QR / Tap / Card", "Customer-facing Display", "Lightweight"]
+          "features": [
+            "Android App",
+            "QR / Tap / Card",
+            "Customer-facing Display",
+            "Lightweight"
+          ]
         }
       ],
       "pos": [
@@ -92,21 +114,72 @@
             "Multi-Screen Ready"
           ],
           "specs": [
-            { "label": "Display Options", "value": "15.6\" / 17\"" },
-            { "label": "Operating System", "value": "Windows 11 Compatible" },
-            { "label": "Memory", "value": "16GB RAM" },
-            { "label": "Storage", "value": "Fast SSD" },
-            { "label": "Use Case", "value": "Retail & Hospitality" },
-            { "label": "Display Support", "value": "Customer-Facing Display" },
-            { "label": "Configuration", "value": "Multi-Screen Ready" }
+            {
+              "label": "Display Options",
+              "value": "15.6\" / 17\""
+            },
+            {
+              "label": "Operating System",
+              "value": "Windows 11 Compatible"
+            },
+            {
+              "label": "Memory",
+              "value": "16GB RAM"
+            },
+            {
+              "label": "Storage",
+              "value": "Fast SSD"
+            },
+            {
+              "label": "Use Case",
+              "value": "Retail & Hospitality"
+            },
+            {
+              "label": "Display Support",
+              "value": "Customer-Facing Display"
+            },
+            {
+              "label": "Configuration",
+              "value": "Multi-Screen Ready"
+            }
           ]
         }
       ],
       "printers": [
-        { "id": "prp-300l", "features": ["80mm", "300mm/s", "Auto Cutter", "ESC/POS Compatible"] },
-        { "id": "prp-500", "features": ["80mm", "250mm/s", "Auto Cutter", "ESC/POS Compatible"] },
-        { "id": "star-sp700", "features": ["8.9 lines/sec", "Kitchen & Bar Ready", "USB, Ethernet, Bluetooth"] },
-        { "id": "epson-tmu220", "features": ["Multi-part Receipt Support", "Reliable Kitchen Printing", "ESC/POS Compatible"] }
+        {
+          "id": "prp-300l",
+          "features": [
+            "80mm",
+            "300mm/s",
+            "Auto Cutter",
+            "ESC/POS Compatible"
+          ]
+        },
+        {
+          "id": "prp-500",
+          "features": [
+            "80mm",
+            "250mm/s",
+            "Auto Cutter",
+            "ESC/POS Compatible"
+          ]
+        },
+        {
+          "id": "star-sp700",
+          "features": [
+            "8.9 lines/sec",
+            "Kitchen & Bar Ready",
+            "USB, Ethernet, Bluetooth"
+          ]
+        },
+        {
+          "id": "epson-tmu220",
+          "features": [
+            "Multi-part Receipt Support",
+            "Reliable Kitchen Printing",
+            "ESC/POS Compatible"
+          ]
+        }
       ],
       "drawers": [
         {
@@ -122,23 +195,66 @@
             "Steel Body, ABS Tray"
           ],
           "specs": [
-            { "label": "Opening Type", "value": "Slide Open" },
-            { "label": "Bill / Coin Compartments", "value": "4 or 5 Bill, 8 Coin" },
-            { "label": "Media Slot", "value": "1" },
-            { "label": "Lock", "value": "Electronic Open, Manual Lock / Unlock" },
-            { "label": "Key Lock", "value": "Open / Lock" },
-            { "label": "Status Detection", "value": "Yes" },
-            { "label": "Interface", "value": "RJ-12" },
-            { "label": "Optional Interface", "value": "RS-232 DB9 / USB Type-A by Converter" },
-            { "label": "Material", "value": "Body: Steel, Tray: ABS" },
-            { "label": "Net Weight", "value": "8.3 kg" },
-            { "label": "Gross Weight", "value": "7.2 kg" },
-            { "label": "Dimensions (W x D x H)", "value": "410 x 420 x 100 mm" }
+            {
+              "label": "Opening Type",
+              "value": "Slide Open"
+            },
+            {
+              "label": "Bill / Coin Compartments",
+              "value": "4 or 5 Bill, 8 Coin"
+            },
+            {
+              "label": "Media Slot",
+              "value": "1"
+            },
+            {
+              "label": "Lock",
+              "value": "Electronic Open, Manual Lock / Unlock"
+            },
+            {
+              "label": "Key Lock",
+              "value": "Open / Lock"
+            },
+            {
+              "label": "Status Detection",
+              "value": "Yes"
+            },
+            {
+              "label": "Interface",
+              "value": "RJ-12"
+            },
+            {
+              "label": "Optional Interface",
+              "value": "RS-232 DB9 / USB Type-A by Converter"
+            },
+            {
+              "label": "Material",
+              "value": "Body: Steel, Tray: ABS"
+            },
+            {
+              "label": "Net Weight",
+              "value": "8.3 kg"
+            },
+            {
+              "label": "Gross Weight",
+              "value": "7.2 kg"
+            },
+            {
+              "label": "Dimensions (W x D x H)",
+              "value": "410 x 420 x 100 mm"
+            }
           ]
         }
       ],
       "scanners": [
-        { "id": "barcode-scanner", "features": ["1D / 2D Support", "Stand Included", "Auto-trigger"] }
+        {
+          "id": "barcode-scanner",
+          "features": [
+            "1D / 2D Support",
+            "Stand Included",
+            "Auto-trigger"
+          ]
+        }
       ]
     },
     "productNames": {
@@ -173,43 +289,109 @@
     "questions": {
       "type": {
         "prompt": "Hi! Let's find the perfect POS hardware kit for your business. To start, what type of business do you run?",
-        "options": ["Retail Store", "Restaurant / Café", "Services", "Other"],
-        "starters": ["I run a retail store", "I own a restaurant / café", "I provide services"]
+        "options": [
+          "Retail Store",
+          "Restaurant / Café",
+          "Services",
+          "Other"
+        ],
+        "starters": [
+          "I run a retail store",
+          "I own a restaurant / café",
+          "I provide services"
+        ]
       },
       "stations": {
         "prompt": "Great! How many checkout stations do you need?",
-        "options": ["1", "2", "3 – 5", "6+"],
-        "starters": ["I just need 1 station", "Around 3 – 5 stations", "6+ stations"]
+        "options": [
+          "1",
+          "2",
+          "3 – 5",
+          "6+"
+        ],
+        "starters": [
+          "I just need 1 station",
+          "Around 3 – 5 stations",
+          "6+ stations"
+        ]
       },
       "volume": {
         "prompt": "Roughly how many transactions do you handle per day?",
-        "options": ["Under 50", "50 – 200", "200 – 500", "500+"],
-        "starters": ["Under 50 a day", "About 50 – 200 daily", "Over 500+ a day"]
+        "options": [
+          "Under 50",
+          "50 – 200",
+          "200 – 500",
+          "500+"
+        ],
+        "starters": [
+          "Under 50 a day",
+          "About 50 – 200 daily",
+          "Over 500+ a day"
+        ]
       },
       "display": {
         "prompt": "Do you need a customer-facing display at checkout?",
-        "options": ["Yes", "Not sure", "No"],
-        "starters": ["Yes, I'd like a display", "I'm not sure yet", "No display needed"]
+        "options": [
+          "Yes",
+          "Not sure",
+          "No"
+        ],
+        "starters": [
+          "Yes, I'd like a display",
+          "I'm not sure yet",
+          "No display needed"
+        ]
       },
       "barcode": {
         "prompt": "Will you be scanning barcodes for products or inventory?",
-        "options": ["Yes, often", "Sometimes", "No"],
-        "starters": ["Yes, often", "Just sometimes", "No, never"]
+        "options": [
+          "Yes, often",
+          "Sometimes",
+          "No"
+        ],
+        "starters": [
+          "Yes, often",
+          "Just sometimes",
+          "No, never"
+        ]
       },
       "cash": {
         "prompt": "Do you accept cash and need a cash drawer?",
-        "options": ["Yes", "Rarely", "Card only"],
-        "starters": ["Yes, I take cash", "Card only"]
+        "options": [
+          "Yes",
+          "Rarely",
+          "Card only"
+        ],
+        "starters": [
+          "Yes, I take cash",
+          "Card only"
+        ]
       },
       "growth": {
         "prompt": "Are you planning to add more locations or stations soon?",
-        "options": ["Yes, growing fast", "Maybe later", "No, staying small"],
-        "starters": ["Yes, growing fast", "Maybe later", "Staying small for now"]
+        "options": [
+          "Yes, growing fast",
+          "Maybe later",
+          "No, staying small"
+        ],
+        "starters": [
+          "Yes, growing fast",
+          "Maybe later",
+          "Staying small for now"
+        ]
       },
       "priority": {
         "prompt": "Last one — what matters most for your setup?",
-        "options": ["Lowest cost", "Balanced", "Max performance"],
-        "starters": ["Keep it low cost", "A balanced setup", "Max performance"]
+        "options": [
+          "Lowest cost",
+          "Balanced",
+          "Max performance"
+        ],
+        "starters": [
+          "Keep it low cost",
+          "A balanced setup",
+          "Max performance"
+        ]
       }
     },
     "kits": {
@@ -260,26 +442,77 @@
       "tipLabel": "Tip:",
       "tip": "The more details you provide, the more accurate our recommendation.",
       "steps": [
-        { "title": "Business Type", "desc": "What type of business do you run?" },
-        { "title": "Store Size", "desc": "How many locations or counters?" },
-        { "title": "Payment Needs", "desc": "What payment methods do you accept?" },
-        { "title": "Hardware Requirements", "desc": "Any specific hardware needs?" }
+        {
+          "title": "Business Type",
+          "desc": "What type of business do you run?"
+        },
+        {
+          "title": "Store Size",
+          "desc": "How many locations or counters?"
+        },
+        {
+          "title": "Payment Needs",
+          "desc": "What payment methods do you accept?"
+        },
+        {
+          "title": "Hardware Requirements",
+          "desc": "Any specific hardware needs?"
+        }
       ]
     },
     "catalog": {
-      "pos-terminal": { "label": "POS Terminal", "sub": "15.6\" Touch Screen" },
-      "pax-a920": { "label": "PAX A920", "sub": "Smart Terminal" },
-      "pax-m11": { "label": "PAX M11", "sub": "Android POS Tablet" },
-      "pax-e600": { "label": "PAX E600 Mini", "sub": "Mobile POS" },
-      "printer-prp300l": { "label": "Receipt Printer", "sub": "PRP 300L" },
-      "printer-prp500": { "label": "Receipt Printer", "sub": "PRP 500" },
-      "printer-star-sp700": { "label": "Receipt Printer", "sub": "Star SP700" },
-      "printer-epson": { "label": "Kitchen Printer", "sub": "Epson TM-U220" },
-      "cash-drawer": { "label": "Cash Drawer", "sub": "PCD-428" },
-      "barcode-scanner": { "label": "Barcode Scanner", "sub": "BS-2100" },
-      "customer-display": { "label": "Customer Display", "sub": "VFD-220" },
-      "buzzer": { "label": "Buzzer", "sub": "Guest Pager" },
-      "paper-roll": { "label": "Thermal Paper Roll", "sub": "80mm x 80mm" }
+      "pos-terminal": {
+        "label": "POS Terminal",
+        "sub": "15.6\" Touch Screen"
+      },
+      "pax-a920": {
+        "label": "PAX A920",
+        "sub": "Smart Terminal"
+      },
+      "pax-m11": {
+        "label": "PAX M11",
+        "sub": "Android POS Tablet"
+      },
+      "pax-e600": {
+        "label": "PAX E600 Mini",
+        "sub": "Mobile POS"
+      },
+      "printer-prp300l": {
+        "label": "Receipt Printer",
+        "sub": "PRP 300L"
+      },
+      "printer-prp500": {
+        "label": "Receipt Printer",
+        "sub": "PRP 500"
+      },
+      "printer-star-sp700": {
+        "label": "Receipt Printer",
+        "sub": "Star SP700"
+      },
+      "printer-epson": {
+        "label": "Kitchen Printer",
+        "sub": "Epson TM-U220"
+      },
+      "cash-drawer": {
+        "label": "Cash Drawer",
+        "sub": "PCD-428"
+      },
+      "barcode-scanner": {
+        "label": "Barcode Scanner",
+        "sub": "BS-2100"
+      },
+      "customer-display": {
+        "label": "Customer Display",
+        "sub": "VFD-220"
+      },
+      "buzzer": {
+        "label": "Buzzer",
+        "sub": "Guest Pager"
+      },
+      "paper-roll": {
+        "label": "Thermal Paper Roll",
+        "sub": "80mm x 80mm"
+      }
     }
   },
   "blog": {
@@ -298,7 +531,9 @@
       "salesLiftDesc": "Average sales lift reported by multi-location businesses using Kiolyn reporting.",
       "viewData": "View the data"
     },
-    "browse": { "heading": "Browse by Topic" },
+    "browse": {
+      "heading": "Browse by Topic"
+    },
     "topics": {
       "all": "All Topics",
       "pos-tips": "POS Tips",
@@ -307,7 +542,10 @@
       "industry-insights": "Industry Insights",
       "success-stories": "Success Stories"
     },
-    "latest": { "heading": "Latest Articles", "empty": "No articles in this topic yet." },
+    "latest": {
+      "heading": "Latest Articles",
+      "empty": "No articles in this topic yet."
+    },
     "minRead": "min read",
     "stories": {
       "badge": "Customer Stories",
@@ -338,9 +576,18 @@
       "heading": "Latest product updates",
       "viewAll": "View all",
       "items": [
-        { "version": "Kiolyn POS v2.6", "desc": "Smoother performance, new reporting widgets, and UI improvements." },
-        { "version": "New PAX A920 Pro integration", "desc": "Faster payments, better connectivity, and an extended device support." },
-        { "version": "Online Ordering v3 update", "desc": "Menu groups, modifiers, and a refreshed customer experience." }
+        {
+          "version": "Kiolyn POS v2.6",
+          "desc": "Smoother performance, new reporting widgets, and UI improvements."
+        },
+        {
+          "version": "New PAX A920 Pro integration",
+          "desc": "Faster payments, better connectivity, and an extended device support."
+        },
+        {
+          "version": "Online Ordering v3 update",
+          "desc": "Menu groups, modifiers, and a refreshed customer experience."
+        }
       ]
     },
     "articles": {
@@ -492,6 +739,91 @@
             "paragraphs": [
               "A modern POS system does more than help businesses sell faster. It also supports comprehensive management across revenue, inventory, employees, and customer experience. Investing in the right POS solution is an important step toward efficient and sustainable growth.",
               "With Kiolyn, businesses can optimize operations, improve service quality, and make smarter use of business data. Whether you are managing a small store, restaurant, café, or multi-location chain, a modern POS system can be a powerful tool to help your business grow stronger in today's competitive market."
+            ]
+          }
+        ]
+      },
+      "viewData": {
+        "intro": [
+          "When a business begins to expand from a single store into multiple locations, the operational challenge is no longer simply about \"selling more.\" Owners need to control revenue, inventory, staff, the customer experience, and the performance of each location with precision.",
+          "In practice, multi-location businesses can achieve sales growth of up to 23% when they know how to standardize their processes, use data effectively, and apply the right technology to management. So what are the factors that help multi-location models grow more strongly?"
+        ],
+        "sections": [
+          {
+            "heading": "1. Centralized Management Enables Faster Decisions",
+            "paragraphs": [
+              "One of the biggest advantages of a multi-location business is the ability to see the full picture of operations. Instead of waiting for manual reports from each store, owners can track revenue, order volume, inventory, and staff performance in real time.",
+              "When data is centralized in a single system, decision-making becomes faster and more accurate. Owners can see which locations are selling well, which need improvement, which products are most popular, and when revenue peaks."
+            ]
+          },
+          {
+            "heading": "2. Sync Products, Pricing, and Promotions",
+            "paragraphs": [
+              "With a multi-location model, each store operating differently can create inconsistency in the customer experience. A modern management system helps businesses sync menus, products, pricing, and promotions across the entire network.",
+              "This not only makes the brand more professional but also reduces errors during sales. When every location applies a unified pricing and offer strategy, the business can easily measure performance and optimize its sales campaigns."
+            ]
+          },
+          {
+            "heading": "3. Optimize Inventory Across Locations",
+            "paragraphs": [
+              "Inventory is one of the factors that directly affects sales. If one location runs out of stock while another holds too much, the business can miss sales opportunities and increase storage costs.",
+              "High-growth multi-location businesses know how to track inventory by location, analyze sell-through speed, and transfer goods sensibly. As a result, they can ensure products are always available in the right place at the right time."
+            ]
+          },
+          {
+            "heading": "4. Understand the Performance of Each Location",
+            "paragraphs": [
+              "Not every location has the same revenue, foot traffic, or buying behavior. With clear data, a business can compare performance across locations to identify the strengths and weaknesses of each one.",
+              "For example, a location with high traffic but low order value may need a better upsell strategy. A location with low revenue during certain hours may need more suitable promotions. Understanding each point of sale helps the business optimize revenue rather than simply expanding on instinct."
+            ]
+          },
+          {
+            "heading": "5. Improve the Quality of Customer Service",
+            "paragraphs": [
+              "Customers expect a consistent experience no matter which location they visit. When a business standardizes its ordering, payment, customer care, and order-handling processes, the buying experience becomes smoother.",
+              "A great experience encourages customers to return more often, buy more frequently, and recommend the brand to others. This is an important factor in driving sustainable sales growth."
+            ]
+          },
+          {
+            "heading": "6. Manage Staff More Effectively",
+            "paragraphs": [
+              "With multiple locations, tracking staff performance manually becomes difficult. A business needs to know who is performing well, who handles the most orders, who generates the most revenue, and which locations need additional staff.",
+              "A modern management system helps owners track shifts, sales per employee, access permissions, and work performance. As a result, staffing, training, and evaluation become more transparent."
+            ]
+          },
+          {
+            "heading": "7. Use Data to Increase Order Value",
+            "paragraphs": [
+              "Multi-location businesses have a major advantage in customer data and buying behavior. When data is collected and analyzed correctly, a business can learn which products are often bought together, which customer segments are most valuable, and which programs generate the most revenue.",
+              "From there, the business can roll out strategies such as product combos, upsell, cross-sell, membership offers, or region-specific promotions. These are effective ways to increase the average value per order."
+            ]
+          },
+          {
+            "heading": "8. Scale Without Losing Control",
+            "paragraphs": [
+              "Many businesses struggle when opening new locations because their processes are not yet standardized. When each store operates its own way, expansion can lead to errors, losses, and lower service quality.",
+              "In contrast, high-growth businesses tend to build a clear management system from the start. When sales, reporting, inventory, and staffing processes are standardized, opening a new location becomes easier and less risky."
+            ]
+          },
+          {
+            "heading": "9. Respond Quickly to Market Trends",
+            "paragraphs": [
+              "The market changes constantly, especially in the F&B, retail, and services industries. Multi-location businesses that grow well are usually the ones that track data quickly and adjust their strategy in time.",
+              "If a product is selling well in one area, the business can quickly ramp up supply or promotion. If a campaign is not effective, the business can adjust before wasting more budget."
+            ]
+          },
+          {
+            "heading": "10. Adopt a Modern POS System",
+            "paragraphs": [
+              "A modern POS system plays a key role in helping multi-location businesses grow sales. POS not only supports payments but also helps manage sales, inventory, staff, reporting, and customer data on a single platform.",
+              "With a solution like Kiolyn, businesses can manage multiple locations more easily, monitor operations in real time, and make decisions based on accurate data. This is an essential foundation for increasing sales and scaling sustainably."
+            ]
+          },
+          {
+            "heading": "Conclusion",
+            "paragraphs": [
+              "Multi-location businesses have strong growth potential, but only when they control their operations well and leverage data effectively. A 23% sales lift does not come from simply opening more locations, but from how a business manages centrally, optimizes inventory, improves the customer experience, and makes data-driven decisions.",
+              "With a modern POS system like Kiolyn, a business can turn data from each location into a competitive advantage, increasing sales, reducing operating costs, and growing sustainably over the long term."
             ]
           }
         ]

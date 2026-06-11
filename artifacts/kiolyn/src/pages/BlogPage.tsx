@@ -147,6 +147,7 @@ const VIEW_DATA_CONFIG: RawArticle = {
   topicColor: "bg-amber-500",
   author: "Kiolyn Team",
   date: "Apr 22, 2024",
+  fullContent: true,
 };
 
 const STORY_CONFIG: { id: string; name: string; image: string }[] = [
@@ -604,10 +605,10 @@ function ArticleModal({
   }, [article, onClose]);
 
   const intro = article?.fullContent
-    ? tRaw<string[]>("blog.modal.tenWays.intro") ?? []
+    ? tRaw<string[]>(`blog.modal.${article.id}.intro`) ?? []
     : [];
   const sections = article?.fullContent
-    ? tRaw<ArticleSection[]>("blog.modal.tenWays.sections") ?? []
+    ? tRaw<ArticleSection[]>(`blog.modal.${article.id}.sections`) ?? []
     : [];
   const keyPoints = tList("blog.modal.genericBody.keyPoints");
 

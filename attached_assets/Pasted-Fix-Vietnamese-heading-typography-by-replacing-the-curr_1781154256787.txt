@@ -1,0 +1,85 @@
+Fix Vietnamese heading typography by replacing the current display font completely.
+
+The current Vietnamese heading still has serious issues:
+- Vietnamese accents collide with letters
+- letters feel stuck together
+- line breaks look cramped
+- uppercase Vietnamese does not render cleanly
+
+Do NOT continue using the current display font for Vietnamese.
+
+Use a Vietnamese-safe bold font instead.
+
+Recommended font:
+"Be Vietnam Pro"
+
+Import from Google Fonts:
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&display=swap');
+
+Apply only when language is Vietnamese:
+
+html[lang="vi"] .hero-title,
+html[lang="vi"] .hardware-hero-title,
+html[lang="vi"] .section-title,
+html[lang="vi"] .blog-hero-title,
+html[lang="vi"] .cta-title,
+html[lang="vi"] .testimonial-title {
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  word-spacing: 0.04em;
+  text-transform: none;
+}
+
+Important:
+For Vietnamese headings, stop forcing all text into condensed uppercase display style.
+
+Change the Vietnamese hero heading text from:
+
+PHẦN CỨNG MẠNH MẼ.
+TRẢI NGHIỆM LIỀN MẠCH.
+
+to:
+
+Phần cứng mạnh mẽ.
+Trải nghiệm liền mạch.
+
+Desktop Vietnamese heading size:
+
+html[lang="vi"] .hero-title {
+  font-size: clamp(56px, 5.2vw, 86px);
+  max-width: 780px;
+}
+
+Tablet:
+
+@media (max-width: 1024px) {
+  html[lang="vi"] .hero-title {
+    font-size: clamp(44px, 7vw, 64px);
+    line-height: 1.14;
+  }
+}
+
+Mobile:
+
+@media (max-width: 768px) {
+  html[lang="vi"] .hero-title {
+    font-size: 38px;
+    line-height: 1.18;
+  }
+}
+
+Fallback option:
+If Be Vietnam Pro still feels too soft, use:
+
+"Inter Tight"
+
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&display=swap');
+
+But the safest option for Vietnamese is Be Vietnam Pro.
+
+Final goal:
+Vietnamese headings must be clean, readable, premium, and never have accents touching or overlapping letters.
+Keep the current bold condensed display font only for English.
