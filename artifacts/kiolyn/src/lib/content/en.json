@@ -268,6 +268,31 @@
       "epson-tmu220": "Epson TM-U220",
       "pcd-428": "PCD-428",
       "barcode-scanner": "Hands-free Scanner"
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "What POS hardware do I need for my business?",
+          "a": "Most businesses need a POS terminal, receipt printer, cash drawer, and payment terminal. Depending on your operations, barcode scanners or customer-facing displays may also be recommended."
+        },
+        {
+          "q": "Can Kiolyn help me choose the right hardware setup?",
+          "a": "Yes. Kiolyn helps businesses select hardware based on their industry, workflow, and daily transaction volume to ensure a reliable and efficient setup."
+        },
+        {
+          "q": "What is included in a POS hardware kit?",
+          "a": "A typical POS hardware kit may include a POS terminal, receipt printer, cash drawer, and other accessories needed for daily operations. Hardware configurations can be customized based on business needs."
+        },
+        {
+          "q": "Is Kiolyn hardware suitable for restaurants and retail stores?",
+          "a": "Yes. Kiolyn hardware solutions are designed for restaurants, cafés, retail stores, and service businesses that require dependable performance and smooth day-to-day operations."
+        },
+        {
+          "q": "What if my business needs additional hardware in the future?",
+          "a": "As your business grows, Kiolyn can help expand your POS setup with additional hardware and accessories. Whether you need more terminals, printers, scanners, customer displays, or payment devices, we can recommend solutions that fit seamlessly into your existing setup."
+        }
+      ]
     }
   },
   "kitAdvisor": {

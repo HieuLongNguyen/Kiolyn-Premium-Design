@@ -1,0 +1,242 @@
+Add a final FAQ section at the bottom of the Hardware page.
+
+Placement:
+- Add this section near the end of the Hardware page.
+- Place it after the Hardware Details / product lineup section.
+- Place it before the final CTA or footer if those exist.
+
+Design reference:
+Create an FAQ accordion section similar to the reference image:
+- Large “FAQ” title on the left
+- Questions on the right
+- Accordion rows with divider lines
+- Plus icon when collapsed
+- Minus icon when expanded
+- Smooth open/close animation
+- Clean, minimal, premium SaaS style
+
+---
+
+## Section layout
+
+Desktop layout:
+
+Left column:
+FAQ
+
+Right column:
+Accordion list
+
+```css
+.hardware-faq-section {
+  padding: 120px 64px;
+  background: #ffffff;
+}
+
+.hardware-faq-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.hardware-faq-title {
+  font-size: clamp(64px, 6vw, 104px);
+  line-height: 0.95;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.04em;
+}
+FAQ accordion content
+
+Use these FAQ items exactly:
+
+1.
+
+Question:
+What POS hardware do I need for my business?
+
+Answer:
+Most businesses need a POS terminal, receipt printer, cash drawer, and payment terminal. Depending on your operations, barcode scanners or customer-facing displays may also be recommended.
+
+2.
+
+Question:
+Can Kiolyn help me choose the right hardware setup?
+
+Answer:
+Yes. Kiolyn helps businesses select hardware based on their industry, workflow, and daily transaction volume to ensure a reliable and efficient setup.
+
+3.
+
+Question:
+What is included in a POS hardware kit?
+
+Answer:
+A typical POS hardware kit may include a POS terminal, receipt printer, cash drawer, and other accessories needed for daily operations. Hardware configurations can be customized based on business needs.
+
+4.
+
+Question:
+Is Kiolyn hardware suitable for restaurants and retail stores?
+
+Answer:
+Yes. Kiolyn hardware solutions are designed for restaurants, cafés, retail stores, and service businesses that require dependable performance and smooth day-to-day operations.
+
+5.
+
+Question:
+What if my business needs additional hardware in the future?
+
+Answer:
+As your business grows, Kiolyn can help expand your POS setup with additional hardware and accessories. Whether you need more terminals, printers, scanners, customer displays, or payment devices, we can recommend solutions that fit seamlessly into your existing setup.
+
+Accordion behavior
+
+Requirements:
+
+First FAQ item should be open by default.
+Clicking a question toggles it open/closed.
+Only one item should be open at a time.
+Open item shows minus icon.
+Closed items show plus icon.
+Add smooth height/opacity transition.
+Question row should be clickable across full width.
+
+Suggested HTML structure:
+
+<section class="hardware-faq-section">
+  <div class="hardware-faq-inner">
+    <div class="hardware-faq-heading">
+      <h2 class="hardware-faq-title">FAQ</h2>
+    </div>
+
+    <div class="hardware-faq-list">
+      <div class="hardware-faq-item active">
+        <button class="hardware-faq-question">
+          <span>What POS hardware do I need for my business?</span>
+          <span class="hardware-faq-icon">−</span>
+        </button>
+        <div class="hardware-faq-answer">
+          <p>Most businesses need a POS terminal, receipt printer, cash drawer, and payment terminal. Depending on your operations, barcode scanners or customer-facing displays may also be recommended.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+Accordion styling
+.hardware-faq-list {
+  width: 100%;
+}
+
+.hardware-faq-item {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+  padding: 0;
+}
+
+.hardware-faq-question {
+  width: 100%;
+  padding: 32px 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.hardware-faq-question span:first-child {
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.hardware-faq-icon {
+  font-size: 42px;
+  line-height: 1;
+  color: #008f92;
+  font-weight: 500;
+  flex: 0 0 auto;
+}
+
+.hardware-faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+.hardware-faq-item.active .hardware-faq-answer {
+  max-height: 280px;
+  opacity: 1;
+}
+
+.hardware-faq-answer p {
+  padding: 0 80px 34px 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.75;
+  color: #475569;
+}
+Mobile responsive
+
+On mobile:
+
+Stack title above accordion
+FAQ title should be smaller
+Question font should be readable
+Answer text should not overflow
+Icons should stay aligned right
+@media (max-width: 768px) {
+  .hardware-faq-section {
+    padding: 72px 24px;
+  }
+
+  .hardware-faq-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hardware-faq-title {
+    font-size: 56px;
+  }
+
+  .hardware-faq-question {
+    padding: 24px 0;
+    gap: 20px;
+  }
+
+  .hardware-faq-question span:first-child {
+    font-size: 18px;
+  }
+
+  .hardware-faq-icon {
+    font-size: 32px;
+  }
+
+  .hardware-faq-answer p {
+    padding: 0 0 26px 0;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
+Visual style
+
+Make the FAQ feel:
+
+clean
+spacious
+minimal
+premium
+similar to Square / Stripe FAQ layout
+consistent with the Kiolyn design system
+
+Use teal instead of bright blue for plus/minus icons.
+
+Do not create boxed FAQ cards.
+Use clean horizontal divider lines like the reference.

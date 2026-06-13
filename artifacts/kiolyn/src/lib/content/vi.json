@@ -268,6 +268,31 @@
       "epson-tmu220": "Epson TM-U220",
       "pcd-428": "PCD-428",
       "barcode-scanner": "Máy quét rảnh tay"
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "Tôi cần những thiết bị POS nào cho doanh nghiệp của mình?",
+          "a": "Hầu hết doanh nghiệp cần máy POS, máy in hóa đơn, ngăn kéo đựng tiền và thiết bị thanh toán. Tùy theo hoạt động, máy quét mã vạch hoặc màn hình hướng về khách hàng cũng có thể được khuyến nghị."
+        },
+        {
+          "q": "Kiolyn có thể giúp tôi chọn bộ thiết bị phù hợp không?",
+          "a": "Có. Kiolyn giúp doanh nghiệp lựa chọn thiết bị dựa trên ngành nghề, quy trình vận hành và lượng giao dịch hằng ngày để đảm bảo một hệ thống ổn định và hiệu quả."
+        },
+        {
+          "q": "Một bộ thiết bị POS bao gồm những gì?",
+          "a": "Một bộ thiết bị POS điển hình có thể bao gồm máy POS, máy in hóa đơn, ngăn kéo đựng tiền và các phụ kiện cần thiết cho hoạt động hằng ngày. Cấu hình thiết bị có thể được tùy chỉnh theo nhu cầu doanh nghiệp."
+        },
+        {
+          "q": "Thiết bị Kiolyn có phù hợp cho nhà hàng và cửa hàng bán lẻ không?",
+          "a": "Có. Các giải pháp thiết bị của Kiolyn được thiết kế cho nhà hàng, quán cà phê, cửa hàng bán lẻ và các doanh nghiệp dịch vụ cần hiệu năng đáng tin cậy và vận hành mượt mà mỗi ngày."
+        },
+        {
+          "q": "Nếu doanh nghiệp của tôi cần thêm thiết bị trong tương lai thì sao?",
+          "a": "Khi doanh nghiệp phát triển, Kiolyn có thể giúp mở rộng hệ thống POS của bạn với thiết bị và phụ kiện bổ sung. Dù bạn cần thêm máy POS, máy in, máy quét, màn hình khách hàng hay thiết bị thanh toán, chúng tôi đều có thể đề xuất giải pháp phù hợp liền mạch với hệ thống hiện tại của bạn."
+        }
+      ]
     }
   },
   "kitAdvisor": {

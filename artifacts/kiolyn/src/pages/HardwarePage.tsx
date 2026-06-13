@@ -24,6 +24,7 @@ import printerEpsonTmu220Img from "@assets/printer_epson_tmu220_nb.png";
 import heroPaxImg from "@assets/hardware_hero_nobg.png";
 import posTysoFrontImg from "@assets/pos_tyso_front_nb.png";
 import { KitAdvisor } from "@/components/sections/KitAdvisor";
+import { HardwareFaq } from "@/components/sections/HardwareFaq";
 import { useI18n } from "@/lib/i18n";
 
 type TabKey = "payment" | "pos" | "printers" | "drawers" | "scanners";
@@ -341,6 +342,8 @@ export default function HardwarePage() {
       </section>
 
       <KitAdvisor />
+
+      <HardwareFaq />
 
       <Footer />
     </div>
