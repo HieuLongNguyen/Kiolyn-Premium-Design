@@ -23,7 +23,6 @@ import kitPaperRollImg from "@assets/kit_paper_roll_nb.png";
 import printerStarSp700Img from "@assets/printer_star_sp700_nb.png";
 import pcd428Img from "@assets/image_1780035004317.png";
 import barcodeScannerImg from "@assets/hw_barcode_scanner_nb.png";
-import kitCustomerDisplayImg from "@assets/kit_customer_display_nb.png";
 import paxA920Img from "@assets/pax_a920_nb.png";
 import paxM11Img from "@assets/pax_m11_nb.png";
 import paxE600Img from "@assets/pax_e600_nb.png";
@@ -46,7 +45,6 @@ const CATALOG_ITEMS: { id: string; img: string }[] = [
   { id: "printer-epson", img: printerEpsonTmu220Img },
   { id: "cash-drawer", img: pcd428Img },
   { id: "barcode-scanner", img: barcodeScannerImg },
-  { id: "customer-display", img: kitCustomerDisplayImg },
   { id: "buzzer", img: kitBuzzerImg },
   { id: "paper-roll", img: kitPaperRollImg },
 ];
@@ -73,7 +71,6 @@ const KIT_CONFIG: Record<KitId, { id: KitId; items: string[] }> = {
       "printer-star-sp700",
       "cash-drawer",
       "barcode-scanner",
-      "customer-display",
       "paper-roll",
     ],
   },
