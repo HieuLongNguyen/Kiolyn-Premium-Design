@@ -72,3 +72,9 @@ id = "PZJVYeVdErBXxKlCer4A5"
 uri = "file://attached_assets/blog/blog_hero_card.png"
 type = "image"
 title = "owner using pos hero"
+
+[[generated]]
+id = "7_pVM0xHzUfEr63cCaLV_"
+uri = "file://attached_assets/faq_support_agent.png"
+type = "image"
+title = "faq support agent"

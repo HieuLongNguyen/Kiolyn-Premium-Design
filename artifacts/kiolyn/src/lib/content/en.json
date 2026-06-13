@@ -270,7 +270,39 @@
       "barcode-scanner": "Hands-free Scanner"
     },
     "faq": {
-      "title": "FAQ",
+      "badge": "FAQ",
+      "headingLine1": "Questions?",
+      "headingLine2": "We've Got Answers.",
+      "subtitle": "Everything you need to know about Kiolyn hardware, kits, compatibility, and support.",
+      "features": [
+        {
+          "title": "Built for your business",
+          "desc": "Solutions for restaurants, retail, and service businesses."
+        },
+        {
+          "title": "Easy to set up",
+          "desc": "Pre-configured kits and simple plug-and-play setup."
+        },
+        {
+          "title": "Reliable & secure",
+          "desc": "Enterprise-grade hardware with secure payment support."
+        },
+        {
+          "title": "Local support",
+          "desc": "Get help from our local team whenever you need it."
+        }
+      ],
+      "help": {
+        "title": "Still need help?",
+        "desc": "Our team is here to help you find the right setup.",
+        "cta": "Talk to an Expert",
+        "emailLabel": "Email Us",
+        "emailValue": "support@kiolyn.com",
+        "callLabel": "Call Us",
+        "callValue": "(+84) 28 7303 0809",
+        "watchLabel": "Watch Demo",
+        "watchValue": "See Kiolyn in action"
+      },
       "items": [
         {
           "q": "What POS hardware do I need for my business?",
@@ -291,8 +323,48 @@
         {
           "q": "What if my business needs additional hardware in the future?",
           "a": "As your business grows, Kiolyn can help expand your POS setup with additional hardware and accessories. Whether you need more terminals, printers, scanners, customer displays, or payment devices, we can recommend solutions that fit seamlessly into your existing setup."
+        },
+        {
+          "q": "Do you offer installation and setup support?",
+          "a": "Yes. Kiolyn provides setup assistance and onboarding support to get your hardware up and running quickly, so your team can start selling with confidence from day one."
+        },
+        {
+          "q": "What kind of warranty comes with the hardware?",
+          "a": "All Kiolyn hardware comes with manufacturer warranty coverage. Our local team is also available to assist with repairs, replacements, and ongoing technical support."
         }
-      ]
+      ],
+      "kit": {
+        "intro": "Our standard hardware kit includes everything you need to get started:",
+        "products": [
+          {
+            "name": "POS Terminal",
+            "desc": "15.6\" Touch Screen"
+          },
+          {
+            "name": "Receipt Printer",
+            "desc": "High-speed printer"
+          },
+          {
+            "name": "Cash Drawer",
+            "desc": "Secure & durable"
+          },
+          {
+            "name": "PAX Terminal",
+            "desc": "Card payments"
+          }
+        ],
+        "viewAll": "View all hardware kits"
+      },
+      "resources": {
+        "title": "More resources to help you succeed",
+        "desc": "Explore our guides, tutorials, and customer stories.",
+        "links": [
+          "Setup Guides",
+          "Tutorials",
+          "Customer Stories",
+          "Help Center"
+        ]
+      }
     }
   },
   "kitAdvisor": {

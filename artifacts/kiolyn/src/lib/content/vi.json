@@ -270,7 +270,39 @@
       "barcode-scanner": "Máy quét rảnh tay"
     },
     "faq": {
-      "title": "FAQ",
+      "badge": "FAQ",
+      "headingLine1": "Bạn có thắc mắc?",
+      "headingLine2": "Chúng tôi có lời giải đáp.",
+      "subtitle": "Mọi điều bạn cần biết về thiết bị, bộ kit, khả năng tương thích và hỗ trợ của Kiolyn.",
+      "features": [
+        {
+          "title": "Phù hợp cho doanh nghiệp của bạn",
+          "desc": "Giải pháp cho nhà hàng, bán lẻ và doanh nghiệp dịch vụ."
+        },
+        {
+          "title": "Dễ dàng thiết lập",
+          "desc": "Bộ kit cấu hình sẵn, cắm là chạy đơn giản."
+        },
+        {
+          "title": "Đáng tin cậy & an toàn",
+          "desc": "Thiết bị đạt chuẩn doanh nghiệp với hỗ trợ thanh toán an toàn."
+        },
+        {
+          "title": "Hỗ trợ tại địa phương",
+          "desc": "Nhận hỗ trợ từ đội ngũ địa phương bất cứ khi nào bạn cần."
+        }
+      ],
+      "help": {
+        "title": "Vẫn cần trợ giúp?",
+        "desc": "Đội ngũ của chúng tôi luôn sẵn sàng giúp bạn tìm bộ thiết bị phù hợp.",
+        "cta": "Trao đổi với chuyên gia",
+        "emailLabel": "Gửi email",
+        "emailValue": "support@kiolyn.com",
+        "callLabel": "Gọi cho chúng tôi",
+        "callValue": "(+84) 28 7303 0809",
+        "watchLabel": "Xem demo",
+        "watchValue": "Xem Kiolyn hoạt động"
+      },
       "items": [
         {
           "q": "Tôi cần những thiết bị POS nào cho doanh nghiệp của mình?",
@@ -291,8 +323,48 @@
         {
           "q": "Nếu doanh nghiệp của tôi cần thêm thiết bị trong tương lai thì sao?",
           "a": "Khi doanh nghiệp phát triển, Kiolyn có thể giúp mở rộng hệ thống POS của bạn với thiết bị và phụ kiện bổ sung. Dù bạn cần thêm máy POS, máy in, máy quét, màn hình khách hàng hay thiết bị thanh toán, chúng tôi đều có thể đề xuất giải pháp phù hợp liền mạch với hệ thống hiện tại của bạn."
+        },
+        {
+          "q": "Kiolyn có hỗ trợ lắp đặt và cài đặt không?",
+          "a": "Có. Kiolyn cung cấp hỗ trợ cài đặt và hướng dẫn ban đầu để thiết bị của bạn nhanh chóng đi vào hoạt động, giúp đội ngũ của bạn tự tin bán hàng ngay từ ngày đầu tiên."
+        },
+        {
+          "q": "Thiết bị đi kèm chế độ bảo hành như thế nào?",
+          "a": "Tất cả thiết bị Kiolyn đều được bảo hành theo nhà sản xuất. Đội ngũ địa phương của chúng tôi cũng luôn sẵn sàng hỗ trợ sửa chữa, thay thế và hỗ trợ kỹ thuật lâu dài."
         }
-      ]
+      ],
+      "kit": {
+        "intro": "Bộ thiết bị tiêu chuẩn của chúng tôi bao gồm mọi thứ bạn cần để bắt đầu:",
+        "products": [
+          {
+            "name": "Máy POS",
+            "desc": "Màn hình cảm ứng 15.6\""
+          },
+          {
+            "name": "Máy in hóa đơn",
+            "desc": "Máy in tốc độ cao"
+          },
+          {
+            "name": "Ngăn kéo đựng tiền",
+            "desc": "An toàn & bền bỉ"
+          },
+          {
+            "name": "Máy PAX",
+            "desc": "Thanh toán thẻ"
+          }
+        ],
+        "viewAll": "Xem tất cả bộ thiết bị"
+      },
+      "resources": {
+        "title": "Thêm tài nguyên giúp bạn thành công",
+        "desc": "Khám phá hướng dẫn, video và câu chuyện khách hàng của chúng tôi.",
+        "links": [
+          "Hướng dẫn cài đặt",
+          "Video hướng dẫn",
+          "Câu chuyện khách hàng",
+          "Trung tâm trợ giúp"
+        ]
+      }
     }
   },
   "kitAdvisor": {
