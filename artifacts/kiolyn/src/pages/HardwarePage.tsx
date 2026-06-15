@@ -89,6 +89,7 @@ type Product = {
   features: string[];
   subtitle?: string;
   badge?: string;
+  badgeClass?: string;
   specs?: { label: string; value: string }[];
   gallery?: string[];
   detail?: boolean;
@@ -119,6 +120,14 @@ const PRODUCT_GALLERY: Record<string, string[]> = {};
 
 const DETAIL_PRODUCTS = new Set<string>(["pos-terminal"]);
 
+const DEFAULT_BADGE = "bg-[#018B8F]/10 text-[#018B8F]";
+
+const BADGE_STYLES: Record<string, string> = {
+  "pax-a920": "bg-green-100 text-green-600",
+  "pax-m11": "bg-red-100 text-red-600",
+  "pax-e600": "bg-purple-100 text-purple-500",
+};
+
 export default function HardwarePage() {
   const { t, tList, tRaw } = useI18n();
   const [activeTab, setActiveTab] = useState<TabKey>("payment");
@@ -129,6 +138,7 @@ export default function HardwarePage() {
       image: PRODUCT_IMAGES[r.id],
       gallery: PRODUCT_GALLERY[r.id],
       badge: r.badge,
+      badgeClass: BADGE_STYLES[r.id],
       subtitle: r.subtitle,
       features: r.features ?? [],
       specs: r.specs,
@@ -383,7 +393,7 @@ function ProductCard({
           {product.features.length > 0 && (
             <div>
               {product.badge && (
-                <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2">
+                <span className={`inline-block rounded-full ${product.badgeClass ?? DEFAULT_BADGE} text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2`}>
                   {product.badge}
                 </span>
               )}
@@ -427,7 +437,7 @@ function ProductCard({
           {/* Details */}
           <div>
             {product.badge && (
-              <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2">
+              <span className={`inline-block rounded-full ${product.badgeClass ?? DEFAULT_BADGE} text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2`}>
                 {product.badge}
               </span>
             )}
@@ -489,7 +499,7 @@ function ProductCard({
           {/* Name + subtitle + features */}
           <div>
             {product.badge && (
-              <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2">
+              <span className={`inline-block rounded-full ${product.badgeClass ?? DEFAULT_BADGE} text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 mb-2`}>
                 {product.badge}
               </span>
             )}
@@ -533,7 +543,7 @@ function ProductCard({
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.18)] p-5 flex flex-col">
       {product.badge && (
         <div className="flex justify-center mb-2">
-          <span className="inline-block rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1">
+          <span className={`inline-block rounded-full ${product.badgeClass ?? DEFAULT_BADGE} text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1`}>
             {product.badge}
           </span>
         </div>
