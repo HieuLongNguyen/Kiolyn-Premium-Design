@@ -350,10 +350,10 @@
       "name": "Cố vấn AI Kiolyn",
       "tagline": "Tôi sẽ giúp bạn tìm bộ phần cứng POS hoàn hảo cho doanh nghiệp của bạn.",
       "reset": "Đặt lại",
-      "starterHint": "Không chắc nên nói gì? Hãy thử một trong những gợi ý này",
       "stepLabel": "Bước",
       "stepOf": "trên",
       "inputPlaceholder": "Nhập câu trả lời của bạn...",
+      "suggestionPlaceholder": "Thử: {suggestion}…",
       "inputPlaceholderDone": "Hoàn tất — xem gợi ý phù hợp của bạn!",
       "doneMessage": "Tuyệt vời — tôi đã tìm thấy bộ thiết bị lý tưởng cho bạn. Hãy xem gợi ý phù hợp ở bên phải! 👉"
     },

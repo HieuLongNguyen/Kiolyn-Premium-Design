@@ -350,10 +350,10 @@
       "name": "Kiolyn AI Advisor",
       "tagline": "I'll help you find the perfect POS hardware kit for your business.",
       "reset": "Reset",
-      "starterHint": "Not sure what to say? Try one of these",
       "stepLabel": "Step",
       "stepOf": "of",
       "inputPlaceholder": "Type your answer...",
+      "suggestionPlaceholder": "Try: {suggestion}…",
       "inputPlaceholderDone": "All done — see your match!",
       "doneMessage": "Perfect — I've found the ideal kit for you. Take a look at your match on the right! 👉"
     },

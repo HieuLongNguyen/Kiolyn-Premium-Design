@@ -350,10 +350,10 @@
       "name": "Kiolyn AIアドバイザー",
       "tagline": "あなたのビジネスにぴったりのPOSハードウェアキットを見つけるお手伝いをします。",
       "reset": "リセット",
-      "starterHint": "何を言えばいいか分からない場合は、こちらをお試しください",
       "stepLabel": "ステップ",
       "stepOf": "/",
       "inputPlaceholder": "回答を入力してください...",
+      "suggestionPlaceholder": "例：{suggestion}…",
       "inputPlaceholderDone": "完了 — あなたにぴったりのキットをご覧ください！",
       "doneMessage": "完璧です — あなたに最適なキットが見つかりました。右側でご確認ください！ 👉"
     },

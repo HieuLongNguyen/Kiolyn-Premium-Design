@@ -109,6 +109,7 @@ export function KitAdvisor() {
   const [input, setInput] = useState("");
   const [customIds, setCustomIds] = useState<string[] | null>(null);
   const [customizing, setCustomizing] = useState(false);
+  const [suggestIdx, setSuggestIdx] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -220,6 +221,19 @@ export function KitAdvisor() {
   };
 
   const currentQuestion = completed ? null : questions[step];
+  const currentStarters = currentQuestion ? starters[currentQuestion.id] ?? [] : [];
+
+  useEffect(() => {
+    setSuggestIdx(0);
+  }, [currentQuestion?.id]);
+
+  useEffect(() => {
+    if (currentStarters.length <= 1) return;
+    const id = setInterval(() => {
+      setSuggestIdx((i) => (i + 1) % currentStarters.length);
+    }, 3000);
+    return () => clearInterval(id);
+  }, [currentQuestion?.id, currentStarters.length]);
 
   return (
     <section className="pt-10 md:pt-14 pb-20 md:pb-28 bg-gradient-to-b from-white to-[#f7fbfb]">
@@ -335,29 +349,6 @@ export function KitAdvisor() {
                   />
                 </div>
               </div>
-              {!completed && currentQuestion && starters[currentQuestion.id]?.length > 0 && (
-                <div className="mb-3">
-                  <div className="flex items-center gap-1.5 mb-2 text-[11px] font-semibold text-slate-400">
-                    <Lightbulb size={12} className="text-[#018B8F]" />
-                    {t("kitAdvisor.chat.starterHint")}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {starters[currentQuestion.id].map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => {
-                          setInput(s);
-                          inputRef.current?.focus();
-                        }}
-                        className="px-3 py-1.5 rounded-full border border-[#018B8F]/20 bg-[#018B8F]/[0.04] text-[12px] font-medium text-[#0a6c70] hover:bg-[#018B8F]/[0.1] hover:border-[#018B8F]/40 transition-colors"
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
               <form
                 onSubmit={handleSubmitText}
                 className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 focus-within:border-[#018B8F] focus-within:bg-white transition-colors"
@@ -368,7 +359,15 @@ export function KitAdvisor() {
                   onChange={(e) => setInput(e.target.value)}
                   disabled={completed}
                   aria-label="Type your answer"
-                  placeholder={completed ? t("kitAdvisor.chat.inputPlaceholderDone") : t("kitAdvisor.chat.inputPlaceholder")}
+                  placeholder={
+                    completed
+                      ? t("kitAdvisor.chat.inputPlaceholderDone")
+                      : currentStarters.length > 0
+                        ? t("kitAdvisor.chat.suggestionPlaceholder", {
+                            suggestion: currentStarters[suggestIdx % currentStarters.length],
+                          })
+                        : t("kitAdvisor.chat.inputPlaceholder")
+                  }
                   className="flex-1 bg-transparent text-[13px] text-slate-700 placeholder:text-slate-400 outline-none disabled:cursor-not-allowed"
                 />
                 <button

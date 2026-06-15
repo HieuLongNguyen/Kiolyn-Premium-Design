@@ -350,10 +350,10 @@
       "name": "Kiolyn AI 顾问",
       "tagline": "我将帮助您为业务找到最合适的 POS 硬件套装。",
       "reset": "重置",
-      "starterHint": "不知道说什么？试试以下选项",
       "stepLabel": "步骤",
       "stepOf": "之",
       "inputPlaceholder": "输入您的回答……",
+      "suggestionPlaceholder": "试试：{suggestion}…",
       "inputPlaceholderDone": "全部完成 — 查看您的匹配结果！",
       "doneMessage": "太好了 — 我已为您找到理想的套装。请查看右侧的匹配结果！👉"
     },
