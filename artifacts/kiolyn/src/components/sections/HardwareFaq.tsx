@@ -6,7 +6,6 @@ import {
   Minus,
   Monitor,
   MessageSquare,
-  Package,
   Store,
   BarChart3,
   Wrench,
@@ -23,19 +22,13 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import supportAgentImg from "@assets/faq_support_agent.png";
-import posTysoFrontImg from "@assets/pos_tyso_front_nb.png";
-import printerPrp300lImg from "@assets/printer_prp300l_nb.png";
-import cashDrawerImg from "@assets/image_1780035004317.png";
-import paxA920Img from "@assets/pax_a920_white_nb.png";
 
 type FaqItem = { q: string; a: string };
 type Feature = { title: string; desc: string };
-type KitProduct = { name: string; desc: string };
 
 const ITEM_ICONS = [
   Monitor,
   MessageSquare,
-  Package,
   Store,
   BarChart3,
   Wrench,
@@ -46,17 +39,12 @@ const FEATURE_ICONS = [Store, Settings, ShieldCheck, Headphones];
 
 const RESOURCE_ICONS = [BookOpen, PlayCircle, Users, HelpCircle];
 
-const KIT_IMAGES = [posTysoFrontImg, printerPrp300lImg, cashDrawerImg, paxA920Img];
-
-const KIT_ITEM_INDEX = 2;
-
 export function HardwareFaq() {
   const { t, tRaw } = useI18n();
   const items = tRaw<FaqItem[]>("hardware.faq.items") ?? [];
   const features = tRaw<Feature[]>("hardware.faq.features") ?? [];
-  const kitProducts = tRaw<KitProduct[]>("hardware.faq.kit.products") ?? [];
   const resourceLinks = tRaw<string[]>("hardware.faq.resources.links") ?? [];
-  const [open, setOpen] = useState(KIT_ITEM_INDEX);
+  const [open, setOpen] = useState(0);
 
   return (
     <section className="bg-white py-20 md:py-28 px-6 md:px-12">
@@ -156,7 +144,6 @@ export function HardwareFaq() {
           {items.map((item, i) => {
             const active = open === i;
             const Icon = ITEM_ICONS[i] ?? HelpCircle;
-            const isKit = i === KIT_ITEM_INDEX;
             return (
               <div
                 key={i}
@@ -203,42 +190,9 @@ export function HardwareFaq() {
                       className="overflow-hidden"
                     >
                       <div className="px-5 md:px-6 pb-6 pl-[76px]">
-                        {isKit ? (
-                          <div className="rounded-xl bg-[#f4fbfb] border border-[#018B8F]/15 p-5">
-                            <p className="text-[13.5px] text-slate-600 mb-4">
-                              {t("hardware.faq.kit.intro")}
-                            </p>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                              {kitProducts.map((p, pi) => (
-                                <div key={pi} className="flex flex-col items-center text-center">
-                                  <div className="h-[88px] w-full flex items-center justify-center">
-                                    <img
-                                      src={KIT_IMAGES[pi]}
-                                      alt={p.name}
-                                      className="max-h-full max-w-full object-contain"
-                                    />
-                                  </div>
-                                  <div className="mt-2 text-[12.5px] font-bold text-[#1a1a2e] leading-tight">
-                                    {p.name}
-                                  </div>
-                                  <div className="text-[11px] text-slate-500 mt-0.5">
-                                    {p.desc}
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                            <a
-                              href="#contact"
-                              className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#018B8F] hover:gap-2.5 transition-all"
-                            >
-                              {t("hardware.faq.kit.viewAll")} <ArrowRight size={15} />
-                            </a>
-                          </div>
-                        ) : (
-                          <p className="text-[14px] text-slate-600 leading-relaxed pr-4">
-                            {item.a}
-                          </p>
-                        )}
+                        <p className="text-[14px] text-slate-600 leading-relaxed pr-4">
+                          {item.a}
+                        </p>
                       </div>
                     </motion.div>
                   )}

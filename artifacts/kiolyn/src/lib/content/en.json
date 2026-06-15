@@ -313,10 +313,6 @@
           "a": "Yes. Kiolyn helps businesses select hardware based on their industry, workflow, and daily transaction volume to ensure a reliable and efficient setup."
         },
         {
-          "q": "What is included in a POS hardware kit?",
-          "a": "A typical POS hardware kit may include a POS terminal, receipt printer, cash drawer, and other accessories needed for daily operations. Hardware configurations can be customized based on business needs."
-        },
-        {
           "q": "Is Kiolyn hardware suitable for restaurants and retail stores?",
           "a": "Yes. Kiolyn hardware solutions are designed for restaurants, cafés, retail stores, and service businesses that require dependable performance and smooth day-to-day operations."
         },
@@ -333,28 +329,6 @@
           "a": "All Kiolyn hardware comes with manufacturer warranty coverage. Our local team is also available to assist with repairs, replacements, and ongoing technical support."
         }
       ],
-      "kit": {
-        "intro": "Our standard hardware kit includes everything you need to get started:",
-        "products": [
-          {
-            "name": "POS Terminal",
-            "desc": "15.6\" Touch Screen"
-          },
-          {
-            "name": "Receipt Printer",
-            "desc": "High-speed printer"
-          },
-          {
-            "name": "Cash Drawer",
-            "desc": "Secure & durable"
-          },
-          {
-            "name": "PAX Terminal",
-            "desc": "Card payments"
-          }
-        ],
-        "viewAll": "View all hardware kits"
-      },
       "resources": {
         "title": "More resources to help you succeed",
         "desc": "Explore our guides, tutorials, and customer stories.",

@@ -313,10 +313,6 @@
           "a": "Có. Kiolyn giúp doanh nghiệp lựa chọn thiết bị dựa trên ngành nghề, quy trình vận hành và lượng giao dịch hằng ngày để đảm bảo một hệ thống ổn định và hiệu quả."
         },
         {
-          "q": "Một bộ thiết bị POS bao gồm những gì?",
-          "a": "Một bộ thiết bị POS điển hình có thể bao gồm máy POS, máy in hóa đơn, ngăn kéo đựng tiền và các phụ kiện cần thiết cho hoạt động hằng ngày. Cấu hình thiết bị có thể được tùy chỉnh theo nhu cầu doanh nghiệp."
-        },
-        {
           "q": "Thiết bị Kiolyn có phù hợp cho nhà hàng và cửa hàng bán lẻ không?",
           "a": "Có. Các giải pháp thiết bị của Kiolyn được thiết kế cho nhà hàng, quán cà phê, cửa hàng bán lẻ và các doanh nghiệp dịch vụ cần hiệu năng đáng tin cậy và vận hành mượt mà mỗi ngày."
         },
@@ -333,28 +329,6 @@
           "a": "Tất cả thiết bị Kiolyn đều được bảo hành theo nhà sản xuất. Đội ngũ địa phương của chúng tôi cũng luôn sẵn sàng hỗ trợ sửa chữa, thay thế và hỗ trợ kỹ thuật lâu dài."
         }
       ],
-      "kit": {
-        "intro": "Bộ thiết bị tiêu chuẩn của chúng tôi bao gồm mọi thứ bạn cần để bắt đầu:",
-        "products": [
-          {
-            "name": "Máy POS",
-            "desc": "Màn hình cảm ứng 15.6\""
-          },
-          {
-            "name": "Máy in hóa đơn",
-            "desc": "Máy in tốc độ cao"
-          },
-          {
-            "name": "Ngăn kéo đựng tiền",
-            "desc": "An toàn & bền bỉ"
-          },
-          {
-            "name": "Máy PAX",
-            "desc": "Thanh toán thẻ"
-          }
-        ],
-        "viewAll": "Xem tất cả bộ thiết bị"
-      },
       "resources": {
         "title": "Thêm tài nguyên giúp bạn thành công",
         "desc": "Khám phá hướng dẫn, video và câu chuyện khách hàng của chúng tôi.",
