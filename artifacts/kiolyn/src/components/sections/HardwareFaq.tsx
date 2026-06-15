@@ -21,7 +21,6 @@ import {
   Users,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import supportAgentImg from "@assets/faq_support_agent.png";
 
 type FaqItem = { q: string; a: string };
 type Feature = { title: string; desc: string };
@@ -90,30 +89,22 @@ export function HardwareFaq() {
 
           {/* Still need help card */}
           <div className="mt-8 relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div className="max-w-[60%]">
-                <div
-                  className="text-[16px] font-bold text-[#1a1a2e]"
-                  style={{ fontFamily: "var(--app-font-display)" }}
-                >
-                  {t("hardware.faq.help.title")}
-                </div>
-                <p className="mt-1 text-[12.5px] text-slate-500 leading-snug">
-                  {t("hardware.faq.help.desc")}
-                </p>
-                <a
-                  href="#contact"
-                  className="mt-3.5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#018B8F] text-white text-[13px] font-bold hover:bg-[#017074] transition-colors"
-                >
-                  {t("hardware.faq.help.cta")} <ArrowRight size={14} />
-                </a>
+            <div>
+              <div
+                className="text-[16px] font-bold text-[#1a1a2e]"
+                style={{ fontFamily: "var(--app-font-display)" }}
+              >
+                {t("hardware.faq.help.title")}
               </div>
-              <img
-                src={supportAgentImg}
-                alt=""
-                aria-hidden
-                className="absolute -bottom-1 right-2 w-[150px] h-auto object-contain pointer-events-none select-none"
-              />
+              <p className="mt-1 text-[12.5px] text-slate-500 leading-snug">
+                {t("hardware.faq.help.desc")}
+              </p>
+              <a
+                href="#contact"
+                className="mt-3.5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#018B8F] text-white text-[13px] font-bold hover:bg-[#017074] transition-colors"
+              >
+                {t("hardware.faq.help.cta")} <ArrowRight size={14} />
+              </a>
             </div>
 
             {/* Contact row */}
