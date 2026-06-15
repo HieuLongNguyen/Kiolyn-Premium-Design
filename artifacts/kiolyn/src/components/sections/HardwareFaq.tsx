@@ -10,8 +10,6 @@ import {
   BarChart3,
   Wrench,
   ShieldCheck,
-  Settings,
-  Headphones,
   Mail,
   Phone,
   Play,
@@ -23,7 +21,6 @@ import {
 import { useI18n } from "@/lib/i18n";
 
 type FaqItem = { q: string; a: string };
-type Feature = { title: string; desc: string };
 
 const ITEM_ICONS = [
   Monitor,
@@ -34,14 +31,11 @@ const ITEM_ICONS = [
   ShieldCheck,
 ];
 
-const FEATURE_ICONS = [Store, Settings, ShieldCheck, Headphones];
-
 const RESOURCE_ICONS = [BookOpen, PlayCircle, Users, HelpCircle];
 
 export function HardwareFaq() {
   const { t, tRaw } = useI18n();
   const items = tRaw<FaqItem[]>("hardware.faq.items") ?? [];
-  const features = tRaw<Feature[]>("hardware.faq.features") ?? [];
   const resourceLinks = tRaw<string[]>("hardware.faq.resources.links") ?? [];
   const [open, setOpen] = useState(0);
 
@@ -64,28 +58,6 @@ export function HardwareFaq() {
           <p className="mt-4 text-[15px] text-slate-600 leading-relaxed max-w-md">
             {t("hardware.faq.subtitle")}
           </p>
-
-          {/* Feature list */}
-          <ul className="mt-8 space-y-5">
-            {features.map((f, i) => {
-              const Icon = FEATURE_ICONS[i] ?? Store;
-              return (
-                <li key={i} className="flex items-start gap-3.5">
-                  <div className="shrink-0 w-11 h-11 rounded-xl bg-[#018B8F]/10 text-[#018B8F] flex items-center justify-center">
-                    <Icon size={19} strokeWidth={1.8} />
-                  </div>
-                  <div>
-                    <div className="text-[14.5px] font-bold text-[#1a1a2e]">
-                      {f.title}
-                    </div>
-                    <p className="text-[13px] text-slate-500 leading-snug mt-0.5">
-                      {f.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
 
           {/* Still need help card */}
           <div className="mt-8 relative overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5">
