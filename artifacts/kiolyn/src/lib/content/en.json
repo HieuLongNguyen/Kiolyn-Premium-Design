@@ -902,6 +902,98 @@
           }
         ]
       }
+    },
+    "businessTypes": {
+      "heading": "Browse by Business Type",
+      "subtitle": "Find resources tailored to your type of business.",
+      "viewAll": "See all business types",
+      "items": {
+        "restaurants": "Restaurants",
+        "cafes": "Cafes",
+        "retail": "Retail Stores",
+        "service": "Service Businesses",
+        "multiLocation": "Multi-location",
+        "beauty": "Beauty & Wellness"
+      }
+    },
+    "timeline": {
+      "heading": "Product Updates Timeline",
+      "viewAll": "View full changelog",
+      "items": [
+        {
+          "title": "Performance Boost",
+          "desc": "Faster checkouts and improved stability for busy locations."
+        },
+        {
+          "title": "Reporting Upgrade",
+          "desc": "New sales analytics dashboards and export improvements."
+        },
+        {
+          "title": "Usability Enhancements",
+          "desc": "Cleaner UI, easier navigation, and bulk actions."
+        },
+        {
+          "title": "Smart Tools & Widgets",
+          "desc": "New reporting widgets, smarter filters, and automation tools."
+        }
+      ]
+    },
+    "tools": {
+      "heading": "Helpful Tools",
+      "viewAll": "View all tools",
+      "items": [
+        {
+          "name": "ROI Calculator",
+          "desc": "Estimate your savings and potential ROI with Kiolyn.",
+          "cta": "Try tool"
+        },
+        {
+          "name": "Hardware Kit Advisor",
+          "desc": "Find the right hardware kit for your business needs.",
+          "cta": "Try tool"
+        },
+        {
+          "name": "POS Comparison Guide",
+          "desc": "Compare features and see how Kiolyn fits your POS solution.",
+          "cta": "View guide"
+        },
+        {
+          "name": "Opening Week Checklist",
+          "desc": "A step-by-step checklist to get your business ready for success.",
+          "cta": "Open tool"
+        }
+      ]
+    },
+    "downloads": {
+      "heading": "Downloads",
+      "viewAll": "View all downloads",
+      "items": [
+        {
+          "name": "Hardware Spec Sheet",
+          "desc": "Technical specifications for Kiolyn hardware."
+        },
+        {
+          "name": "Restaurant POS Buying Guide",
+          "desc": "Everything to consider before choosing a POS."
+        },
+        {
+          "name": "Setup Checklist",
+          "desc": "Step-by-step setup guide for new users."
+        },
+        {
+          "name": "Product Brochure",
+          "desc": "Overview of Kiolyn's product and key features."
+        },
+        {
+          "name": "Integrations Overview",
+          "desc": "All supported integrations and partners."
+        }
+      ]
+    },
+    "help": {
+      "heading": "Have questions or need help?",
+      "desc": "Our team is here to help you get the most out of Kiolyn.",
+      "cta": "Contact Support"
     }
   }
 }

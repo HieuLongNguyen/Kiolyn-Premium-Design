@@ -21,11 +21,25 @@ import {
   Clock,
   Calendar,
   CheckCircle2,
+  Utensils,
+  Coffee,
+  ShoppingBag,
+  Briefcase,
+  Building2,
+  Scissors,
+  Calculator,
+  Cpu,
+  Scale,
+  ClipboardCheck,
+  FileText,
+  Download,
+  Headphones,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
 import blogOwnersTabletImg from "@assets/blog/blog_owners_tablet.png";
 import blogDashboardPhoneImg from "@assets/blog/blog_dashboard_phone.png";
+import supportAgentImg from "@assets/faq_support_agent.png";
 
 type TopicKey =
   | "all"
@@ -160,6 +174,37 @@ const UPDATE_CONFIG: { date: string }[] = [
   { date: "Apr 29, 2024" },
   { date: "Apr 20, 2024" },
   { date: "Apr 10, 2024" },
+];
+
+const BUSINESS_TYPES: { id: string; Icon: typeof Utensils }[] = [
+  { id: "restaurants", Icon: Utensils },
+  { id: "cafes", Icon: Coffee },
+  { id: "retail", Icon: ShoppingBag },
+  { id: "service", Icon: Briefcase },
+  { id: "multiLocation", Icon: Building2 },
+  { id: "beauty", Icon: Scissors },
+];
+
+const TIMELINE_CONFIG: { version: string; date: string }[] = [
+  { version: "v2.3", date: "Jan 12, 2024" },
+  { version: "v2.4", date: "Feb 20, 2024" },
+  { version: "v2.5", date: "Mar 30, 2024" },
+  { version: "v2.6", date: "Apr 28, 2024" },
+];
+
+const TOOLS_CONFIG: { Icon: typeof Calculator }[] = [
+  { Icon: Calculator },
+  { Icon: Cpu },
+  { Icon: Scale },
+  { Icon: ClipboardCheck },
+];
+
+const DOWNLOAD_CONFIG: { type: string }[] = [
+  { type: "PDF" },
+  { type: "PDF" },
+  { type: "XLS" },
+  { type: "PDF" },
+  { type: "PDF" },
 ];
 
 export default function BlogPage() {
@@ -395,6 +440,44 @@ export default function BlogPage() {
         </div>
       </section>
 
+      {/* Browse by Business Type */}
+      <section className="py-8 border-b border-slate-100 bg-white">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="flex items-end justify-between mb-5 gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-[#1a1a2e]">
+                {t("blog.businessTypes.heading")}
+              </h2>
+              <p className="mt-1 text-[13px] text-slate-500">
+                {t("blog.businessTypes.subtitle")}
+              </p>
+            </div>
+            <a
+              href="#articles"
+              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all whitespace-nowrap"
+            >
+              {t("blog.businessTypes.viewAll")} <ArrowRight size={14} />
+            </a>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {BUSINESS_TYPES.map(({ id, Icon }) => (
+              <a
+                key={id}
+                href="#articles"
+                className="group flex items-center gap-2.5 px-4 py-3.5 rounded-2xl border border-slate-200 hover:border-[#018B8F]/50 hover:bg-[#018B8F]/[0.03] transition-all"
+              >
+                <span className="w-9 h-9 rounded-xl bg-[#018B8F]/10 flex items-center justify-center shrink-0 group-hover:bg-[#018B8F]/15 transition-colors">
+                  <Icon size={17} className="text-[#018B8F]" strokeWidth={1.9} />
+                </span>
+                <span className="text-[13px] font-semibold text-[#1a1a2e] leading-tight">
+                  {t(`blog.businessTypes.items.${id}`)}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Latest Articles */}
       <section id="articles" className="py-14 md:py-20 bg-white">
         <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
@@ -563,6 +646,172 @@ export default function BlogPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Updates Timeline */}
+      <section className="py-14 md:py-20 bg-gradient-to-b from-white to-[#f7fbfb]">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="flex items-end justify-between mb-10 gap-4">
+            <h2 className="text-xl font-bold text-[#1a1a2e]">
+              {t("blog.timeline.heading")}
+            </h2>
+            <a
+              href="#articles"
+              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all whitespace-nowrap"
+            >
+              {t("blog.timeline.viewAll")} <ArrowRight size={14} />
+            </a>
+          </div>
+          <div className="relative">
+            <div className="hidden lg:block absolute top-2 left-0 right-0 h-px bg-gradient-to-r from-[#018B8F]/20 via-[#018B8F]/40 to-[#018B8F]/20" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+              {TIMELINE_CONFIG.map((u, i) => (
+                <div key={u.version} className="relative">
+                  <div className="hidden lg:block absolute top-0 left-0 w-4 h-4 rounded-full bg-white border-[3px] border-[#018B8F] shadow-[0_0_0_4px_rgba(1,139,143,0.08)]" />
+                  <div className="lg:pt-9">
+                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                      {u.date}
+                    </div>
+                    <div className="mt-2 inline-flex items-center px-2.5 py-1 rounded-full bg-[#018B8F]/10 text-[#018B8F] text-[12px] font-bold">
+                      {u.version}
+                    </div>
+                    <h3 className="mt-3 text-[15px] font-bold text-[#1a1a2e]">
+                      {t(`blog.timeline.items.${i}.title`)}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                      {t(`blog.timeline.items.${i}.desc`)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Helpful Tools + Downloads */}
+      <section className="py-14 md:py-20 bg-white">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6">
+            {/* Helpful Tools */}
+            <div className="rounded-[22px] border border-slate-200/80 shadow-[0_14px_44px_-24px_rgba(15,23,42,0.12)] p-7 md:p-9">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold text-[#1a1a2e]">
+                  {t("blog.tools.heading")}
+                </h2>
+                <a
+                  href="/#contact"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                >
+                  {t("blog.tools.viewAll")} <ArrowRight size={14} />
+                </a>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {TOOLS_CONFIG.map(({ Icon }, i) => (
+                  <div
+                    key={i}
+                    className="group rounded-2xl border border-slate-200 p-5 hover:border-[#018B8F]/50 hover:shadow-[0_16px_40px_-26px_rgba(1,139,143,0.5)] transition-all flex flex-col"
+                  >
+                    <span className="w-11 h-11 rounded-xl bg-[#018B8F]/10 flex items-center justify-center mb-3">
+                      <Icon size={20} className="text-[#018B8F]" strokeWidth={1.9} />
+                    </span>
+                    <h3 className="text-[14px] font-bold text-[#1a1a2e]">
+                      {t(`blog.tools.items.${i}.name`)}
+                    </h3>
+                    <p className="mt-1.5 text-[12.5px] text-slate-500 leading-relaxed flex-1">
+                      {t(`blog.tools.items.${i}.desc`)}
+                    </p>
+                    <a
+                      href="/#contact"
+                      className="mt-3 inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                    >
+                      {t(`blog.tools.items.${i}.cta`)} <ArrowRight size={14} />
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Downloads */}
+            <div className="rounded-[22px] border border-slate-200/80 shadow-[0_14px_44px_-24px_rgba(15,23,42,0.12)] p-7 md:p-9">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold text-[#1a1a2e]">
+                  {t("blog.downloads.heading")}
+                </h2>
+                <a
+                  href="/#contact"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#018B8F] hover:gap-2 transition-all"
+                >
+                  {t("blog.downloads.viewAll")} <ArrowRight size={14} />
+                </a>
+              </div>
+              <ul className="divide-y divide-slate-100">
+                {DOWNLOAD_CONFIG.map((d, i) => (
+                  <li key={i}>
+                    <a
+                      href="/#contact"
+                      className="group flex items-center gap-4 py-3.5 hover:bg-slate-50/60 -mx-3 px-3 rounded-xl transition-colors"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-[#018B8F]/10 flex items-center justify-center shrink-0">
+                        <FileText size={18} className="text-[#018B8F]" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13.5px] font-bold text-[#1a1a2e] group-hover:text-[#018B8F] transition-colors">
+                          {t(`blog.downloads.items.${i}.name`)}
+                        </div>
+                        <p className="mt-0.5 text-[12px] text-slate-500 leading-snug">
+                          {t(`blog.downloads.items.${i}.desc`)}
+                        </p>
+                      </div>
+                      <span className="text-[10px] font-bold text-slate-400 border border-slate-200 rounded px-1.5 py-0.5 shrink-0">
+                        {d.type}
+                      </span>
+                      <Download
+                        size={15}
+                        className="text-slate-300 group-hover:text-[#018B8F] shrink-0 transition-colors"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Help CTA */}
+      <section className="pb-16 md:pb-24 bg-white">
+        <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
+          <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#eef9f8] via-[#f5fbfa] to-white border border-[#018B8F]/15 px-8 md:px-12 py-10 md:py-12">
+            <div className="absolute -right-10 -top-10 w-64 h-64 rounded-full bg-[#018B8F]/10 blur-3xl" />
+            <div className="relative grid grid-cols-1 md:grid-cols-[1.4fr_auto] gap-8 items-center">
+              <div>
+                <h2
+                  className="text-2xl md:text-3xl font-extrabold text-[#1a1a2e]"
+                  style={{ fontFamily: "var(--app-font-display)" }}
+                >
+                  {t("blog.help.heading")}
+                </h2>
+                <p className="mt-2 text-[15px] text-slate-600 max-w-md">
+                  {t("blog.help.desc")}
+                </p>
+                <a
+                  href="/#contact"
+                  className="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#018B8F] text-white text-sm font-semibold hover:bg-[#017175] transition-colors"
+                >
+                  <Headphones size={17} /> {t("blog.help.cta")}
+                </a>
+              </div>
+              <div className="hidden md:flex justify-end">
+                <img
+                  src={supportAgentImg}
+                  alt=""
+                  className="w-44 h-44 object-cover rounded-2xl"
+                />
+              </div>
             </div>
           </div>
         </div>

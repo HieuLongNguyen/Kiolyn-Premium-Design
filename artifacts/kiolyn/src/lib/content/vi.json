@@ -902,6 +902,98 @@
           }
         ]
       }
+    },
+    "businessTypes": {
+      "heading": "Duyệt theo loại hình kinh doanh",
+      "subtitle": "Tìm tài nguyên phù hợp với loại hình kinh doanh của bạn.",
+      "viewAll": "Xem tất cả loại hình",
+      "items": {
+        "restaurants": "Nhà hàng",
+        "cafes": "Quán cà phê",
+        "retail": "Cửa hàng bán lẻ",
+        "service": "Doanh nghiệp dịch vụ",
+        "multiLocation": "Nhiều chi nhánh",
+        "beauty": "Làm đẹp & Chăm sóc"
+      }
+    },
+    "timeline": {
+      "heading": "Dòng thời gian cập nhật sản phẩm",
+      "viewAll": "Xem toàn bộ nhật ký thay đổi",
+      "items": [
+        {
+          "title": "Tăng hiệu năng",
+          "desc": "Thanh toán nhanh hơn và ổn định hơn cho cửa hàng đông khách."
+        },
+        {
+          "title": "Nâng cấp báo cáo",
+          "desc": "Bảng phân tích doanh số mới và cải thiện xuất dữ liệu."
+        },
+        {
+          "title": "Cải thiện khả năng sử dụng",
+          "desc": "Giao diện gọn gàng hơn, điều hướng dễ hơn và thao tác hàng loạt."
+        },
+        {
+          "title": "Công cụ & tiện ích thông minh",
+          "desc": "Tiện ích báo cáo mới, bộ lọc thông minh hơn và công cụ tự động hóa."
+        }
+      ]
+    },
+    "tools": {
+      "heading": "Công cụ hữu ích",
+      "viewAll": "Xem tất cả công cụ",
+      "items": [
+        {
+          "name": "Công cụ tính ROI",
+          "desc": "Ước tính khoản tiết kiệm và ROI tiềm năng với Kiolyn.",
+          "cta": "Dùng thử"
+        },
+        {
+          "name": "Tư vấn bộ thiết bị",
+          "desc": "Tìm bộ thiết bị phần cứng phù hợp với nhu cầu kinh doanh của bạn.",
+          "cta": "Dùng thử"
+        },
+        {
+          "name": "Hướng dẫn so sánh POS",
+          "desc": "So sánh tính năng và xem Kiolyn phù hợp với giải pháp POS của bạn ra sao.",
+          "cta": "Xem hướng dẫn"
+        },
+        {
+          "name": "Danh sách tuần khai trương",
+          "desc": "Danh sách kiểm tra từng bước giúp doanh nghiệp sẵn sàng thành công.",
+          "cta": "Mở công cụ"
+        }
+      ]
+    },
+    "downloads": {
+      "heading": "Tải xuống",
+      "viewAll": "Xem tất cả tệp tải xuống",
+      "items": [
+        {
+          "name": "Bảng thông số phần cứng",
+          "desc": "Thông số kỹ thuật của phần cứng Kiolyn."
+        },
+        {
+          "name": "Hướng dẫn mua POS nhà hàng",
+          "desc": "Mọi điều cần cân nhắc trước khi chọn POS."
+        },
+        {
+          "name": "Danh sách thiết lập",
+          "desc": "Hướng dẫn thiết lập từng bước cho người dùng mới."
+        },
+        {
+          "name": "Tài liệu giới thiệu sản phẩm",
+          "desc": "Tổng quan về sản phẩm và tính năng chính của Kiolyn."
+        },
+        {
+          "name": "Tổng quan tích hợp",
+          "desc": "Tất cả tích hợp và đối tác được hỗ trợ."
+        }
+      ]
+    },
+    "help": {
+      "heading": "Có câu hỏi hoặc cần trợ giúp?",
+      "desc": "Đội ngũ của chúng tôi luôn sẵn sàng giúp bạn khai thác tối đa Kiolyn.",
+      "cta": "Liên hệ hỗ trợ"
     }
   }
 }
