@@ -189,7 +189,7 @@ const TIMELINE_CONFIG: { version: string; date: string }[] = [
   { version: "v2.3", date: "Jan 12, 2024" },
   { version: "v2.4", date: "Feb 20, 2024" },
   { version: "v2.5", date: "Mar 30, 2024" },
-  { version: "v2.6", date: "Apr 28, 2024" },
+  { version: "v2.6", date: "Apr 29, 2024" },
 ];
 
 const TOOLS_CONFIG: { Icon: typeof Calculator }[] = [
