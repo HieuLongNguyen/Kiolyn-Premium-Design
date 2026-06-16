@@ -39,7 +39,6 @@ import { useI18n } from "@/lib/i18n";
 import blogPosCafeImg from "@assets/blog/blog_pos_cafe.png";
 import blogOwnersTabletImg from "@assets/blog/blog_owners_tablet.png";
 import blogDashboardPhoneImg from "@assets/blog/blog_dashboard_phone.png";
-import supportAgentImg from "@assets/faq_support_agent.png";
 
 type TopicKey =
   | "all"
@@ -787,7 +786,7 @@ export default function BlogPage() {
         <div className="w-full px-6 md:px-12 lg:pl-16 xl:pl-24 lg:pr-12 xl:pr-16">
           <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#eef9f8] via-[#f5fbfa] to-white border border-[#018B8F]/15 px-8 md:px-12 py-10 md:py-12">
             <div className="absolute -right-10 -top-10 w-64 h-64 rounded-full bg-[#018B8F]/10 blur-3xl" />
-            <div className="relative grid grid-cols-1 md:grid-cols-[1.4fr_auto] gap-8 items-center">
+            <div className="relative">
               <div>
                 <h2
                   className="text-2xl md:text-3xl font-extrabold text-[#1a1a2e]"
@@ -804,13 +803,6 @@ export default function BlogPage() {
                 >
                   <Headphones size={17} /> {t("blog.help.cta")}
                 </a>
-              </div>
-              <div className="hidden md:flex justify-end">
-                <img
-                  src={supportAgentImg}
-                  alt=""
-                  className="w-44 h-44 object-cover rounded-2xl"
-                />
               </div>
             </div>
           </div>
