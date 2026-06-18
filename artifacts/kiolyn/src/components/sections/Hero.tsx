@@ -3,7 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const isVi = lang === "VI";
   const stagger = {
     hidden: {},
     visible: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
@@ -46,20 +47,24 @@ export function Hero() {
 
       <div className="relative z-10 w-full px-6 md:px-12 lg:pl-16 xl:pl-24 pt-28 pb-16">
         <motion.div
-          className="max-w-[520px] lg:max-w-[580px] xl:max-w-[640px]"
+          className={
+            isVi
+              ? "max-w-[560px] md:max-w-[700px] lg:max-w-[820px] xl:max-w-[900px]"
+              : "max-w-[520px] lg:max-w-[580px] xl:max-w-[640px]"
+          }
           variants={stagger}
           initial="hidden"
           animate="visible"
         >
           <motion.div variants={fadeUp} className="mb-6 md:mb-8">
             <p
-              className="text-[2rem] leading-[1.05] md:text-[2.8rem] lg:text-[3.2rem] xl:text-[3.6rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-4"
+              className="app-hero-eyebrow text-[2rem] leading-[1.05] md:text-[2.8rem] lg:text-[3.2rem] xl:text-[3.6rem] text-[#0a1e1f]/70 uppercase tracking-[0.02em] mb-2 md:mb-4"
               style={{ fontFamily: "var(--app-font-serif)" }}
             >
               {t("hero.title1")}
             </p>
             <h1
-              className="text-[3rem] leading-[0.92] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
+              className="app-hero-heading text-[3rem] leading-[0.92] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
               style={{ fontFamily: "var(--app-font-serif)", fontWeight: 600 }}
             >
               {t("hero.title2")

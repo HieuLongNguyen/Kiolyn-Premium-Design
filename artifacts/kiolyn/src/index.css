@@ -1,43 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@700;800;900&family=Oswald:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+SC:wght@500;600;700;900&family=Noto+Sans+JP:wght@500;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Kanit:wght@500;600;700&family=Noto+Sans+SC:wght@500;600;700;900&family=Noto+Sans+JP:wght@500;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
 html[lang="vi"] {
-  --app-font-serif: 'Be Vietnam Pro', sans-serif;
-  --app-font-display: 'Be Vietnam Pro', sans-serif;
+  --app-font-serif: 'Be Vietnam Pro', 'Inter', sans-serif;
+  --app-font-display: 'Be Vietnam Pro', 'Inter', sans-serif;
 }
 
-/* Vietnamese display headings: Be Vietnam Pro, accent-safe, no forced uppercase */
+/* Vietnamese display text: accent-safe defaults — lighter than Latin caps,
+   extra line-height so diacritics never clip. */
 html[lang="vi"] [style*="--app-font-serif"],
 html[lang="vi"] [style*="--app-font-display"] {
-  font-weight: 900 !important;
-  letter-spacing: -0.02em !important;
-  line-height: 1.12 !important;
-  word-spacing: 0.04em;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.14 !important;
+  word-spacing: 0.03em;
   text-transform: none !important;
 }
 
-/* Vietnamese hero heading: sized to keep the two phrases on 2 lines.
-   Stacked full-width below lg → larger; 2-column desktop (lg+) → smaller to fit the half-width column. */
-html[lang="vi"] .app-hero-heading {
-  font-size: clamp(26px, 7vw, 40px) !important;
-  line-height: 1.16 !important;
+/* Vietnamese hero eyebrow (title1) */
+html[lang="vi"] .app-hero-eyebrow {
+  font-weight: 600 !important;
   letter-spacing: -0.02em !important;
-  word-spacing: 0.03em;
-  text-transform: none !important;
-  max-width: 600px;
+  line-height: 1.1 !important;
+  text-transform: uppercase !important;
 }
-@media (min-width: 640px) {
+
+/* Vietnamese hero heading (title2): premium enterprise look (Stripe/Linear feel),
+   tuned to land on ~2 lines with comfortable spacing for accented uppercase. */
+html[lang="vi"] .app-hero-heading {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.08 !important;
+  word-spacing: 0.02em;
+  text-transform: uppercase !important;
+  text-wrap: balance;
+  max-width: 900px;
+  font-size: clamp(40px, 10vw, 48px) !important;
+}
+@media (min-width: 768px) {
   html[lang="vi"] .app-hero-heading {
-    font-size: clamp(38px, 5.4vw, 54px) !important;
-    line-height: 1.14 !important;
+    font-size: 54px !important;
+    line-height: 1.07 !important;
   }
 }
 @media (min-width: 1024px) {
   html[lang="vi"] .app-hero-heading {
-    font-size: clamp(30px, 2.7vw, 46px) !important;
-    line-height: 1.16 !important;
+    font-size: 60px !important;
+    line-height: 1.06 !important;
+  }
+}
+@media (min-width: 1280px) {
+  html[lang="vi"] .app-hero-heading {
+    font-size: 66px !important;
+    line-height: 1.05 !important;
   }
 }
 
