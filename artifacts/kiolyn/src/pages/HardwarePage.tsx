@@ -199,7 +199,17 @@ export default function HardwarePage() {
                 transition={{ duration: 0.5, delay: 0.15 }}
                 className="mt-5 text-base md:text-lg text-slate-600 max-w-[540px] mx-auto lg:mx-0"
               >
-                {t("hardware.hero.subtitle")}
+                {t("hardware.hero.subtitle")
+                  .split(/\{\{(.+?)\}\}/)
+                  .map((part, i) =>
+                    i % 2 === 1 ? (
+                      <span key={i} className="text-[#018B8F] font-semibold">
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )}
               </motion.p>
             </div>
 
