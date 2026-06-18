@@ -60,7 +60,7 @@ export function Hero() {
             </p>
             <h1
               className="text-[3rem] leading-[0.92] md:text-[3.9rem] lg:text-[4.8rem] xl:text-[5.4rem] text-[#0a1e1f] uppercase tracking-[0.01em]"
-              style={{ fontFamily: "var(--app-font-serif)", fontWeight: 700 }}
+              style={{ fontFamily: "var(--app-font-serif)", fontWeight: 600 }}
             >
               {t("hero.title2")
                 .split(/\{\{(.+?)\}\}/)
